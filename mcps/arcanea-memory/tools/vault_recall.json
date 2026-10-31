@@ -1,0 +1,32 @@
+{
+  "name": "vault_recall",
+  "description": "Search across canonical SIS vaults using the legacy Arcanea memory MCP interface.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string"
+      },
+      "vault": {
+        "type": "string",
+        "enum": [
+          "strategic",
+          "technical",
+          "creative",
+          "operational",
+          "wisdom",
+          "horizon"
+        ]
+      },
+      "guardian": {
+        "type": "string"
+      },
+      "limit": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "query"
+    ]
+  }
+}

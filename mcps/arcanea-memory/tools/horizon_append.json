@@ -1,0 +1,25 @@
+{
+  "name": "horizon_append",
+  "description": "Append a Horizon entry using canonical SIS storage.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "wish": {
+        "type": "string"
+      },
+      "context": {
+        "type": "string"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "wish",
+      "context"
+    ]
+  }
+}

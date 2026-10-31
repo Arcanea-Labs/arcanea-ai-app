@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 12/20 - Cassian Star",
+    "description":  "The first comet-born to collar the light itself. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Master. Sacred Gear: Starlight Collar. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/12",
+    "attributes":  [
+                       {
+                           "value":  "Starborn",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Master",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Starlight Collar",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "12/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-12-Cassian-Star.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

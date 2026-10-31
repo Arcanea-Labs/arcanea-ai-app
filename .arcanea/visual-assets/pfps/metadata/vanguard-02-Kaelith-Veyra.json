@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 02/20 - Kaelith Veyra",
+    "description":  "The first to channel godbeast fire through a gauntlet of living ember. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Archmage. Sacred Gear: Ember Gauntlet. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/02",
+    "attributes":  [
+                       {
+                           "value":  "Godbeast-Touched (wolf hybrid)",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Archmage",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Ember Gauntlet",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "02/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-02-Kaelith-Veyra.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

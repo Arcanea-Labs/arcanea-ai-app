@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 16/20 - Thalia Pyre",
+    "description":  "The first to temper her gauntlet in the heart of a dying sun. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Archmage. Sacred Gear: Ember Gauntlet. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/16",
+    "attributes":  [
+                       {
+                           "value":  "Pyros",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Archmage",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Ember Gauntlet",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "16/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-16-Thalia-Pyre.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

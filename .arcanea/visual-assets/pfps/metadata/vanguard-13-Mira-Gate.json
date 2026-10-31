@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 13/20 - Mira Gate",
+    "description":  "The first touched by the gate to hold its key as jewelry. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Archmage. Sacred Gear: Gate Chain (key shape). Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/13",
+    "attributes":  [
+                       {
+                           "value":  "Gate-Touched",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Archmage",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Gate Chain (key shape)",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "13/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-13-Mira-Gate.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

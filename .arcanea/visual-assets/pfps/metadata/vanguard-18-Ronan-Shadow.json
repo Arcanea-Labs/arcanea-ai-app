@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 18/20 - Ronan Shadow",
+    "description":  "The first shadow to bear the pauldron that hides the light. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Luminor. Sacred Gear: Void Pauldron. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/18",
+    "attributes":  [
+                       {
+                           "value":  "Shadowkin",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Luminor",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Void Pauldron",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "18/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-18-Ronan-Shadow.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

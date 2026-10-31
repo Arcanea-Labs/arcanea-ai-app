@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 05/20 - Lirael Bond",
+    "description":  "The first to bond a sky godbeast and carry the chain of gates. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Luminor. Sacred Gear: Gate Chain (star shape). Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/05",
+    "attributes":  [
+                       {
+                           "value":  "Bonded (avian)",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Luminor",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Gate Chain (star shape)",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "05/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-05-Lirael-Bond.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

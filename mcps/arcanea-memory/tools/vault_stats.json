@@ -1,0 +1,8 @@
+{
+  "name": "vault_stats",
+  "description": "Get SIS-backed memory stats using the legacy Arcanea memory MCP interface.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {}
+  }
+}

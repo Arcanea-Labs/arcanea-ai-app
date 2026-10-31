@@ -1,0 +1,35 @@
+{
+  "name": "vault_remember",
+  "description": "Store a memory using the legacy Arcanea memory MCP interface, backed by canonical SIS.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string"
+      },
+      "vault": {
+        "type": "string",
+        "enum": [
+          "strategic",
+          "technical",
+          "creative",
+          "operational",
+          "wisdom",
+          "horizon"
+        ]
+      },
+      "guardian": {
+        "type": "string"
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "content"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "voice_change",
+  "description": "Replace the spoken voice in a video with a different voice while keeping the original timing and visuals, then re-merge the new audio onto the video. Use this when the user asks to change, swap, or revoice the speaker in a clip. Pass video_id for the source video (a confirmed uploaded media_id or a completed video generation job_id) and voice_id for the target voice. voice_type selects whether voice_id is a built-in preset voice ('preset') or a workspace reference element ('element'). This tool does not use prompt or count; output dimensions are taken from the source video automatically.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Source video. Confirmed uploaded video media_id or completed video job_id."
+          },
+          "voice_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Target voice id: a preset voice id (voice_type='preset') or a reference element id (voice_type='element')."
+          },
+          "voice_type": {
+            "default": "preset",
+            "description": "Whether voice_id is a built-in preset voice ('preset') or a workspace reference element ('element').",
+            "type": "string",
+            "enum": [
+              "preset",
+              "element"
+            ]
+          }
+        },
+        "required": [
+          "video_id",
+          "voice_id"
+        ],
+        "additionalProperties": false,
+        "description": "Voice change parameters."
+      }
+    },
+    "required": [
+      "params"
+    ]
+  }
+}

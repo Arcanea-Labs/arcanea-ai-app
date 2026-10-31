@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 07/20 - Elara Pyre",
+    "description":  "The first flame-touched to forge her gauntlet from a fallen star\u0027s heart. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Archmage. Sacred Gear: Ember Gauntlet. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/07",
+    "attributes":  [
+                       {
+                           "value":  "Pyros (fire aspect)",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Archmage",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Ember Gauntlet",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "07/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-07-Elara-Pyre.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

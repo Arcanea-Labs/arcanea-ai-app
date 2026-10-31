@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 06/20 - Thorne Void",
+    "description":  "The first to wear the pauldron that drinks light and returns power. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Master. Sacred Gear: Void Pauldron. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/06",
+    "attributes":  [
+                       {
+                           "value":  "Voidtouched",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Master",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Void Pauldron",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "06/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-06-Thorne-Void.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

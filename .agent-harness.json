@@ -1,0 +1,11 @@
+{
+  "risk": "private",
+  "health": "pnpm run ops:health",
+  "agentFiles": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md"
+  ],
+  "deployPolicy": "manual",
+  "globalHooksAllowed": false
+}

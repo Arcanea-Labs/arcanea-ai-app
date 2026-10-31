@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 19/20 - Lumen Eldrian",
+    "description":  "The first of the elders to reawaken the chain of the first gate. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Archmage. Sacred Gear: Gate Chain. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/19",
+    "attributes":  [
+                       {
+                           "value":  "Eldrian",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Archmage",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Gate Chain",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "19/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-19-Lumen-Eldrian.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

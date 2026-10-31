@@ -1,0 +1,54 @@
+{
+  "name": "dubbing",
+  "description": "Dub a video into another language: translate the spoken audio, synthesize it in the target language, and lip-sync the result back onto the video. Use this when the user asks to dub, translate the speech of, or localize a clip into another language. Pass video_id for the source video (a confirmed uploaded media_id or a completed video generation job_id) and target_language as one of the supported language codes. Supported languages (code=language): eng=English, cmn=Chinese, fra=French, hin=Hindi, ita=Italian, jpn=Japanese, kor=Korean, por=Portuguese, rus=Russian, tur=Turkish, spa=Spanish, deu=German, ara=Arabic, pol=Polish, ind=Indonesian, fil=Filipino, swe=Swedish, fin=Finnish. This tool does not use prompt or count; output dimensions are taken from the source video automatically.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "video_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "description": "Source video. Confirmed uploaded video media_id or completed video job_id."
+          },
+          "target_language": {
+            "type": "string",
+            "enum": [
+              "eng",
+              "cmn",
+              "fra",
+              "hin",
+              "ita",
+              "jpn",
+              "kor",
+              "por",
+              "rus",
+              "tur",
+              "spa",
+              "deu",
+              "ara",
+              "pol",
+              "ind",
+              "fil",
+              "swe",
+              "fin"
+            ],
+            "description": "Target language code. One of: eng (English), cmn (Chinese), fra (French), hin (Hindi), ita (Italian), jpn (Japanese), kor (Korean), por (Portuguese), rus (Russian), tur (Turkish), spa (Spanish), deu (German), ara (Arabic), pol (Polish), ind (Indonesian), fil (Filipino), swe (Swedish), fin (Finnish)."
+          }
+        },
+        "required": [
+          "video_id",
+          "target_language"
+        ],
+        "additionalProperties": false,
+        "description": "Dubbing parameters."
+      }
+    },
+    "required": [
+      "params"
+    ]
+  }
+}

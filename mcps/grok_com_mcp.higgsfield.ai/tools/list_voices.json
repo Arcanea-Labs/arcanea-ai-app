@@ -1,0 +1,20 @@
+{
+  "name": "list_voices",
+  "description": "List available voices for speech and voice tools. Returns built-in preset voices plus the user's own custom voices. Each voice has a voice_id and a voice_type ('preset' or 'element'); pass that exact pair to the text2speech_v2_* models (via generate_audio) and to the voice_change tool to select the speaking voice. Use the preview_url to hear a sample. Paginate with the returned next_cursor.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "size": {
+        "description": "Max voices to return, default 20.",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      },
+      "cursor": {
+        "description": "Pagination cursor (next_cursor from a previous list_voices result).",
+        "type": "string"
+      }
+    }
+  }
+}

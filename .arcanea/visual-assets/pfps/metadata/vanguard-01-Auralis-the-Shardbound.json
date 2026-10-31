@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 01/20 - Auralis, the Shardbound",
+    "description":  "The first to bind a living Vael shard and bear the star that casts its own light. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Luminor. Sacred Gear: Crystal Crown (floating Vael shards). Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/01",
+    "attributes":  [
+                       {
+                           "value":  "Celestial",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Luminor",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Crystal Crown (floating Vael shards)",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "01/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-01-Auralis-the-Shardbound.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

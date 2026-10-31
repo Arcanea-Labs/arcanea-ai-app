@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 20/20 - Zephyr Architect",
+    "description":  "The first shaper to crown the wind with crystal and claim the final mark. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Luminor. Sacred Gear: Crystal Crown. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/20",
+    "attributes":  [
+                       {
+                           "value":  "Architect",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Luminor",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Crystal Crown",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "20/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-20-Zephyr-Architect.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

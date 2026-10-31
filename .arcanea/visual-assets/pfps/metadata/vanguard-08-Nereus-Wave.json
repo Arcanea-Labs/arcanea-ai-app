@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 08/20 - Nereus Wave",
+    "description":  "The first to crown himself with the sea\u0027s first crystal. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Luminor. Sacred Gear: Crystal Crown (flowing water crystal shards). Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/08",
+    "attributes":  [
+                       {
+                           "value":  "Aqualis",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Luminor",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Crystal Crown (flowing water crystal shards)",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "08/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-08-Nereus-Wave.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 09/20 - Sable Rift",
+    "description":  "The first shadowkin whose visor revealed the hidden gates. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Master. Sacred Gear: Resonance Visor. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/09",
+    "attributes":  [
+                       {
+                           "value":  "Shadowkin",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Master",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Resonance Visor",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "09/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-09-Sable-Rift.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

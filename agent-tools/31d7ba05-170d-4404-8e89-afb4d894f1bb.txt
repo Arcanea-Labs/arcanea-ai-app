@@ -1,0 +1,717 @@
+
+> arcanea-agent@0.1.0 typecheck
+> tsc -p . --noEmit
+
+src/app/agents/index.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/artifacts/index.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/artifacts/index.tsx(3,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/chat/composer/attachments.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/composer/completion-drawer.tsx(1,46): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/app/chat/composer/completion-drawer.tsx(2,35): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/app/chat/composer/enter-submit-dom-race.test.tsx(1,49): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/chat/composer/enter-submit-dom-race.test.tsx(3,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/composer/hooks/use-at-completions.ts(1,68): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/app/chat/composer/hooks/use-live-completion-adapter.ts(1,68): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/app/chat/composer/hooks/use-slash-completions.ts(1,68): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/app/chat/composer/hooks/use-slash-completions.ts(102,17): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/chat/composer/hooks/use-slash-completions.ts(110,54): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/chat/composer/ime-composition-dom-repro.test.tsx(1,49): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/chat/composer/ime-composition-dom-repro.test.tsx(3,49): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/composer/index.tsx(1,68): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/app/chat/composer/index.tsx(2,56): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/app/chat/composer/index.tsx(3,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/composer/index.tsx(183,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/app/chat/composer/index.tsx(244,63): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/app/chat/composer/index.tsx(1305,43): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/app/chat/composer/index.tsx(1653,36): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/chat/composer/index.tsx(1674,36): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/chat/composer/index.tsx(1833,21): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/app/chat/composer/model-pill.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/composer/rich-editor.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/composer/slash-nav-dom-repro.test.tsx(1,68): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/app/chat/composer/slash-nav-dom-repro.test.tsx(2,40): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/chat/composer/slash-nav-dom-repro.test.tsx(4,42): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/composer/status-stack/index.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/composer/status-stack/index.tsx(3,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/chat/composer/text-utils.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/composer/trigger-popover.test.tsx(1,41): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/chat/composer/trigger-popover.test.tsx(2,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/composer/trigger-popover.tsx(1,43): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/app/chat/composer/voice-activity.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/hooks/use-composer-actions.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/index.tsx(6,8): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/app/chat/index.tsx(7,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/index.tsx(8,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/chat/index.tsx(11,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/chat/index.tsx(116,19): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/chat/right-rail/preview-console-state.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/app/chat/right-rail/preview-console-state.ts(34,37): error TS7006: Parameter 'logs' implicitly has an 'any' type.
+src/app/chat/right-rail/preview-console.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/right-rail/preview-console.tsx(165,54): error TS7006: Parameter 'log' implicitly has an 'any' type.
+src/app/chat/right-rail/preview-console.tsx(270,20): error TS7006: Parameter 'log' implicitly has an 'any' type.
+src/app/chat/right-rail/preview-file.tsx(10,30): error TS2307: Cannot find module 'react-shiki' or its corresponding type declarations.
+src/app/chat/right-rail/preview-file.tsx(11,28): error TS2307: Cannot find module 'streamdown' or its corresponding type declarations.
+src/app/chat/right-rail/preview-pane.test.tsx(1,38): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/chat/right-rail/preview-pane.test.tsx(2,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/right-rail/preview-pane.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/right-rail/preview.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/right-rail/preview.tsx(65,33): error TS7031: Binding element 'id' implicitly has an 'any' type.
+src/app/chat/right-rail/preview.tsx(65,37): error TS7031: Binding element 'target' implicitly has an 'any' type.
+src/app/chat/scroll-to-bottom-button.test.tsx(1,52): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/chat/scroll-to-bottom-button.test.tsx(2,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/scroll-to-bottom-button.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/sidebar/cron-jobs-section.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/sidebar/index.tsx(9,8): error TS2307: Cannot find module '@dnd-kit/core' or its corresponding type declarations.
+src/app/chat/sidebar/index.tsx(16,8): error TS2307: Cannot find module '@dnd-kit/sortable' or its corresponding type declarations.
+src/app/chat/sidebar/index.tsx(17,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/sidebar/index.tsx(422,57): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/app/chat/sidebar/index.tsx(919,17): error TS2322: Type 'Set<unknown>' is not assignable to type 'Set<string>'.
+  Type 'unknown' is not assignable to type 'string'.
+src/app/chat/sidebar/index.tsx(941,17): error TS2322: Type 'Set<unknown>' is not assignable to type 'Set<string>'.
+  Type 'unknown' is not assignable to type 'string'.
+src/app/chat/sidebar/index.tsx(1024,17): error TS2322: Type 'Set<unknown>' is not assignable to type 'Set<string>'.
+  Type 'unknown' is not assignable to type 'string'.
+src/app/chat/sidebar/index.tsx(1069,21): error TS2322: Type 'Set<unknown>' is not assignable to type 'Set<string>'.
+  Type 'unknown' is not assignable to type 'string'.
+src/app/chat/sidebar/order.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/sidebar/profile-switcher.tsx(12,8): error TS2307: Cannot find module '@dnd-kit/core' or its corresponding type declarations.
+src/app/chat/sidebar/profile-switcher.tsx(19,8): error TS2307: Cannot find module '@dnd-kit/sortable' or its corresponding type declarations.
+src/app/chat/sidebar/profile-switcher.tsx(20,21): error TS2307: Cannot find module '@dnd-kit/utilities' or its corresponding type declarations.
+src/app/chat/sidebar/profile-switcher.tsx(21,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/sidebar/profile-switcher.tsx(23,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/chat/sidebar/profile-switcher.tsx(70,39): error TS7031: Binding element 'containerNodeRect' implicitly has an 'any' type.
+src/app/chat/sidebar/profile-switcher.tsx(70,58): error TS7031: Binding element 'draggingNodeRect' implicitly has an 'any' type.
+src/app/chat/sidebar/profile-switcher.tsx(70,76): error TS7031: Binding element 'transform' implicitly has an 'any' type.
+src/app/chat/sidebar/profile-switcher.tsx(131,40): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/app/chat/sidebar/profile-switcher.tsx(134,52): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/app/chat/sidebar/profile-switcher.tsx(249,54): error TS2345: Argument of type '{ name: string; }' is not assignable to parameter of type 'SetStateAction<ProfileInfo | null>'.
+  Type '{ name: string; }' is missing the following properties from type 'ProfileInfo': has_env, is_default, model, path, and 2 more.
+src/app/chat/sidebar/profile-switcher.tsx(251,54): error TS2345: Argument of type '{ name: string; }' is not assignable to parameter of type 'SetStateAction<ProfileInfo | null>'.
+  Type '{ name: string; }' is missing the following properties from type 'ProfileInfo': has_env, is_default, model, path, and 2 more.
+src/app/chat/sidebar/profile-switcher.tsx(474,29): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/chat/sidebar/session-row.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/chat/sidebar/session-row.tsx(216,12): error TS2739: Type '{ children: Element; onArchive: () => void; onDelete: () => void; onPin: () => void; pinned: boolean; profile: string | undefined; sessionId: string; title: string; }' is missing the following properties from type 'SessionActionsMenuProps': sideOffset, align
+src/app/chat/sidebar/virtual-session-list.tsx(1,29): error TS2307: Cannot find module '@dnd-kit/sortable' or its corresponding type declarations.
+src/app/chat/sidebar/virtual-session-list.tsx(2,21): error TS2307: Cannot find module '@dnd-kit/utilities' or its corresponding type declarations.
+src/app/chat/sidebar/virtual-session-list.tsx(3,32): error TS2307: Cannot find module '@tanstack/react-virtual' or its corresponding type declarations.
+src/app/chat/sidebar/virtual-session-list.tsx(55,17): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/app/chat/sidebar/virtual-session-list.tsx(67,33): error TS7006: Parameter 'virtualItem' implicitly has an 'any' type.
+src/app/chat/sidebar/workspace-groups.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/chat/thread-loading.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/command-center/index.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/command-center/index.tsx(2,75): error TS2307: Cannot find module '@tabler/icons-react' or its corresponding type declarations.
+src/app/command-palette/index.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/command-palette/index.tsx(2,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/command-palette/index.tsx(3,43): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/app/command-palette/index.tsx(5,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/command-palette/index.tsx(451,29): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/command-palette/index.tsx(489,37): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/command-palette/index.tsx(622,26): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/command-palette/marketplace-theme-page.tsx(11,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/command-palette/marketplace-theme-page.tsx(94,20): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/app/cron/index.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/cron/index.tsx(290,29): error TS7006: Parameter 'job' implicitly has an 'any' type.
+src/app/cron/index.tsx(301,23): error TS7006: Parameter 'job' implicitly has an 'any' type.
+src/app/cron/index.tsx(301,69): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/app/cron/index.tsx(301,72): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/app/cron/index.tsx(308,28): error TS7006: Parameter 'job' implicitly has an 'any' type.
+src/app/cron/index.tsx(421,30): error TS7006: Parameter 'job' implicitly has an 'any' type.
+src/app/cron/index.tsx(463,31): error TS7006: Parameter 'open' implicitly has an 'any' type.
+src/app/cron/index.tsx(801,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/desktop-controller.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/desktop-controller.tsx(2,32): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/desktop-controller.tsx(4,78): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/desktop-controller.tsx(185,50): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/app/desktop-controller.tsx(517,42): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/app/desktop-controller.tsx(600,15): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/gateway/hooks/use-gateway-boot.test.tsx(1,38): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/gateway/hooks/use-gateway-boot.test.tsx(2,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/gateway/hooks/use-gateway-request.ts(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/gateway/hooks/use-gateway-request.ts(33,26): error TS7006: Parameter 'gateway' implicitly has an 'any' type.
+src/app/hooks/use-keybinds.ts(2,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/hooks/use-route-enum-param.ts(2,42): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/messaging/platform-icon.tsx(14,8): error TS2307: Cannot find module '@icons-pack/react-simple-icons' or its corresponding type declarations.
+src/app/model-picker-overlay.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/model-visibility-overlay.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/profiles/create-profile-dialog.tsx(88,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/profiles/create-profile-dialog.tsx(117,36): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/profiles/index.tsx(189,31): error TS7006: Parameter 'open' implicitly has an 'any' type.
+src/app/profiles/index.tsx(510,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/profiles/index.tsx(539,36): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/profiles/index.tsx(635,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/profiles/rename-profile-dialog.tsx(78,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/right-sidebar/files/dnd-manager.ts(1,61): error TS2307: Cannot find module 'dnd-core' or its corresponding type declarations.
+src/app/right-sidebar/files/dnd-manager.ts(2,30): error TS2307: Cannot find module 'react-dnd-html5-backend' or its corresponding type declarations.
+src/app/right-sidebar/files/ipc.test.ts(5,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/right-sidebar/files/ipc.test.ts(57,38): error TS7006: Parameter 'path' implicitly has an 'any' type.
+src/app/right-sidebar/files/ipc.test.ts(87,38): error TS7006: Parameter 'path' implicitly has an 'any' type.
+src/app/right-sidebar/files/ipc.ts(1,20): error TS2307: Cannot find module 'ignore' or its corresponding type declarations.
+src/app/right-sidebar/files/remote-picker.tsx(111,27): error TS7006: Parameter 'open' implicitly has an 'any' type.
+src/app/right-sidebar/files/tree.tsx(2,74): error TS2307: Cannot find module 'react-arborist' or its corresponding type declarations.
+src/app/right-sidebar/files/tree.tsx(95,29): error TS7006: Parameter 'node' implicitly has an 'any' type.
+src/app/right-sidebar/files/tree.tsx(113,12): error TS7006: Parameter 'props' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(1,51): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/right-sidebar/files/use-project-tree.test.ts(2,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/right-sidebar/files/use-project-tree.test.ts(55,36): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(57,37): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(58,37): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(59,37): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(89,30): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(109,46): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(117,38): error TS7006: Parameter 'path' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(141,40): error TS7031: Binding element 'path' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(207,36): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(214,48): error TS7031: Binding element 'cwd' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.test.ts(226,38): error TS7006: Parameter 'path' implicitly has an 'any' type.
+src/app/right-sidebar/files/use-project-tree.ts(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/right-sidebar/files/use-project-tree.ts(2,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/app/right-sidebar/index.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/right-sidebar/index.test.tsx(2,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/right-sidebar/index.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/right-sidebar/store.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/app/right-sidebar/store.ts(9,29): error TS7006: Parameter 'active' implicitly has an 'any' type.
+src/app/right-sidebar/terminal/buffer.ts(1,31): error TS2307: Cannot find module '@xterm/xterm' or its corresponding type declarations.
+src/app/right-sidebar/terminal/index.tsx(1,8): error TS2882: Cannot find module or type declarations for side-effect import of '@xterm/xterm/css/xterm.css'.
+src/app/right-sidebar/terminal/persistent.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/right-sidebar/terminal/persistent.tsx(2,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/app/right-sidebar/terminal/selection.ts(1,39): error TS2307: Cannot find module '@xterm/xterm' or its corresponding type declarations.
+src/app/right-sidebar/terminal/use-terminal-session.ts(1,26): error TS2307: Cannot find module '@xterm/addon-fit' or its corresponding type declarations.
+src/app/right-sidebar/terminal/use-terminal-session.ts(2,32): error TS2307: Cannot find module '@xterm/addon-unicode11' or its corresponding type declarations.
+src/app/right-sidebar/terminal/use-terminal-session.ts(3,31): error TS2307: Cannot find module '@xterm/addon-web-links' or its corresponding type declarations.
+src/app/right-sidebar/terminal/use-terminal-session.ts(4,28): error TS2307: Cannot find module '@xterm/addon-webgl' or its corresponding type declarations.
+src/app/right-sidebar/terminal/use-terminal-session.ts(5,26): error TS2307: Cannot find module '@xterm/xterm' or its corresponding type declarations.
+src/app/right-sidebar/terminal/use-terminal-session.ts(532,40): error TS7006: Parameter 'data' implicitly has an 'any' type.
+src/app/right-sidebar/terminal/use-terminal-session.ts(689,41): error TS7006: Parameter 'command' implicitly has an 'any' type.
+src/app/session-picker-overlay.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/session-switcher.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/session-switcher.tsx(4,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/session-switcher.tsx(59,24): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session-switcher.tsx(59,33): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/app/session/hooks/use-message-stream.ts(1,34): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/session/hooks/use-model-controls.test.tsx(1,29): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/session/hooks/use-model-controls.test.tsx(2,45): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/session/hooks/use-model-controls.test.tsx(3,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/session/hooks/use-model-controls.ts(1,34): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/session/hooks/use-preview-routing.test.tsx(1,47): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/session/hooks/use-preview-routing.test.tsx(3,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/session/hooks/use-preview-routing.ts(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/session/hooks/use-prompt-actions.test.tsx(1,42): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/session/hooks/use-prompt-actions.test.tsx(4,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/session/hooks/use-prompt-actions.ts(1,51): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/app/session/hooks/use-prompt-actions.ts(2,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/session/hooks/use-prompt-actions.ts(373,10): error TS7006: Parameter 'part' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(458,56): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(556,41): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(563,77): error TS7006: Parameter 'r' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(592,87): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(1252,25): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(1253,25): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(1254,25): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(1485,57): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(1507,56): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(1593,46): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/session/hooks/use-prompt-actions.ts(1653,46): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/session/hooks/use-route-resume.test.tsx(1,33): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/session/hooks/use-route-resume.test.tsx(3,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/session/hooks/use-session-actions.test.tsx(1,42): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/session/hooks/use-session-actions.test.tsx(4,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/session/hooks/use-session-actions.test.tsx(14,27): error TS7006: Parameter 'importOriginal' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.test.tsx(15,13): error TS2347: Untyped function calls may not accept type arguments.
+src/app/session/hooks/use-session-actions.ts(3,39): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/session/hooks/use-session-actions.ts(240,39): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(266,10): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(267,13): error TS7006: Parameter 'key' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(619,45): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(681,43): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(870,39): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(871,43): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(878,16): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(883,19): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(902,43): error TS7031: Binding element 'content' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(902,52): error TS7031: Binding element 'role' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(907,47): error TS7031: Binding element 'content' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(918,45): error TS7031: Binding element 'source' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(964,44): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(977,51): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(1008,47): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(1047,45): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(1060,51): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/app/session/hooks/use-session-actions.ts(1073,62): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/app/session/hooks/use-session-state-cache.test.tsx(1,38): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/session/hooks/use-session-state-cache.test.tsx(3,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/session/hooks/use-session-state-cache.test.tsx(278,33): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-state-cache.test.tsx(295,32): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-state-cache.test.tsx(296,33): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-state-cache.test.tsx(325,33): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/app/session/hooks/use-session-state-cache.ts(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/settings/about-settings.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/settings/appearance-settings.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/settings/appearance-settings.tsx(149,19): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/app/settings/config-settings.tsx(3,33): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/settings/config-settings.tsx(83,24): error TS7006: Parameter 'next' implicitly has an 'any' type.
+src/app/settings/config-settings.tsx(308,7): error TS7006: Parameter 'previous' implicitly has an 'any' type.
+src/app/settings/env-var-actions-menu.tsx(62,23): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/settings/gateway-settings.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/settings/gateway-settings.tsx(266,55): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/app/settings/gateway-settings.tsx(453,32): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/app/settings/helpers.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/settings/index.tsx(1,55): error TS2307: Cannot find module '@tabler/icons-react' or its corresponding type declarations.
+src/app/settings/mcp-settings.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/settings/model-settings.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/reacnpm error Lifecycle script `typecheck` failed with error:
+t' or its corresponding type declarations.
+src/app/settings/model-settings.test.tsx(2,76): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/settings/model-settings.tsx(501,40): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/settings/model-settings.tsx(520,36): error TS7006: Parameter 'checked' implicitly has an 'any' type.
+src/app/settings/model-settings.tsx(600,40): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/settings/model-settings.tsx(615,40): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/settings/notifications-settings.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/settings/notifications-settings.tsx(45,28): error TS7006: Parameter 'on' implicitly has an 'any' type.
+src/app/settings/notifications-settings.tsx(100,30): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/settings/providers-settings.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/settings/providers-settings.test.tsx(2,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/app/settings/providers-settings.test.tsx(3,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/settings/providers-settings.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/settings/toolset-config-panel.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/settings/toolset-config-panel.test.tsx(2,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/settings/toolset-config-panel.tsx(125,12): error TS2739: Type '{ children: Element; clearDisabled: boolean; docsUrl: string | null; isRevealed: boolean; isSet: boolean; label: string; onClear: () => undefined; onEdit: () => void; onReveal: () => undefined; }' is missing the following properties from type 'EnvVarActionsMenuProps': sideOffset, align
+src/app/settings/use-deep-link-highlight.ts(2,33): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/settings/use-deep-link-highlight.ts(47,7): error TS7006: Parameter 'previous' implicitly has an 'any' type.
+src/app/shell/app-shell.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/shell/gateway-menu-panel.tsx(1,37): error TS2307: Cannot find module '@tabler/icons-react' or its corresponding type declarations.
+src/app/shell/hooks/use-overlay-routing.ts(2,42): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/shell/hooks/use-statusbar-items.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/shell/hooks/use-statusbar-items.tsx(161,41): error TS18046: 't' is of type 'unknown'.
+src/app/shell/hooks/use-statusbar-items.tsx(162,41): error TS18046: 't' is of type 'unknown'.
+src/app/shell/hooks/use-statusbar-items.tsx(162,62): error TS18046: 't' is of type 'unknown'.
+src/app/shell/hooks/use-statusbar-items.tsx(167,23): error TS18046: 'sum' is of type 'unknown'.
+src/app/shell/hooks/use-statusbar-items.tsx(167,49): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'readonly SubagentProgress[]'.
+src/app/shell/hooks/use-statusbar-items.tsx(318,11): error TS18046: 'subagentsRunning' is of type 'unknown'.
+src/app/shell/hooks/use-statusbar-items.tsx(319,30): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'number'.
+src/app/shell/hooks/use-statusbar-items.tsx(328,32): error TS18046: 'subagentsRunning' is of type 'unknown'.
+src/app/shell/keybind-panel.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/shell/keybind-panel.tsx(2,43): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/app/shell/keybind-panel.tsx(56,41): error TS7006: Parameter 'next' implicitly has an 'any' type.
+src/app/shell/keybind-panel.tsx(148,14): error TS7006: Parameter 'combo' implicitly has an 'any' type.
+src/app/shell/keybind-panel.tsx(172,22): error TS7006: Parameter 'combo' implicitly has an 'any' type.
+src/app/shell/model-edit-submenu.test.tsx(1,52): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/shell/model-edit-submenu.test.tsx(2,76): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/shell/model-edit-submenu.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/shell/model-edit-submenu.tsx(190,69): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/shell/model-edit-submenu.tsx(195,34): error TS7006: Parameter 'checked' implicitly has an 'any' type.
+src/app/shell/model-edit-submenu.tsx(201,69): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/shell/model-edit-submenu.tsx(210,54): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/app/shell/model-edit-submenu.tsx(215,31): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/shell/model-menu-panel.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/shell/model-menu-panel.tsx(2,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/app/shell/model-menu-panel.tsx(161,25): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/shell/model-menu-panel.tsx(239,34): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/app/shell/statusbar-controls.tsx(2,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/shell/titlebar-controls.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/app/shell/titlebar-controls.tsx(3,42): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/shell/titlebar.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/skills/index.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/app/skills/index.test.tsx(2,30): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/app/skills/index.test.tsx(3,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/app/skills/index.tsx(271,44): error TS7006: Parameter 'checked' implicitly has an 'any' type.
+src/app/skills/index.tsx(318,46): error TS7006: Parameter 'checked' implicitly has an 'any' type.
+src/app/updates-overlay.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/arcanea/content-studio.tsx(1,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/arcanea/creation-bar.tsx(1,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/arcanea/index.tsx(2,29): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/arcanea/launch-session.ts(1,39): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/components/assistant-ui/block-direction.test.tsx(9,87): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/block-direction.test.tsx(10,32): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/assistant-ui/block-direction.test.tsx(11,42): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/npm error code 2
+npm error path C:\Users\frank\arcanea-agent\apps\desktop
+npm error workspace arcanea-agent@0.1.0
+npm error location C:\Users\frank\arcanea-agent\apps\desktop
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsc -p . --noEmit
+clarify-tool.tsx(3,47): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/clarify-tool.tsx(4,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/assistant-ui/clarify-tool.tsx(213,25): error TS7006: Parameter 'choice' implicitly has an 'any' type.
+src/components/assistant-ui/clarify-tool.tsx(213,33): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/components/assistant-ui/directive-text.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/directive-text.tsx(3,99): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/components/assistant-ui/directive-text.tsx(4,69): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/markdown-text.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/markdown-text.tsx(3,61): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/markdown-text.tsx(9,8): error TS2307: Cannot find module '@assistant-ui/react-streamdown' or its corresponding type declarations.
+src/components/assistant-ui/markdown-text.tsx(10,22): error TS2307: Cannot find module '@streamdown/code' or its corresponding type declarations.
+src/components/assistant-ui/message-render-boundary.test.tsx(1,41): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/assistant-ui/message-render-boundary.test.tsx(2,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/streaming.test.tsx(1,87): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/streaming.test.tsx(2,65): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/assistant-ui/streaming.test.tsx(4,54): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/thread-list.tsx(1,59): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/thread-list.tsx(14,34): error TS2307: Cannot find module 'use-stick-to-bottom' or its corresponding type declarations.
+src/components/assistant-ui/thread-list.tsx(99,40): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread-list.tsx(101,13): error TS7006: Parameter 'message' implicitly has an 'any' type.
+src/components/assistant-ui/thread-list.tsx(101,22): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(1,68): error TS2307: Cannot find module '@assistant-ui/core' or its corresponding type declarations.
+src/components/assistant-ui/thread.tsx(12,8): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/thread.tsx(13,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/assistant-ui/thread.tsx(14,38): error TS2307: Cannot find module '@tabler/icons-react' or its corresponding type declarations.
+src/components/assistant-ui/thread.tsx(254,33): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(263,37): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(265,37): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(266,38): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(271,37): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(394,32): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(565,33): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(566,38): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(569,5): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(574,15): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(583,34): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(586,13): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(602,38): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(703,64): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(747,17): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(760,33): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(878,33): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(879,31): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(881,37): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(883,36): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(895,38): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(1096,28): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/thread.tsx(1176,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/tool-approval-group.test.tsx(1,87): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/tool-approval-group.test.tsx(2,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/assistant-ui/tool-approval-group.test.tsx(3,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/tool-approval.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/assistant-ui/tool-approval.test.tsx(2,64): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/tool-approval.tsx(3,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/assistant-ui/tool-fallback-model.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/assistant-ui/tool-fallback.tsx(3,60): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/tool-fallback.tsx(4,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/assistant-ui/tool-fallback.tsx(201,33): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/tool-fallback.tsx(482,33): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/components/assistant-ui/user-message-edit.test.tsx(1,43): error TS2307: Cannot find module '@assistant-ui/core/internal' or its corresponding type declarations.
+src/components/assistant-ui/user-message-edit.test.tsx(10,87): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/components/assistant-ui/user-message-edit.test.tsx(11,52): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/assistant-ui/user-message-edit.test.tsx(12,42): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/Backdrop.tsx(1,35): error TS2307: Cannot find module 'leva' or its corresponding type declarations.
+src/components/Backdrop.tsx(24,52): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/Backdrop.tsx(30,22): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/Backdrop.tsx(88,44): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/boot-failure-overlay.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/boot-failure-reauth.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/brand-mark.tsx(3,52): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/chat/activity-timer.test.tsx(1,37): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/chat/activity-timer.test.tsx(2,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/chat/compact-markdown.tsx(2,28): error TS2307: Cannot find module 'streamdown' or its corresponding type declarations.
+src/components/chat/intro.tsx(3,28): error TS2307: Cannot find module './intro-copy.jsonl?raw' or its corresponding type declarations.
+src/components/chat/preview-attachment.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/chat/shiki-highlighter.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/chat/shiki-highlighter.tsx(3,45): error TS2307: Cannot find module '@assistant-ui/react-streamdown' or its corresponding type declarations.
+src/components/chat/shiki-highlighter.tsx(5,30): error TS2307: Cannot find module 'react-shiki' or its corresponding type declarations.
+src/components/chat/shiki-highlighter.tsx(116,3): error TS2339: Property 'components' does not exist on type 'HermesSyntaxHighlighterProps'.
+src/components/chat/shiki-highlighter.tsx(117,3): error TS2339: Property 'language' does not exist on type 'HermesSyntaxHighlighterProps'.
+src/components/chat/shiki-highlighter.tsx(118,3): error TS2339: Property 'code' does not exist on type 'HermesSyntaxHighlighterProps'.
+src/components/desktop-onboarding-overlay.test.tsx(1,52): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/desktop-onboarding-overlay.test.tsx(2,49): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/desktop-onboarding-overlay.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/desktop-onboarding-overlay.tsx(2,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/components/desktop-onboarding-overlay.tsx(181,52): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/desktop-onboarding-overlay.tsx(253,48): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/desktop-onboarding-overlay.tsx(1216,5): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/gateway-connecting-overlay.test.tsx(1,41): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/gateway-connecting-overlay.test.tsx(2,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/gateway-connecting-overlay.test.tsx(56,26): error TS7006: Parameter '_' implicitly has an 'any' type.
+src/components/gateway-connecting-overlay.test.tsx(56,29): error TS7006: Parameter 'el' implicitly has an 'any' type.
+src/components/gateway-connecting-overlay.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/gateway-connecting-overlay.tsx(31,20): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/haptics-provider.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/haptics-provider.tsx(3,31): error TS2307: Cannot find module 'web-haptics/react' or its corresponding type declarations.
+src/components/language-switcher.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/language-switcher.test.tsx(2,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/model-picker.tsx(1,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/components/model-visibility-dialog.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/model-visibility-dialog.tsx(2,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/components/model-visibility-dialog.tsx(57,55): error TS7006: Parameter 'provider' implicitly has an 'any' type.
+src/components/model-visibility-dialog.tsx(114,27): error TS7006: Parameter 'provider' implicitly has an 'any' type.
+src/components/notifications.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/notifications.tsx(83,43): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/components/pane-shell/pane-shell.test.tsx(1,44): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/pane-shell/pane-shell.test.tsx(2,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/pane-shell/pane-shell.tsx(1,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/pane-shell/pane-shell.tsx(188,19): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/pane-shell/pane-shell.tsx(349,21): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/pane-shell/pane-shell.tsx(449,21): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/components/prompt-overlays.tsx(3,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/components/session-picker.tsx(1,26): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/components/session-picker.tsx(2,43): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/session-picker.tsx(71,31): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/components/ui/badge.tsx(2,22): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/button.tsx(2,22): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/checkbox.tsx(1,47): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/command.tsx(1,45): error TS2307: Cannot find module 'cmdk' or its corresponding type declarations.
+src/components/ui/confirm-dialog.tsx(74,27): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/components/ui/confirm-dialog.tsx(77,20): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/components/ui/context-menu.tsx(1,53): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/copy-button.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/components/ui/copy-button.test.tsx(2,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/components/ui/copy-button.tsx(170,19): error TS7006: Parameter 'event' implicitly has an 'any' type.
+src/components/ui/dialog.tsx(1,43): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/dropdown-menu.tsx(1,55): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/glyph-spinner.tsx(2,66): error TS2307: Cannot find module 'unicode-animations' or its corresponding type declarations.
+src/components/ui/glyph-spinner.tsx(22,30): error TS7006: Parameter 'frame' implicitly has an 'any' type.
+src/components/ui/popover.tsx(1,45): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/scroll-area.tsx(1,51): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/select.tsx(1,43): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/separator.tsx(1,49): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/sheet.tsx(3,42): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/sidebar.tsx(4,22): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/switch.tsx(2,43): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/tabs.tsx(1,39): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/components/ui/tooltip.tsx(1,45): error TS2307: Cannot find module 'radix-ui' or its corresponding type declarations.
+src/hermes.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/i18n/context.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/i18n/context.test.tsx(2,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/i18n/languages.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/i18n/runtime.test.ts(1,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/ansi.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/chat-messages.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/chat-messages.ts(1,40): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/lib/chat-runtime.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/chat-runtime.ts(1,36): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/lib/commit-changelog.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/desktop-fs.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/desktop-slash-commands.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/embedded-images.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/external-link.test.tsx(1,61): error TS2307: Cannot find module '@testing-library/react' or its corresponding type declarations.
+src/lib/external-link.test.tsx(2,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/external-link.test.tsx(181,22): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/lib/external-link.test.tsx(183,31): error TS7006: Parameter 'content' implicitly has an 'any' type.
+src/lib/external-link.test.tsx(184,23): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/lib/gateway-events.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/gateway-ws-url.test.ts(1,42): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/generated-images.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/haptics.ts(1,50): error TS2307: Cannot find module 'web-haptics' or its corresponding type declarations.
+src/lib/icons.ts(101,8): error TS2307: Cannot find module '@tabler/icons-react' or its corresponding type declarations.
+src/lib/icons.ts(205,44): error TS2307: Cannot find module '@tabler/icons-react' or its corresponding type declarations.
+src/lib/incremental-external-store-runtime.ts(7,8): error TS2307: Cannot find module '@assistant-ui/core/internal' or its corresponding type declarations.
+src/lib/incremental-external-store-runtime.ts(13,8): error TS2307: Cannot find module '@assistant-ui/react' or its corresponding type declarations.
+src/lib/incremental-external-store-runtime.ts(41,65): error TS7031: Binding element 'message' implicitly has an 'any' type.
+src/lib/incremental-external-store-runtime.ts(61,12): error TS4112: This member cannot have an 'override' modifier because its containing class 'IncrementalExternalStoreThreadRuntimeCore' does not extend another class.
+src/lib/incremental-external-store-runtime.ts(82,10): error TS2339: Property 'isDisabled' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(87,14): error TS2339: Property 'extras' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(88,12): error TS2339: Property 'extras' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(93,28): error TS2339: Property 'suggestions' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(94,12): error TS2339: Property 'suggestions' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(123,12): error TS2339: Property 'repository' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(130,12): error TS2339: Property 'ensureInitialized' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(138,42): error TS2339: Property 'repository' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(144,10): error TS2339: Property 'repository' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(145,27): error TS2339: Property 'repository' does not exist on type 'IncrementalExternalStoreThreadRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(158,59): error TS2554: Expected 0 arguments, but got 2.
+src/lib/incremental-external-store-runtime.ts(158,64): error TS2339: Property '_contextProvider' does not exist on type 'IncrementalExternalStoreRuntimeCore'.
+src/lib/incremental-external-store-runtime.ts(184,20): error TS2339: Property 'registerModelContextProvider' does not exist on type 'IncrementalExternalStoreRuntimeCore'.
+src/lib/katex-memo.ts(39,60): error TS2307: Cannot find module 'hast' or its corresponding type declarations.
+src/lib/katex-memo.ts(40,36): error TS2307: Cannot find module 'hast-util-from-html-isomorphic' or its corresponding type declarations.
+src/lib/katex-memo.ts(41,24): error TS2307: Cannot find module 'hast-util-to-text' or its corresponding type declarations.
+src/lib/katex-memo.ts(42,19): error TS2307: Cannot find module 'katex' or its corresponding type declarations.
+src/lib/katex-memo.ts(43,24): error TS2307: Cannot find module 'remark-math' or its corresponding type declarations.
+src/lib/katex-memo.ts(44,32): error TS2307: Cannot find module 'unified' or its corresponding type declarations.
+src/lib/katex-memo.ts(45,36): error TS2307: Cannot find module 'unist-util-visit-parents' or its corresponding type declarations.
+src/lib/katex-memo.ts(46,28): error TS2307: Cannot find module 'vfile' or its corresponding type declarations.
+src/lib/katex-memo.ts(182,38): error TS7006: Parameter 'element' implicitly has an 'any' type.
+src/lib/katex-memo.ts(182,47): error TS7006: Parameter 'parents' implicitly has an 'any' type.
+src/lib/keybinds/combo.test.ts(1,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/markdown-code.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/media.remote.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/model-status-label.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/preview-targets.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/provider-setup-errors.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/query-client.ts(1,29): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/lib/remend-tail.test.ts(1,41): error TS2307: Cannot find module '@assistant-ui/react-streamdown' or its corresponding type declarations.
+src/lib/remend-tail.test.ts(2,20): error TS2307: Cannot find module 'remend' or its corresponding type declarations.
+src/lib/remend-tail.test.ts(3,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/remend-tail.ts(1,20): error TS2307: Cannot find module 'remend' or its corresponding type declarations.
+src/lib/runtime-readiness.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/session-search.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/storage.test.ts(1,50): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/todos.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/tool-result-summary.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/lib/update-copy.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/main.tsx(1,8): error TS2882: Cannot find module or type declarations for side-effect import of './styles.css'.
+src/main.tsx(5,37): error TS2307: Cannot find module '@tanstack/react-query' or its corresponding type declarations.
+src/main.tsx(8,28): error TS2307: Cannot find module 'react-router-dom' or its corresponding type declarations.
+src/main.tsx(25,17): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+src/store/activity.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/boot.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/clarify.test.ts(1,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/clarify.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/clarify.ts(26,4): error TS7006: Parameter 'requests' implicitly has an 'any' type.
+src/store/clarify.ts(26,14): error TS7006: Parameter 'activeId' implicitly has an 'any' type.
+src/store/clarify.ts(59,22): error TS18046: 'value' is of type 'unknown'.
+src/store/clarify.ts(60,7): error TS2322: Type 'unknown' is not assignable to type 'ClarifyRequest'.
+src/store/command-palette.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/compaction.test.ts(1,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/compaction.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/compaction.ts(14,4): error TS7006: Parameter 'sessions' implicitly has an 'any' type.
+src/store/compaction.ts(14,14): error TS7006: Parameter 'activeId' implicitly has an 'any' type.
+src/store/completion-sound.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/completion-sound.ts(28,37): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/store/composer-input-history.test.ts(1,50): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/composer-input-history.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/composer-queue.test.ts(1,50): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/composer-queue.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/composer-queue.ts(129,29): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/store/composer-queue.ts(148,33): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/store/composer-queue.ts(174,26): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/store/composer-status.test.ts(1,50): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/composer-status.test.ts(26,24): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/store/composer-status.test.ts(39,24): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/store/composer-status.test.ts(49,24): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/store/composer-status.test.ts(78,24): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/store/composer-status.test.ts(90,24): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/store/composer-status.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/composer-status.ts(61,4): error TS7006: Parameter 'subs' implicitly has an 'any' type.
+src/store/composer-status.ts(61,10): error TS7006: Parameter 'background' implicitly has an 'any' type.
+src/store/composer-status.ts(61,22): error TS7006: Parameter 'todos' implicitly has an 'any' type.
+src/store/composer-status.ts(71,17): error TS18046: 'list' is of type 'unknown'.
+src/store/composer-status.ts(75,17): error TS18046: 'list' is of type 'unknown'.
+src/store/composer-status.ts(75,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/store/composer-status.ts(79,17): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'ComposerStatusItem[]'.
+src/store/composer-status.ts(167,38): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/composer-status.ts(184,29): error TS7006: Parameter 'old' implicitly has an 'any' type.
+src/store/composer-status.ts(238,17): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/composer.test.ts(1,49): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/composer.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/composer.ts(148,32): error TS7006: Parameter 'attachment' implicitly has an 'any' type.
+src/store/composer.ts(149,43): error TS7006: Parameter 'attachment' implicitly has an 'any' type.
+src/store/composer.ts(160,35): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/composer.ts(181,35): error TS7006: Parameter 'attachment' implicitly has an 'any' type.
+src/store/composer.ts(253,5): error TS2322: Type 'unknown' is not assignable to type 'string'.
+src/store/cron.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/gateway.ts(2,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/haptics.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/haptics.ts(9,25): error TS7006: Parameter 'muted' implicitly has an 'any' type.
+src/store/keybinds.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/keybinds.ts(65,48): error TS7006: Parameter 'bindings' implicitly has an 'any' type.
+src/store/layout.ts(1,51): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/layout.ts(44,3): error TS7006: Parameter 'states' implicitly has an 'any' type.
+src/store/layout.ts(49,3): error TS7006: Parameter 'states' implicitly has an 'any' type.
+src/store/layout.ts(54,74): error TS7006: Parameter 'states' implicitly has an 'any' type.
+src/store/layout.ts(89,29): error TS7006: Parameter 'ids' implicitly has an 'any' type.
+src/store/layout.ts(90,28): error TS7006: Parameter 'open' implicitly has an 'any' type.
+src/store/layout.ts(91,36): error TS7006: Parameter 'ids' implicitly has an 'any' type.
+src/store/layout.ts(92,35): error TS7006: Parameter 'ids' implicitly has an 'any' type.
+src/store/layout.ts(93,38): error TS7006: Parameter 'manual' implicitly has an 'any' type.
+src/store/layout.ts(94,37): error TS7006: Parameter 'ids' implicitly has an 'any' type.
+src/store/layout.ts(95,43): error TS7006: Parameter 'ids' implicitly has an 'any' type.
+src/store/layout.ts(98,33): error TS7006: Parameter 'grouped' implicitly has an 'any' type.
+src/store/layout.ts(99,25): error TS7006: Parameter 'flipped' implicitly has an 'any' type.
+src/store/layout.ts(162,49): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/store/layout.ts(200,69): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/store/layout.ts(209,28): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/store/model-presets.test.ts(1,50): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/model-presets.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/model-visibility.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/model-visibility.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/native-notifications.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/native-notifications.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/notifications.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/notifications.ts(120,68): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/notifications.ts(148,47): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/notifications.ts(149,50): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/onboarding.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/onboarding.test.ts(95,52): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/store/onboarding.test.ts(116,52): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/store/onboarding.test.ts(147,52): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/store/onboarding.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/panes.test.ts(1,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/panes.ts(1,51): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/panes.ts(91,36): error TS7006: Parameter 'states' implicitly has an 'any' type.
+src/store/preview.test.ts(1,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/preview.test.ts(56,63): error TS7006: Parameter 'status' implicitly has an 'any' type.
+src/store/preview.test.ts(100,60): error TS7006: Parameter 'record' implicitly has an 'any' type.
+src/store/preview.test.ts(130,39): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+src/store/preview.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/preview.ts(59,88): error TS7006: Parameter 'tabs' implicitly has an 'any' type.
+src/store/preview.ts(59,94): error TS7006: Parameter 'activeTabId' implicitly has an 'any' type.
+src/store/preview.ts(64,20): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+src/store/preview.ts(68,76): error TS7006: Parameter 'restart' implicitly has an 'any' type.
+src/store/preview.ts(114,35): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+src/store/preview.ts(117,72): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/preview.ts(117,78): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/store/preview.ts(268,33): error TS7006: Parameter 'record' implicitly has an 'any' type.
+src/store/preview.ts(323,50): error TS7006: Parameter 'record' implicitly has an 'any' type.
+src/store/preview.ts(341,41): error TS7006: Parameter 'record' implicitly has an 'any' type.
+src/store/preview.ts(350,40): error TS7006: Parameter 'record' implicitly has an 'any' type.
+src/store/preview.ts(383,35): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+src/store/preview.ts(389,31): error TS7006: Parameter 'tab' implicitly has an 'any' type.
+src/store/profile.test.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/profile.test.ts(2,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/profile.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/profile.ts(48,25): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/store/profile.ts(80,26): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/store/profile.ts(163,33): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/store/profile.ts(275,28): error TS7006: Parameter 'value' implicitly has an 'any' type.
+src/store/profile.ts(282,83): error TS7006: Parameter 'showAll' implicitly has an 'any' type.
+src/store/profile.ts(282,92): error TS7006: Parameter 'gateway' implicitly has an 'any' type.
+src/store/profile.ts(334,21): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/store/profile.ts(338,36): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/store/profile.ts(345,36): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/store/profile.ts(353,28): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/store/prompts.test.ts(1,61): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/prompts.ts(1,51): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/prompts.ts(39,50): error TS7006: Parameter 'all' implicitly has an 'any' type.
+src/store/prompts.ts(39,55): error TS7006: Parameter 'activeId' implicitly has an 'any' type.
+src/store/prompts.ts(58,95): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'T'.
+  'T' could be instantiated with an arbitrary type which could be unrelated to 'unknown'.
+src/store/session-switcher.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/session-switcher.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/session-switcher.ts(77,38): error TS7006: Parameter 'session' implicitly has an 'any' type.
+src/store/session.test.ts(1,53): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/session.ts(1,32): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/session.ts(215,51): error TS7006: Parameter 'messages' implicitly has an 'any' type.
+src/store/subagents.test.ts(1,54): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/subagents.test.ts(87,29): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/store/subagents.test.ts(88,30): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/store/subagents.test.ts(89,30): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/store/subagents.test.ts(90,30): error TS7006: Parameter 'e' implicitly has an 'any' type.
+src/store/subagents.test.ts(99,30): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/subagents.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/subagents.ts(203,28): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/subagents.ts(216,30): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/subagents.ts(229,40): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/store/thread-scroll.ts(1,41): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/todos.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/todos.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/tool-diffs.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/tool-dismiss.ts(1,51): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/tool-dismiss.ts(24,43): error TS7006: Parameter 'rows' implicitly has an 'any' type.
+src/store/tool-view.ts(1,51): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/tool-view.ts(19,25): error TS7006: Parameter 'mode' implicitly has an 'any' type.
+src/store/tool-view.ts(30,46): error TS7006: Parameter 'states' implicitly has an 'any' type.
+src/store/translucency.ts(13,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/translucency.ts(34,27): error TS7006: Parameter 'intensity' implicitly has an 'any' type.
+src/store/updates.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/store/updates.ts(6,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/updates.ts(487,43): error TS7006: Parameter 'conn' implicitly has an 'any' type.
+src/store/voice-playback.ts(1,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/store/windows.test.ts(1,65): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/themes/context.tsx(12,26): error TS2307: Cannot find module '@nanostores/react' or its corresponding type declarations.
+src/themes/context.tsx(315,76): error TS2345: Argument of type '({ name, label, description }: { name: any; label: any; description: any; }) => { name: any; label: any; description: any; }' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => { name: any; label: any; description: any; }'.
+  Types of parameters '__0' and 'value' are incompatible.
+    Type 'unknown' is not assignable to type '{ name: any; label: any; description: any; }'.
+src/themes/context.tsx(371,79): error TS2322: Type 'unknown[]' is not assignable to type '{ name: string; label: string; description: string; }[]'.
+  Type 'unknown' is not assignable to type '{ name: string; label: string; description: string; }'.
+src/themes/install.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/themes/presets.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/themes/presets.test.ts(24,54): error TS7006: Parameter '_label' implicitly has an 'any' type.
+src/themes/presets.test.ts(24,62): error TS7006: Parameter 'stack' implicitly has an 'any' type.
+src/themes/profile-theme.test.ts(1,50): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/themes/profile-theme.test.ts(17,46): error TS7031: Binding element 'pref' implicitly has an 'any' type.
+src/themes/profile-theme.test.ts(17,52): error TS7031: Binding element 'fallback' implicitly has an 'any' type.
+src/themes/profile-theme.test.ts(17,62): error TS7031: Binding element 'a' implicitly has an 'any' type.
+src/themes/profile-theme.test.ts(17,65): error TS7031: Binding element 'b' implicitly has an 'any' type.
+src/themes/profile-theme.test.ts(17,68): error TS7031: Binding element 'junk' implicitly has an 'any' type.
+src/themes/user-themes.test.ts(1,50): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+src/themes/user-themes.ts(13,22): error TS2307: Cannot find module 'nanostores' or its corresponding type declarations.
+src/themes/user-themes.ts(121,3): error TS2322: Type 'unknown[]' is not assignable to type 'DesktopTheme[]'.
+  Type 'unknown' is not assignable to type 'DesktopTheme'.
+src/themes/vscode.test.ts(1,38): error TS2307: Cannot find module 'vitest' or its corresponding type declarations.

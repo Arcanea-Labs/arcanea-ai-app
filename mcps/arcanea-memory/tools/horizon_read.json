@@ -1,0 +1,15 @@
+{
+  "name": "horizon_read",
+  "description": "Read Horizon entries using canonical SIS storage.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "limit": {
+        "type": "number"
+      },
+      "search": {
+        "type": "string"
+      }
+    }
+  }
+}

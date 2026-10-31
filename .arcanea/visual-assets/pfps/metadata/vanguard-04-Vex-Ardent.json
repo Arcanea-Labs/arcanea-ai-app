@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 04/20 - Vex Ardent",
+    "description":  "The first synth to resonate with the mark that bends light and sound. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Archmage. Sacred Gear: Resonance Visor. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/04",
+    "attributes":  [
+                       {
+                           "value":  "Synth",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Archmage",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Resonance Visor",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "04/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-04-Vex-Ardent.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

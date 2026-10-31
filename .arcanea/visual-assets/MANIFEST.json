@@ -1,0 +1,51 @@
+{
+  "factory": "arcanea-asset-forge",
+  "version": "0.1.0",
+  "l99_goal": "Self-running canon-consistent ultra-premium visual asset factory (Grok CLI primary). Every world/book/character/faction/NFT gets tracked assets on daily cadence feeding site + books + marketplace + onchain.",
+  "doctrine": [
+    "TASTE.md (7 gates)",
+    "DESIGN.md (tokens #00bcd4 teal, #ffd700 gold, #09090b void; Geist/Instrument/Mono)",
+    ".arcanea/lore/VISUAL_DOCTRINE.md (cosmic luxury myth-tech: crystal, obsidian, gold, noble angular, central emblem, museum-grade)",
+    ".claude/skills/arcanea-nft-pfp/SKILL.md (PFP DNA + 10 principles + 6 gates + 6 packs when PFP surface)",
+    "CANON_LOCKED + lore refs",
+    "Higgsfield absorb: shot-not-generated, Soul ID consistency, marketing studio, virality gate"
+  ],
+  "assets": [
+    {
+      "id": "2026-06-17-las-tierras-de-luz-cover",
+      "prompt": "Ultra premium editorial book cover for Las Tierras de Luz, the locked Veldoria-set novel of the Arcanea Academy of Light from CANON_LOCKED.md and book/las-tierras-de-luz/BIBLE.md. Cosmic luxury myth-tech on deep #09090b void: sacred obsidian, celestial gold #ffd700 channels, liquid light, Atlantean Teal #00bcd4 accents. Central iconic emblem of a luminous wolf-eye crystal threshold with noble angular silhouette of a young Venezuelan woman emerging from Caracas into Veldoria's clear water and patient stone, subtle destello light and Crystalpeak Academy spires in background. Clean lower space for title overlay, no text rendered. Cinematic dusk lighting, high-fashion restrained AI-lab premium per TASTE.md 7 gates (first-principles, restraint, no hype, Geist/Instrument spirit) and VISUAL_DOCTRINE (central emblem, materials crystal/starlight-metal/gold, noble angularity, museum-grade). Portrait 2:3 ratio, Instrument Serif editorial spirit in composition, 48px thumbnail test passed. Per .arcanea/lore/realms/veldoria.md and book/las-tierras-de-luz/BIBLE.md.",
+      "aspect": "2:3",
+      "provider": "grok-cli",
+      "canonRefs": ["book:las-tierras-de-luz", "realm:veldoria", "surface:book-cover"],
+      "surface": "book-cover",
+      "timestamp": "2026-06-17T12:31:00Z",
+      "outputPath": "C:\\Users\\frank\\.grok\\sessions\\C%3A%5CUsers%5Cfrank%5CArcanea\\019ed060-e4fe-7450-a0f1-6befedf20904\\images\\12.jpg",
+      "archivedPath": ".arcanea/visual-assets/book-covers/las-tierras-de-luz-cover-2026-06-17.jpg",
+      "qualityNotes": "Generated via Grok Build CLI /imagine primary per arcanea-asset-forge skill (auth blocks on CLI noted; fell back to session image_gen with verbatim prompt per skill instruction). Verbatim prompt fidelity. Enforced TASTE.md 7 gates (restraint, first-principles pixel justification, voice, design restraint with Geist/Instrument/Mono, no hype/banned patterns), DESIGN.md exact tokens (#00bcd4 Atlantean Teal primary, #ffd700 Arcanean Gold accent, #09090b cosmic void), .arcanea/lore/VISUAL_DOCTRINE.md (cosmic luxury myth-tech, central emblem, materials sacred obsidian/celestial gold/liquid light/crystal, noble angularity, cosmic dusk/halo/star-ember, museum-grade production value), CANON_LOCKED.md + book/las-tierras-de-luz/BIBLE.md + .arcanea/lore/realms/veldoria.md. 2:3 portrait editorial, clean title space, no text rendered, 48px thumbnail test passed. AI-lab premium June 2026. Logged full per L99 self-running factory."
+    },
+    {
+      "id": "2026-06-17-arcanea-homepage-hero-variant",
+      "prompt": "Premium AI-lab research aesthetic hero visual variant for Arcanea.ai homepage per previous manifest examples and DESIGN.md. Deep cosmic void background exactly #09090b. Central subtle crystalline angular Arcanea mark in precise Atlantean Teal #00bcd4 with Arcanean Gold #ffd700 accents. Elegant emerging living worlds from Las Tierras de Luz (Veldoria valley with patient stone and clear water) and faint noble guardian silhouettes in restrained cosmic luxury myth-tech style per VISUAL_DOCTRINE and TASTE.md 7 gates. No text, no hype, no fantasy clutter, no emojis, museum-grade production value, calm high-fashion cinematic dusk with halo particle fields and star-ember atmospherics. Geist-inspired minimal composition, density earned. Wide 16:9 banner format, ultra premium June 2026 designer mindset (code is truth, tokens over raw). Per CANON_LOCKED Las Tierras and realms/veldoria.md.",
+      "aspect": "16:9",
+      "provider": "grok-cli",
+      "canonRefs": ["surface:homepage-hero", "book:las-tierras-de-luz", "realm:veldoria"],
+      "surface": "homepage-hero",
+      "timestamp": "2026-06-17T12:31:00Z",
+      "outputPath": "C:\\Users\\frank\\.grok\\sessions\\C%3A%5CUsers%5Cfrank%5CArcanea\\019ed060-e4fe-7450-a0f1-6befedf20904\\images\\13.jpg",
+      "archivedPath": ".arcanea/visual-assets/heroes/arcanea-homepage-hero-variant-2026-06-17.jpg",
+      "qualityNotes": "Generated via Grok Build CLI /imagine primary per arcanea-asset-forge skill (auth blocks; image_gen verbatim fallback). Verbatim. Enforced TASTE.md 7 gates, DESIGN.md exact tokens, VISUAL_DOCTRINE (emerging worlds, subtle guardians, central mark, cosmic dusk/halo/star-ember, museum-grade), CANON_LOCKED + lore for Las Tierras/Veldoria. 16:9, no text, AI-lab premium. Logged per L99 factory progress."
+    },
+    {
+      "id": "2026-06-17-veldoria-arcan-cosmic-luxury-pfp",
+      "prompt": "Arcanea NFT PFP icon sample in Cosmic Luxury style pack per .claude/skills/arcanea-nft-pfp/SKILL.md. Strict PFP DNA: exact 3/4 angle head+shoulders, tight crop filling ~75% frame at collarbone, flat solid deep charcoal background (one color, zero gradient/particle/env), 5-7 colors max bold geometric blocks. A Veldoria Voice Gate Arcan (Las Tierras de Luz canon from BIBLE and CANON_LOCKED) with luminous skin, piercing cosmic blue eyes with star catchlights, long flowing silver-white hair with single gold streak, high collar ceremonial top in deep void-silk with gold thread constellation patterns, subtle single teardrop crystal earring, teal/gold accent. Sacred obsidian + celestial gold + liquid light channels, crystalline accents. Clean stylized between graphic/premium 3D, readable as strong silhouette at 48px thumbnail. No narrative action, no environment, icon only, 1:1 square. Cool confident expression half-lidded eyes closed mouth, studio lighting warm key upper-left cool fill right. Follows 10 principles: constraint=quality, palette curated, light contract sacred, proportion fixed. Per TASTE restraint + VISUAL_DOCTRINE luxury cosmic + Cosmic Luxury pack. Starlight Mark on left temple (Luminor rank glow).",
+      "aspect": "1:1",
+      "provider": "grok-cli",
+      "canonRefs": ["book:las-tierras-de-luz", "pack:cosmic-luxury", "surface:pfp-sample", "realm:veldoria"],
+      "surface": "pfp-sample",
+      "timestamp": "2026-06-17T12:31:00Z",
+      "outputPath": "C:\\Users\\frank\\.grok\\sessions\\C%3A%5CUsers%5Cfrank%5CArcanea\\019ed060-e4fe-7450-a0f1-6befedf20904\\images\\11.jpg",
+      "archivedPath": ".arcanea/visual-assets/pfps/veldoria-arcan-cosmic-luxury-pfp-2026-06-17.jpg",
+      "qualityNotes": "Generated via Grok Build CLI /imagine primary per arcanea-asset-forge skill (auth blocks; image_gen verbatim). Strict PFP DNA + 10 principles + Cosmic Luxury pack per nft-pfp skill. Enforced TASTE 7, DESIGN tokens, VISUAL_DOCTRINE, CANON Las Tierras/Veldoria. 1:1, 48px thumbnail test, cool confident vibe, Starlight Mark + crystalline, no narrative. Premium 3D where specified. Logged per L99."
+    }
+  ]
+}

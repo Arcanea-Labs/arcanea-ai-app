@@ -1,0 +1,8 @@
+{
+  "name": "memory_sync",
+  "description": "Export canonical SIS into legacy .arcanea/memory compatibility files.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {}
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "generate_audio",
+  "description": "Generate audio. Models: text2speech_v2_elevenlabs / text2speech_v2_minimax / text2speech_v2_seed_speech / text2speech_v2_vibe_voice / text2speech_v2_cozy_voice (text-to-speech — pick the model for the engine you want, each takes a preset or reference-element voice), inworld_text_to_speech (text-to-speech with a named voice), sonilo_music (text-to-music), mirelo_text_to_audio (text-to-sound-effect). Use models_explore(type:'audio') to inspect each model's params. For the text2speech_v2_* models pass voice_type ('preset' or 'element') and voice_id; for inworld_text_to_speech pass voice. duration is required for sonilo_music and mirelo_text_to_audio and must be omitted for the text-to-speech models. get_cost:true preflights credits without submitting.",
+  "inputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "params": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Audio model ID from the model catalog (required). Use models_explore(type:'audio') to discover."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Text prompt for the generated audio."
+          },
+          "count": {
+            "default": 1,
+            "description": "Audio generation is single-sample; use 1.",
+            "type": "number",
+            "const": 1
+          },
+          "voice": {
+            "description": "Voice for inworld_text_to_speech. Use models_explore(type:'audio') to inspect allowed values.",
+            "type": "string"
+          },
+          "voice_type": {
+            "description": "For the text2speech_v2_* models: whether voice_id is a built-in preset voice ('preset') or a workspace reference element ('element').",
+            "type": "string",
+            "enum": [
+              "preset",
+              "element"
+            ]
+          },
+          "voice_id": {
+            "description": "For the text2speech_v2_* models: the preset voice id (voice_type='preset') or reference element id (voice_type='element').",
+            "type": "string"
+          },
+          "duration": {
+            "description": "Duration in seconds. Required for sonilo_music and mirelo_text_to_audio; omit for the text-to-speech models.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "get_cost": {
+            "description": "If true, return the cost in credits for this generation without submitting any job. Use to preflight cost before generating.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "required": [
+      "params"
+    ]
+  }
+}

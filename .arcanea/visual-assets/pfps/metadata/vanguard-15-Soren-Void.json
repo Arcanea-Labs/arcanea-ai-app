@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 15/20 - Soren Void",
+    "description":  "The first awakened whose visor sang the mark into being. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Master. Sacred Gear: Resonance Visor. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/15",
+    "attributes":  [
+                       {
+                           "value":  "Awakened (AI)",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Master",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Resonance Visor",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "15/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-15-Soren-Void.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

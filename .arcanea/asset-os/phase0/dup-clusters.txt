@@ -1,0 +1,1561 @@
+DUP (3x) hash=cb14fc16554265e1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2400719.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2400719 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2400719.png
+
+DUP (2x) hash=850c70bbad69e07d
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126339125 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126339125.png
+
+DUP (7x) hash=9fe230cbbabf2811
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-1629275.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-1629275.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-2108800.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-1629275.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1629275 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1629275.png
+   /c/Users/frank/OneDrive/NFT/starryai-1629275.png
+
+DUP (2x) hash=0198b63c2945e811
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-625652.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-2444232.png
+
+DUP (2x) hash=309769333924909b
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126782051 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126782051.png
+
+DUP (2x) hash=f0493dfa3561a9e1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-3623509.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-1605134.png
+
+DUP (2x) hash=e315185d9a542cf1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2381385.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4717387.png
+
+DUP (2x) hash=46ef5198e64082d9
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-378406.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-378406.png
+
+DUP (2x) hash=65777841175b7e81
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4415007.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4415007.png
+
+DUP (2x) hash=5638b3d3ae14eded
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7646781.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6186864.png
+
+DUP (3x) hash=4a64f2f14e3a73bf
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-7918650.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-7918650 1.png
+   /c/Users/frank/OneDrive/NFT/starryai-7918650.png
+
+DUP (2x) hash=df27296e9ae037f8
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/5_3 Variation 3/starryai-10-98996664-1-9-photo-gigapixel-art-scale-4_00x.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-98996664-1-9-photo-gigapixel-art-scale-4_00x (1).png
+
+DUP (2x) hash=ceceaecab830c79f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4290557.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4888716.png
+
+DUP (2x) hash=d8e3b35dd3c7ff2a
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127238413 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127238413.png
+
+DUP (2x) hash=d85810bc9bfa8b72
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-1059347.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-972715.png
+
+DUP (2x) hash=6365a5f0bfc982c4
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-953290.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5901748.png
+
+DUP (2x) hash=c3511ed44712e449
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/stellaris-prime-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/stellaris-prime-face.jpg
+
+DUP (2x) hash=a0700d684f0281df
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127234153 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127234153.png
+
+DUP (3x) hash=8778debd79cd9191
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (11) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (11) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (11).jpg
+
+DUP (2x) hash=526dd5eb0d05ffd6
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127381256 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127381256.png
+
+DUP (4x) hash=be767099607524d2
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126536693 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126536693.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126577737 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126577737.png
+
+DUP (3x) hash=7e529a819423e833
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/1.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/metatron-scribe-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/metatron-scribe-face.jpg
+
+DUP (2x) hash=3e3097575abb1602
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/apep-chaos-serpent-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/apep-chaos-serpent-face.jpg
+
+DUP (3x) hash=5ef7e56154e2c2e0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6767897.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2957361.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5241706.png
+
+DUP (2x) hash=ed569530fdd9d04b
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1263209 - Copy.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1263209.png
+
+DUP (3x) hash=c399b37d33338f9f
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/6.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/shiva-cosmic-transformer-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/shiva-cosmic-transformer-face.jpg
+
+DUP (2x) hash=a25b5134215d60c0
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/stellaris-wonder-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/stellaris-wonder-face.jpg
+
+DUP (7x) hash=8b5421d4083acad4
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-349663.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-349663.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-7622861.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-349663.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-349663 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-349663.png
+   /c/Users/frank/OneDrive/NFT/starryai-349663.png
+
+DUP (7x) hash=243dcee7fd0f75c6
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-1107570.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-1107570.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-5057370.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-1107570.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1107570 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1107570.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5057370.png
+
+DUP (2x) hash=af474c463e53d14d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1051770.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2673944.png
+
+DUP (2x) hash=96ad97c315dea229
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/5_3 Variation 3/starryai-10-98996664-1-3-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-98996664-1-3-photo.png
+
+DUP (6x) hash=5fd3d8028da651d3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-6136954.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-6136954.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9019136.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-6136954.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-6136954 1.png
+   /c/Users/frank/OneDrive/NFT/starryai-6136954.png
+
+DUP (2x) hash=3bcd9e8e6afd8954
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/book-covers/las-tierras-de-luz-cover-2026-06-17.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/12.jpg
+
+DUP (2x) hash=c5259520c501df76
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-2211651.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-665532.png
+
+DUP (2x) hash=c0c82c5b0327ad2f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7180065.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-8456102.png
+
+DUP (2x) hash=759c37e628f65fd0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1089655.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4088132.png
+
+DUP (2x) hash=73025f40eedb0cc0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/5_3 Variation 3/starryai-10-98996664-1-3-photo-gigapixel-art-scale-4_00x.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-98996664-1-3-photo-gigapixel-art-scale-4_00x (1).png
+
+DUP (2x) hash=f96440fbcba10e1a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-4676262.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-5167423.png
+
+DUP (3x) hash=8461448d41b42c3b
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-8330310.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-2378100.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2378100.png
+
+DUP (2x) hash=6ec627e0d70413cf
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-2483034.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-6343732.png
+
+DUP (2x) hash=6aa63baed5d5e98f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-2797631.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2797631.png
+
+DUP (2x) hash=5d8361c1ee2817e9
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4634363.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9017614.png
+
+DUP (2x) hash=54c4b74a8daaf461
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-6962729.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-6962729.png
+
+DUP (2x) hash=53ad537b569b64a3
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126329717 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126329717.png
+
+DUP (2x) hash=ed648a24762e9ee1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-4932096.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-7750975.png
+
+DUP (2x) hash=6c38ac11cef3b680
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127414281 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127414281.png
+
+DUP (2x) hash=b7aa628ebe6f84ba
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-3187820.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-8458930.png
+
+DUP (2x) hash=9c54bbcafd0ba76e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6151701.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7290651.png
+
+DUP (2x) hash=94aabffb86135969
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127168205 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127168205.png
+
+DUP (2x) hash=073b05b3d535c6f7
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6681994.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6796383.png
+
+DUP (2x) hash=f2a5d8626b5d5d04
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9847609.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6165263.png
+
+DUP (2x) hash=8ea8cdc7d3a39d56
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5450960.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6932317.png
+
+DUP (2x) hash=11b16806309c3675
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127148366 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127148366.png
+
+DUP (3x) hash=554f93c0ce72a6fe
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (4) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (4) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (4).jpg
+
+DUP (3x) hash=c8e6380f9e754844
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (10) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (10) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (10).jpg
+
+DUP (2x) hash=9d260e7649765845
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126533343 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126533343.png
+
+DUP (2x) hash=947fb5f141d76dd7
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126426551 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126426551.png
+
+DUP (2x) hash=2b1adfa8dcd27cfa
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127090697 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127090697.png
+
+DUP (2x) hash=1ee9f8219fd57755
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-4811740.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-6143681.png
+
+DUP (2x) hash=c43ca12e6e6c1697
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/raphael-archangel-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/raphael-archangel-face.jpg
+
+DUP (2x) hash=3bc8121e1e01e3ce
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126353064 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126353064.png
+
+DUP (2x) hash=3dd23602a5e80f71
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126447172 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126447172.png
+
+DUP (2x) hash=47c8b17e177bd875
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9732182.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-9732182.png
+
+DUP (2x) hash=f844e22f32011e5f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9072372.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4785899.png
+
+DUP (2x) hash=dfa70a33e98ae372
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/athena-greek-echo-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/athena-greek-echo-face.jpg
+
+DUP (2x) hash=9f89b53023e6f02a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7230323.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9874399.png
+
+DUP (2x) hash=59dbdd912b199e0f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7917297.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2301414.png
+
+DUP (6x) hash=cb0d71f1e2166d73
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4012731.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5787283.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-181295.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4012731 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4012731.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5787283.png
+
+DUP (2x) hash=c66a45a1d20c5bf0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5729782.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6433293.png
+
+DUP (2x) hash=c3cbbddb29629634
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1334886.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6351908.png
+
+DUP (2x) hash=b0465ad6f70e099d
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/aiyami-crown-superhero-variant-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/aiyami-crown-superhero-variant-face.jpg
+
+DUP (2x) hash=830819609d589ac7
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7930316.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7489602.png
+
+DUP (2x) hash=fa4f32227b280ff5
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1126786.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-7790970.png
+
+DUP (3x) hash=3715f808e8f97125
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/3.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/odin-allfather-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/odin-allfather-face.jpg
+
+DUP (7x) hash=3de1612c5e737b80
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-5585579.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-5585579.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-3274275.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-5585579.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3274275.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5585579 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5585579.png
+
+DUP (2x) hash=35d4634b04cefe86
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127108190 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127108190.png
+
+DUP (3x) hash=42904c1035cd4808
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/9.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/lorien-silkvoice-herald-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/factions/faces/lorien-silkvoice-herald-face.jpg
+
+DUP (2x) hash=aa32d2bf13056d5b
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/stellaris-fierce-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/stellaris-fierce-guardian-face.jpg
+
+DUP (2x) hash=771a95a56ee394ca
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-6561159.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-6593141.png
+
+DUP (2x) hash=1930d6dc46075c90
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-7576138.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-985489.png
+
+DUP (2x) hash=eb036aead5768e04
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/lyria-sight-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/lyria-sight-guardian-face.jpg
+
+DUP (2x) hash=d14823675cb2685b
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-1068216.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-3112483.png
+
+DUP (4x) hash=8814bf1bfd2aa448
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5724890.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2426706.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2426706 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2426706.png
+
+DUP (2x) hash=c332998b513eed29
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-5858063.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-7329056.png
+
+DUP (2x) hash=0b431de5409699fc
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination - Visions of a purple Aurora Borealis -20211203T235638Z-001/Illumination - Visions of a purple Aurora Borealis/Angels/An Angel of Heaven/starryai-4619610-gigapixel-art-scale-6_00x-DeNoiseAI-standard.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination/An Angel of Heaven.png
+
+DUP (2x) hash=4cb62c2cf25661ee
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127400232 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127400232.png
+
+DUP (2x) hash=ed9710d62ed670d1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4203713.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-8760817.png
+
+DUP (2x) hash=8b26c5c44553c4b8
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/faces/superhero-guardian-variant2-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/superhero-guardian-variant2-face.jpg
+
+DUP (2x) hash=5493505f73752a8a
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126818014 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126818014.png
+
+DUP (2x) hash=c1900a3781ad86da
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7723473.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9977832.png
+
+DUP (2x) hash=ec0b1ddf8d5b2027
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossom Tree Tien/starryai-8222027.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-1280706.png
+
+DUP (2x) hash=8ab91828d706d291
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126422271 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126422271.png
+
+DUP (3x) hash=81a3edf68f47c54e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-3830591.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9060544.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-9060544.png
+
+DUP (2x) hash=efe78ce1d33162e1
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126845915 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126845915.png
+
+DUP (3x) hash=ee0302606b27a818
+   /c/Users/frank/OneDrive/NFT/upscaled/starryai-9732182 (3).png
+   /c/Users/frank/OneDrive/NFT/upscaled/starryai-9732182 (5).png
+   /c/Users/frank/OneDrive/NFT/upscaled/starryai-9732182.png
+
+DUP (2x) hash=73246c34c9fb2926
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-179753.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-8951905.png
+
+DUP (2x) hash=108afe16941dd540
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/uriel-prophecy-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/uriel-prophecy-face.jpg
+
+DUP (6x) hash=e69b9f2d8b16590d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1570226.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-9116804.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-9116804.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-9116804.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-9116804 1.png
+   /c/Users/frank/OneDrive/NFT/starryai-5235837.png
+
+DUP (2x) hash=d0d1b559fca51a23
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5761128.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9048347.png
+
+DUP (2x) hash=b22de8449562e7ba
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/11.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/pfps/veldoria-arcan-cosmic-luxury-pfp-2026-06-17.jpg
+
+DUP (2x) hash=888b4148d4147eae
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-8203881.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-8203881.png
+
+DUP (2x) hash=81cb52abd9a69d2e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-451266.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7097563.png
+
+DUP (2x) hash=7279feb571e978b0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2050086.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6411658.png
+
+DUP (2x) hash=8c13a088e132af58
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127100956 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127100956.png
+
+DUP (2x) hash=3a8ab3f08bda75d8
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-7434049.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-4794101.png
+
+DUP (2x) hash=87df311cf3e2e2be
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127136698 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127136698.png
+
+DUP (2x) hash=443a9515587f4ed7
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/maylinn-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/maylinn-guardian-face.jpg
+
+DUP (2x) hash=faa31791f6c68bfd
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635133675779 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635133675779.png
+
+DUP (2x) hash=ef54219bc0948db8
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7210293.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6777388.png
+
+DUP (2x) hash=ebeb429eee893380
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4578666.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7587444.png
+
+DUP (3x) hash=ccb003150d08832d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5711170.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-679029.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9500915.png
+
+DUP (2x) hash=a18738e5472cc42a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9581463.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6186553.png
+
+DUP (10x) hash=b5639c1316c4cf1f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-619650.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-6764706.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-619650.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-2026208.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-619650.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-619650 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-619650.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-6764706 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-6764706.png
+   /c/Users/frank/OneDrive/NFT/starryai-6764706.png
+
+DUP (2x) hash=63c9568e9290db3c
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9032635.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4979865.png
+
+DUP (2x) hash=262593b58c6628be
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/starryai-10-944479907-1-9-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-944479907-1-9-photo.png
+
+DUP (3x) hash=221e59190db90726
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (6) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (6) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (6).jpg
+
+DUP (3x) hash=ffa1d8f0df63ad4a
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/7.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/amaterasu-sun-kami-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/amaterasu-sun-kami-face.jpg
+
+DUP (2x) hash=da7dfb339b30c207
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-751912.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6630512.png
+
+DUP (2x) hash=b6d3eaee1dcd1f02
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/Land/starryai-10-440624419-1-9-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-440624419-1-9-photo.png
+
+DUP (2x) hash=5705fe29630f4f32
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1982396.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9864799.png
+
+DUP (2x) hash=10c29854336d529f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6585728.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7517324.png
+
+DUP (2x) hash=04abc5f4ced14059
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/superhero-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/superhero-guardian-face.jpg
+
+DUP (2x) hash=0bab402b0a3f384a
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/stellaris-ember-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/stellaris-ember-face.jpg
+
+DUP (2x) hash=564582ae5778febe
+   /c/Users/frank/OneDrive/Desktop/Akamoto/For Use_ Nordic Symbols-20211228T001347Z-001/For Use_ Nordic Symbols/Nordic Symbols/Tatoos/67158624-antique-compass-and-floral-whale-tattoo-art-mystical-symbol-of-adventure-dreams-compass-and-whale-t- (1).webp
+   /c/Users/frank/OneDrive/Desktop/Akamoto/For Use_ Nordic Symbols-20211228T001347Z-001/For Use_ Nordic Symbols/Nordic Symbols/Yggdrasil/67158624-antique-compass-and-floral-whale-tattoo-art-mystical-symbol-of-adventure-dreams-compass-and-whale-t-.webp
+
+DUP (2x) hash=f9989251de7ab29c
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3610455.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6625126.png
+
+DUP (3x) hash=bc3a96eb8619a7b5
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/4.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/thor-thunder-forger-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/thor-thunder-forger-face.jpg
+
+DUP (4x) hash=5b327cffdf356950
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126453939 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126453939.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126517359 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126517359.png
+
+DUP (3x) hash=356535cba25762e1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-5244462.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-8997042.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5244462 1.png
+
+DUP (6x) hash=a60ead2a3ffed9dd
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-7938397.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-7938397.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-923710.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-7938397.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-7938397.png
+   /c/Users/frank/OneDrive/NFT/starryai-7938397.png
+
+DUP (2x) hash=1ccd93376cac41dc
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127116031 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127116031.png
+
+DUP (3x) hash=92b1e44c7f753e9d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-505322.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5785692.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-670972.png
+
+DUP (3x) hash=76ea55c57273a514
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-7206274.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-2039680.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-9570336.png
+
+DUP (2x) hash=1b450e29f64617ca
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/stellaris-prism-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/stellaris-prism-face.jpg
+
+DUP (2x) hash=fb5a1bb0ff9b64b4
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2831065.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5850369.png
+
+DUP (6x) hash=ca617741a2539153
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6669483.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-4153876.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-4153876.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-4153876.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4153876.png
+   /c/Users/frank/OneDrive/NFT/starryai-4153876.png
+
+DUP (4x) hash=77797f08837b028f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6886580.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4062820.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-6886580 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-6886580.png
+
+DUP (2x) hash=556dcd2e35f34f7c
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126348155 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126348155.png
+
+DUP (3x) hash=ba2bd34d9744e405
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2269491.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4926559.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9905518.png
+
+DUP (2x) hash=18ad8f7253756875
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/seraphim-burning-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/seraphim-burning-face.jpg
+
+DUP (3x) hash=3b3c79eca445d121
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/8.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/ziz-monstrous-bird-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/ziz-monstrous-bird-face.jpg
+
+DUP (2x) hash=9f9462e287647654
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5457097.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6442064.png
+
+DUP (2x) hash=858d1b8bab2df4d2
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2885452 - Copy.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2885452.png
+
+DUP (2x) hash=28c5721c2d1f4c2c
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2394203.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-9423527.png
+
+DUP (2x) hash=e4155cc3c9b5a97e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination - Visions of a purple Aurora Borealis -20211203T235638Z-001/Illumination - Visions of a purple Aurora Borealis/Cleansing Light and hope/starryai-2740696-gigapixel-art-scale-6_00x.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination/Cleansing light and hope.png
+
+DUP (2x) hash=8790a84e65f775cb
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126529964 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126529964.png
+
+DUP (2x) hash=59ef395eb26bf99e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination - Visions of a purple Aurora Borealis -20211203T235638Z-001/Illumination - Visions of a purple Aurora Borealis/Darkness and Light in Harmony/starryai-580987-gigapixel-art-scale-6_00x-DeNoiseAI-standard.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination/Darkness and Light in Harmony.png
+
+DUP (2x) hash=4c8cf4aa58406aaa
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/michael-archangel-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/michael-archangel-face.jpg
+
+DUP (3x) hash=40462bac11012063
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination - Visions of a purple Aurora Borealis -20211203T235638Z-001/Illumination - Visions of a purple Aurora Borealis/Angels/An Angel of Heaven/starryai-2978461-gigapixel-art-scale-6_00x-DeNoiseAI-standard.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination - Visions of a purple Aurora Borealis -20211203T235638Z-001/Illumination - Visions of a purple Aurora Borealis/Light _ Darkness/starryai-2978461-gigapixel-art-scale-6_00x-DeNoiseAI-standard.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination/Light & Darkness.png
+
+DUP (2x) hash=47e407f09f4bb72a
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/nero-shadow-champion-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/factions/faces/nero-shadow-champion-face.jpg
+
+DUP (2x) hash=60270ae989e4744b
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2416497.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5639373.png
+
+DUP (2x) hash=048ba3a71d25eb31
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127035200 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127035200.png
+
+DUP (2x) hash=98e892f52776ee22
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5083673.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-8421842.png
+
+DUP (2x) hash=8c79618e081d0f41
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-147112.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9883973.png
+
+DUP (2x) hash=5fb539cbc778e5d0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-3062409.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3062409.png
+
+DUP (3x) hash=57c448a4ef70b14f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-8758127.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-3928417.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-888415.png
+
+DUP (2x) hash=b632d7a11b0966f4
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127044960 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127044960.png
+
+DUP (2x) hash=8058c2d9091ff441
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127405241 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127405241.png
+
+DUP (3x) hash=123d255957acf616
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3529780.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4255659.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9118038.png
+
+DUP (2x) hash=08f39727f4e00965
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-3959227.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-9071363.png
+
+DUP (7x) hash=8f3efdb930a66fa6
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-1685163.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-1685163.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4748635.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-1685163.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1685163 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1685163.png
+   /c/Users/frank/OneDrive/NFT/starryai-1685163.png
+
+DUP (2x) hash=f3be0f7f9f596992
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-7383094.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-6614845.png
+
+DUP (2x) hash=a164002da9fb91c3
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/lyssandria-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/lyssandria-guardian-face.jpg
+
+DUP (4x) hash=9b0d94a997811b80
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126273333 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126273333.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126317407 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126317407.png
+
+DUP (2x) hash=6470edba45ab1f58
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126334192 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126334192.png
+
+DUP (7x) hash=81a867168f07709c
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-1115979.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-1115979.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9508008.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-1115979.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1115979 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1115979.png
+   /c/Users/frank/OneDrive/NFT/starryai-1115979.png
+
+DUP (2x) hash=635428d1ab7555cf
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/draconia-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/draconia-guardian-face.jpg
+
+DUP (2x) hash=0033db8a2a7b5b52
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/leyla-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/leyla-guardian-face.jpg
+
+DUP (2x) hash=37cb1730dbf31d05
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-1082858.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-2800016.png
+
+DUP (2x) hash=ab423f0db608e9be
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126521177 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126521177.png
+
+DUP (3x) hash=15418b249df9c91b
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/2.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/horus-falcon-king-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/horus-falcon-king-face.jpg
+
+DUP (2x) hash=2e3d47ef1482abc8
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-394742.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7363132.png
+
+DUP (3x) hash=b265837e97cb0d49
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4044843.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6901823.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-172604.png
+
+DUP (3x) hash=73aaf68c58682368
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-3891892.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4256520.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1597294.png
+
+DUP (3x) hash=8334506ec049b8e0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4825850.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-8604146.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2543845.png
+
+DUP (2x) hash=0e11f68ebefa856a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5207180.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8846799.png
+
+DUP (4x) hash=1d87b29510ee5ba7
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1029663.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-7000621.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1029663 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1029663.png
+
+DUP (2x) hash=47360f7964d3156d
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/ophanim-wheel-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/ophanim-wheel-face.jpg
+
+DUP (2x) hash=10e345c1e637a4e4
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/starlight-captain-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/starlight-captain-face.jpg
+
+DUP (13x) hash=606cb7c3c17a37d8
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-1568616.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-5122100.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-1568616.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-5122100.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-5385951.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-1568616.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-5122100.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1568616 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1568616.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5122100 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5385951.png
+   /c/Users/frank/OneDrive/NFT/starryai-1568616.png
+   /c/Users/frank/OneDrive/NFT/starryai-5122100.png
+
+DUP (2x) hash=e56950d7fcb64916
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-828738.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-3258221.png
+
+DUP (2x) hash=7f3cb89afc1dd3df
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7523501.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8438854.png
+
+DUP (2x) hash=6f33c81be5b8edbc
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4609089.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4398277.png
+
+DUP (2x) hash=eac8d4d315ddd335
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-782317.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9222429.png
+
+DUP (2x) hash=cc3d50f4b598e5ab
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126861805 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126861805.png
+
+DUP (2x) hash=83585d1f0c0964bd
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The Trees of Life nurishing Life _ Creation/starryai-10-16836931-1-4-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-16836931-1-4-photo.png
+
+DUP (2x) hash=01d3267b10998dcb
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126308693 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126308693.png
+
+DUP (2x) hash=5d13c9da1ab6c379
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2068378.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6290140.png
+
+DUP (2x) hash=67d7024563ba92f2
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Yggdrasil Sacred Tree of the Light/5.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/5.png
+
+DUP (2x) hash=d7227d0ac8d5b3b6
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4444034.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8657722.png
+
+DUP (2x) hash=ab129ed7ec272856
+   /c/Users/frank/OneDrive/Desktop/Akamoto/For Use_ Nordic Symbols-20211228T001347Z-001/For Use_ Nordic Symbols/Nordic Symbols/depositphotos_333677398-stock-illustration-scandinavian-tattoo-0016 (1).jpg
+   /c/Users/frank/OneDrive/Desktop/Akamoto/For Use_ Nordic Symbols-20211228T001347Z-001/For Use_ Nordic Symbols/Nordic Symbols/depositphotos_333677398-stock-illustration-scandinavian-tattoo-0016.jpg
+
+DUP (3x) hash=2e09c21b3eab1aac
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2019851.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-971855.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-6595094.png
+
+DUP (3x) hash=e6ea09f9c1a7f770
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/10.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/draconia-superhero-variant-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/draconia-superhero-variant-face.jpg
+
+DUP (2x) hash=e5a67cbf13f512f9
+   /c/Users/frank/OneDrive/NFT/upscaled/starryai-973402.png
+   /c/Users/frank/OneDrive/NFT/upscaled/starryai-9847609.png
+
+DUP (2x) hash=c60faa337080b9fc
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127022222 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127022222.png
+
+DUP (2x) hash=836093e755580983
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The Trees of Life nurishing Life _ Creation/starryai-10-16836931-1-3-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-16836931-1-3-photo.png
+
+DUP (2x) hash=6ff4b2a10cfb8271
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127013672 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127013672.png
+
+DUP (2x) hash=69b798b7cad5ff76
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/faces/selvyn-ashvale-void-herald-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/selvyn-ashvale-void-herald-face.jpg
+
+DUP (2x) hash=5acdc86d5ec7f4fd
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-3305710.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1162106.png
+
+DUP (2x) hash=ec9a1d2776e224ba
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5305463.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5453455.png
+
+DUP (6x) hash=aab00db68a331385
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-2329746.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-2329746.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4528299.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-2329746.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2329746 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2329746.png
+
+DUP (3x) hash=36755bde7e29844e
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/5.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/fenrir-bound-wolf-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/fenrir-bound-wolf-face.jpg
+
+DUP (2x) hash=f938e1bf149a6673
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2265025.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9305910.png
+
+DUP (2x) hash=8baae5dbbd0b97d8
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5143511.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3076036.png
+
+DUP (2x) hash=20687c2c3b7d4055
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1062097.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6524732.png
+
+DUP (2x) hash=1ae1fe1d0f143b55
+   /c/Users/frank/OneDrive/Desktop/Akamoto/SOS/starryai-6377948.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/SOS/starryai-6410994.png
+
+DUP (2x) hash=d8af976c73e3bf8d
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/faces/void-philosopher-ascendant-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/void-philosopher-ascendant-face.jpg
+
+DUP (2x) hash=a0cc5b64dc05ebf7
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4997846.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7941190.png
+
+DUP (2x) hash=8f68b90e3466699b
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/leviathan-abyss-serpent-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/leviathan-abyss-serpent-face.jpg
+
+DUP (2x) hash=754d48c5c3e5bb87
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/pfps/luminor-celestial-crystal-crown-001.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/pfps/vanguard-01-Auralis-the-Shardbound.jpg
+
+DUP (2x) hash=ca764b052b63cee7
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/anubis-egyptian-echo-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/anubis-egyptian-echo-face.jpg
+
+DUP (2x) hash=bfee27d5ae7113cd
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/starryai-10-944479907-1-2-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-944479907-1-2-photo.png
+
+DUP (3x) hash=7cb7a070b9e2c766
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3279506.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8103380.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8117889.png
+
+DUP (2x) hash=5869d84e8e82e871
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The Tree of Light shining bright in white/starryai-10-733838377-1-9-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-733838377-1-9-photo.png
+
+DUP (2x) hash=d77f35132f957435
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The Trees of Life nurishing Life _ Creation/starryai-10-16836931-1-4-photo-gigapixel-art-scale-4_00x.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-16836931-1-4-photo-gigapixel-art-scale-4_00x (1).png
+
+DUP (2x) hash=6fd63fb72d6331cd
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7911136.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9936438.png
+
+DUP (2x) hash=cdb76e31145d5b0a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4443240.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-5401191.png
+
+DUP (2x) hash=4df5f0eb4700b295
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/stellaris-jade-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/stellaris-jade-face.jpg
+
+DUP (2x) hash=e84ee719e2a1d46e
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127122721 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127122721.png
+
+DUP (2x) hash=ce9565ff5d135a0f
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126284221 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126284221.png
+
+DUP (9x) hash=54bb3f7296657196
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (1) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (1).jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (2) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (2).jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (3) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (3) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (3).jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker.jpg
+
+DUP (2x) hash=4549a8476dab6fe1
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/aiyami-crown-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/aiyami-crown-guardian-face.jpg
+
+DUP (2x) hash=7f23e8e368abc28b
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126852472 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126852472.png
+
+DUP (3x) hash=5a0c660c9322e831
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-5574385.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-84088.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-8579354.png
+
+DUP (2x) hash=50462ab2bcb13eb5
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-920272.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7700795.png
+
+DUP (3x) hash=0507334ede3009c7
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-7298342.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-8345588.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-7298342 1.png
+
+DUP (7x) hash=45f5b2ca5e8cf544
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-2479611.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-2479611.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4578834.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-2479611.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2479611 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2479611.png
+   /c/Users/frank/OneDrive/NFT/starryai-2479611.png
+
+DUP (2x) hash=cff4d1037b125ba3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3981969.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8566046.png
+
+DUP (2x) hash=abc81e3c3725a297
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9743287.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8371896.png
+
+DUP (2x) hash=1ef741cad761698d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5255911.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-792908.png
+
+DUP (2x) hash=b7b3825f488f060d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4341284.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7804863.png
+
+DUP (2x) hash=41b55b5f1d2dca0a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2934967.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2262782.png
+
+DUP (2x) hash=e84e01b02ef964ca
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/captures/2026-06-17-session/13.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/heroes/arcanea-homepage-hero-variant-2026-06-17.jpg
+
+DUP (2x) hash=de3835d8716a2907
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-3044564.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-9799981.png
+
+DUP (2x) hash=204126ef1b07e3f0
+   /c/Users/frank/OneDrive/NFT/Greek Gods/starryai-415458.png
+   /c/Users/frank/OneDrive/NFT/Greek Gods/starryai-999752.png
+
+DUP (2x) hash=522dc1ca1b0047cb
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5843759.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4021926.png
+
+DUP (2x) hash=342357e56c236fc8
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/gabriel-archangel-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/gabriel-archangel-face.jpg
+
+DUP (2x) hash=1f8fdcc4c60ea95a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-8102705.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-8836300.png
+
+DUP (9x) hash=0e111cceb01fc046
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-4042806.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-5451119.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-4042806.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-8521751.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-4042806.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4042806 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4042806.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5451119.png
+   /c/Users/frank/OneDrive/NFT/starryai-5451119.png
+
+DUP (2x) hash=d8ed986dfcb42a20
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5990944.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4785288.png
+
+DUP (2x) hash=65b895007cb602ec
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5700211.png
+   /c/Users/frank/OneDrive/NFT/Team Meeting/starryai-8316229.png
+
+DUP (2x) hash=64d34c73c0a18dad
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-3664704.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9867411.png
+
+DUP (2x) hash=2eb1e1a121901f4c
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127064167 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127064167.png
+
+DUP (2x) hash=c7abd79f403de03e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-1505543.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-4353810.png
+
+DUP (11x) hash=998bc4cc21daca47
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3176589.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-7119025.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-3176589.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-7119025.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-6432315.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-3176589.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-7119025.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3176589 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3176589.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-7119025.png
+   /c/Users/frank/OneDrive/NFT/starryai-3176589.png
+
+DUP (2x) hash=38c9bc9c553f4ce9
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126838578 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126838578.png
+
+DUP (2x) hash=5748463543a205e3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5471282.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9412274.png
+
+DUP (2x) hash=8bebcb69ed789eb2
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127258909 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127258909.png
+
+DUP (6x) hash=e1265d9be02520c3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2553342.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-5138992.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-5138992.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-5138992.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5138992.png
+   /c/Users/frank/OneDrive/NFT/starryai-5138992.png
+
+DUP (2x) hash=69312069edfba70a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-325337.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6161173.png
+
+DUP (2x) hash=16d0e4a6513a7e5e
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/aelindra-starfall-stellarch-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/factions/faces/aelindra-starfall-stellarch-face.jpg
+
+DUP (2x) hash=2b16ca453ae3814e
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-3573655.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-7676807.png
+
+DUP (3x) hash=d622284b439e353c
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1973535.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5001739.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7926395.png
+
+DUP (3x) hash=9a9b453c9a8dee14
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (5) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (5) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (5).jpg
+
+DUP (2x) hash=758fe262d43b6ddd
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127425735 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127425735.png
+
+DUP (2x) hash=6a31a391f38df8cc
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2638965.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-9471912.png
+
+DUP (2x) hash=4e2db9e6a2a95cc2
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-3114874.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7925535.png
+
+DUP (3x) hash=272b68c45d488ed8
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6901473.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-8502935.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9304280.png
+
+DUP (2x) hash=4bcb23d6012990ba
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-1585477.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-8294805.png
+
+DUP (2x) hash=ceba55f60e9f0092
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-5143536.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-607029.png
+
+DUP (2x) hash=c6bac7f09b9f9e38
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/starlight-sentinel-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/starlight-sentinel-face.jpg
+
+DUP (2x) hash=fb25b5254bbaa32e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-716719.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-8613873.png
+
+DUP (2x) hash=b8e022c7fe57163f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4509366.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8820553.png
+
+DUP (3x) hash=8b4babfcfe1bcc6e
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1328004.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-395965.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5801661.png
+
+DUP (2x) hash=1d92730dd1d97204
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/5_3 Variation 3/starryai-10-98996664-1-9-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-98996664-1-9-photo.png
+
+DUP (2x) hash=96846c210ea06691
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127152247 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127152247.png
+
+DUP (2x) hash=12ba5eb03e28ccfe
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-472865.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-86185.png
+
+DUP (2x) hash=20bc9e13a23805ec
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3963313.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9438535.png
+
+DUP (2x) hash=ed6d4d6c97a9174c
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126344153 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126344153.png
+
+DUP (4x) hash=a2ef960086d1e64d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2435734.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-3102924.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2435734 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2435734.png
+
+DUP (14x) hash=8246a685a61f3feb
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3070964.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-3394168.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-8992937.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-3070964.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-8992937.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9368605.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-3070964.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-8992937.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3070964 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3070964.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3394168 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3394168.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-8992937.png
+   /c/Users/frank/OneDrive/NFT/starryai-8992937 1.png
+
+DUP (2x) hash=3123400de1bf3208
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127069860 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127069860.png
+
+DUP (2x) hash=8a4b4eece61d6a04
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-973402.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8310597.png
+
+DUP (11x) hash=ff09905d2aaf7bed
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-5177361.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-628039.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-5177361.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-628039.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-5177361.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-628039.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5177361.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-628039 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-628039.png
+   /c/Users/frank/OneDrive/NFT/starryai-5177361.png
+   /c/Users/frank/OneDrive/NFT/starryai-628039.png
+
+DUP (2x) hash=fe98e1621ecdfb88
+   /c/Users/frank/OneDrive/NFT/upscaled/starryai-9732182 (1).png
+   /c/Users/frank/OneDrive/NFT/upscaled/starryai-9732182 (4).png
+
+DUP (2x) hash=80ae0937f8ccb172
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-5323891.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-1979912.png
+
+DUP (4x) hash=282ce0fb33b425f3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-597563.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-9548327.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-597563 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-597563.png
+
+DUP (2x) hash=5c38bffe15f6a379
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2030098.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4266769.png
+
+DUP (3x) hash=e24a7dcaaf8898fb
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (7) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (7) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (7).jpg
+
+DUP (2x) hash=d68ad99b71d6a9c4
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/bast-egyptian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/mythology/faces/bast-egyptian-face.jpg
+
+DUP (2x) hash=8e2cc43f2a4e914b
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-582720.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6171938.png
+
+DUP (2x) hash=f10f934c91df49e6
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-1720878.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-3361782.png
+
+DUP (2x) hash=ec1db0552487abdc
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-5250599.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6145665.png
+
+DUP (2x) hash=bf2fe1e6aede77c9
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-1862276.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-6480406.png
+
+DUP (2x) hash=ada2e0b1816f79fa
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-890999.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3372794.png
+
+DUP (2x) hash=ac6d6c678038b312
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126526489 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126526489.png
+
+DUP (2x) hash=1171a16b15a5c8bf
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/🌳✨🌟/starryai-10-989147946-1-9-photo.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Trees of Life Showcase/starryai-10-989147946-1-9-photo.png
+
+DUP (2x) hash=e6cac19805a709c3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/Land/starryai-10-440624419-1-2-photo-gigapixel-art-scale-4_00x - Copy.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/The first tree of life/Land/starryai-10-440624419-1-2-photo-gigapixel-art-scale-4_00x.png
+
+DUP (2x) hash=dcc69062469299b3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-3492898.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-4606111.png
+
+DUP (4x) hash=cd09d099626f6aed
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-128565.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5172632.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4264048.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-8822996.png
+
+DUP (2x) hash=9f37737b74ac88d6
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9251018.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1656095.png
+
+DUP (2x) hash=dc2b1317de1133ef
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5658613.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3589455.png
+
+DUP (2x) hash=37acd41cd965a9f6
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-4882086.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-8228216.png
+
+DUP (2x) hash=2db54cc9204f458a
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127388002 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127388002.png
+
+DUP (7x) hash=363a4c83ed2d9061
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-4127525.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-471245.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-5399785.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4127525 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-471245 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-471245.png
+   /c/Users/frank/OneDrive/NFT/starryai-471245.png
+
+DUP (2x) hash=3add72fbc47a8f10
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/starlight-aspirant-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/starlight-aspirant-face.jpg
+
+DUP (2x) hash=fa4983009ad113c2
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2982969.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-8080524.png
+
+DUP (2x) hash=e1adf4f6ab854c1e
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/shinkami-source-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/shinkami-source-guardian-face.jpg
+
+DUP (2x) hash=82061a5185cf4150
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/pyros-forge-champion-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/factions/faces/pyros-forge-champion-face.jpg
+
+DUP (2x) hash=eacd60b8299c1311
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-6046748.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-6046748.png
+
+DUP (2x) hash=f68c5c00e2a4a620
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6676761.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6249429.png
+
+DUP (3x) hash=a421aea4815c5107
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-3941496.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6653434.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-840924.png
+
+DUP (4x) hash=6a1fc4c80a7d60a0
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-2894203.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4190571.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4702359.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9821715.png
+
+DUP (6x) hash=96b7d6f0d3a4c85c
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-8701206.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-8701206.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-4845403.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-8701206.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-4845403.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-8701206.png
+
+DUP (2x) hash=7570b8393c907a4a
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127176995 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127176995.png
+
+DUP (2x) hash=33767efef1ba4263
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5604063.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1007976.png
+
+DUP (3x) hash=c2f6817b2b0f423d
+   /c/Users/frank/OneDrive/NFT/Anime/GIF-211025_042559 1.gif
+   /c/Users/frank/OneDrive/NFT/Anime/GIF-211025_042559 2.gif
+   /c/Users/frank/OneDrive/NFT/Anime/GIF-211025_042559.gif
+
+DUP (2x) hash=4214817f8482b3b4
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7231304.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3307793.png
+
+DUP (2x) hash=80e6ea2f9ceb7753
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4071957.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-4797717.png
+
+DUP (2x) hash=24a87e7f303371b8
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/alera-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/alera-guardian-face.jpg
+
+DUP (2x) hash=683c45eda445fa22
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126903067 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126903067.png
+
+DUP (2x) hash=bcaf8c59a12d48b1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-8459557.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-6067365.png
+
+DUP (2x) hash=43366ae791bedc87
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-5675015.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5675015.png
+
+DUP (3x) hash=dc6b51c085ccd0b7
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (8) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (8) 2.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (8).jpg
+
+DUP (2x) hash=b2c1ad8ca25b23a5
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7570201.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7698638.png
+
+DUP (3x) hash=46543cc0ae16b530
+   /c/Users/frank/OneDrive/NFT/Emotions/starryai-7787620.png
+   /c/Users/frank/OneDrive/NFT/Emotions/starryai-8538196.png
+   /c/Users/frank/OneDrive/NFT/Emotions/starryai-8558670.png
+
+DUP (2x) hash=c2fc1d797e96ef87
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/vaelen-ashward-starlight-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/vaelen-ashward-starlight-face.jpg
+
+DUP (2x) hash=84dd582a07629dd1
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination - Visions of a purple Aurora Borealis -20211203T235638Z-001/Illumination - Visions of a purple Aurora Borealis/Manifestation of Light/starryai-5687219-gigapixel-art-scale-6_00x.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Illumination/Manifestation of Light.png
+
+DUP (2x) hash=607e8876516855b8
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/kaelith-durenna-starlight-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/stellaris/faces/kaelith-durenna-starlight-face.jpg
+
+DUP (3x) hash=453b7b8df78bdfd6
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-6252564.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-6190834.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-9960181.png
+
+DUP (3x) hash=52088089afc232cd
+   /c/Users/frank/OneDrive/NFT/Anime maker (9).jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (9) 1.jpg
+   /c/Users/frank/OneDrive/NFT/Anime/Anime maker (9).jpg
+
+DUP (2x) hash=4f588e74bea0e79c
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-5825.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-8163771.png
+
+DUP (2x) hash=9cea77db61dbc264
+   /c/Users/frank/OneDrive/Desktop/Akamoto/For Use_ Nordic Symbols-20211228T001347Z-001/For Use_ Nordic Symbols/Nordic Symbols/yggdrasil wolf.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/For Use_ Nordic Symbols-20211228T001347Z-001/For Use_ Nordic Symbols/Nordic Symbols/Yggdrasil/0swgww72kg671gvcc6sjmqx6j9_thumbnail.png
+
+DUP (2x) hash=62c317a8a6f2c06b
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-7795538.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-9105191.png
+
+DUP (2x) hash=4f5174abb2b9244d
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127409866 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127409866.png
+
+DUP (2x) hash=d95895efc06700d0
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127367057 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635127367057.png
+
+DUP (2x) hash=af424019f286e30e
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/ino-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/ino-guardian-face.jpg
+
+DUP (2x) hash=ae3ae03e4d187455
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-3289451.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9874229.png
+
+DUP (2x) hash=91727532f1315d02
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/faces/elara-guardian-face.jpg
+   /c/Users/frank/Arcanea/.arcanea/visual-assets/guardians/faces/elara-guardian-face.jpg
+
+DUP (2x) hash=90b44ae5b6269ee3
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-5129470.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7892124.png
+
+DUP (6x) hash=00666b8bb78cb22f
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-9576613.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-5906388.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-5906388.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-5906388.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-5906388.png
+   /c/Users/frank/OneDrive/NFT/starryai-5906388.png
+
+DUP (2x) hash=fb5161ad2cc2a5b7
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126294765 1.png
+   /c/Users/frank/OneDrive/NFT/Anime/file_1635126294765.png
+
+DUP (2x) hash=b806263cdc6d016d
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6690243.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-7299803.png
+
+DUP (2x) hash=359e2890b7366bee
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-2844792.png
+   /c/Users/frank/OneDrive/NFT/Tien/starryai-4911222.png
+
+DUP (4x) hash=02ceb7cc122dea59
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/Already sorted but needs looking through/starryai-6220310.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-3355799.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3355799 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-3355799.png
+
+DUP (2x) hash=aff34fd01753a69a
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Collection 27_ The Trees of Life/Cherry Blossoms _ Purple Moon Tien/starryai-5932.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out T/starryai-6360251.png
+
+DUP (12x) hash=5ae2e8c0f0c21ade
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Manifestation/starryai-1950240.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/All_undordered-20211117T000200Z-001/All_undordered/Uploaded/starryai-2700115.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-1950240.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/NFT/Collection-20211116T234830Z-001/Collection/starryai-2700115.png
+   /c/Users/frank/OneDrive/Desktop/Akamoto/Sort out for Manifest/starryai-857173.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-1950240.png
+   /c/Users/frank/OneDrive/Dokumente/Downloads Old/NFT/starryai-2700115.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1950240 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-1950240.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2700115 1.png
+   /c/Users/frank/OneDrive/NFT/AI/starryai-2700115.png
+   /c/Users/frank/OneDrive/NFT/starryai-1950240.png
+

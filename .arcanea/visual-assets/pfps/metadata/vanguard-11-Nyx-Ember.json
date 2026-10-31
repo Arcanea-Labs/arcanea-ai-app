@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 11/20 - Nyx Ember",
+    "description":  "The first to fuse void and flame in one gauntlet. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Luminor. Sacred Gear: Ember Gauntlet (fused with void elements). Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/11",
+    "attributes":  [
+                       {
+                           "value":  "Voidtouched + Pyros mix",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Luminor",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Ember Gauntlet (fused with void elements)",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "11/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-11-Nyx-Ember.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

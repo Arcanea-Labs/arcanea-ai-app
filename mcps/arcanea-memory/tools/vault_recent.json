@@ -1,0 +1,23 @@
+{
+  "name": "vault_recent",
+  "description": "Get recent canonical SIS entries using the legacy Arcanea memory MCP interface.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "vault": {
+        "type": "string",
+        "enum": [
+          "strategic",
+          "technical",
+          "creative",
+          "operational",
+          "wisdom",
+          "horizon"
+        ]
+      },
+      "limit": {
+        "type": "number"
+      }
+    }
+  }
+}

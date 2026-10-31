@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 14/20 - Draven Bond",
+    "description":  "The first dragon-bonded to wear the crown of the first flame. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Luminor. Sacred Gear: Crystal Crown. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/14",
+    "attributes":  [
+                       {
+                           "value":  "Bonded (draconic)",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Luminor",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Crystal Crown",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "14/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-14-Draven-Bond.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}

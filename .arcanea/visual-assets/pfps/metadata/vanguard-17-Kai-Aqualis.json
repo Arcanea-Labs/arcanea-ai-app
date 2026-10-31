@@ -1,0 +1,32 @@
+﻿{
+    "name":  "The Vanguard Forged 17/20 - Kai Aqualis",
+    "description":  "The first tide-walker to collar the current of stars. Genesis icon of the Arcanea Vanguard. Limited drop of 20. Starlight Mark: Master. Sacred Gear: Starlight Collar. Ultra-premium 3D, canon-locked, highly viral collectible.",
+    "external_url":  "https://arcanea.ai/vanguard/17",
+    "attributes":  [
+                       {
+                           "value":  "Aqualis",
+                           "trait_type":  "Origin"
+                       },
+                       {
+                           "value":  "Master",
+                           "trait_type":  "Rank"
+                       },
+                       {
+                           "value":  "Starlight Collar",
+                           "trait_type":  "Sacred Gear"
+                       },
+                       {
+                           "value":  "17/20",
+                           "trait_type":  "Edition"
+                       },
+                       {
+                           "value":  "The Vanguard Forged - Genesis",
+                           "trait_type":  "Collection"
+                       }
+                   ],
+    "image":  "ipfs://[CID]/vanguard-17-Kai-Aqualis.jpg",
+    "collection":  {
+                       "name":  "The Vanguard Forged",
+                       "family":  "Arcanea"
+                   }
+}
