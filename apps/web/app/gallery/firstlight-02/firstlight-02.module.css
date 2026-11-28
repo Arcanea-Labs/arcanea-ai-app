@@ -4,6 +4,7 @@
   font-family: var(--arc-font-body);
 }
 .galleryFeature {
+  font-family: var(--arc-font-body);
   display: grid;
   grid-template-columns: 1fr 1fr;
   background: var(--arc-cosmic-deep);
@@ -439,7 +440,8 @@
     grid-template-columns: 1fr;
   }
   .featureArt {
-    min-height: 23rem;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
   }
   .wrap {
     width: min(100% - 2rem, 88rem);
