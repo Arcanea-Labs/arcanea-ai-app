@@ -533,7 +533,7 @@ export function useConversation(
   ]);
 
   const sendMessage = useCallback(
-    (opts: { text: string; files?: FileUIPart[] }) => {
+    (opts: NonNullable<Parameters<typeof sendSdkMessage>[0]>) => {
       // Clear any previous error when the user sends a new message
       setChatError(null);
       try {
@@ -809,18 +809,18 @@ export function useConversation(
   // ---------------------------------------------------------------------------
 
   const handleRetry = useCallback(() => {
-    if (messages.length === 0) return;
-    const lastUserMsg = [...messages].reverse().find((m) => m.role === "user");
-    if (!lastUserMsg) return;
-    const text = getMessageText(lastUserMsg);
-    if (!text) return;
-    // Remove the failed assistant message if present
-    const last = messages[messages.length - 1];
-    if (last?.role === "assistant") {
-      setMessages(messages.slice(0, -1));
+    if (isLoading) return;
+    const lastUser = [...messages].reverse().find((message) => message.role === "user");
+    if (!lastUser) return;
+
+    // Reuse the failed turn's ID so the SDK replaces it and discards any partial reply.
+    if (lastUser.parts?.length) {
+      sendMessage({ ...lastUser, messageId: lastUser.id });
+      return;
     }
-    sendMessage({ text });
-  }, [messages, setMessages, sendMessage]);
+    const text = getMessageText(lastUser);
+    if (text) sendMessage({ text, messageId: lastUser.id });
+  }, [isLoading, messages, sendMessage]);
 
   // ---------------------------------------------------------------------------
   // Regenerate: re-send last user message for a fresh response
