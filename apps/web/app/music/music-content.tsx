@@ -3,13 +3,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  Play,
-  MusicNotes,
-  Radio,
-  ArrowUpRight,
-  X,
-} from "@/lib/phosphor-icons";
+import { Play, MusicNotes, Radio, ArrowUpRight, X } from "@/lib/phosphor-icons";
 
 interface Track {
   id: string;
@@ -217,7 +211,11 @@ export function MusicContent() {
             : "opacity-0 translate-y-4 pointer-events-none",
         ].join(" ")}
       >
-        <Radio size={18} weight="fill" className="text-[var(--arc-brand-atlantean-teal)] shrink-0" />
+        <Radio
+          size={18}
+          weight="fill"
+          className="text-[var(--arc-brand-atlantean-teal)] shrink-0"
+        />
         <span className="text-sm text-white/80">
           Coming soon — audio playback launching soon
         </span>
@@ -249,7 +247,11 @@ export function MusicContent() {
         <div className="relative mx-auto max-w-3xl">
           {/* Eyebrow */}
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-white/50 uppercase tracking-widest">
-            <MusicNotes size={13} weight="fill" className="text-[var(--arc-brand-atlantean-teal)]" />
+            <MusicNotes
+              size={13}
+              weight="fill"
+              className="text-[var(--arc-brand-atlantean-teal)]"
+            />
             AI-Composed Soundscapes
           </div>
 
@@ -267,9 +269,9 @@ export function MusicContent() {
           </h1>
 
           <p className="mt-6 text-lg text-white/55 leading-relaxed max-w-xl mx-auto">
-            Original music composed with AI, drawing from the frequencies of
-            the Ten Gates. Each track channels a Guardian's element — sound as
-            a portal to creation.
+            Original music composed with AI, drawing from the frequencies of the
+            Ten Gates. Each track channels a Guardian's element — sound as a
+            portal to creation.
           </p>
 
           {/* Stats bar */}

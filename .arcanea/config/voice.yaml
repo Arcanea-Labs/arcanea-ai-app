@@ -5,7 +5,7 @@
 
 brand_voice:
   tone: "elevated but accessible, mythic but practical"
-  register: "literary-casual"  # Not academic, not chatty
+  register: "literary-casual" # Not academic, not chatty
   philosophy:
     - "Action over abstraction"
     - "Show don't tell"

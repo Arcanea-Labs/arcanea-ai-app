@@ -84,7 +84,8 @@ export const FLAGSHIP_CAST_DOSSIERS: readonly CharacterDossier[] = [
     houseOrFaction: "House Synthesis / Order of Refracted Light",
     emotionalWound:
       "Watched her mentor reach Iris Resonance Saturation because the Order valued precision lenses over human nervous systems.",
-    moralVow: "Build instruments that share the load instead of consuming the maker.",
+    moralVow:
+      "Build instruments that share the load instead of consuming the maker.",
     dramaticFunction:
       "Prism Weaver and reality-architect who bridges ancient Gate resonance with humane craft.",
     canonStatus: "STAGING",
@@ -132,7 +133,8 @@ export const FLAGSHIP_CAST_DOSSIERS: readonly CharacterDossier[] = [
     houseOrFaction: "House Nero (historical) / Sealed in Shadowfen",
     emotionalWound:
       "Witnessed endless mortal suffering across timelines; his compassion curdled into an obsession to rewrite reality by force, causing Shinkami to refuse him at the Tenth Gate.",
-    moralVow: "If the Source will not end their pain, I will unmake the design that permits it.",
+    moralVow:
+      "If the Source will not end their pain, I will unmake the design that permits it.",
     dramaticFunction:
       "Civilizational antagonist mirror: never a cartoon monster, always the seduction of compassionate tyranny.",
     canonStatus: "LOCKED",
@@ -150,7 +152,8 @@ export const FLAGSHIP_CAST_DOSSIERS: readonly CharacterDossier[] = [
     houseOrFaction: "Starlight Corps — The Dawnsworn (Commander)",
     emotionalWound:
       "Her seventeen-branch tactical lattice predicted the Sector Four breach to the minute, except for the political order that locked the evacuation gates from the inside.",
-    moralVow: "When the seventeen options go dark, we build the eighteenth on foot.",
+    moralVow:
+      "When the seventeen options go dark, we build the eighteenth on foot.",
     dramaticFunction:
       "Field franchise strategist (scored 9.5/10 in Council Narrative Audit); anchors the continental legitimacy war.",
     canonStatus: "STAGING",
@@ -190,7 +193,9 @@ export const FLAGSHIP_CAST_DOSSIERS: readonly CharacterDossier[] = [
   {
     id: "auren-vorath",
     canonicalName: "Auren Vorath",
-    legacyAliases: ["Caelum (Dawnsworn draft — disambiguated from Herald Caelum Ironfaith)"],
+    legacyAliases: [
+      "Caelum (Dawnsworn draft — disambiguated from Herald Caelum Ironfaith)",
+    ],
     altitude: "field-franchise-dawnsworn",
     originClass: "Architects",
     primaryGate: "Foundation",

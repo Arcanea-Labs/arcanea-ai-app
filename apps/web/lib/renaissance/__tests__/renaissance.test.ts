@@ -86,7 +86,9 @@ test("Flagship Narrative Bible bridges Confluence and Dawnsworn casts and quaran
     SPECTRUM_WEAVING_LEXICON.quarantineRuleId,
     "RM008_THIRD_PARTY_IP_CONTAMINATION_BLOCK",
   );
-  assert.ok(SPECTRUM_WEAVING_LEXICON.forbiddenThirdPartyTerms.includes("luxin"));
+  assert.ok(
+    SPECTRUM_WEAVING_LEXICON.forbiddenThirdPartyTerms.includes("luxin"),
+  );
   assert.equal(ONTOLOGY_BOUNDARY_RULES.length, 4);
 });
 

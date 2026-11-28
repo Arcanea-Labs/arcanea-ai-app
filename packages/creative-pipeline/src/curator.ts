@@ -3,8 +3,8 @@ import type {
   CurationScore,
   CurationResult,
   CurationCriteria,
-} from './types.js';
-import { GUARDIAN_CREATIVE_DOMAINS } from './types.js';
+} from "./types.js";
+import { GUARDIAN_CREATIVE_DOMAINS } from "./types.js";
 
 const DEFAULT_CRITERIA: CurationCriteria = {
   minQuality: 40,
@@ -25,26 +25,34 @@ export const RENAISSANCE_CURATION_CRITERIA: CurationCriteria = {
   autoApproveThreshold: 101,
 };
 
-const BANNED_PUBLIC_PATTERNS: Array<{ code: string; pattern: RegExp; reason: string }> = [
+const BANNED_PUBLIC_PATTERNS: Array<{
+  code: string;
+  pattern: RegExp;
+  reason: string;
+}> = [
   {
-    code: 'TASTE_HZ_LEAK',
+    code: "TASTE_HZ_LEAK",
     pattern: /\b(174|285|396|417|528|639|741|852|963|1111)\s*Hz\b/i,
-    reason: 'Raw Solfeggio Hz frequencies are backend-only and must not appear in user-facing copy.',
+    reason:
+      "Raw Solfeggio Hz frequencies are backend-only and must not appear in user-facing copy.",
   },
   {
-    code: 'CANON_GATE8_SHIFT',
+    code: "CANON_GATE8_SHIFT",
     pattern: /\bGate\s+of\s+Shift\b|\bgate:\s*["']Shift["']/i,
-    reason: 'Gate 8 is locked as Starweave in CANON_LOCKED.md (never Shift).',
+    reason: "Gate 8 is locked as Starweave in CANON_LOCKED.md (never Shift).",
   },
   {
-    code: 'IP_LIGHTBRINGER_CONTAMINATION',
+    code: "IP_LIGHTBRINGER_CONTAMINATION",
     pattern: /\b(luxin|sub-red|super-violet|paryl|halo-burn|lightbringer)\b/i,
-    reason: 'Third-party Lightbringer terminology is quarantined; use native Arcanean Spectrum Weaving terms (Destello, Refracted Glass, Iris Resonance Ring).',
+    reason:
+      "Third-party Lightbringer terminology is quarantined; use native Arcanean Spectrum Weaving terms (Destello, Refracted Glass, Iris Resonance Ring).",
   },
   {
-    code: 'VOICE_AI_SLOP',
-    pattern: /\b(delve into|rich tapestry|in the realm of|embark on a journey|unlock your potential)\b/i,
-    reason: 'Banned AI-slop phrase detected per .arcanea/config/voice.yaml and TASTE.md.',
+    code: "VOICE_AI_SLOP",
+    pattern:
+      /\b(delve into|rich tapestry|in the realm of|embark on a journey|unlock your potential)\b/i,
+    reason:
+      "Banned AI-slop phrase detected per .arcanea/config/voice.yaml and TASTE.md.",
   },
 ];
 
@@ -57,7 +65,13 @@ export class Curator {
   private evaluatedCount = 0;
   private approvedCount = 0;
   private rejectedCount = 0;
-  private totalScores = { quality: 0, alignment: 0, originality: 0, guardianFit: 0, overall: 0 };
+  private totalScores = {
+    quality: 0,
+    alignment: 0,
+    originality: 0,
+    guardianFit: 0,
+    overall: 0,
+  };
 
   // ─── Configuration ──────────────────────────────────────────────────────
 
@@ -78,12 +92,14 @@ export class Curator {
 
     const meetsQuality = scores.quality >= activeCriteria.minQuality;
     const meetsAlignment = scores.alignment >= activeCriteria.minAlignment;
-    const meetsGuardianFit = !activeCriteria.requireGuardianFit || scores.guardianFit >= 50;
+    const meetsGuardianFit =
+      !activeCriteria.requireGuardianFit || scores.guardianFit >= 50;
     const autoApproved = scores.overall >= activeCriteria.autoApproveThreshold;
 
-    const approved = autoApproved || (meetsQuality && meetsAlignment && meetsGuardianFit);
+    const approved =
+      autoApproved || (meetsQuality && meetsAlignment && meetsGuardianFit);
 
-    const curatorGuardian = asset.guardianId ?? 'lyria'; // Lyria is the default curator (Sight)
+    const curatorGuardian = asset.guardianId ?? "lyria"; // Lyria is the default curator (Sight)
 
     const result: CurationResult = {
       assetId: asset.id,
@@ -106,7 +122,10 @@ export class Curator {
     return result;
   }
 
-  batchEvaluate(assets: Asset[], criteria?: CurationCriteria): CurationResult[] {
+  batchEvaluate(
+    assets: Asset[],
+    criteria?: CurationCriteria,
+  ): CurationResult[] {
     return assets.map((a) => this.evaluate(a, criteria));
   }
 
@@ -129,7 +148,7 @@ export class Curator {
     requiresHumanApproval: true;
   } {
     const base = this.evaluate(asset, RENAISSANCE_CURATION_CRITERIA);
-    const combinedText = `${asset.name ?? ''} ${asset.description ?? ''} ${asset.content ?? ''}`;
+    const combinedText = `${asset.name ?? ""} ${asset.description ?? ""} ${asset.content ?? ""}`;
     const violations: Array<{ code: string; reason: string }> = [];
 
     for (const rule of BANNED_PUBLIC_PATTERNS) {
@@ -138,7 +157,10 @@ export class Curator {
       }
     }
 
-    const feedback = [...base.feedback, ...violations.map((v) => `[${v.code}] ${v.reason}`)];
+    const feedback = [
+      ...base.feedback,
+      ...violations.map((v) => `[${v.code}] ${v.reason}`),
+    ];
     const approved = base.approved && violations.length === 0;
 
     return {
@@ -156,7 +178,13 @@ export class Curator {
     evaluated: number;
     approved: number;
     rejected: number;
-    avgScores: { quality: number; alignment: number; originality: number; guardianFit: number; overall: number };
+    avgScores: {
+      quality: number;
+      alignment: number;
+      originality: number;
+      guardianFit: number;
+      overall: number;
+    };
   } {
     const n = this.evaluatedCount || 1;
     return {
@@ -183,7 +211,7 @@ export class Curator {
 
     // Weighted average: quality 30%, alignment 30%, originality 20%, guardianFit 20%
     const overall = Math.round(
-      quality * 0.3 + alignment * 0.3 + originality * 0.2 + guardianFit * 0.2
+      quality * 0.3 + alignment * 0.3 + originality * 0.2 + guardianFit * 0.2,
     );
 
     return { quality, alignment, originality, guardianFit, overall };
@@ -238,13 +266,30 @@ export class Curator {
 
     // Canon-compatible tags
     const canonTags = [
-      'lumina', 'nero', 'guardian', 'godbeast', 'gate', 'element',
-      'fire', 'water', 'earth', 'wind', 'void', 'spirit',
-      'arcanea', 'mage', 'luminor', 'archmage', 'academy',
-      'lore', 'chronicle', 'cosmic', 'divine',
+      "lumina",
+      "nero",
+      "guardian",
+      "godbeast",
+      "gate",
+      "element",
+      "fire",
+      "water",
+      "earth",
+      "wind",
+      "void",
+      "spirit",
+      "arcanea",
+      "mage",
+      "luminor",
+      "archmage",
+      "academy",
+      "lore",
+      "chronicle",
+      "cosmic",
+      "divine",
     ];
     const tagMatches = asset.tags.filter((t) =>
-      canonTags.some((ct) => t.toLowerCase().includes(ct))
+      canonTags.some((ct) => t.toLowerCase().includes(ct)),
     ).length;
     score += Math.min(20, tagMatches * 5);
 
@@ -273,7 +318,8 @@ export class Curator {
 
     // Custom metadata
     if (asset.metadata && Object.keys(asset.metadata).length >= 3) score += 10;
-    else if (asset.metadata && Object.keys(asset.metadata).length >= 1) score += 5;
+    else if (asset.metadata && Object.keys(asset.metadata).length >= 1)
+      score += 5;
 
     return Math.min(100, Math.max(0, score));
   }
@@ -287,9 +333,9 @@ export class Curator {
     let score = 30; // base for having a guardian
 
     // Check if tags match the guardian's creative domains
-    const tagText = asset.tags.join(' ').toLowerCase();
-    const descText = (asset.description ?? '').toLowerCase();
-    const nameText = (asset.name ?? '').toLowerCase();
+    const tagText = asset.tags.join(" ").toLowerCase();
+    const descText = (asset.description ?? "").toLowerCase();
+    const nameText = (asset.name ?? "").toLowerCase();
     const combined = `${tagText} ${descText} ${nameText}`;
 
     let domainMatches = 0;
@@ -305,7 +351,11 @@ export class Curator {
     score += Math.min(50, domainMatches * 10);
 
     // Type alignment bonus
-    if (asset.type === 'image' || asset.type === 'character' || asset.type === 'location') {
+    if (
+      asset.type === "image" ||
+      asset.type === "character" ||
+      asset.type === "location"
+    ) {
       score += 10;
     }
 
@@ -318,30 +368,42 @@ export class Curator {
   private generateFeedback(
     asset: Asset,
     scores: CurationScore,
-    criteria: CurationCriteria
+    criteria: CurationCriteria,
   ): string[] {
     const feedback: string[] = [];
 
     if (scores.quality < criteria.minQuality) {
-      feedback.push(`Quality score (${scores.quality}) is below minimum (${criteria.minQuality}). Add more content, metadata, and tags.`);
+      feedback.push(
+        `Quality score (${scores.quality}) is below minimum (${criteria.minQuality}). Add more content, metadata, and tags.`,
+      );
     }
     if (scores.alignment < criteria.minAlignment) {
-      feedback.push(`Alignment score (${scores.alignment}) is below minimum (${criteria.minAlignment}). Include Guardian, Gate, and Element references.`);
+      feedback.push(
+        `Alignment score (${scores.alignment}) is below minimum (${criteria.minAlignment}). Include Guardian, Gate, and Element references.`,
+      );
     }
     if (criteria.requireGuardianFit && scores.guardianFit < 50) {
-      feedback.push(`Guardian fit score (${scores.guardianFit}) is low. Ensure asset matches the Guardian's creative domain.`);
+      feedback.push(
+        `Guardian fit score (${scores.guardianFit}) is low. Ensure asset matches the Guardian's creative domain.`,
+      );
     }
     if (scores.originality < 40) {
-      feedback.push(`Originality could be improved. Add a unique description and diverse tags.`);
+      feedback.push(
+        `Originality could be improved. Add a unique description and diverse tags.`,
+      );
     }
     if (!asset.guardianId) {
-      feedback.push('Consider associating this asset with a Guardian for better curation.');
+      feedback.push(
+        "Consider associating this asset with a Guardian for better curation.",
+      );
     }
     if (asset.tags.length < 3) {
-      feedback.push('Add more tags (at least 3) for better discoverability.');
+      feedback.push("Add more tags (at least 3) for better discoverability.");
     }
     if (scores.overall >= criteria.autoApproveThreshold) {
-      feedback.push('Excellent work! This asset meets the auto-approve threshold.');
+      feedback.push(
+        "Excellent work! This asset meets the auto-approve threshold.",
+      );
     }
 
     return feedback;

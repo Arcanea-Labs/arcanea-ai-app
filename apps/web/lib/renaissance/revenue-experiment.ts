@@ -14,18 +14,9 @@
 export const REVENUE_EXPERIMENT_ID = "EXP-ARC-2026-Q4-G5" as const;
 
 export type BuyerRoleId =
-  | "worldbuilder"
-  | "author"
-  | "gamedev"
-  | "collector"
-  | "studio";
+  "worldbuilder" | "author" | "gamedev" | "collector" | "studio";
 
-export type FairPriceBandId =
-  | "eur7"
-  | "eur29"
-  | "eur49"
-  | "eur99"
-  | "eur299";
+export type FairPriceBandId = "eur7" | "eur29" | "eur49" | "eur99" | "eur299";
 
 export interface DemandRoleOption {
   id: BuyerRoleId;
@@ -132,9 +123,10 @@ export function decodeShopWaitlistSource(source: string): {
   priceBand: FairPriceBandId | null;
   impliedPriceEur: number | null;
 } {
-  const match = /^shop_([a-z0-9_]+)_(worldbuilder|author|gamedev|collector|studio)_(eur7|eur29|eur49|eur99|eur299)$/.exec(
-    source,
-  );
+  const match =
+    /^shop_([a-z0-9_]+)_(worldbuilder|author|gamedev|collector|studio)_(eur7|eur29|eur49|eur99|eur299)$/.exec(
+      source,
+    );
   if (!match) {
     return {
       isShopDemandSignal: false,
@@ -162,10 +154,15 @@ export function decodeShopWaitlistSource(source: string): {
 export const REVENUE_EXPERIMENT_SPEC = {
   experimentId: REVENUE_EXPERIMENT_ID,
   status: "active-demand-capture-fail-closed-checkout" as const,
-  governingRule: "TRUTH.md §2 + DEMAND-CAPTURE-OFFERS.md (Give -> Prove -> Position -> Invite)",
+  governingRule:
+    "TRUTH.md §2 + DEMAND-CAPTURE-OFFERS.md (Give -> Prove -> Position -> Invite)",
   freeGiftBeforeAsk: {
     title: "Arcanea World Seed & Worked Sample Scene",
-    routes: ["/shop/sample", "/downloads/arcanea-world-starter.json", "/shop/guides/worldbuilding-bible"],
+    routes: [
+      "/shop/sample",
+      "/downloads/arcanea-world-starter.json",
+      "/shop/guides/worldbuilding-bible",
+    ],
     marginalCostUsd: 0,
   },
   foundingCohortBenefits: [

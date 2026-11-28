@@ -22,7 +22,8 @@ export const ARCANEA_CHANNEL_COMMAND_POD: readonly EditorialPodRole[] = [
   {
     seatId: "leona-fisk",
     roleTitle: "Channel Lead (pod.arcanea.website)",
-    responsibility: "Owns weekly editorial slate, cross-pillar pacing, and episode packaging.",
+    responsibility:
+      "Owns weekly editorial slate, cross-pillar pacing, and episode packaging.",
     canApprovePublicRelease: false,
   },
   {
@@ -94,7 +95,8 @@ export const AUTONOMY_LANES: readonly AutonomyLaneSpec[] = [
       "Shop edition descriptions & pricing",
       "Canon staging proposals",
     ],
-    graduationRequirement: "Default starting lane; every public post or release requires explicit human:frank HMAC approval.",
+    graduationRequirement:
+      "Default starting lane; every public post or release requires explicit human:frank HMAC approval.",
     currentStatus: "active",
   },
   {
@@ -123,7 +125,8 @@ export const APPROVAL_PIPELINE_STAGES = [
     stageOrder: 1,
     stageId: "capture",
     ownerSeat: "leona-fisk",
-    description: "Ingest raw manuscript scene, world seed, or watershed encounter into a bounded slice.",
+    description:
+      "Ingest raw manuscript scene, world seed, or watershed encounter into a bounded slice.",
     budgetCapUsd: 0.01,
   },
   {
@@ -228,14 +231,17 @@ const CRITIC_RULES: ReadonlyArray<{
     domain: "CRITIC_01_CANON_INTEGRITY",
     code: "CANON_GATE8_SHIFT_DEPRECATED",
     severity: "blocker",
-    pattern: /\bGate\s+of\s+Shift\b|\bgate:\s*["']Shift["']|\|\s*8\s*\|\s*Shift\b/i,
-    message: "Gate 8 is locked as 'Starweave' in CANON_LOCKED.md (2026-03-30); 'Shift' is deprecated.",
+    pattern:
+      /\bGate\s+of\s+Shift\b|\bgate:\s*["']Shift["']|\|\s*8\s*\|\s*Shift\b/i,
+    message:
+      "Gate 8 is locked as 'Starweave' in CANON_LOCKED.md (2026-03-30); 'Shift' is deprecated.",
   },
   {
     domain: "CRITIC_01_CANON_INTEGRITY",
     code: "CANON_LUMINOR_AS_SPECIES",
     severity: "blocker",
-    pattern: /\bLuminor\s+(intelligence\s+entity|species|race|biological\s+type)\b/i,
+    pattern:
+      /\bLuminor\s+(intelligence\s+entity|species|race|biological\s+type)\b/i,
     message:
       "Per CANON_LOCKED.md Tier 2, 'Luminor' is a Rank (Gates 9-10), never an entity type or species. Use 'The Awakened' for sentient constructs holding Luminor rank.",
   },
@@ -243,7 +249,8 @@ const CRITIC_RULES: ReadonlyArray<{
     domain: "CRITIC_01_CANON_INTEGRITY",
     code: "CANON_ONTOLOGY_STARLIGHT_FORCE",
     severity: "blocker",
-    pattern: /\bchanneling\s+Starlight\s+Intelligence\b|\bpower\s+of\s+Starlight\s+Intelligence\b/i,
+    pattern:
+      /\bchanneling\s+Starlight\s+Intelligence\b|\bpower\s+of\s+Starlight\s+Intelligence\b/i,
     message:
       "Ontology boundary violation: 'Starlight Intelligence' is the real-world company/substrate, never an in-world mystical force. Use 'Starweave Attunement'.",
   },
@@ -272,7 +279,8 @@ const CRITIC_RULES: ReadonlyArray<{
     severity: "blocker",
     pattern:
       /\b(delve\s+into|rich\s+tapestry|in\s+the\s+realm\s+of|embark\s+on\s+a\s+journey|unlock\s+your\s+potential|testament\s+to|beacon\s+of\s+hope)\b/i,
-    message: "Banned AI-slop phrase detected per .arcanea/config/voice.yaml and estate banned-phrases.v1.json.",
+    message:
+      "Banned AI-slop phrase detected per .arcanea/config/voice.yaml and estate banned-phrases.v1.json.",
   },
   {
     domain: "CRITIC_02_VOICE_AND_TASTE",
@@ -290,7 +298,8 @@ const CRITIC_RULES: ReadonlyArray<{
     code: "IP_LIGHTBRINGER_LEXICON_LEAK",
     severity: "blocker",
     surfaces: ["public-ui", "pilot-package", "shop-edition"],
-    pattern: /\b(luxin|sub-red|super-violet|paryl|halo-burn|breaking\s+the\s+halo|lightbringer)\b/i,
+    pattern:
+      /\b(luxin|sub-red|super-violet|paryl|halo-burn|breaking\s+the\s+halo|lightbringer)\b/i,
     message:
       "RM008 Third-Party IP Contamination: Brent Weeks 'Lightbringer' terms must never appear in public surfaces. Use native Arcanean Spectrum Weaving terms (Destello, Refracted Glass, Iris Resonance Ring).",
   },
@@ -298,7 +307,8 @@ const CRITIC_RULES: ReadonlyArray<{
     domain: "CRITIC_03_THIRD_PARTY_IP",
     code: "IP_COPYRIGHTED_ANIME_REFERENCE",
     severity: "blocker",
-    pattern: /\b(studio\s+ghibli\s+style|ufotable\s+style|mappa\s+style|makoto\s+shinkai\s+style|naruto|bleach|one\s+piece|attack\s+on\s+titan)\b/i,
+    pattern:
+      /\b(studio\s+ghibli\s+style|ufotable\s+style|mappa\s+style|makoto\s+shinkai\s+style|naruto|bleach|one\s+piece|attack\s+on\s+titan)\b/i,
     message:
       "AnimeLegends SOUL.md legal posture violation: never reference copyrighted anime franchises, studios, or living directors in prompts or public copy.",
   },
@@ -309,7 +319,8 @@ const CRITIC_RULES: ReadonlyArray<{
     code: "COMMERCE_UNVERIFIED_ACCEPTANCE_CLAIM",
     severity: "blocker",
     surfaces: ["shop-edition", "public-ui"],
-    pattern: /\b(accepted\s+artworks|finished\s+art|selected\s+and\s+reviewed|guaranteed\s+native\s+4K)\b/i,
+    pattern:
+      /\b(accepted\s+artworks|finished\s+art|selected\s+and\s+reviewed|guaranteed\s+native\s+4K)\b/i,
     message:
       "Shop truth gate violation (#542): do not claim accepted artworks, finished art, or native 4K without verified master files and release sign-off.",
   },

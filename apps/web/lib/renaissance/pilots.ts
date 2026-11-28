@@ -117,14 +117,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 1,
         durationSec: 14,
-        cameraAndLens: "50mm anamorphic, locked tripod at desk height, shallow depth of field",
+        cameraAndLens:
+          "50mm anamorphic, locked tripod at desk height, shallow depth of field",
         visualAction:
           "Clerk Sera Venn's ink-stained fingers align two brass stamps beside a wet ledger page: 'CIVIC APPRENTICE' in tarnished bronze and 'COMPACT RESERVE ORDNANCE' in red iron. Arion's scarred left thumb rests on the basalt counter edge.",
         lightingAndColor:
           "Cold north-window slate light (#121826) cut by a single warm tungsten desk lamp (#ffd700) reflecting off wet copper ink.",
         dialogueOrVoiceover:
           "SERA VENN: 'State your name, your parish of origin, and whether the tremor at Ironhold was witnessed by a licensed magistrate.'",
-        soundAndMusicCue: "Scratch of nib on heavy cotton ledger paper; distant harbor bell.",
+        soundAndMusicCue:
+          "Scratch of nib on heavy cotton ledger paper; distant harbor bell.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 50mm anamorphic film still, close-up on a weathered basalt civic registration counter, two brass stamps beside an open linen ledger, a nineteen-year-old craftsman's calloused dark-brown hand with a small white thumb scar resting calmly on the stone, slate morning light and warm amber desk lamp, tactile mineral wear, cinematic depth.",
         negativePrompt:
@@ -133,14 +135,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 2,
         durationSec: 15,
-        cameraAndLens: "35mm close medium shot on Arion, eye-level, subtle handheld breathing",
+        cameraAndLens:
+          "35mm close medium shot on Arion, eye-level, subtle handheld breathing",
         visualAction:
           "Arion keeps his broad shoulders compressed to take up less room in the narrow hall. Behind him on the wet bench, Mera Tidecrest twists her mother's braided fishing cord around her wrist, watching the armed Compact bailiff by the door.",
         lightingAndColor:
           "Deep void shadows (#0b0e14) behind the bench; Atlantean teal rain-light (#00bcd4) catching the wet wool of Mera's coat.",
         dialogueOrVoiceover:
           "ARION: 'Arion of Ironhold. My father's shop took the load when the seam gave way. Nobody else was inside.'",
-        soundAndMusicCue: "Low solo cello drone enters on D2; rain against leaded glass.",
+        soundAndMusicCue:
+          "Low solo cello drone enters on D2; rain against leaded glass.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 35mm cinematic portrait of a nineteen-year-old young man with warm deep-brown skin, close-cropped hair, watchful dark eyes, wearing worn grey linen work clothes in a stone registry hall; in soft-focus background a young woman with salt-waved dark hair and a fishing cord on her wrist watches an armored bailiff, moody slate and teal rain light.",
         negativePrompt:
@@ -149,14 +153,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 3,
         durationSec: 16,
-        cameraAndLens: "85mm macro insert on the copper resonance dish on the counter",
+        cameraAndLens:
+          "85mm macro insert on the copper resonance dish on the counter",
         visualAction:
           "The bailiff steps forward, boots ringing on the flagstone. A micro-tremor passes through the hall floor — dust motes rise half an inch from the mortar, and concentric standing waves appear in the copper dish of water. Every adult in the room flinches backward before Arion even moves.",
         lightingAndColor:
           "Refracted Destello amber caustics (#ffd700) trembling inside the copper water dish against dark basalt.",
         dialogueOrVoiceover:
           "MERA (quietly): 'Look at their hands, Arion. They were afraid of you before you walked through the door.'",
-        soundAndMusicCue: "Sub-bass stone resonance swells; copper dish rings once like a singing bowl.",
+        soundAndMusicCue:
+          "Sub-bass stone resonance swells; copper dish rings once like a singing bowl.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 85mm macro shot of a hammered copper dish filled with clear water on a dark basalt counter, geometric concentric standing wave ripples catching warm gold caustic light, tiny stone dust motes suspended half an inch above the counter, extreme physical realism.",
         negativePrompt:
@@ -172,7 +178,8 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
           "A brief hairline seam of warm gold light settles into the stone and vanishes, leaving ordinary daylight.",
         dialogueOrVoiceover:
           "ARION: 'The east pier under your archive is carrying three tons too much water weight from the tide. If you let me shore the timber before I leave, the wall won't crack in winter.'",
-        soundAndMusicCue: "The sub-bass tremor stops on a dime; only Arion's steady breath remains.",
+        soundAndMusicCue:
+          "The sub-bass tremor stops on a dime; only Arion's steady breath remains.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, medium profile shot in a stone hall, a young craftsman pressing his open calloused palm calmly against a hairline crack in a basalt counter while a middle-aged female civil clerk watches him intently over her spectacles, copper water dish completely mirror-still between them, restrained cinematic lighting.",
         negativePrompt:
@@ -188,7 +195,8 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
           "Warm gold desk light catches the brass ferrule as it strikes the page; deep indigo shadows hold the edges.",
         dialogueOrVoiceover:
           "SERA VENN: 'Foundation Apprentice. Assigned to Crystalpeak structural maintenance under Headmaster Akamoto's writ. Next in line.'",
-        soundAndMusicCue: "Decisive mechanical thud of brass stamp on paper; cello resolves to an open fifth.",
+        soundAndMusicCue:
+          "Decisive mechanical thud of brass stamp on paper; cello resolves to an open fifth.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, tight close-up of a weathered civil clerk's hand pressing a bronze stamp onto a heavy cream cotton ledger page beside an untouched red iron stamp, dramatic chiaroscuro lighting in warm gold and deep slate blue.",
         negativePrompt:
@@ -197,14 +205,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 6,
         durationSec: 15,
-        cameraAndLens: "28mm wide crane pull-back through the rain-swept archway of Hall Three",
+        cameraAndLens:
+          "28mm wide crane pull-back through the rain-swept archway of Hall Three",
         visualAction:
           "Arion and Mera step out onto the wet harbour causeway toward the cloud-piercing silhouette of Crystalpeak eight hundred meters above. Inside the window behind them, Sera Venn locks the red ordnance stamp inside her lower drawer.",
         lightingAndColor:
           "Wide atmospheric palette: deep cosmic slate (#0b0e14), Atlantean teal harbour mist (#00bcd4), and first sunlight touching the distant floating peak (#ffd700).",
         dialogueOrVoiceover:
           "TITLE CARD: ARCANEA — THE THREE ACADEMIES. 'Power is not what breaks the stone. It is what bears the weight.'",
-        soundAndMusicCue: "Full chamber strings swell with a single clear soprano note and fade into harbour wind.",
+        soundAndMusicCue:
+          "Full chamber strings swell with a single clear soprano note and fade into harbour wind.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 28mm wide cinematic establishing shot, two young travelers in practical rain-soaked linen and wool walking along a wet stone harbour causeway at dawn toward a distant mountain whose upper crystalline peak floats eight hundred meters above its root in morning clouds, deep slate, teal mist, and warm gold dawn light.",
         negativePrompt:
@@ -214,7 +224,8 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
     economics: {
       storyboardSliceCostUsd: 0.13,
       estimatedFullRenderCostUsd: 4.85,
-      targetRuntimeEngine: "arcanea-studio (Cinema Studio) + starlight-creator-command approval gate",
+      targetRuntimeEngine:
+        "arcanea-studio (Cinema Studio) + starlight-creator-command approval gate",
     },
     governance: {
       productionState: "planned-awaiting-human-render-gate",
@@ -289,14 +300,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 2,
         durationSec: 12,
-        cameraAndLens: "Whip-pan to extreme close-up on Kaelindra's irises, 2-second sakuga hold frame",
+        cameraAndLens:
+          "Whip-pan to extreme close-up on Kaelindra's irises, 2-second sakuga hold frame",
         visualAction:
           "Hollow Glass ordnance strikes the outer pilings. Inside the lattice, sixteen of the seventeen gold routes turn ash-black and snap one by one in Kaelindra's reflection.",
         lightingAndColor:
           "High-contrast graphic flash: gold threads inverting to stark white-on-black impact frames, then settling into ember red.",
         dialogueOrVoiceover:
           "KAGE: 'Sixteen branches severed in forty-two seconds. Compact High Command orders immediate bridge demolition.'",
-        soundAndMusicCue: "Sixteen sharp glass-snap transients followed by a sub-bass vacuum drop.",
+        soundAndMusicCue:
+          "Sixteen sharp glass-snap transients followed by a sub-bass vacuum drop.",
         imageGenerationPrompt:
           "Cel-cinematic anime extreme close-up on a female commander's sharp eyes reflecting golden geometric lines snapping into dark ash, stark black-and-white impact frame contrast transitioning to deep void indigo and amber, high-craft sakuga linework.",
         negativePrompt:
@@ -312,7 +325,8 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
           "Ember amber and forge gold (#ffd700) clashing against cold storm slate (#121826) and Velindris's cobalt refraction.",
         dialogueOrVoiceover:
           "RYN: 'Commander—if I vent the surge, the span drops! If I hold it, I burn through the keystone!'",
-        soundAndMusicCue: "Low distorted bass growl rising in pitch; cracking stone.",
+        soundAndMusicCue:
+          "Low distorted bass growl rising in pitch; cracking stone.",
         imageGenerationPrompt:
           "Cel-cinematic anime action frame on a storm-swept stone viaduct, a young male Gate-Touched fighter kneeling with hands pressed into a white-hot cracking stone keystone while molten gold-orange energy arcs across his forearms, behind him an archivist shields civilians with a geometric blue crystal barrier, dramatic rain and ember particles.",
         negativePrompt:
@@ -328,7 +342,8 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
           "Gold-white Starweave filaments braid around Ryn's volatile fire, channeling it down into the bridge's stone ribs.",
         dialogueOrVoiceover:
           "KAELINDRA VOSS: 'Then we don't vent it, Ryn. We make the bridge heavier. Count with me.'",
-        soundAndMusicCue: "128 BPM taiko and orchestral brass drop in at full power.",
+        soundAndMusicCue:
+          "128 BPM taiko and orchestral brass drop in at full power.",
         imageGenerationPrompt:
           "Cel-cinematic anime close two-shot, a female commander gripping a young fighter's glowing ember-lit wrist with her bare hand, braiding golden-teal geometric light threads into the stone bridge cables beneath them, intense emotional focus, rain evaporating into steam around their hands.",
         negativePrompt:
@@ -337,14 +352,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 5,
         durationSec: 13,
-        cameraAndLens: "Wide epic tracking shot from canyon floor looking up at the viaduct",
+        cameraAndLens:
+          "Wide epic tracking shot from canyon floor looking up at the viaduct",
         visualAction:
           "The entire six-arch stone viaduct illuminates from within like a living ribcage of gold and teal as the last civilian convoy crosses above the Shadowfen fog.",
         lightingAndColor:
           "Deep void canyon (#0b0e14) bisected by a single load-bearing arch of Arcanean Gold (#ffd700) and Atlantean Teal (#00bcd4).",
         dialogueOrVoiceover:
           "VELINDRIS: 'Last carriage across the threshold. The span held.'",
-        soundAndMusicCue: "Viola ostinato and choir soar over driving percussion.",
+        soundAndMusicCue:
+          "Viola ostinato and choir soar over driving percussion.",
         imageGenerationPrompt:
           "Cel-cinematic anime wide architectural shot from a dark canyon floor looking up at a massive six-arch stone viaduct glowing with internal veins of warm gold and teal light as storm clouds break at dawn, epic scale, painted mineral textures.",
         negativePrompt:
@@ -360,17 +377,18 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
           "Quiet dawn gold (#ffd700) over slate-blue mountains (#121826).",
         dialogueOrVoiceover:
           "AKASHI: 'They were never called the Dawnsworn because they won the night. They were named for what was still standing when the sun came up.'",
-        soundAndMusicCue: "Single resonant taiko strike fading into morning wind.",
+        soundAndMusicCue:
+          "Single resonant taiko strike fading into morning wind.",
         imageGenerationPrompt:
           "Cel-cinematic anime wide horizon shot at dawn, five exhausted warriors standing together on a scorched stone bridge parapet overlooking a sea of mountain mist as golden sunrise breaks, restrained mythic atmosphere.",
-        negativePrompt:
-          "chibi, comic speech bubbles, watermark, neon text",
+        negativePrompt: "chibi, comic speech bubbles, watermark, neon text",
       },
     ],
     economics: {
       storyboardSliceCostUsd: 0.13,
       estimatedFullRenderCostUsd: 5.4,
-      targetRuntimeEngine: "AnimeLegends Remotion v4 (power-scaling-short) + animelegends-gen MCP",
+      targetRuntimeEngine:
+        "AnimeLegends Remotion v4 (power-scaling-short) + animelegends-gen MCP",
     },
     governance: {
       productionState: "planned-awaiting-human-render-gate",
@@ -444,14 +462,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 1,
         durationSec: 18,
-        cameraAndLens: "Codex Graphic orthographic watershed schematic zooming into live terrain",
+        cameraAndLens:
+          "Codex Graphic orthographic watershed schematic zooming into live terrain",
         visualAction:
           "An Athenaeum archival diagram in Arcanean Gold (#ffd700) and Atlantean Teal (#00bcd4) over Cosmic Void (#0b0e14) traces the Orvess river system from the high Storm Orchard down to the lower stone parish, showing cistern pressure at 94%.",
         lightingAndColor:
           "Vector gold and teal telemetry lines transitioning seamlessly into wet slate mountain terraces.",
         dialogueOrVoiceover:
           "EMILIA: 'The Athenaeum calls it the Storm Orchard. Six hundred glass-bark trees grafted onto copper roots to catch mountain lightning. They never draw the lower parish on the same map.'",
-        soundAndMusicCue: "Glass marimba ostinato at 84 BPM; distant thunder roll.",
+        soundAndMusicCue:
+          "Glass marimba ostinato at 84 BPM; distant thunder roll.",
         imageGenerationPrompt:
           "Arcanean Codex Graphic transitioning to Prism Realism, architectural watershed elevation diagram in fine gold and teal linework on dark obsidian vellum showing six terraced mountain orchards above a river gorge and lower stone village, museum-grade cartographic precision.",
         negativePrompt:
@@ -460,14 +480,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 2,
         durationSec: 18,
-        cameraAndLens: "32mm wide tracking shot through the terraced glass orchard in heavy rain",
+        cameraAndLens:
+          "32mm wide tracking shot through the terraced glass orchard in heavy rain",
         visualAction:
           "Mera Tidecrest and Emilia walk between rows of gnarled trees whose translucent mineral bark pulses with trapped violet-gold lightning charge, conducting current down into flooded stone cisterns.",
         lightingAndColor:
           "Deep storm indigo (#121826) lit from below by submerged copper conduits (#ffd700) and teal water overflow (#00bcd4).",
         dialogueOrVoiceover:
           "MERA: 'Feel the sluice walls, Emilia. The water isn't just carrying charge—it's carrying the pressure of three locked weirs upstream.'",
-        soundAndMusicCue: "Hum of wet high-voltage stone; rushing sluice water.",
+        soundAndMusicCue:
+          "Hum of wet high-voltage stone; rushing sluice water.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 32mm cinematic wide shot of two young women walking through a flooded mountain terrace orchard of gnarled translucent glass-bark trees with thick copper roots glowing softly under heavy storm rain, stone water channels overflowing, dark slate sky.",
         negativePrompt:
@@ -476,14 +498,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 3,
         durationSec: 18,
-        cameraAndLens: "65mm medium shot on the Storm-Warden construct at the central weir",
+        cameraAndLens:
+          "65mm medium shot on the Storm-Warden construct at the central weir",
         visualAction:
           "Rising from the central spillway is the Orchard Warden — an ancient stone-and-copper sluice automaton whose chest turbine is jammed open to maximize upper-tier power collection.",
         lightingAndColor:
           "Harsh white-gold lightning arcs reflecting off wet verdigris bronze and moss-covered basalt.",
         dialogueOrVoiceover:
           "EMILIA: 'Someone pinned its governor valve by hand. It isn't malfunctioning. It was ordered not to vent.'",
-        soundAndMusicCue: "Metallic grinding of bronze turbine gears against rising water pressure.",
+        soundAndMusicCue:
+          "Metallic grinding of bronze turbine gears against rising water pressure.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 65mm cinematic shot of a weathered stone and verdigris-copper sluice automaton standing waist-deep in a roaring mountain spillway, an exposed bronze governor turbine in its chest sparking with golden electrostatic arcs, rain and mist.",
         negativePrompt:
@@ -492,14 +516,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 4,
         durationSec: 19,
-        cameraAndLens: "Interactive Choice Hold Frame — split Codex Graphic overlay",
+        cameraAndLens:
+          "Interactive Choice Hold Frame — split Codex Graphic overlay",
         visualAction:
           "Emilia sets her brass synthesis prism on the weir parapet while Mera places both hands into the spillway current. Three structural paths illuminate in Codex Graphic gold-and-teal lines across the frame.",
         lightingAndColor:
           "Balanced triad of Atlantean Teal (#00bcd4, water weir), Arcanean Gold (#ffd700, grounding rods), and Aquamarine (#7fffd4, dual refraction).",
         dialogueOrVoiceover:
           "SYSTEM PROMPT: 'Twelve seconds before the lower cistern seam fails. Choose how the load is shared.'",
-        soundAndMusicCue: "Heartbeat sub-bass pulse with suspended glass marimba chord.",
+        soundAndMusicCue:
+          "Heartbeat sub-bass pulse with suspended glass marimba chord.",
         imageGenerationPrompt:
           "Arcanean Prism Realism with subtle Codex Graphic gold geometric overlay, close shot of a brass optical prism resting on a wet stone spillway wall beside a woman's calloused hands submerged in rushing teal-lit water, three delicate gold trajectory lines branching across the stone.",
         negativePrompt:
@@ -508,14 +534,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 5,
         durationSec: 19,
-        cameraAndLens: "40mm sweeping crane shot as the ancient flood weir opens",
+        cameraAndLens:
+          "40mm sweeping crane shot as the ancient flood weir opens",
         visualAction:
           "Mera and Emilia execute the dual refraction: the copper roots discharge their excess lightning harmlessly through the prism lens into a wide aquamarine sheet of rain while the lower sluice gates swing open into the dry ancestral channel.",
         lightingAndColor:
           "Luminous aquamarine (#7fffd4) and warm gold (#ffd700) caustics rippling across wet canyon walls.",
         dialogueOrVoiceover:
           "MERA: 'There. Hear the pitch change? The river has room to breathe again.'",
-        soundAndMusicCue: "Deep stone sluice gates rumble open; solo alto flute melody enters.",
+        soundAndMusicCue:
+          "Deep stone sluice gates rumble open; solo alto flute melody enters.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 40mm sweeping cinematic shot of ancient stone sluice gates opening in a mountain gorge, releasing a wide torrent of bioluminescent teal and gold-lit water into a dry riverbed below terraced glass-bark orchards, storm clouds parting.",
         negativePrompt:
@@ -524,14 +552,16 @@ export const CINEMATIC_PILOT_PACKAGES: readonly CinematicPilotPackage[] = [
       {
         shotNumber: 6,
         durationSec: 18,
-        cameraAndLens: "85mm intimate close-up on Emilia's eye and the cooled glass orchard",
+        cameraAndLens:
+          "85mm intimate close-up on Emilia's eye and the cooled glass orchard",
         visualAction:
           "As morning mist rises from the safe lower parish roofs, Emilia looks up from her brass lens—a faint, permanent silver-blue Iris Resonance Ring now circles her pupil, the honest cost of stepping down the storm.",
         lightingAndColor:
           "Soft dawn daylight with a delicate silver-teal ring around the iris.",
         dialogueOrVoiceover:
           "EMILIA: 'Keep the ledger page dry, Mera. When we get back to the Athenaeum, we're redrawing the watershed map.'",
-        soundAndMusicCue: "Glass marimba and alto flute resolve on a quiet E-minor ninth chord.",
+        soundAndMusicCue:
+          "Glass marimba and alto flute resolve on a quiet E-minor ninth chord.",
         imageGenerationPrompt:
           "Arcanean Prism Realism, 85mm intimate close-up portrait of a young woman artisan in rain-damp wool holding a brass optical lens, a subtle crystalline silver-blue resonance ring circling her dark iris, warm dawn mist rising from stone village roofs in the background.",
         negativePrompt:
