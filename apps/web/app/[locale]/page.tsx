@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { Suspense } from 'react';
 import { getCollections, getAllTexts } from '@/lib/content';
+import { HeroShowcase } from "@/app/v3/hero-showcase";
 import {
   V3Content as HomeContent,
   V3Loading as HomeLoading,
@@ -44,6 +45,7 @@ async function HomeWithData() {
 
   return (
     <HomeContent
+      showcase={<HeroShowcase />}
       collectionsCount={collections.length}
       textsCount={allTexts.length}
       totalWords={totalWords}

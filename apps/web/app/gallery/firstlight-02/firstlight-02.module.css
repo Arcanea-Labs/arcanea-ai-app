@@ -30,6 +30,24 @@
   line-height: 1;
   margin-block: 1rem 1.5rem;
 }
+.featureCopy nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  margin-top: 1rem;
+}
+.featureCopy nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--arc-touch-target);
+  color: var(--arc-text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.featureCopy a:focus-visible {
+  outline: 2px solid var(--arc-brand-atlantean-teal);
+  outline-offset: 3px;
+}
 .featureCopy > p:not(.eyebrow) {
   color: var(--arc-text-secondary);
   font-size: 1rem;
