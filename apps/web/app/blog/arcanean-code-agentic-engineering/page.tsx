@@ -322,10 +322,6 @@ const articleJsonLd = {
     "@type": "Organization",
     name: "Arcanea",
     url: "https://arcanea.ai",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://arcanea.ai/logo.png",
-    },
   },
   mainEntityOfPage: {
     "@type": "WebPage",
