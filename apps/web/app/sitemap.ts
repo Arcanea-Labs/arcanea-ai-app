@@ -99,6 +99,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // ── Library & Knowledge ────────────────────────────────
     {
+      url: `${baseUrl}/prompt-books`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/library`,
       lastModified: new Date(),
       changeFrequency: "weekly",

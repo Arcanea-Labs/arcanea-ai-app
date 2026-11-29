@@ -11,6 +11,7 @@ import {
   PhSparkle,
   PhStar,
 } from "@/lib/phosphor-icons";
+import { Button } from "@/components/ui/button";
 import { GlowCard } from "@/components/ui/glow-card";
 import { EXAMPLES as APL_EXAMPLES } from "@/lib/apl/examples";
 
@@ -20,7 +21,6 @@ const DEMO_COLLECTIONS = [
     name: "Creative Writing",
     icon: PhSparkle,
     color: "var(--arc-brand-atlantean-teal)",
-    promptCount: 12,
     description: "Story prompts, character builders, and narrative frameworks",
   },
   {
@@ -28,7 +28,6 @@ const DEMO_COLLECTIONS = [
     name: "World Building",
     icon: PhBooks,
     color: "var(--arc-brand-cosmic-blue)",
-    promptCount: 8,
     description: "Universe creation, lore systems, and setting design",
   },
   {
@@ -36,7 +35,6 @@ const DEMO_COLLECTIONS = [
     name: "Code & Technical",
     icon: PhLightning,
     color: "var(--arc-brand-arcanean-gold)",
-    promptCount: 17,
     description: "Development prompts, debugging helpers, architecture guides",
   },
   {
@@ -44,7 +42,6 @@ const DEMO_COLLECTIONS = [
     name: "Vault Imports",
     icon: PhBookOpen,
     color: "var(--arc-brand-atlantean-teal)",
-    promptCount: 24,
     description: "Captured from ChatGPT, Claude, and Gemini sessions",
   },
   {
@@ -52,7 +49,6 @@ const DEMO_COLLECTIONS = [
     name: "SPARK.SHAPE.SHARPEN",
     icon: PhFlame,
     color: "var(--arc-fire)",
-    promptCount: APL_EXAMPLES.length,
     description: "Master prompts using the Arcanean Prompt Language",
   },
 ];
@@ -65,8 +61,33 @@ const APL_CATEGORY_LABELS: Record<string, string> = {
   world: "World",
 };
 
+const WORLD_EXAMPLES = APL_EXAMPLES.filter(
+  (example) => example.category === "world",
+);
+const WRITING_AND_MEDIA_EXAMPLES = APL_EXAMPLES.filter(
+  (example) => example.category !== "world",
+);
+
 export function PromptBooksLanding() {
   const [aplExpanded, setAplExpanded] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<{
+    id: string;
+    outcome: "copied" | "failed";
+  } | null>(null);
+
+  async function copyPrompt(id: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopyStatus({ id, outcome: "copied" });
+    } catch {
+      setCopyStatus({ id, outcome: "failed" });
+    }
+  }
+
+  function toggleExamples() {
+    setAplExpanded((value) => !value);
+    setCopyStatus(null);
+  }
 
   return (
     <div className="flex-1 min-w-0 overflow-x-clip overflow-y-auto">
@@ -86,9 +107,8 @@ export function PromptBooksLanding() {
             Your AI Prompt Library
           </h1>
           <p className="text-base sm:text-lg text-text-secondary font-body leading-relaxed max-w-xl mx-auto">
-            Organize, search, and reuse your best AI prompts across every
-            platform. Import from the Arcanea Vault extension or capture
-            directly.
+            Start with a worldbuilding, character, or scene prompt. Sign in to
+            organize your own prompts or import them from Arcanea Vault.
           </p>
         </div>
 
@@ -109,7 +129,7 @@ export function PromptBooksLanding() {
                     aplExpanded &&
                     "border-[var(--arc-fire)]/30 bg-[var(--arc-fire)]/[0.03]",
                 )}
-                onClick={isApl ? () => setAplExpanded((v) => !v) : undefined}
+                onClick={isApl ? toggleExamples : undefined}
                 role={isApl ? "button" : undefined}
                 tabIndex={isApl ? 0 : undefined}
                 aria-label={
@@ -122,7 +142,7 @@ export function PromptBooksLanding() {
                     ? (event) => {
                         if (event.key === "Enter" || event.key === " ") {
                           event.preventDefault();
-                          setAplExpanded((value) => !value);
+                          toggleExamples();
                         }
                       }
                     : undefined
@@ -146,9 +166,11 @@ export function PromptBooksLanding() {
                     <p className="font-display font-semibold text-text-primary text-sm truncate">
                       {c.name}
                     </p>
-                    <p className="text-xs text-text-muted">
-                      {c.promptCount} prompts
-                    </p>
+                    {isApl && (
+                      <p className="text-xs text-text-muted">
+                        {APL_EXAMPLES.length} public examples
+                      </p>
+                    )}
                   </div>
                   {isApl && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono tracking-wider bg-[var(--arc-fire)]/10 text-[var(--arc-fire)] border border-[var(--arc-fire)]/20">
@@ -163,8 +185,8 @@ export function PromptBooksLanding() {
                 {isApl && (
                   <p className="text-xs text-text-muted mt-2">
                     {aplExpanded
-                      ? "Click to collapse"
-                      : "Click to preview prompts"}
+                      ? "Hide the public examples"
+                      : "Open worldbuilding and creative prompts"}
                   </p>
                 )}
               </GlowCard>
@@ -184,15 +206,15 @@ export function PromptBooksLanding() {
                 SPARK.SHAPE.SHARPEN Prompts
               </h3>
               <span className="text-xs text-text-muted">
-                Before & after with Arcanean Prompt Language
+                From premise to a usable creative brief
               </span>
             </div>
-            {APL_EXAMPLES.map((ex) => (
+            {[...WORLD_EXAMPLES, ...WRITING_AND_MEDIA_EXAMPLES].map((ex) => (
               <div
                 key={ex.id}
                 className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 hover:border-white/[0.1] transition-[color,background-color,border-color,box-shadow,transform] duration-200"
               >
-                <div className="flex items-start justify-between gap-3 mb-3">
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <h4 className="font-display font-semibold text-sm text-text-primary">
@@ -204,10 +226,19 @@ export function PromptBooksLanding() {
                       </span>
                     </div>
                     <p className="text-xs text-text-muted">
-                      {APL_CATEGORY_LABELS[ex.category] || ex.category} &middot;
-                      Best on {ex.bestModels.slice(0, 2).join(", ")}
+                      {APL_CATEGORY_LABELS[ex.category] || ex.category}
                     </p>
                   </div>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="lg"
+                    className="px-3"
+                    aria-label={`Copy ${ex.title} prompt`}
+                    onClick={() => void copyPrompt(ex.id, ex.after)}
+                  >
+                    Copy prompt
+                  </Button>
                 </div>
                 {/* Before */}
                 <div className="mb-3">
@@ -227,6 +258,12 @@ export function PromptBooksLanding() {
                     {ex.after}
                   </pre>
                 </div>
+                <p role="status" className="text-xs text-text-secondary">
+                  {copyStatus?.id === ex.id &&
+                    (copyStatus.outcome === "copied"
+                      ? "Prompt copied."
+                      : "Clipboard unavailable. Select the prompt text to copy it.")}
+                </p>
               </div>
             ))}
           </div>
@@ -255,8 +292,14 @@ export function PromptBooksLanding() {
         </div>
 
         <p className="text-center text-xs text-text-muted mt-8 max-w-md mx-auto leading-relaxed">
-          Vault is a Chrome extension that exports ChatGPT, Claude, and Gemini
-          conversations directly into your Prompt Books.
+          Read the{" "}
+          <Link
+            className="text-text-primary underline underline-offset-4"
+            href="/blog/arcanea-prompt-books"
+          >
+            Prompt Books guide
+          </Link>{" "}
+          for capture and import options.
         </p>
       </div>
     </div>

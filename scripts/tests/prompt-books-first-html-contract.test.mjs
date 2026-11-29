@@ -35,7 +35,11 @@ test("prompt-books first HTML is the landing, not an auth null gate", async () =
   assert.match(landing, /Your AI Prompt Library/);
   assert.match(page, /if \(!userId\)/);
   assert.match(page, /<PromptBooksLanding \/>/);
-  assert.match(layout, /title: ['"]Your AI Prompt Library['"]/);
+  assert.match(
+    layout,
+    /const title = ["']Worldbuilding Prompts & Arcanea Prompt Books["']/,
+  );
+  assert.match(layout, /canonical: "\/prompt-books"/);
 });
 
 test("prompt-books model picker uses neutral labels, not rankings", async () => {
