@@ -57,6 +57,7 @@ const CRITIC_PRESETS = [
     bodyText:
       "At the Great Confluence, Arion grounds the Foundation tremor into his own forearm while Mera Tidecrest watches the bronze ink-well settle. Clerk Sera Venn stamps CIVIC APPRENTICE as Emilia calibrates her Refracted Destello lens.",
     surfaceMode: "prism-realism" as const,
+    surface: "public-ui" as const,
     producerSeatId: "theo-park",
     reviewerSeatId: "verity-sloane",
     hasRightsManifest: true,
@@ -69,6 +70,7 @@ const CRITIC_PRESETS = [
     bodyText:
       "Elara opens the Shift gate at 852 Hz while a super-violet luxin drafter risks halo-burn alongside Vesper, a Luminor intelligence entity.",
     surfaceMode: "prism-realism" as const,
+    surface: "public-ui" as const,
     producerSeatId: "theo-park",
     reviewerSeatId: "verity-sloane",
     hasRightsManifest: false,
@@ -106,7 +108,7 @@ export function RenaissanceClient() {
   const criticResult = runIndependentCriticalReview({
     id: `test-${activePreset.id}`,
     title: activePreset.title,
-    surface: "lore-staging",
+    surface: activePreset.surface,
     publicText: activePreset.bodyText,
     rightsVerified: activePreset.hasRightsManifest,
     humanApproved: false,

@@ -173,6 +173,45 @@ test("Independent Critical Reviewer deterministically rejects canon, voice, IP, 
   assert.ok(codes.has("QUALITY_BELOW_85_THRESHOLD"));
 });
 
+test("Critic sandbox presets are reviewed on the public surface their labels claim", () => {
+  // Raw Solfeggio Hz strings and the Lightbringer lexicon are public-copy
+  // violations, so the critic only raises them on public surfaces. The sandbox's
+  // "Solfeggio Hz Leak + IP Contamination" preset must therefore be reviewed as
+  // a public release candidate; on lore-staging both rules are skipped by design
+  // and the label would overstate what the verdict proves.
+  const payload = {
+    id: "sandbox-hz-leak",
+    title: "Gate 8 Shift Luxin Test",
+    publicText:
+      "Elara opens the Shift gate at 852 Hz while a super-violet luxin drafter risks halo-burn alongside Vesper, a Luminor intelligence entity.",
+  };
+
+  const publicCodes = new Set(
+    runIndependentCriticalReview({
+      ...payload,
+      surface: "public-ui",
+    }).findings.map((finding) => finding.code),
+  );
+  assert.ok(publicCodes.has("TASTE_RAW_HZ_IN_PUBLIC_UI"));
+  assert.ok(publicCodes.has("IP_LIGHTBRINGER_LEXICON_LEAK"));
+
+  const stagingCodes = new Set(
+    runIndependentCriticalReview({
+      ...payload,
+      surface: "lore-staging",
+    }).findings.map((finding) => finding.code),
+  );
+  assert.equal(stagingCodes.has("TASTE_RAW_HZ_IN_PUBLIC_UI"), false);
+  assert.equal(stagingCodes.has("IP_LIGHTBRINGER_LEXICON_LEAK"), false);
+
+  const source = readFileSync(
+    join(webRoot, "app/renaissance/renaissance-client.tsx"),
+    "utf8",
+  );
+  assert.doesNotMatch(source, /surface: "lore-staging"/);
+  assert.match(source, /surface: activePreset\.surface/);
+});
+
 test("Live music-content.tsx and crew-data.ts pass Independent Critical Review after Renaissance remediation", () => {
   const musicSource = readFileSync(
     join(webRoot, "app/music/music-content.tsx"),

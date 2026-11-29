@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { submitWaitlist } from "@/lib/waitlist/submit";
+import { isCatalogSlug } from "@/lib/shop/catalog";
 import {
   SHOP_DEMAND_ROLES,
   SHOP_PRICE_BANDS,
@@ -32,6 +33,9 @@ export function CheckoutAction({
   const [waitlistBusy, setWaitlistBusy] = useState(false);
   const [waitlistDone, setWaitlistDone] = useState(false);
   const [waitlistError, setWaitlistError] = useState("");
+
+  // Only an edition that exists in the catalog can be waitlisted or checked out.
+  const inCatalog = isCatalogSlug(slug);
 
   useEffect(() => {
     const restore = (event: PageTransitionEvent) => {
@@ -87,6 +91,12 @@ export function CheckoutAction({
   async function handleJoinFoundingWaitlist(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (waitlistBusy || waitlistDone) return;
+    if (!inCatalog) {
+      setWaitlistError(
+        "This edition is not in the shop catalog, so there is nothing to join.",
+      );
+      return;
+    }
     setWaitlistBusy(true);
     setWaitlistError("");
     const source = encodeShopWaitlistSource(slug, role, priceBand);
@@ -116,7 +126,7 @@ export function CheckoutAction({
             : "Preview edition. Sales are not open."}
         </p>
       )}
-      {!available && !released && (
+      {!available && !released && inCatalog && (
         <form
           onSubmit={handleJoinFoundingWaitlist}
           className="mt-4 space-y-2.5 rounded-xl border border-white/10 bg-white/[0.02] p-3.5"
