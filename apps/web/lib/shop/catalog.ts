@@ -169,6 +169,13 @@ export function findEdition(slug: string): ShopEdition | undefined {
   return SHOP_EDITIONS.find((edition) => edition.slug === slug);
 }
 
+// Fail-closed membership test for controls that act on an edition slug. A slug
+// absent from the catalog is never actionable, even if a caller supplies
+// plausible-looking availability flags.
+export function isCatalogSlug(slug: string): boolean {
+  return findEdition(slug) !== undefined;
+}
+
 export function editionReleased(edition: ShopEdition): boolean {
   const r = edition.release;
   if (edition.slug === "first-collection-bundle") {
