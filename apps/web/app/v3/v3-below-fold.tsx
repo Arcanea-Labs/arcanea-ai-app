@@ -49,8 +49,9 @@ import { ComparisonMatrix } from "@/components/premium/comparison-matrix";
 import { SovereigntyPillars } from "@/components/premium/sovereignty-pillars";
 import { PersonasShowcase } from "@/components/premium/personas-showcase";
 import { LuminorTeamPreview } from "@/components/premium/luminor-team-preview";
-import { IntegrationGrid } from "@/components/premium/integration-grid";
-import { PUBLIC_REPOS, PUBLIC_REPO_SUMMARY } from "@/lib/public-repo-registry";
+import { IntegrationGrid, INTEGRATION_STATUS_AS_OF } from "@/components/premium/integration-grid";
+import { ProvenanceStamp } from "@/components/starlight-materials/provenance/ProvenanceStamp";
+import { PUBLIC_REPOS, PUBLIC_REPO_SUMMARY, PUBLIC_REPO_REGISTRY_AS_OF } from "@/lib/public-repo-registry";
 import {
   luminorAccents,
   tierAccents,
@@ -1288,6 +1289,9 @@ function StackTeaserSection() {
         <Reveal y={16}>
           <IntegrationGrid limit={18} />
         </Reveal>
+        <div className="mt-4 flex justify-center text-white/45">
+          <ProvenanceStamp asOf={INTEGRATION_STATUS_AS_OF} subject="integration status" />
+        </div>
         <Reveal y={10} delay={0.4}>
           <div className="mt-10 text-center">
             <Magnetic>
@@ -1667,12 +1671,21 @@ export function V3BelowFold({
             </h2>
 
             <Reveal y={12} delay={0.4}>
-              <p className="text-lg text-white/45 max-w-2xl mx-auto mb-12 leading-relaxed">
+              <p className="text-lg text-white/45 max-w-2xl mx-auto mb-4 leading-relaxed">
                 We track {PUBLIC_REPO_SUMMARY.active} active repositories, with{" "}
                 {PUBLIC_REPO_SUMMARY.public} public on GitHub under the MIT
                 license. Pull the code, run components locally, interface via
                 open APIs, and retain absolute data sovereignty.
               </p>
+            </Reveal>
+
+            <Reveal y={12} delay={0.5}>
+              <div className="mb-12 flex justify-center text-white/45">
+                <ProvenanceStamp
+                  asOf={PUBLIC_REPO_REGISTRY_AS_OF}
+                  subject="repo registry"
+                />
+              </div>
             </Reveal>
 
             <Reveal y={16} delay={0.6}>

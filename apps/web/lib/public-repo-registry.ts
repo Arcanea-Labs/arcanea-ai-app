@@ -105,6 +105,10 @@ export const PUBLIC_REPO_SUMMARY = {
   packages: Array.from(new Set(PUBLIC_REPOS.flatMap((repo) => repo.packages))).length,
 };
 
+// Every count above is derived from .arcanea/config/repos.json, so the
+// registry's own lastUpdated date is the as-of date for all of them.
+export const PUBLIC_REPO_REGISTRY_AS_OF: string = repoConfig.lastUpdated;
+
 export const PUBLIC_PACKAGE_NAMES = Array.from(
   new Set(PUBLIC_REPOS.flatMap((repo) => repo.packages)),
 ).sort();
