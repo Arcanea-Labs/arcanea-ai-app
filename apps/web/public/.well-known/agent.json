@@ -1,0 +1,41 @@
+{
+  "schema": "agent.discovery.v1",
+  "name": "Arcanea",
+  "url": "https://www.arcanea.ai",
+  "description": "Creative intelligence platform: chat with AI creative partners, build living worlds, and turn imagination into books, visuals and products.",
+  "owner": {
+    "name": "Arcanea",
+    "contact": "mailto:hello@arcanea.ai"
+  },
+  "mcp": {
+    "endpoint": "https://www.arcanea.ai/api/mcp",
+    "transport": "streamable-http",
+    "authentication": "oauth",
+    "protectedResourceMetadata": "https://www.arcanea.ai/.well-known/oauth-protected-resource/api/mcp",
+    "docs": "https://www.arcanea.ai/mcp"
+  },
+  "discovery": {
+    "llmsTxt": "https://www.arcanea.ai/llms.txt",
+    "llmsFullTxt": "https://www.arcanea.ai/llms-full.txt",
+    "agentsMd": "https://www.arcanea.ai/agents.md"
+  },
+  "publicRoutes": [
+    "/",
+    "/worlds",
+    "/chat",
+    "/books",
+    "/library",
+    "/academy",
+    "/mcp",
+    "/imagination-charter"
+  ],
+  "boundaries": {
+    "publicReadOnly": true,
+    "requiresHumanApprovalFor": [
+      "payments",
+      "publishing",
+      "externalSends",
+      "credentials"
+    ]
+  }
+}
