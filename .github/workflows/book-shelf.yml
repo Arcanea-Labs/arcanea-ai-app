@@ -1,0 +1,39 @@
+name: Book Shelf
+
+# No `paths:` filter and no draft gate, following conflict-markers.yml: a
+# path-filtered workflow reports nothing on PRs it does not match, which would
+# leave this context Pending forever if it is ever promoted to required. The
+# check reads two small files per work and has no dependencies, so running it on
+# every pull request costs seconds.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: book-shelf-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  book-shelf:
+    name: Every work under book/ is on the shelf
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Verify shelf coverage and tier agreement
+        run: node scripts/verify-book-shelf.mjs
+
+      - name: Verify the checker itself
+        run: node --test scripts/tests/book-shelf.test.mjs

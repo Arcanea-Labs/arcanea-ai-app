@@ -1,0 +1,287 @@
+{
+  "_about": "Every directory under book/, classified. kind: work | collection | bible | reference | report | unclassified. reader_layer: threshold | story | codex | practice | none | unassigned. tier: canon | featured | community | unruled. Where book.yaml declares a tier this file must repeat it. Agents may add entries and set kind; tier and reader_layer rulings are Frank's. Checked by scripts/verify-book-shelf.mjs.",
+  "works": [
+    {
+      "slug": "academy-handbook",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "atlas-of-territories",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "bestiary-of-creation",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "book-of-rituals",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "book-of-shadows",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "chapters",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "characters",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "chronicles-of-arcanea",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "chronicles-of-luminors",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "codex-of-collaboration",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "codex-of-living-tools",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "companions",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "creator-principles",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "das-maedchen-drei-sprachen",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "dialogues-of-masters",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "dragonborne",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "dungeon-scrolls",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "forge-of-ruin",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "gate-touched-files",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "canon"
+    },
+    {
+      "slug": "grimoire-of-magic",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "heart-of-pyrathis",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "community"
+    },
+    {
+      "slug": "las-tierras-de-luz",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "las-tierras-de-luz-valle-v0",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "laws-of-arcanea",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "legends-of-arcanea",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "living-lore",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "lumara-valle-de-los-destellos",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "luminor-rising",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "meditations-on-elements",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "parables-of-creation",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "poesie-of-freedom",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "prompt-sages-grimoire",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "prophecies",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "quality-reports",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "russian-from-tashkent",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "community"
+    },
+    {
+      "slug": "selene-y-brio",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "series-pack",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "canon"
+    },
+    {
+      "slug": "song-of-van-linh",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "songs-and-hymns",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "starbound",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "tales-of-creators",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "the-hall-of-white",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "tides-of-silence",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "featured"
+    },
+    {
+      "slug": "universe",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "void-ascending",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "wisdom-scrolls",
+      "kind": "collection",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    },
+    {
+      "slug": "worldbuilding",
+      "kind": "unclassified",
+      "reader_layer": "unassigned",
+      "tier": "unruled"
+    }
+  ]
+}
