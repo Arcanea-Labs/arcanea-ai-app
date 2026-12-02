@@ -31,6 +31,14 @@ import {
   CredentialPolicyError,
   validateCustomerKey,
 } from "@/lib/gateway/credential-policy.mjs";
+import { createServerClient } from "@supabase/ssr";
+import {
+  admitManagedChat,
+  managedChatConfig,
+  restBillingRpc,
+  type ManagedChatAdmission,
+} from "@/lib/billing/managed-chat";
+import { InsufficientCreditsError } from "@/lib/billing/operations";
 import { createChatTools } from "@/lib/chat/tools";
 import { buildJarvisTools } from "@/lib/luminors/tools/jarvis";
 import { buildArcaneaRuntimeHeaders } from "@/lib/chat/runtime-metadata";
@@ -202,6 +210,30 @@ function createModel(
   }
 }
 
+/**
+ * The signed-in user, confirmed by Supabase Auth. Managed chat spends this
+ * user's credits, so the id never comes from an unverified cookie payload.
+ */
+async function verifiedUserId(req: NextRequest): Promise<string | null> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) return null;
+  try {
+    const supabase = createServerClient(url, anonKey, {
+      cookies: { getAll: () => req.cookies.getAll(), setAll() {} },
+    });
+    const { data, error } = await supabase.auth.getUser();
+    return error ? null : (data.user?.id ?? null);
+  } catch {
+    return null;
+  }
+}
+
+const PLAIN = {
+  "Content-Type": "text/plain",
+  "Cache-Control": "private, no-store",
+};
+
 export async function POST(req: NextRequest) {
   // --- Rate limiting ---
   const clientId = getClientIdentifier(req);
@@ -271,34 +303,49 @@ export async function POST(req: NextRequest) {
     let resolvedModelId: string;
 
     let route;
+    // Managed chat runs on Arcanea's key and spends the creator's credits. It
+    // applies only when the request carries no customer key.
+    let managed: ReturnType<typeof managedChatConfig> = null;
+    let managedUserId: string | null = null;
     try {
       if (
         clientApiKey === undefined ||
         clientApiKey === null ||
         (typeof clientApiKey === "string" && clientApiKey.trim() === "")
       ) {
-        return new Response(
-          "Connect your provider key in Settings → Providers to use chat.",
+        managed = managedChatConfig(process.env);
+        if (!managed) {
+          return new Response(
+            "Connect your provider key in Settings → Providers to use chat.",
+            { status: 401, headers: PLAIN },
+          );
+        }
+        managedUserId = await verifiedUserId(req);
+        if (!managedUserId) {
+          return new Response(
+            "Sign in to chat with your Arcanea credits, or connect your own provider key in Settings → Providers.",
+            { status: 401, headers: PLAIN },
+          );
+        }
+        route = {
+          providerId: "arcanea",
+          gatewayModelId: undefined,
+          apiKey: managed.token,
+          apiKeySource: "server-env" as const,
+        };
+      } else {
+        route = resolveProviderRoute(
           {
-            status: 401,
-            headers: {
-              "Content-Type": "text/plain",
-              "Cache-Control": "private, no-store",
-            },
+            requestedProvider,
+            gatewayModel,
+            clientApiKey: validateCustomerKey(clientApiKey),
           },
+          { ...PROVIDERS, ...EXTENDED_PROVIDERS },
+          GATEWAY_MODELS,
+          // Customer-key requests never fall back to a server credential.
+          {},
         );
       }
-      route = resolveProviderRoute(
-        {
-          requestedProvider,
-          gatewayModel,
-          clientApiKey: validateCustomerKey(clientApiKey),
-        },
-        { ...PROVIDERS, ...EXTENDED_PROVIDERS },
-        GATEWAY_MODELS,
-        // Public chat is BYOK-only until managed calls have durable authorization.
-        {},
-      );
     } catch (error) {
       if (
         error instanceof ProviderRoutingError ||
@@ -352,10 +399,17 @@ export async function POST(req: NextRequest) {
     const resolvedGateway = route.gatewayModelId
       ? GATEWAY_MODELS[route.gatewayModelId]
       : undefined;
-    const providerRouteMode: "gateway" | "legacy" = resolvedGateway
-      ? "gateway"
-      : "legacy";
-    if (resolvedGateway) {
+    const providerRouteMode: "gateway" | "legacy" =
+      resolvedGateway || managed ? "gateway" : "legacy";
+    if (managed) {
+      // The gateway speaks the OpenAI chat-completions protocol.
+      model = createOpenAI({
+        apiKey: managed.token,
+        baseURL: managed.baseUrl,
+      }).chat(managed.model);
+      label = managed.label;
+      resolvedModelId = managed.model;
+    } else if (resolvedGateway) {
       const { apiKey } = route;
       if (resolvedProviderId === "google") {
         model = createGoogleGenerativeAI({ apiKey })(resolvedGateway.modelId);
@@ -896,6 +950,42 @@ Adapt your depth, vocabulary, and suggestions to this creator's level. A Luminor
       });
     }
 
+    // --- Reserve the credit for a managed message ---
+    // Last step before the model call, so no validation exit can strand it.
+    let admission: ManagedChatAdmission | undefined;
+    if (managed && managedUserId) {
+      try {
+        admission = await admitManagedChat(restBillingRpc(managed), {
+          userId: managedUserId,
+          requestKey: crypto.randomUUID(),
+          model: managed.model,
+          dailyFreeCredits: managed.dailyFreeCredits,
+        });
+      } catch (error) {
+        if (error instanceof InsufficientCreditsError) {
+          return new Response(
+            managed.dailyFreeCredits > 0
+              ? "You are out of credits. Free credits return tomorrow (UTC). Add credits in Settings → Billing, or connect your own provider key in Settings → Providers."
+              : "You are out of credits. Add credits in Settings → Billing, or connect your own provider key in Settings → Providers.",
+            { status: 402, headers: PLAIN },
+          );
+        }
+        console.error("Managed chat admission failed.");
+        return new Response(
+          "Arcanea credits are unavailable right now. Try again shortly, or connect your own provider key in Settings → Providers.",
+          { status: 503, headers: PLAIN },
+        );
+      }
+    }
+    const closeAdmission = (outcome: "settle" | "release") => {
+      if (!admission) return;
+      void admission[outcome]().catch(() => {
+        console.error(
+          `Managed chat ${outcome} failed: ${admission?.reference}`,
+        );
+      });
+    };
+
     // --- Stream response ---
     const result = streamText({
       model,
@@ -910,9 +1000,15 @@ Adapt your depth, vocabulary, and suggestions to this creator's level. A Luminor
       experimental_transform: refusalNoticeTransform(),
       onError: () => {
         console.error("Chat provider stream failed.");
+        closeAdmission("release");
       },
+      // A finished answer is charged; a failed or aborted one is returned.
+      onFinish: () => closeAdmission("settle"),
+      onAbort: () => closeAdmission("release"),
       ...(toolsToUse ? { tools: toolsToUse, maxSteps: 5 } : {}),
     });
+    // Keep reading after a client disconnect so the credit is always closed.
+    if (admission) void result.consumeStream();
 
     const responseHeaders: Record<string, string> = {
       "Cache-Control": "private, no-store, no-transform",
@@ -1012,6 +1108,17 @@ Adapt your depth, vocabulary, and suggestions to this creator's level. A Luminor
 
 // Health check
 export async function GET() {
+  if (managedChatConfig(process.env)) {
+    // The chat page hides its "add a key" prompt when status is "ok".
+    return NextResponse.json({
+      status: "ok",
+      credentialMode: "arcanea-managed",
+      managedInference: "enabled",
+      service: "arcanea-intelligence-gateway",
+      gatewayModels: Object.keys(GATEWAY_MODELS).length,
+      version: "5.0.0",
+    });
+  }
   const configured: Record<string, boolean> = {};
   for (const id of Object.keys(PROVIDERS)) {
     configured[id] = false;
