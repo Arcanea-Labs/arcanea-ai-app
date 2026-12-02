@@ -21,6 +21,9 @@ import {
   PhCaretDown,
   PhImageSquare,
 } from "@/lib/phosphor-icons";
+import { ComposerModeSwitch } from "./composer-mode";
+import type { ComposerMode } from "@/lib/chat/thread-image";
+import { getActionCost } from "@/lib/billing/catalog";
 import {
   CHAT_MODELS,
   getModelById,
@@ -51,6 +54,9 @@ interface ChatInputBarProps {
   onExternalMessageConsumed?: () => void;
   /** Ref forwarded to the internal textarea for external focus control */
   textareaRef?: React.RefObject<HTMLTextAreaElement | null>;
+  /** What send produces: a reply or an image. Omit for a chat-only composer. */
+  mode?: ComposerMode;
+  onModeChange?: (mode: ComposerMode) => void;
 }
 
 // ---------------------------------------------------------------------------
@@ -58,6 +64,7 @@ interface ChatInputBarProps {
 // ---------------------------------------------------------------------------
 
 const MAX_CHARS = 4000;
+const IMAGE_CREDITS = getActionCost("image.standard");
 const CHAR_WARN_THRESHOLD = 3000;
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 
@@ -306,161 +313,6 @@ function ToolToggle({
 }
 
 // ---------------------------------------------------------------------------
-// Tools popover — replaces inline tool toggles
-// ---------------------------------------------------------------------------
-
-function ToolsPopover({
-  enabledTools,
-  onToggleTool,
-}: {
-  enabledTools: Set<string>;
-  onToggleTool: (tool: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const activeCount = enabledTools.size;
-
-  const tools = [
-    {
-      id: "image",
-      icon: PhImage,
-      label: "Image generation",
-      desc: "Use Imagine with your account credits",
-      color: "var(--arc-fire)",
-    },
-    {
-      id: "think",
-      icon: PhBrain,
-      label: "Extended thinking",
-      desc: "Unavailable as a chat tool",
-      color: "var(--arc-void)",
-    },
-    {
-      id: "search",
-      icon: PhMagnifyingGlass,
-      label: "Web search",
-      desc: "Unavailable in chat",
-      color: "var(--arc-wind)",
-    },
-  ];
-
-  return (
-    <div
-      className="relative"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          triggerRef.current?.focus();
-        }
-      }}
-    >
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setOpen(!open)}
-        className={`flex items-center justify-center w-8 h-8 min-h-[44px] min-w-[44px] rounded-lg text-xs transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]/40 focus-visible:outline-none ${
-          activeCount > 0
-            ? "bg-[var(--arc-brand-atlantean-teal)]/10 border border-[var(--arc-brand-atlantean-teal)]/30 text-[var(--arc-brand-atlantean-teal)]"
-            : "bg-white/[0.03] border border-white/[0.06] text-[var(--arc-text-secondary)] hover:text-[var(--arc-text-secondary)] hover:bg-white/[0.06]"
-        }`}
-        aria-label={`Tools (${activeCount} selected)`}
-        aria-expanded={open}
-        title="Tool availability"
-      >
-        <PhBrain className="w-4 h-4" />
-        {activeCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[var(--arc-brand-atlantean-teal)] text-[8px] text-black font-bold flex items-center justify-center">
-            {activeCount}
-          </span>
-        )}
-      </button>
-
-      {open && (
-        <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-          <div className="absolute bottom-full left-0 mb-2 w-64 rounded-xl bg-[var(--arc-cosmic-void)] border border-white/[0.08] shadow-2xl z-50 py-2">
-            <p className="px-3 py-1 text-xs font-semibold text-[var(--arc-text-secondary)]">
-              Tool availability
-            </p>
-            {tools.map((t) => {
-              const active = enabledTools.has(t.id);
-              const Icon = t.icon;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  disabled={!active}
-                  aria-pressed={active}
-                  onClick={() => {
-                    if (active) onToggleTool(t.id);
-                  }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 enabled:hover:bg-white/[0.04] transition-colors text-left disabled:cursor-not-allowed"
-                >
-                  <div
-                    className="w-7 h-7 rounded-lg flex items-center justify-center border transition-all"
-                    style={
-                      active
-                        ? {
-                            backgroundColor: `color-mix(in srgb, ${t.color} 12%, var(--arc-cosmic-surface))`,
-                            borderColor: t.color,
-                            color: t.color,
-                          }
-                        : {
-                            backgroundColor: "var(--arc-cosmic-surface)",
-                            borderColor: "var(--arc-cosmic-border-bright)",
-                            color: "var(--arc-text-secondary)",
-                          }
-                    }
-                  >
-                    <Icon className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-[var(--arc-text-primary)]">
-                      {t.label}
-                    </p>
-                    <p className="text-xs text-[var(--arc-text-secondary)]">
-                      {active ? "Turn off to continue with text chat" : t.desc}
-                    </p>
-                  </div>
-                  <div
-                    className={`w-4 h-4 rounded border-2 transition-all ${
-                      active ? "border-current bg-current" : "border-white/15"
-                    }`}
-                    style={
-                      active
-                        ? { borderColor: t.color, backgroundColor: t.color }
-                        : undefined
-                    }
-                  >
-                    {active && (
-                      <svg
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="black"
-                        strokeWidth="2.5"
-                        className="w-full h-full"
-                      >
-                        <polyline points="3,8 6,11 12,5" />
-                      </svg>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-            <a
-              href="/imagine"
-              className="min-h-[44px] flex items-center px-3 text-xs text-[var(--arc-brand-atlantean-teal)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2"
-            >
-              Open Imagine
-            </a>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
 // Main component
 // ---------------------------------------------------------------------------
 
@@ -488,6 +340,8 @@ function ChatInputBarSession({
   externalMessage,
   onExternalMessageConsumed,
   textareaRef: externalTextareaRef,
+  mode = "chat",
+  onModeChange,
   credentialScope,
   credentialToken,
 }: ChatInputBarProps & {
@@ -1194,7 +1048,7 @@ function ChatInputBarSession({
             onKeyDown={handleKeyDown}
             onPaste={handlePaste}
             placeholder={
-              enabledTools.has("image")
+              mode === "image" || enabledTools.has("image")
                 ? "Describe the image you want to create..."
                 : enabledTools.has("search")
                   ? "Ask anything — I'll search the web for answers..."
@@ -1286,7 +1140,7 @@ function ChatInputBarSession({
                     ? styles.sendAction
                     : "bg-white/[0.04] text-[var(--arc-text-secondary)]"
                 }`}
-                aria-label="Send message"
+                aria-label={mode === "image" ? "Create image" : "Send message"}
               >
                 <PhPaperPlane className="w-4 h-4" />
               </button>
@@ -1334,11 +1188,18 @@ function ChatInputBarSession({
               <PhPaperclip className="w-4 h-4" />
             </button>
 
-            {/* Tools popover toggle */}
-            <ToolsPopover
-              enabledTools={enabledTools}
-              onToggleTool={onToggleTool}
-            />
+            {onModeChange && (
+              <ComposerModeSwitch
+                mode={mode}
+                onChange={onModeChange}
+                disabled={isStreaming}
+              />
+            )}
+            {mode === "image" && (
+              <span className="whitespace-nowrap text-[11px] text-[var(--arc-text-secondary)]">
+                {IMAGE_CREDITS} credits per image
+              </span>
+            )}
           </div>
 
           {/* Keyboard hints */}

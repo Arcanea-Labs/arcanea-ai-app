@@ -40,6 +40,8 @@ import { VaultContextStrip } from "@/components/chat/vault-context-strip";
 import { SearchOverlay } from "@/components/chat/search-overlay";
 import { PhExport, PhPlus, PhList, FolderOpen } from "@/lib/phosphor-icons";
 import { useConversation, getMessageText } from "@/hooks/use-conversation";
+import { useThreadImage } from "@/hooks/use-thread-image";
+import type { ComposerMode } from "@/lib/chat/thread-image";
 import type { LuminorConfig } from "@/lib/luminors/config";
 import { useChatSessions } from "@/hooks/use-chat-sessions";
 import { useWorldCharacterInit } from "@/hooks/use-world-character-init";
@@ -74,6 +76,12 @@ function ChatPageContent() {
   const searchParams = useSearchParams();
 
   const [showExport, setShowExport] = useState(false);
+  const [composerMode, setComposerMode] = useState<ComposerMode>("chat");
+  const threadImage = useThreadImage({
+    messages: conversation.messages,
+    setMessages: conversation.setMessages,
+    setError: conversation.setChatError,
+  });
   const [activeArtifact, setActiveArtifact] = useState<Artifact | null>(null);
   const [serverHasKeys, setServerHasKeys] = useState(false);
   const [pendingInput, setPendingInput] = useState("");
@@ -241,6 +249,10 @@ function ChatPageContent() {
   const handleSend = useCallback(
     async (message: string, attachments?: File[]) => {
       if (!message.trim() && (!attachments || attachments.length === 0)) return;
+      if (composerMode === "image") {
+        void threadImage.createImage(message);
+        return;
+      }
       const files = attachments?.length
         ? await encodeAttachments(attachments)
         : undefined;
@@ -250,7 +262,7 @@ function ChatPageContent() {
         ...(files ? { files } : {}),
       });
     },
-    [conversation],
+    [conversation, composerMode, threadImage],
   );
 
   useChatShortcuts({
@@ -456,8 +468,12 @@ function ChatPageContent() {
                   onSend={handleSend}
                   onModelChange={conversation.setModelId}
                   currentModel={conversation.modelId ?? "arcanea-auto"}
-                  isStreaming={conversation.isStreaming}
+                  isStreaming={
+                    conversation.isStreaming || threadImage.isCreating
+                  }
                   onStop={conversation.handleStop}
+                  mode={composerMode}
+                  onModeChange={setComposerMode}
                   enabledTools={conversation.enabledTools}
                   onToggleTool={conversation.toggleTool}
                   externalMessage={pendingInput}

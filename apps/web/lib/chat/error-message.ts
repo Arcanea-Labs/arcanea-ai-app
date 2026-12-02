@@ -1,6 +1,8 @@
 export interface ChatErrorMessage {
   title: string;
   action: string;
+  /** Where the creator fixes it. Defaults to provider settings. */
+  link?: { href: string; label: string };
 }
 
 /** Fixed recovery copy: provider responses may contain credentials or private text. */
@@ -8,6 +10,64 @@ export function getErrorMessage(error: string | Error): ChatErrorMessage {
   const message = (
     typeof error === "string" ? error : error.message
   ).toLowerCase();
+  // Arcanea account and credit states come first: they are not provider faults.
+  if (message.includes("sign in to")) {
+    return {
+      title: "Sign in to continue",
+      action:
+        "Sign in to use your Arcanea credits, or add your own provider key in Settings → Providers.",
+      link: { href: "/auth/login?next=%2Fchat", label: "Sign in" },
+    };
+  }
+  if (
+    message.includes("out of credits") ||
+    message.includes("not enough credits")
+  ) {
+    return {
+      title: "Out of credits",
+      action:
+        "Add credits in Settings → Billing, or use your own provider key in Settings → Providers.",
+      link: { href: "/settings/billing", label: "Add credits" },
+    };
+  }
+  if (message.includes("credits are unavailable")) {
+    return {
+      title: "Credits unavailable right now",
+      action:
+        "Nothing was charged. Try again shortly, or use your own provider key in Settings → Providers.",
+    };
+  }
+  if (message.includes("account changed")) {
+    return {
+      title: "Your account changed",
+      action: "Reload the page before sending again.",
+    };
+  }
+  if (message.includes("still being recovered")) {
+    return {
+      title: "Image still in progress",
+      action:
+        "Send the same prompt again to check on it. You will not be charged twice.",
+    };
+  }
+  if (message.includes("credits were returned")) {
+    return {
+      title: "Image failed",
+      action: "Its credits were returned. Try again.",
+    };
+  }
+  if (message.includes("describe the image")) {
+    return {
+      title: "Prompt too long",
+      action: "Describe the image in up to 2,000 characters.",
+    };
+  }
+  if (message.includes("image could not be created")) {
+    return {
+      title: "Image not created",
+      action: "Try again shortly.",
+    };
+  }
   if (message.includes("empty response")) {
     return {
       title: "No text returned",

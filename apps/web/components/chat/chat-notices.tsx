@@ -56,10 +56,10 @@ export function ChatNotices({
                         Retry
                       </button>
                       <Link
-                        href="/settings/providers"
+                        href={errInfo.link?.href ?? "/settings/providers"}
                         className="px-3 py-1.5 text-xs rounded-lg text-white/40 hover:text-white/60 hover:bg-white/[0.04] transition-colors"
                       >
-                        Settings
+                        {errInfo.link?.label ?? "Settings"}
                       </Link>
                       <button
                         onClick={() => {
