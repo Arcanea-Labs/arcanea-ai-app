@@ -282,3 +282,16 @@ At handoff distinguish policy proposed, merged, loaded in this agent session and
 <!-- PRODUCT-OUTCOME-CONTRACT:END -->
 
 Current quality implementation: https://github.com/frankxai/arcanea-ai-app/issues/427. Reconcile historical instructions against accepted current decisions before changing product scope.
+
+## Skill spine
+
+Four owned skills are canonical in this repo's `skills/` directory. Read them before sizing work:
+
+- `ambition` - sizes the work before any work starts. Altitude (the goal beyond the goal, three rungs), Depth (the field's instruments and raw data), Range (nouns into verbs, then the crew). Absorbs be-ambitious, l99, superintelligence and premium-execution-kernel as modes.
+- `spec-spine` - the only spec entry point. Outcome, non-goals, capability map, acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on "done". Evidence ladder 0-5; rung 1 (reading the diff) is not evidence. Maker is not checker. Every completion claim carries a stated Gap.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD, state file at `.loop/<slug>.md`, so work survives a context reset and a model swap.
+
+Upstream is vendored, pinned and verified, not copied in: `addyosmani/agent-skills` 0.6.19 and `cursor/plugins/pstack`. The routers `skills/pstack` and `skills/agent-skills` index them; bodies are read on demand from `C:\Users\frank\.claude\skills-vendor\` on this machine. Repo clones elsewhere need that vendor path or a re-vendor.
+
+Governor: `powershell -File C:\Users\frank\.claude\scripts\skill-estate.ps1 -Mode verify` must pass before anyone claims the estate is clean.
