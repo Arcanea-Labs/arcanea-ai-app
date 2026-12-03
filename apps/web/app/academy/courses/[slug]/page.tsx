@@ -97,7 +97,7 @@ function renderMarkdown(md: string) {
       }
       if (part.length > 1 && part.startsWith('`') && part.endsWith('`')) {
         return (
-          <code key={i} className="break-all rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/90">
+          <code key={i} translate="no" className="break-all rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/90">
             {part.slice(1, -1)}
           </code>
         );
@@ -107,7 +107,7 @@ function renderMarkdown(md: string) {
           <a
             key={i}
             href={part}
-            className="break-all text-white/90 underline underline-offset-2 hover:text-white"
+            className="break-all rounded-sm text-white/90 underline underline-offset-2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
           >
             {part}
           </a>
