@@ -211,6 +211,212 @@ That is the foundation.`,
     ],
   },
   {
+    slug: 'first-spellbook-foundation',
+    title: 'First Spellbook: Foundation',
+    subtitle: 'Seven skills that keep a coding agent on solid ground',
+    description:
+      'For anyone who has Claude Code, Codex or Cursor installed and no working method yet. Seven lessons, one skill each, in the order you need them: a memory file, a spec, an honest task list, tool limits, stop conditions, diagnosis from evidence and a record of the run.',
+    gate: 1,
+    gateName: 'Foundation',
+    guardian: 'Lyssandria',
+    element: 'Earth',
+    color: 'var(--arc-wind)',
+    difficulty: 'beginner',
+    duration: '1 hour 45 min',
+    prerequisites: [],
+    outcomes: [
+      'A memory file your agent reads at the start of every session',
+      'A spec with boundaries and checks written before the agent starts',
+      'A task list that matches what was actually done',
+      'A small agent task that stays inside its tool, turn and budget limits',
+      'A run receipt that lists what ran, what failed and what was not observed',
+    ],
+    lessons: [
+      {
+        id: 'claude-md',
+        title: 'Ground to Stand On: claude-md',
+        description: 'Give the agent a memory file that stays true.',
+        duration: '15 min',
+        type: 'practice',
+        content: `## What goes wrong without it
+
+Every new session starts with an agent that knows nothing about your project. It guesses the build command, the test command and the folder layout. When it guesses wrong it either asks you the same questions again or edits the wrong place. A memory file that was true last month and is wrong today is worse: the agent trusts it.
+
+## Install
+
+\`npx skills add frankxai/skills --skill claude-md\`
+
+This line installs the latest version of the skill. The version reviewed for this course is commit 9f5124a in frankxai/skills, folder skills/context/claude-md. To use exactly that version, copy that folder from that commit.
+
+## Practice quest
+
+Open a project you work on. With the skill installed, have your agent write or update the project memory file. Then check each command the file names by running it yourself.
+
+**Done when:** the memory file exists at the project root, names the build and test commands, and every command it names runs without error on your machine.
+
+## Reference
+
+https://starlightintelligence.ai/skills/claude-md`,
+      },
+      {
+        id: 'starlight-spec',
+        title: 'Intent Into a Spec: starlight-spec',
+        description: 'Turn what you want into a spec with boundaries and checks.',
+        duration: '15 min',
+        type: 'practice',
+        content: `## What goes wrong without it
+
+You type one sentence and the agent fills every gap with its own guess. It changes files you did not mean it to touch, adds features you did not ask for, and stops when it decides the work looks finished. Without written boundaries and checks, neither of you can say whether the task is done.
+
+## Install
+
+\`npx skills add frankxai/starlight-agent-skills --skill starlight-spec\`
+
+This line installs the latest version of the skill. The version reviewed for this course is commit e70074a in frankxai/starlight-agent-skills, folder skills/coding/starlight-spec. To use exactly that version, copy that folder from that commit.
+
+## Practice quest
+
+Pick one small change you want in a project. Use the skill to write the spec before the agent edits any file.
+
+**Done when:** the spec names the files the change may touch, at least one thing it must not do, and at least one check you can run that passes only when the change works.
+
+## Reference
+
+https://starlightintelligence.ai/skills/starlight-spec`,
+      },
+      {
+        id: 'todo-discipline',
+        title: 'No False Done: todo-discipline',
+        description: 'Keep the task list matched to what really happened.',
+        duration: '15 min',
+        type: 'practice',
+        content: `## What goes wrong without it
+
+Agents mark items done when they have written code, not when the code works. A step that was skipped looks the same as a step that passed. By the end of a long session the list says everything is finished and you find out otherwise from a failing build.
+
+## Install
+
+\`npx skills add frankxai/claude-skills-library --skill todo-discipline\`
+
+This line installs the latest version of the skill. The version reviewed for this course is commit e198190 in frankxai/claude-skills-library, folder free-skills/todo-discipline. To use exactly that version, copy that folder from that commit.
+
+## Practice quest
+
+Run the spec from the previous lesson with the skill installed. When the agent reports the list, compare each item marked done against the code and the check results.
+
+**Done when:** every item marked done has evidence you can point to, such as a passing check or a changed file, and every item without evidence is still open.
+
+## Reference
+
+https://starlightintelligence.ai/skills/todo-discipline`,
+      },
+      {
+        id: 'tool-allowlist',
+        title: 'Only What the Task Needs: tool-allowlist',
+        description: 'Limit the agent to the tools and paths this task requires.',
+        duration: '15 min',
+        type: 'practice',
+        content: `## What goes wrong without it
+
+An agent with every tool available will use them. A task about one file ends with a package installed, a config changed or a command run against something outside the project. You only learn which tools it used by reading the whole transcript.
+
+## Install
+
+\`npx skills add frankxai/skills --skill tool-allowlist\`
+
+This line installs the latest version of the skill. The version reviewed for this course is commit 9f5124a in frankxai/skills, folder skills/orchestration/tool-allowlist. To use exactly that version, copy that folder from that commit.
+
+## Practice quest
+
+For the task in your spec, use the skill to write the list of tools and paths the agent may use. Then ask the agent to do one thing outside that list.
+
+**Done when:** you have a written allowlist for the task, and the request outside it was refused or stopped for your approval instead of carried out.
+
+## Reference
+
+https://starlightintelligence.ai/skills/tool-allowlist`,
+      },
+      {
+        id: 'agent-stop-conditions',
+        title: 'A Run Has an Exit: agent-stop-conditions',
+        description: 'Set a turn limit, a budget and a clear point to stop.',
+        duration: '15 min',
+        type: 'practice',
+        content: `## What goes wrong without it
+
+An agent that hits an error tries again, then tries something else, then tries again. Without a turn limit or a budget the loop ends when you notice it, and by then it has spent tokens, time and sometimes your patience on the same failure.
+
+## Install
+
+\`npx skills add frankxai/skills --skill agent-stop-conditions\`
+
+This line installs the latest version of the skill. The version reviewed for this course is commit 9f5124a in frankxai/skills, folder skills/orchestration/agent-stop-conditions. To use exactly that version, copy that folder from that commit.
+
+## Practice quest
+
+Add stop conditions to your task: a maximum number of turns, a budget and the condition that ends the run early. Run the task once.
+
+**Done when:** the stop conditions are written down before the run, and the run ended either by finishing the task or by meeting one of those conditions, and you can say which.
+
+## Reference
+
+https://starlightintelligence.ai/skills/agent-stop-conditions`,
+      },
+      {
+        id: 'starlight-investigate',
+        title: 'Observe Before Fixing: starlight-investigate',
+        description: 'Diagnose a failure from what you can see, not from guesses.',
+        duration: '15 min',
+        type: 'practice',
+        content: `## What goes wrong without it
+
+When something fails, an agent often changes code first and looks second. Each guess adds a new change on top of the old one, and after three guesses nobody knows which change did what. The original cause is still there under the noise.
+
+## Install
+
+\`npx skills add frankxai/starlight-agent-skills --skill starlight-investigate\`
+
+This line installs the latest version of the skill. The version reviewed for this course is commit e70074a in frankxai/starlight-agent-skills, folder skills/coding/starlight-investigate. To use exactly that version, copy that folder from that commit.
+
+## Practice quest
+
+Take one real failure: a failing test, a build error or a wrong output. Use the skill to investigate it before any fix is written.
+
+**Done when:** you have a short note that lists what was observed, such as the error text and the command that produced it, separately from the suspected cause, and the fix that follows changes only what the note points to.
+
+## Reference
+
+https://starlightintelligence.ai/skills/starlight-investigate`,
+      },
+      {
+        id: 'run-receipt',
+        title: 'Prove What Happened: run-receipt',
+        description: 'End the run with a record of what ran, failed and was not observed.',
+        duration: '15 min',
+        type: 'practice',
+        content: `## What goes wrong without it
+
+The agent says the work is done and the summary sounds confident. It does not say which checks were skipped, which commands failed and were retried, or what it never looked at. You either trust it or redo the checks yourself.
+
+## Install
+
+\`npx skills add frankxai/skills --skill run-receipt\`
+
+This line installs the latest version of the skill. The version reviewed for this course is commit 9f5124a in frankxai/skills, folder skills/orchestration/run-receipt. To use exactly that version, copy that folder from that commit.
+
+## Practice quest
+
+Run the full task from this course once more, from spec to finish, with all seven skills installed. End it with a run receipt.
+
+**Done when:** the receipt lists each command that ran with its result, each failure, and at least one thing that was not observed, and you can rerun one listed command and get the result the receipt states.
+
+## Reference
+
+https://starlightintelligence.ai/skills/run-receipt`,
+      },
+    ],
+  },
+  {
     slug: 'creative-flow',
     title: 'Creative Flow',
     subtitle: 'Find and sustain your creative current',
@@ -1086,6 +1292,10 @@ export function getCoursesByDifficulty(difficulty: Course['difficulty']): Course
 
 export function getCourseForGate(gateNumber: number): Course | undefined {
   return COURSES.find((c) => c.gate === gateNumber);
+}
+
+export function getCoursesForGate(gateNumber: number): Course[] {
+  return COURSES.filter((c) => c.gate === gateNumber);
 }
 
 export function getLesson(courseSlug: string, lessonId: string): Lesson | undefined {

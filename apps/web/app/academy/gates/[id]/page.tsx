@@ -24,7 +24,7 @@ import {
   resolveGate,
   type GateData,
 } from '@/lib/gates';
-import { getCourseForGate } from '@/lib/courses';
+import { getCoursesForGate } from '@/lib/courses';
 
 // ── Element icon helper ───────────────────────────────────────────────────────
 
@@ -332,11 +332,13 @@ export default async function GateDetailPage({
 
         {/* Explore further */}
         {(() => {
-          const course = getCourseForGate(gate.number);
+          const courses = getCoursesForGate(gate.number);
+          const cardCount = courses.length + 2;
           return (
-            <div className={`mb-12 grid gap-4 ${course ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
-              {course && (
+            <div className={`mb-12 grid gap-4 ${cardCount % 3 === 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+              {courses.map((course) => (
                 <Link
+                  key={course.slug}
                   href={`/academy/courses/${course.slug}`}
                   className="group flex items-center justify-between rounded-2xl liquid-glass border border-white/[0.06] px-6 py-5 hover:border-white/[0.12] transition-all duration-300"
                   style={{ borderColor: `${gate.color}15` }}
@@ -350,7 +352,7 @@ export default async function GateDetailPage({
                   </div>
                   <PhArrowRight className="w-4 h-4 text-text-muted group-hover:translate-x-0.5 transition-transform" />
                 </Link>
-              )}
+              ))}
               <Link
                 href={`/lore/guardians/${gate.guardianSlug}`}
                 className="group flex items-center justify-between rounded-2xl liquid-glass border border-white/[0.06] px-6 py-5 hover:border-white/[0.12] transition-all duration-300"

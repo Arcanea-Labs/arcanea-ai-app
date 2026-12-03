@@ -85,14 +85,32 @@ function renderMarkdown(md: string) {
   }
 
   function renderInline(text: string): React.ReactNode {
-    // Bold (**text**)
-    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    // Bold (**text**), inline code (`text`) and bare https links
+    const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|https:\/\/[^\s]+)/g);
     return parts.map((part, i) => {
       if (part.startsWith('**') && part.endsWith('**')) {
         return (
           <strong key={i} className="font-semibold text-white/90">
             {part.slice(2, -2)}
           </strong>
+        );
+      }
+      if (part.length > 1 && part.startsWith('`') && part.endsWith('`')) {
+        return (
+          <code key={i} className="break-all rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/90">
+            {part.slice(1, -1)}
+          </code>
+        );
+      }
+      if (part.startsWith('https://')) {
+        return (
+          <a
+            key={i}
+            href={part}
+            className="break-all text-white/90 underline underline-offset-2 hover:text-white"
+          >
+            {part}
+          </a>
         );
       }
       return part;
