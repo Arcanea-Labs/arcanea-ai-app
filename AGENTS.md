@@ -340,3 +340,9 @@ infrastructure as security-sensitive. Existing human release gates still apply.
 Preserve Build, Lint, TypeScript and CI Status. Review Supabase RLS, private source access, BYOK secrecy, MCP/tool authority and authorization at each data boundary. Include every imported workspace package in applicable workflow filters. Canon locks and existing sensitive release gates remain authoritative.
 
 Shared measured rollout: https://github.com/frankxai/agentic-ops/pull/439.
+
+## Skill spine
+
+Four owned skills are canonical in `skills/`. Read them before sizing work: `ambition` (Altitude/Depth/Range), `spec-spine` (only spec entry point), `outside-judge` (only authority on done; evidence ladder 0-5), `agent-loop` (PLAN -> BUILD -> VERIFY -> RECORD, state at `.loop/<slug>.md`).
+
+Upstream is vendored and pinned, not copied: `addyosmani/agent-skills` 0.6.19 and `cursor/plugins/pstack`. Routers `pstack` and `agent-skills` index them from `C:\Users\frank\.claude\skills-vendor\`.
