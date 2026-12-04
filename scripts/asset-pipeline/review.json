@@ -1,0 +1,22 @@
+{
+ "arcanea-ai-app/apps/web/public/images/sovereign-depths": {"brand":"arcanea","cls":"fine-art","fit":9,"notes":"Cinematic portrait set, no burned-in text, consistent palette and lighting. Lossy WebP sources at 1024x1536.","verdict":"pilot: upscale x4 -> master + print + licence editions"},
+ "arcanea-ai-app/apps/web/public/images/weight-of-wonders": {"brand":"arcanea","cls":"fine-art","fit":9,"notes":"Wide cinematic scenes, mixed aspect (16:9, 3:2, 2:3). No text.","verdict":"next batch: upscale x4, landscape print edition"},
+ "arcanea-ai-app/apps/web/public/stories/horsewoman": {"brand":"arcanea","cls":"fine-art","fit":8,"notes":"Painterly story art, warm palette. Tall 941x1672 crops.","verdict":"upscale x4; story-art print set"},
+ "arcanea-ai-app/apps/web/public/guardians/v4": {"brand":"arcanea","cls":"fine-art","fit":8,"notes":"Liquid-glass figures on black, clean. 1408x768 only; two torsos read near-nude.","verdict":"upscale x4; poster set after nudity check"},
+ "arcanea-ai-app/apps/web/public/guardians/v3": {"brand":"arcanea","cls":"fine-art","fit":6,"notes":"Not eyes-on reviewed this pass.","verdict":"review"},
+ "arcanea-ai-app/apps/web/public/guardians/v2": {"brand":"arcanea","cls":"labelled","fit":4,"notes":"Burned-in all-caps labels and Hz values (TASTE.md forbids).","verdict":"web-only until text is removed or clean sources found"},
+ "arcanea-ai-app/apps/web/public/guardians/gallery": {"brand":"arcanea","cls":"mixed","fit":4,"notes":"Includes Suno UI screenshots (alera-gallery-2/3), burned-in title (lyria-gallery-2), sexualized singers (alera-gallery-4/5). Dragon and city scenes are usable.","verdict":"split: discard UI/text/sexualized; draconia + elara scenes to reprocess"},
+ "arcanea-ai-app/apps/web/public/guardians": {"brand":"arcanea","cls":"mixed","fit":5,"notes":"Root guardian heroes, older style.","verdict":"review"},
+ "arcanea-ai-app/apps/web/public/images/luminors": {"brand":"arcanea","cls":"labelled","fit":5,"notes":"Character sheets with burned-in names and callout labels; each image exists as JPG and lower-res WebP.","verdict":"web-only; regenerate clean plates for print"},
+ "arcanea-ai-app/apps/web/public/images/books": {"brand":"arcanea","cls":"book-art","fit":7,"notes":"Book illustrations; licence tied to the books. Not eyes-on reviewed.","verdict":"review per book"},
+ "arcanea-ai-app/apps/web/public/images/books/selene-y-brio": {"brand":"arcanea","cls":"book-art","fit":7,"notes":"Picture-book interiors, 24 images. Not eyes-on reviewed.","verdict":"print set alongside the book"},
+ "arcanea-ai-app/apps/web/public/images/mascot": {"brand":"arcanea","cls":"brand","fit":6,"notes":"Mascot renders.","verdict":"merch, not art editions"},
+ "frankx.ai-vercel-website/public/images/hoffnung": {"brand":"frankx","cls":"fine-art","fit":9,"notes":"Native 5504x3072 and 3072x5504 PNG nature scenes (tree of life, moss, dewdrop). The only natively print-ready art in either repo. Thumbs and WebP copies are derivatives.","verdict":"print-ready now: Galleries of Hope flagship print set"},
+ "frankx.ai-vercel-website/public/images/gallery/instruments": {"brand":"frankx","cls":"fine-art","fit":7,"notes":"Biotech instrument renders, 1376x768. Violin and soundboard carry blueprint labels.","verdict":"upscale x4 the four clean renders; labelled two stay web-only"},
+ "frankx.ai-vercel-website/public/images/ai-art": {"brand":"frankx","cls":"mixed","fit":4,"notes":"Mix of posters with text, stock-like office scenes and a few art pieces (crystalline brain, wisdom temple).","verdict":"cherry-pick 3; rest web-only"},
+ "frankx.ai-vercel-website/public/images/arcanea": {"brand":"arcanea","cls":"mixed","fit":6,"notes":"Arcanea art inside the FrankX repo (brand leak per AGENTS.md).","verdict":"move to Arcanea catalogue"},
+ "frankx.ai-vercel-website/public/images/priority-2026-04-25": {"brand":"frankx","cls":"marketing","fit":6,"notes":"Page heroes with UI text.","verdict":"web-only"},
+ "frankx.ai-vercel-website/content/images/images ingest": {"brand":"frankx","cls":"mixed","fit":6,"notes":"Ingest drop with several native high-res files.","verdict":"review"},
+ "frankx.ai-vercel-website/public/images/blog/generated": {"brand":"frankx","cls":"editorial","fit":6,"notes":"Blog heroes.","verdict":"web-only"},
+ "frankx.ai-vercel-website/public/images/blog/editorial/headers": {"brand":"frankx","cls":"editorial","fit":6,"notes":"Blog headers.","verdict":"web-only"}
+}
