@@ -63,6 +63,11 @@ export default async function GalleryPage() {
           </div>
         </div>
       </section>
+      <div className={styles.wrap}>
+        <Link className={`${styles.action} ${styles.primary}`} href="/gallery/the-ascent">
+          New: The Ascent, ten Guardians in liquid glass
+        </Link>
+      </div>
       <FirstlightFeature />
       {isGentlePowersPublished(GENTLE_POWERS) && (
         <div className={styles.wrap}>
