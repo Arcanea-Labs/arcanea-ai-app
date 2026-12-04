@@ -38,7 +38,7 @@ node docs/gatekeeper/export.mjs bellwater-gate.html
 node docs/gatekeeper/check-edition.mjs ../starlight-kernel docs/gatekeeper/evidence docs/gatekeeper/evidence/issuer.pem bellwater-gate.html
 ```
 
-The supplied public key identifies this local evaluation. Its key ID is `edfa5cc36998ad8a`. Separate organizational acceptance requires an issuer the organization trusts. The bundle retains both commits. The independent check compares the artifact and parent, manifest, three source files and byte-for-byte HTML. The signed receipt covers the edition inventory. The browser test supplies separate gameplay evidence.
+The supplied public key identifies this local evaluation. Its key ID is `b3d1f40f15cade79`. Separate organizational acceptance requires an issuer the organization trusts. The bundle retains both commits. The independent check compares the artifact and parent, manifest, three source files and byte-for-byte HTML. The signed receipt covers the edition inventory. The browser test supplies separate gameplay evidence.
 
 For another local professional mission, pass an unused directory and your own absolute UTC deadline. This example reserves twenty minutes.
 

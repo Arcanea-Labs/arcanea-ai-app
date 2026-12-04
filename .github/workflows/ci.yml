@@ -282,6 +282,9 @@ jobs:
       - name: Verify reader title presentation and unchanged scene source
         run: node --test scripts/tests/reader-presentation.test.cjs
 
+      - name: Verify Aetherforge canon and mission lifecycle
+        run: node --test docs/aetherforge/verify.mjs docs/gatekeeper/verify.mjs
+
       - name: ESLint
         run: pnpm --dir apps/web run lint
 

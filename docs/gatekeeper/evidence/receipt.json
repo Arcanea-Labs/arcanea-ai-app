@@ -1,11 +1,11 @@
 {
   "schema": "starlight.receipt.v1",
-  "issuedAt": "2026-12-04T19:37:51.929Z",
+  "issuedAt": "2026-12-04T19:42:32.930Z",
   "taskId": "starlight-edition-inventory",
   "verdict": "accept",
-  "artifactSha": "a62e2ebcda2fdc4325bc77ed283cb6c8e2033e2b",
-  "targetSha": "f6acaaf5a3dfe5382ae3ef4abd63e593984bf9d9",
-  "contractId": "66a6cab2300195679d8d82df98e96d133985825c81539b687057f4af3249743c",
+  "artifactSha": "424579bbbd0edc2a2cbc420142f0ef28546c7b8a",
+  "targetSha": "bc7c5f2cd69ada30df02697a8ae5c0fb1c9ca21f",
+  "contractId": "1af2da8e0a6b0d22eb87d51dde5a25d29a01e7e0dd1276ecbef7175b07b91338",
   "evaluatorVersion": "kernel-eval-1",
   "policyVersion": "p-91652a5bbeb8",
   "maker": "shell:/workspace/scratch/9626fb3b66aa/arc/docs/gatekeeper/agents/produce.mjs",
@@ -22,6 +22,6 @@
     "isolation": "process",
     "files": []
   },
-  "keyId": "edfa5cc36998ad8a",
-  "signature": "USqBVmqN3aD+dDJSkHpURIbCKnNAO+JT26YHpB7vHoab9Uipg/wA+Ik19pkVsB+3eIrVUJprr4Ao4A2ycD1GBg=="
+  "keyId": "b3d1f40f15cade79",
+  "signature": "+5zy/kccO6XrY45gN9pK736SzPDGf/c3Yw9peSzpl+vFz59A+5rmawOInrQGHdZSliUOuXt6bvEg5PniVqnsCQ=="
 }

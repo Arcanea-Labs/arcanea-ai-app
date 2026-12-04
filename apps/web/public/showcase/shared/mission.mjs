@@ -96,7 +96,7 @@ export function allocate(s, roster, now) {
   );
   // Keep a verifier outside the work team. Try each verifier to avoid greedy role collisions.
   for (const v of eligible.filter((a) => a.capabilities.includes("verify"))) {
-    let missing = new Set(s.spec.required);
+    const missing = new Set(s.spec.required);
     const team = [];
     for (const a of eligible.filter((a) => a.id !== v.id)) {
       if (!a.capabilities.some((c) => missing.has(c))) continue;
