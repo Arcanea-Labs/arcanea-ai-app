@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "namespace": "reedglass",
+  "title": "The Reedglass Loft",
+  "subtitle": "The roof reeds have stopped singing. A whole valley is waiting for the east wind.",
+  "approach": "Climb the stair beneath the windmill. Loose reeds are circling a dark opening.",
+  "crossing": "The last reed lifts. You step across the wind bridge and the mill turns behind you. On the far side of the wind bridge, the sky hangs below your feet. You have crossed into the mill’s folded interior.",
+  "records": [
+    {
+      "id": "reedglass.mana",
+      "type": "mana",
+      "name": "Cloud grain",
+      "text": "Wind leaves solid grains in the roof reeds. A grain stores one charge.",
+      "links": []
+    },
+    {
+      "id": "reedglass.core",
+      "type": "core",
+      "name": "Hollow spindle",
+      "text": "A shed wing spindle holds a flight rhythm.",
+      "links": [
+        "reedglass.grazer"
+      ]
+    },
+    {
+      "id": "reedglass.grazer",
+      "type": "creature",
+      "name": "Reed cricket",
+      "text": "A small cricket combs the reed beds. Folded wings signal a gust.",
+      "links": [
+        "reedglass.mana",
+        "reedglass.intake"
+      ]
+    },
+    {
+      "id": "reedglass.keeper",
+      "type": "creature",
+      "name": "Loft moth",
+      "text": "A loft moth has blocked the tallest windmill. Unseat it to restore the draft.",
+      "links": [
+        "reedglass.grazer",
+        "reedglass.intake"
+      ]
+    },
+    {
+      "id": "reedglass.intake",
+      "type": "ecology",
+      "name": "Reed canopy",
+      "text": "Reed canopies collect grains and shelter hungry insects.",
+      "links": [
+        "reedglass.mana",
+        "reedglass.keeper"
+      ]
+    },
+    {
+      "id": "reedglass.fork",
+      "type": "equipment",
+      "name": "Wind tine",
+      "text": "A tuned tine moves an open-winged insect three steps for one charge.",
+      "links": [
+        "reedglass.core",
+        "reedglass.mana"
+      ]
+    },
+    {
+      "id": "reedglass.brace",
+      "type": "equipment",
+      "name": "Wicker cuff",
+      "text": "A woven cuff returns two steps on a guarded gust.",
+      "links": [
+        "reedglass.core",
+        "reedglass.mana"
+      ]
+    },
+    {
+      "id": "reedglass.bench",
+      "type": "crafting",
+      "name": "Loom table",
+      "text": "Fit one spindle and one grain. Pick a tine or a cuff.",
+      "links": [
+        "reedglass.core",
+        "reedglass.mana",
+        "reedglass.fork",
+        "reedglass.brace"
+      ]
+    },
+    {
+      "id": "reedglass.beat",
+      "type": "combat",
+      "name": "Read the wings",
+      "text": "Brace against folded wings. Push when the wings open.",
+      "links": [
+        "reedglass.grazer",
+        "reedglass.keeper"
+      ]
+    },
+    {
+      "id": "reedglass.guild",
+      "type": "faction",
+      "name": "Loft tenders",
+      "text": "The tenders maintain the shared mill and lend tools to climbers.",
+      "links": [
+        "reedglass.houses",
+        "reedglass.bench"
+      ]
+    },
+    {
+      "id": "reedglass.houses",
+      "type": "civilization",
+      "name": "The loom villages",
+      "text": "Several villages share one roofline and depend on its air current.",
+      "links": [
+        "reedglass.intake"
+      ]
+    },
+    {
+      "id": "reedglass.depth",
+      "type": "progression",
+      "name": "Loft practice",
+      "text": "Two encounters teach wing-reading and return timing.",
+      "links": [
+        "reedglass.beat",
+        "reedglass.crossing"
+      ]
+    },
+    {
+      "id": "reedglass.crossing",
+      "type": "travel",
+      "name": "Wind bridge",
+      "text": "A bridge of still air forms when the mill clears.",
+      "links": [
+        "reedglass.keeper",
+        "reedglass.intake"
+      ]
+    },
+    {
+      "id": "reedglass.far-bank",
+      "type": "location",
+      "name": "The Inside Sky",
+      "text": "On the far side of the wind bridge, the sky hangs below your feet. You have crossed into the mill’s folded interior.",
+      "links": [
+        "reedglass.crossing"
+      ]
+    }
+  ],
+  "rules": {
+    "mana": "reedglass.mana",
+    "core": "reedglass.core",
+    "first": "reedglass.grazer",
+    "last": "reedglass.keeper",
+    "pulseTool": "reedglass.fork",
+    "guardTool": "reedglass.brace",
+    "destination": "reedglass.crossing",
+    "firstPattern": [
+      "closed",
+      "open",
+      "open"
+    ],
+    "lastPattern": [
+      "closed",
+      "open",
+      "closed"
+    ]
+  },
+  "cues": {
+    "closed": "Folded wings gather a gust.",
+    "open": "The wings spread. The perch trembles."
+  },
+  "passage": {
+    "mode": "dimensional-fold",
+    "from": "reedglass.crossing",
+    "to": "reedglass.far-bank",
+    "carries": "travelers"
+  }
+}

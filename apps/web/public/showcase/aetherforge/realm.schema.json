@@ -1,0 +1,245 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,39}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1400,
+      "pattern": "\\S"
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1400,
+      "pattern": "\\S"
+    },
+    "approach": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1400,
+      "pattern": "\\S"
+    },
+    "crossing": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1400,
+      "pattern": "\\S"
+    },
+    "records": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+          },
+          "type": {
+            "enum": [
+              "mana",
+              "core",
+              "creature",
+              "ecology",
+              "equipment",
+              "crafting",
+              "combat",
+              "faction",
+              "civilization",
+              "progression",
+              "travel",
+              "location"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400,
+            "pattern": "\\S"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1400,
+            "pattern": "\\S"
+          },
+          "links": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "text",
+          "links"
+        ]
+      }
+    },
+    "rules": {
+      "type": "object",
+      "properties": {
+        "mana": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "core": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "first": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "last": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "pulseTool": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "guardTool": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "firstPattern": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "enum": [
+              "closed",
+              "open"
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "const": "open"
+              }
+            },
+            {
+              "contains": {
+                "const": "closed"
+              }
+            }
+          ]
+        },
+        "lastPattern": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "enum": [
+              "closed",
+              "open"
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "const": "open"
+              }
+            },
+            {
+              "contains": {
+                "const": "closed"
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "mana",
+        "core",
+        "first",
+        "last",
+        "pulseTool",
+        "guardTool",
+        "destination",
+        "firstPattern",
+        "lastPattern"
+      ]
+    },
+    "cues": {
+      "type": "object",
+      "properties": {
+        "open": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1400,
+          "pattern": "\\S"
+        },
+        "closed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1400,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "open",
+        "closed"
+      ]
+    },
+    "passage": {
+      "type": "object",
+      "required": [
+        "mode",
+        "from",
+        "to",
+        "carries"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "realm-corridor",
+            "dimensional-fold"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,39}\\.[a-z][a-z0-9-]{0,49}$"
+        },
+        "carries": {
+          "const": "travelers"
+        }
+      }
+    }
+  },
+  "required": [
+    "version",
+    "namespace",
+    "title",
+    "subtitle",
+    "approach",
+    "crossing",
+    "records",
+    "rules",
+    "cues",
+    "passage"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Aetherforge realm cartridge v1.0.0",
+  "description": "Independent, namespaced records. Runtime additionally checks typed role references, namespace isolation, distinct equipment, complete domain coverage and referential integrity."
+}

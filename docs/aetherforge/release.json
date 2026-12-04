@@ -1,0 +1,38 @@
+{
+  "sourceBase": "65b58292fe06e960d92532bdd38facbf6c748cae",
+  "deployment": "dpl_GsYo2a9sEiuvaRBj3Z6rm78gDSkS",
+  "url": "https://arcanea-aetherforge.vercel.app/",
+  "files": {
+    "app.mjs": "17a0fcb004e11c3c40fc60674c4a139c380e77dd0479bfca4b4d1e754d1a948f",
+    "bellwater.json": "ec79d4fa7e1089e5a1cc5df5a5dd3275fa5dee6bf1cec27140152e4c300f9ccb",
+    "bellwater.world.arcanea.json": "cb5cdd1eefc30842c1e63005bad1180f5870a541ec5fd79b51545e951017d8e9",
+    "canon.json": "1fc534807af13d3f39ed38b09f6dc32f6449eaae1e6dbb4ef7ca919d5d4afab3",
+    "engine.mjs": "06705152f788011b594358acb7342beec6f55beac513d8a73f8cf1638cb31110",
+    "index.html": "b5878dd96424cd2c2b25813974dfdeb43a7512275c3a6b9b4af095e857e0dab0",
+    "ontology.json": "f893e02eaf91a8743f65511cb9586a9ad8372fd96c678d0c7dae9c9511216425",
+    "plate.mjs": "f0b682161af781a165af8a7c767b5e8f7ba29531fb7512a6252d7c7bbef961a9",
+    "realm.schema.json": "6800b354ae5de8e4b26acb4cdcbcef8a27bed8c43d6fbc53b62483322a50531a",
+    "reedglass.json": "ee4b3c9c113035efb22e47e99c3ccb8b386b21fcd7a576d4f4f97b3fb7165b7f",
+    "reedglass.world.arcanea.json": "22e01537093ca65462b1f1a91233836d82cb80cbd75c7dbc0de8d2dc7a016b2f",
+    "style.css": "d1f5cb0b87f7c2820ccb69176e27cc0576f4c3ae16f1ffa7d1d86777a3226ea3",
+    "tokens.css": "c0d639918de4c54497bd12561d83b00fb035629fd047eb575f71840e3765175c"
+  },
+  "engineAndCanon": {
+    "pass": 23,
+    "fail": 0
+  },
+  "worldSDK": {
+    "pass": 2,
+    "fail": 0
+  },
+  "jsonSchema": {
+    "pass": 2,
+    "fail": 0
+  },
+  "adoption": {
+    "independentHumanClears": null,
+    "independentCreatorExports": null,
+    "commercialRevenue": null,
+    "modelSpend": null
+  }
+}

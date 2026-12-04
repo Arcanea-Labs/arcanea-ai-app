@@ -1,0 +1,243 @@
+/*
+ * @arcanea/design-system — CSS variables
+ * Framework-agnostic export. Core tokens mirror src/tokens.ts;
+ * media library tokens mirror src/media-library-tokens.ts.
+ * Import into any non-React consumer (Astro, Svelte, Vue, plain HTML).
+ *
+ * Typography (2026 premium stack):
+ * - Display/Body: Geist (Vercel) — install `npm i geist` OR via @vercel/geist-font
+ * - Editorial accent: Instrument Serif (Google Fonts)
+ * - Code: Geist Mono with JetBrains Mono fallback
+ *
+ * Rationale: Vercel Geist is the 2026 standard for AI/creator platforms —
+ * battle-tested, ecosystem-aligned with our deployment target, avoids
+ * Anthropic frontend-design's "generic" warning list (Inter, Arial, Space Grotesk).
+ */
+
+:root {
+  /* Cosmic palette */
+  --arc-cosmic-void: #09090b;
+  --arc-cosmic-deep: #121826;
+  --arc-cosmic-surface: #1a2332;
+  --arc-cosmic-raised: #242f42;
+  --arc-cosmic-elevated: #2d3a52;
+  --arc-cosmic-overlay: #364562;
+  --arc-cosmic-border: #242f42;
+  --arc-cosmic-border-bright: #364562;
+
+  /* Text */
+  --arc-text-primary: #e6eefc;
+  --arc-text-secondary: #9bb1d0;
+  --arc-text-muted: #708094;
+  --arc-text-disabled: #515b6b;
+
+  /* Brand */
+  --arc-brand-atlantean-teal: #00bcd4;
+  --arc-brand-cosmic-blue: #0d47a1;
+  --arc-brand-arcanean-gold: #ffd700;
+
+  /* Elements */
+  --arc-crystal: #00bcd4;
+  --arc-fire: #ff6b35;
+  --arc-water: #0d47a1;
+  --arc-wind: #00ff88;
+  --arc-earth: #8b6f47;
+  --arc-void: #9966ff;
+
+  /* Gold scale */
+  --arc-gold-light: #fff3b3;
+  --arc-gold-medium: #ffd966;
+  --arc-gold-bright: #ffcc33;
+  --arc-gold-deep: #e6b800;
+  --arc-gold-dark: #b38600;
+
+  /* Fonts (Geist-forward 2026 stack) */
+  --arc-font-display:
+    Geist, "Geist Sans", "Satoshi Variable", system-ui, sans-serif;
+  --arc-font-body: Geist, "Geist Sans", system-ui, sans-serif;
+  --arc-font-editorial: "Instrument Serif", "Migra", Georgia, serif;
+  --arc-font-mono: "Geist Mono", "JetBrains Mono", "Fira Code", monospace;
+
+  /* Long-form illustrated fiction. The reading surface is warmer than the product chrome. */
+  --arc-story-paper: #f7f1e7;
+  --arc-story-ink: #29231e;
+  --arc-story-muted: #695f55;
+  --arc-story-rust: #854521;
+  --arc-story-rule: #d8c9b7;
+  --arc-story-button: #f3e5d1;
+  --arc-story-night: #14201d;
+  --arc-font-reading: "Newsreader Variable", Georgia, serif;
+
+  /* Product geometry — mirror of spacing, typeScale and controlGeometry. */
+  --arc-space-0: 0;
+  --arc-space-2: 0.5rem;
+  --arc-space-2-5: 0.625rem;
+  --arc-space-3: 0.75rem;
+  --arc-space-4: 1rem;
+  --arc-space-5: 1.25rem;
+  --arc-space-6: 1.5rem;
+  --arc-space-8: 2rem;
+  --arc-space-14: 3.5rem;
+  --arc-space-32: 8rem;
+  --arc-space-40: 10rem;
+  --arc-font-size-sm: 0.875rem;
+  --arc-font-size-heading: 1.125rem;
+  --arc-font-weight-semibold: 600;
+  --arc-line-height-compact: 1.5;
+  --arc-line-height-body: 1.6;
+  --arc-line-height-reading: 1.7;
+  --arc-touch-target: 44px;
+  --arc-border-width: 1px;
+  --arc-border-accent-width: 2px;
+  --arc-focus-width: 2px;
+  --arc-focus-offset: 3px;
+  --arc-disabled-opacity: 0.6;
+  --arc-scene-layer: 60;
+  --arc-scene-aspect-ratio: 16 / 9;
+
+  /* SVG survey styling — mirror of atlasMap. */
+  --arc-atlas-emphasis-stroke: 3px;
+  --arc-atlas-history-dash: 8 7;
+  --arc-atlas-marker-radius: 7px;
+  --arc-atlas-presence-radius: 12px;
+  --arc-atlas-hit-radius: 24px;
+  --arc-atlas-region-label-mobile: 3rem;
+  --arc-atlas-port-label-mobile: 2.25rem;
+
+  /* Radii */
+  --arc-radius-sm: 0.25rem;
+  --arc-radius-md: 0.5rem;
+  --arc-radius-lg: 0.75rem;
+  --arc-radius-xl: 1rem;
+  --arc-radius-2xl: 1.5rem;
+  --arc-radius-full: 9999px;
+
+  /* Fluid workspace spacing */
+  --arc-space-fluid-stage-inset: clamp(1.25rem, 3vw, 2.25rem);
+  --arc-space-media-heading-gap: 1.5rem;
+  --arc-space-media-heading-bottom: 1.75rem;
+  --arc-space-media-layout-gap: clamp(1.25rem, 2.5vw, 2rem);
+  --arc-space-media-controls-inset: clamp(1rem, 3vw, 2rem);
+  --arc-space-media-empty-gap: clamp(1rem, 4vw, 3rem);
+  --arc-space-media-page-gutter: 1rem;
+  --arc-space-media-page-gutter-wide: 1.5rem;
+  --arc-space-media-page-top: 2.25rem;
+  --arc-space-media-page-bottom: 5rem;
+
+  /* Media stage typography and proportions */
+  --arc-type-media-kicker: 0.82rem;
+  --arc-type-media-heading: clamp(2rem, 3.5vw, 3.25rem);
+  --arc-type-media-caption: clamp(1.15rem, 2vw, 1.45rem);
+  --arc-type-media-empty: clamp(1.65rem, 2.5vw, 2.25rem);
+  --arc-type-media-page-title: 2.25rem;
+  --arc-type-media-page-title-wide: 3rem;
+  --arc-type-media-section-title: 1.5rem;
+  --arc-type-media-section-title-wide: 1.875rem;
+  --arc-type-media-body: 0.875rem;
+  --arc-type-media-note: 0.75rem;
+  --arc-line-media-note: 1.25rem;
+  --arc-line-media-body: 1.5rem;
+  --arc-line-media-reading: 1.75rem;
+  --arc-line-media-heading: 1.07;
+  --arc-line-media-intro: 1.6;
+  --arc-line-media-caption: 1.3;
+  --arc-line-media-transcript: 1.65;
+  --arc-track-media-heading: -0.025em;
+  --arc-weight-media-regular: 400;
+  --arc-weight-media-semibold: 600;
+  --arc-size-media-page-max: 80rem;
+  --arc-size-media-description-max: 42rem;
+  --arc-size-media-signin-copy-max: 36rem;
+  --arc-size-media-loading: 26rem;
+  --arc-size-media-sidebar-min: 15rem;
+  --arc-size-media-preview-min: 18rem;
+  --arc-size-media-rail-max: 35rem;
+  --arc-size-media-rail-item-min: 78px;
+  --arc-size-media-thumb-width: 64px;
+  --arc-size-media-thumb-height: 58px;
+  --arc-size-media-row-icon: 3.5rem;
+  --arc-size-media-empty-min: 19rem;
+  --arc-size-media-mobile-preview-min: 15rem;
+  --arc-size-media-mobile-empty-min: 13rem;
+  --arc-size-media-mobile-card: min(14rem, 70vw);
+  --arc-size-interactive-min: 44px;
+  --arc-media-space-020: 0.2rem;
+  --arc-media-space-025: 0.25rem;
+  --arc-media-space-030: 0.3rem;
+  --arc-media-space-035: 0.35rem;
+  --arc-media-space-040: 0.4rem;
+  --arc-media-space-050: 0.5rem;
+  --arc-media-space-055: 0.55rem;
+  --arc-media-space-060: 0.6rem;
+  --arc-media-space-065: 0.65rem;
+  --arc-media-space-070: 0.7rem;
+  --arc-media-space-075: 0.75rem;
+  --arc-media-space-080: 0.8rem;
+  --arc-media-space-085: 0.85rem;
+  --arc-media-space-100: 1rem;
+  --arc-media-space-125: 1.25rem;
+  --arc-media-space-150: 1.5rem;
+  --arc-media-space-200: 2rem;
+  --arc-media-space-300: 3rem;
+  --arc-media-type-078: 0.78rem;
+  --arc-media-type-080: 0.8rem;
+  --arc-media-type-085: 0.85rem;
+  --arc-media-type-088: 0.88rem;
+  --arc-media-type-090: 0.9rem;
+  --arc-media-type-095: 0.95rem;
+  --arc-media-rule-width: 1px;
+  --arc-media-focus-width: 2px;
+  --arc-media-focus-offset: 3px;
+  --arc-size-media-transcript-max: 18rem;
+  --arc-size-media-content-max: 32rem;
+  --arc-ratio-media-preview: 16 / 10;
+  --arc-ratio-media-preview-mobile: 4 / 3;
+  --arc-grid-media-main: 1.65fr;
+  --arc-grid-media-sidebar: 0.65fr;
+  --arc-grid-media-empty-main: 1.4fr;
+  --arc-grid-media-empty-sidebar: 0.6fr;
+  --arc-opacity-media-artwork: 0.4;
+  --arc-mix-media-controls: 88%;
+  --arc-offset-media-underline: 0.2em;
+  --arc-layer-media-controls: 1;
+
+  /* Shadows */
+  --arc-shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --arc-shadow-glow: 0 0 24px rgba(0, 188, 212, 0.35);
+  --arc-shadow-gold-glow: 0 0 32px rgba(255, 215, 0, 0.25);
+  --arc-shadow-elevation-1: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --arc-shadow-elevation-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --arc-shadow-elevation-3: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --arc-shadow-liquid: 0 12px 40px -12px
+    color-mix(in srgb, var(--arc-cosmic-void) 85%, transparent);
+
+  /* Liquid surfaces: the floating layer only (nav, sheets, the primary composer).
+     Tints are contrast floors: white/68 text over a white page composites to
+     7.1:1 at 85% and 3.7:1 at 62%. */
+  --arc-liquid-tint-control: 85%;
+  --arc-liquid-tint-floating: 82%;
+  --arc-liquid-tint-hero: 62%;
+  --arc-liquid-blur-control: 16px;
+  --arc-liquid-blur-floating: 22px;
+  --arc-liquid-blur-hero: 14px;
+  --arc-liquid-blur-compact: 12px;
+  --arc-liquid-saturate: 1.5;
+  --arc-liquid-border-mix: 8%;
+  --arc-liquid-sheen-mix: 6%;
+  --arc-liquid-edge-mix: 12%;
+
+  /* Easings */
+  --arc-ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --arc-ease-expo-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --arc-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --arc-ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+  --arc-ease-magnetic: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Durations */
+  --arc-duration-instant: 100ms;
+  --arc-duration-fast: 200ms;
+  --arc-duration-base: 400ms;
+  --arc-duration-slow: 600ms;
+  --arc-duration-ambient: 1200ms;
+}
+

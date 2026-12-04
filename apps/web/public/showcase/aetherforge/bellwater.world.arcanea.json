@@ -1,0 +1,26 @@
+{
+  "$schema": "https://arcanea.ai/schemas/world.arcanea.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "wld_31CWAQ89TH4Q782EQVGB2VXJ9R",
+  "name": "The Bellwater Sluice",
+  "slug": "bellwater",
+  "creator": {
+    "handle": "arcanea"
+  },
+  "content": {
+    "game": "bellwater.json"
+  },
+  "license": {
+    "spdx": "PROPRIETARY"
+  },
+  "game": {
+    "genre": "adventure",
+    "mechanics": [
+      "Read a movement",
+      "Recover a pattern",
+      "Tune one fitting",
+      "Cross a passage"
+    ]
+  },
+  "visibility": "public"
+}

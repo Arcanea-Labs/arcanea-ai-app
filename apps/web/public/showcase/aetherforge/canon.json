@@ -1,0 +1,123 @@
+{
+  "version": "1.0.0",
+  "sources": {
+    "lock": "https://github.com/Arcanea-Labs/arcanea-ai-app/blob/65b58292fe06e960d92532bdd38facbf6c748cae/.arcanea/lore/CANON_LOCKED.md",
+    "atlas": "https://github.com/Arcanea-Labs/arcanea-ai-app/blob/65b58292fe06e960d92532bdd38facbf6c748cae/book/universe/DUNGEON_ATLAS.md",
+    "legend": "https://github.com/Arcanea-Labs/arcanea-ai-app/blob/65b58292fe06e960d92532bdd38facbf6c748cae/book/legends-of-arcanea/VIII_THE_DUNGEON_CODEX.md"
+  },
+  "gates": [
+    {
+      "id": "gate.foundation",
+      "gate": "Foundation",
+      "hz": 174,
+      "guardian": "Lyssandria",
+      "godbeast": "Kaelith",
+      "domain": "Earth, survival",
+      "temple": "The Hollow Root",
+      "root": "The Basalt Descent"
+    },
+    {
+      "id": "gate.flow",
+      "gate": "Flow",
+      "hz": 285,
+      "guardian": "Leyla",
+      "godbeast": "Veloura",
+      "domain": "Creativity, emotion",
+      "temple": "The Weeping Halls",
+      "root": "The Tidal Labyrinth"
+    },
+    {
+      "id": "gate.fire",
+      "gate": "Fire",
+      "hz": 396,
+      "guardian": "Draconia",
+      "godbeast": "Draconis",
+      "domain": "Power, will",
+      "temple": "The Ember Labyrinth",
+      "root": "The Crucible of Becoming"
+    },
+    {
+      "id": "gate.heart",
+      "gate": "Heart",
+      "hz": 417,
+      "guardian": "Maylinn",
+      "godbeast": "Laeylinn",
+      "domain": "Love, healing",
+      "temple": "The Garden of Thorns",
+      "root": "The Garden of Wounds"
+    },
+    {
+      "id": "gate.voice",
+      "gate": "Voice",
+      "hz": 528,
+      "guardian": "Alera",
+      "godbeast": "Otome",
+      "domain": "Truth, expression",
+      "temple": "The Silent Spire",
+      "root": "The Echo Chamber"
+    },
+    {
+      "id": "gate.sight",
+      "gate": "Sight",
+      "hz": 639,
+      "guardian": "Lyria",
+      "godbeast": "Yumiko",
+      "domain": "Intuition, vision",
+      "temple": "The Mirror Depths",
+      "root": "The Veiled Corridors"
+    },
+    {
+      "id": "gate.crown",
+      "gate": "Crown",
+      "hz": 741,
+      "guardian": "Aiyami",
+      "godbeast": "Sol",
+      "domain": "Enlightenment",
+      "temple": "The Throne of Shadows",
+      "root": "The Still Point"
+    },
+    {
+      "id": "gate.starweave",
+      "gate": "Starweave",
+      "hz": 852,
+      "guardian": "Elara",
+      "godbeast": "Vaelith",
+      "domain": "Perspective, transformation",
+      "temple": "The Fractured Bridge",
+      "root": "The Prism Stair"
+    },
+    {
+      "id": "gate.unity",
+      "gate": "Unity",
+      "hz": 963,
+      "guardian": "Ino",
+      "godbeast": "Kyuro",
+      "domain": "Partnership",
+      "temple": "The Severed Hall",
+      "root": "The Bridgeway"
+    },
+    {
+      "id": "gate.source",
+      "gate": "Source",
+      "hz": 1111,
+      "guardian": "Shinkami",
+      "godbeast": "Source",
+      "domain": "Meta-consciousness",
+      "temple": "The Void Gate",
+      "root": "The Threshold"
+    }
+  ],
+  "elements": [
+    "Fire",
+    "Water",
+    "Earth",
+    "Wind",
+    "Void/Spirit"
+  ],
+  "status": {
+    "gates": "locked tier 2",
+    "temple": "literary atlas",
+    "root": "literary legend"
+  },
+  "note": "The Atlas and Legend VIII give different origins for dungeons. Their names are indexed by Gate, without asserting that the sites are identical."
+}
