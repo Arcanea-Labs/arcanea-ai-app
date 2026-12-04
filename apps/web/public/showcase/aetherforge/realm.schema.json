@@ -80,13 +80,7 @@
             }
           }
         },
-        "required": [
-          "id",
-          "type",
-          "name",
-          "text",
-          "links"
-        ]
+        "required": ["id", "type", "name", "text", "links"]
       }
     },
     "rules": {
@@ -124,10 +118,7 @@
           "type": "array",
           "maxItems": 16,
           "items": {
-            "enum": [
-              "closed",
-              "open"
-            ]
+            "enum": ["closed", "open"]
           },
           "allOf": [
             {
@@ -146,10 +137,7 @@
           "type": "array",
           "maxItems": 16,
           "items": {
-            "enum": [
-              "closed",
-              "open"
-            ]
+            "enum": ["closed", "open"]
           },
           "allOf": [
             {
@@ -193,25 +181,14 @@
           "pattern": "\\S"
         }
       },
-      "required": [
-        "open",
-        "closed"
-      ]
+      "required": ["open", "closed"]
     },
     "passage": {
       "type": "object",
-      "required": [
-        "mode",
-        "from",
-        "to",
-        "carries"
-      ],
+      "required": ["mode", "from", "to", "carries"],
       "properties": {
         "mode": {
-          "enum": [
-            "realm-corridor",
-            "dimensional-fold"
-          ]
+          "enum": ["realm-corridor", "dimensional-fold"]
         },
         "from": {
           "type": "string",

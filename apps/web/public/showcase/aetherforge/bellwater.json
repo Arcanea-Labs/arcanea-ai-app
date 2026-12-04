@@ -18,59 +18,42 @@
       "type": "core",
       "name": "Echo husk",
       "text": "A mineral cast shed by the grazer. Its paired ribs hold the interval between two pressure waves. It supplies a pattern to a tool and releases no energy of its own.",
-      "links": [
-        "bellwater.grazer"
-      ]
+      "links": ["bellwater.grazer"]
     },
     {
       "id": "bellwater.grazer",
       "type": "creature",
       "name": "Silt pleat",
       "text": "An intake grazer that combs crystals from wet limestone. A folded shell announces a pressure wave. When the plates part, its grip loosens.",
-      "links": [
-        "bellwater.mana",
-        "bellwater.intake"
-      ]
+      "links": ["bellwater.mana", "bellwater.intake"]
     },
     {
       "id": "bellwater.keeper",
       "type": "creature",
       "name": "Bellmantle",
       "text": "A larger filter feeder has nested inside the disused bell. At high water it seals the mouth of the sluice. The keeper needs it moved alive.",
-      "links": [
-        "bellwater.grazer",
-        "bellwater.intake"
-      ]
+      "links": ["bellwater.grazer", "bellwater.intake"]
     },
     {
       "id": "bellwater.intake",
       "type": "ecology",
       "name": "The blind intake",
       "text": "Algal films bind grains of Saltlight. Grazers comb the film, larger feeders follow them, and the silt backs up. Taking a crystal early disturbs the feeding bed.",
-      "links": [
-        "bellwater.mana",
-        "bellwater.keeper"
-      ]
+      "links": ["bellwater.mana", "bellwater.keeper"]
     },
     {
       "id": "bellwater.fork",
       "type": "equipment",
       "name": "Tide fork",
       "text": "Set the husk horizontally. A ring during an open beat moves the animal three steps and consumes one charge.",
-      "links": [
-        "bellwater.core",
-        "bellwater.mana"
-      ]
+      "links": ["bellwater.core", "bellwater.mana"]
     },
     {
       "id": "bellwater.brace",
       "type": "equipment",
       "name": "Sounding cuff",
       "text": "Set the husk against the wrist. A brace on a closed beat turns the return wave into two steps of movement.",
-      "links": [
-        "bellwater.core",
-        "bellwater.mana"
-      ]
+      "links": ["bellwater.core", "bellwater.mana"]
     },
     {
       "id": "bellwater.bench",
@@ -89,58 +72,42 @@
       "type": "combat",
       "name": "Read the plates",
       "text": "Brace before a pressure wave to bank a charge. Push during an opening to move the animal. An exposed push against a wave costs two breath.",
-      "links": [
-        "bellwater.grazer",
-        "bellwater.keeper"
-      ]
+      "links": ["bellwater.grazer", "bellwater.keeper"]
     },
     {
       "id": "bellwater.guild",
       "type": "faction",
       "name": "Keepers of the Draw",
       "text": "Their office holds the bell key in common. They lend an explorer a fitting and ask for a living watercourse in return.",
-      "links": [
-        "bellwater.houses",
-        "bellwater.bench"
-      ]
+      "links": ["bellwater.houses", "bellwater.bench"]
     },
     {
       "id": "bellwater.houses",
       "type": "civilization",
       "name": "The waterstairs",
       "text": "These terrace households mark the tide on their thresholds. The lowest house draws first. A block in the intake puts that custom under pressure.",
-      "links": [
-        "bellwater.intake"
-      ]
+      "links": ["bellwater.intake"]
     },
     {
       "id": "bellwater.depth",
       "type": "progression",
       "name": "Field depth",
       "text": "Depth I teaches one tell. Depth II asks you to exploit your crafted tool. A completed crossing earns a printable field plate. Spiritual Gate rank is independent.",
-      "links": [
-        "bellwater.beat",
-        "bellwater.crossing"
-      ]
+      "links": ["bellwater.beat", "bellwater.crossing"]
     },
     {
       "id": "bellwater.crossing",
       "type": "travel",
       "name": "The dry seam",
       "text": "A shifting traveler corridor can be approached from the drained stair. The neighboring aquifer carries only water and resonance. Moving the filter feeder reveals the footing.",
-      "links": [
-        "bellwater.keeper",
-        "bellwater.intake"
-      ]
+      "links": ["bellwater.keeper", "bellwater.intake"]
     },
     {
       "id": "bellwater.far-bank",
       "type": "location",
       "name": "Lantern Landing",
       "text": "Across the dry corridor, water has reached the first step at Lantern Landing.",
-      "links": [
-        "bellwater.crossing"
-      ]
+      "links": ["bellwater.crossing"]
     }
   ],
   "rules": {
@@ -151,17 +118,8 @@
     "pulseTool": "bellwater.fork",
     "guardTool": "bellwater.brace",
     "destination": "bellwater.crossing",
-    "firstPattern": [
-      "closed",
-      "open",
-      "open"
-    ],
-    "lastPattern": [
-      "open",
-      "closed",
-      "closed",
-      "open"
-    ]
+    "firstPattern": ["closed", "open", "open"],
+    "lastPattern": ["open", "closed", "closed", "open"]
   },
   "cues": {
     "closed": "The shell folds. A white line of water rises against the stone.",

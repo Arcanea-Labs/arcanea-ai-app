@@ -107,13 +107,7 @@
       "root": "The Threshold"
     }
   ],
-  "elements": [
-    "Fire",
-    "Water",
-    "Earth",
-    "Wind",
-    "Void/Spirit"
-  ],
+  "elements": ["Fire", "Water", "Earth", "Wind", "Void/Spirit"],
   "status": {
     "gates": "locked tier 2",
     "temple": "literary atlas",

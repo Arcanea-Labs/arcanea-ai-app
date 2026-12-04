@@ -1,21 +1,21 @@
 {
   "sourceBase": "65b58292fe06e960d92532bdd38facbf6c748cae",
-  "deployment": "dpl_GsYo2a9sEiuvaRBj3Z6rm78gDSkS",
+  "deployment": "dpl_AKhmhyXppVaKKYRGPPdXWg7cRsJt",
   "url": "https://arcanea-aetherforge.vercel.app/",
   "files": {
-    "app.mjs": "17a0fcb004e11c3c40fc60674c4a139c380e77dd0479bfca4b4d1e754d1a948f",
-    "bellwater.json": "ec79d4fa7e1089e5a1cc5df5a5dd3275fa5dee6bf1cec27140152e4c300f9ccb",
+    "app.mjs": "319a27014574fa9371fef425aea2b98801a8a81fdd73b783fdb878b98af197b9",
+    "bellwater.json": "c7db10c50373fbdcaf44f48013403a37c8752c1dfe0ca0faab08e79bc88d1889",
     "bellwater.world.arcanea.json": "cb5cdd1eefc30842c1e63005bad1180f5870a541ec5fd79b51545e951017d8e9",
-    "canon.json": "1fc534807af13d3f39ed38b09f6dc32f6449eaae1e6dbb4ef7ca919d5d4afab3",
-    "engine.mjs": "06705152f788011b594358acb7342beec6f55beac513d8a73f8cf1638cb31110",
-    "index.html": "b5878dd96424cd2c2b25813974dfdeb43a7512275c3a6b9b4af095e857e0dab0",
-    "ontology.json": "f893e02eaf91a8743f65511cb9586a9ad8372fd96c678d0c7dae9c9511216425",
-    "plate.mjs": "f0b682161af781a165af8a7c767b5e8f7ba29531fb7512a6252d7c7bbef961a9",
-    "realm.schema.json": "6800b354ae5de8e4b26acb4cdcbcef8a27bed8c43d6fbc53b62483322a50531a",
-    "reedglass.json": "ee4b3c9c113035efb22e47e99c3ccb8b386b21fcd7a576d4f4f97b3fb7165b7f",
+    "canon.json": "a61bfc5cdf264b58eae9d9224d9cc6a0a611b4a9a74d723e32c2927efcee8937",
+    "engine.mjs": "833e8e2a2d9b46c7f7995d0ec8315cf202f2712428887190cc2ac284a6b2cd81",
+    "index.html": "966c185af1f2e91778d12c34bab76b7ab6ef5059d19ce365ab6b9d8c93feecaf",
+    "ontology.json": "87c87c41c8d5c088047aebafce7c68e63782ddf9df12350ddcb4ec31297c14af",
+    "plate.mjs": "434a38cdaf064b4150c782349f84817e9bf11bd1f1afbaca4dcc69738c1220ae",
+    "realm.schema.json": "8a00fbe42cd946a6b930d99dc9180f7f3b46e4b52475310076ae4296c4374b97",
+    "reedglass.json": "51753a08a75efe05e7e1b63014c8c0ec388c8212a14e8e3fe29e43613e7c12e7",
     "reedglass.world.arcanea.json": "22e01537093ca65462b1f1a91233836d82cb80cbd75c7dbc0de8d2dc7a016b2f",
-    "style.css": "d1f5cb0b87f7c2820ccb69176e27cc0576f4c3ae16f1ffa7d1d86777a3226ea3",
-    "tokens.css": "c0d639918de4c54497bd12561d83b00fb035629fd047eb575f71840e3765175c"
+    "style.css": "fc24f8eb6d56d6b5552bd9764301a49f487f0948f0c04fe6cbbfe4189a1f0ae5",
+    "tokens.css": "0a6e3061c89d2de3f36514adde10241fa914337c62a7b715a1d223d694c47191"
   },
   "engineAndCanon": {
     "pass": 23,
@@ -34,5 +34,9 @@
     "independentCreatorExports": null,
     "commercialRevenue": null,
     "modelSpend": null
+  },
+  "browser": {
+    "bellwater": "Observed clear, crafted-tool reload, eight successful reads, print control",
+    "authoring": "New namespace, authored first creature and both cues; custom creature and opening cue verified in public browser"
   }
 }
