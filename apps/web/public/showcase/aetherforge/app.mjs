@@ -1,5 +1,6 @@
 import { initial, step, choices, beat, validate, fork } from "./engine.mjs";
 import { draw } from "./plate.mjs";
+import { renderGuardian } from "./guardian.mjs";
 const main = document.querySelector("main");
 const esc = (v) =>
   String(v).replace(
@@ -327,7 +328,7 @@ try {
     save();
     renderPlay(true);
   });
-  function renderCodex() {
+  function renderCodex(gate) {
     main.innerHTML =
       '<p class="kicker">Arcanea · Reference and field notes</p><h1 class="smalltitle">Field codex</h1><p class="lead">Trace a creature to its habitat, a tool to its material, or a Gate to its bonded pair.</p><div class="controls"><label>Find an entry<input id="query" type="search" placeholder="Name, material or frequency"></label><label>Collection<select id="filter"><option value="all">All entries</option><option value="gate">Ten Gates</option><option value="realm">Current realm</option></select></label></div><p id="count" class="sub" role="status"></p><div class="cards" id="entries"></div><p class="sub">' +
       esc(canon.note) +
@@ -337,14 +338,23 @@ try {
       canon.sources.atlas +
       '">Dungeon Atlas</a> · <a href="' +
       canon.sources.legend +
-      '">Legend VIII</a></p>';
+      '">Legend VIII</a></p><aside class="field-invitation"><div><h2>Field expedition</h2><p>' +
+      esc(pack.subtitle) +
+      '</p></div><a class="button" href="#play">Play ' +
+      esc(pack.title) +
+      "</a></aside>";
     const q = main.querySelector("#query"),
       f = main.querySelector("#filter"),
       entries = main.querySelector("#entries");
+    if (gate) {
+      q.value = gate.guardian;
+      f.value = "gate";
+    }
     function show() {
       const cards = [
         ...canon.gates.map((g) => ({
           id: g.id,
+          guardian: g.guardian.toLowerCase(),
           type: "gate",
           label: "Locked · Gate relationship",
           name: g.gate,
@@ -393,6 +403,11 @@ try {
               '</p><p class="sub">' +
               esc(v.notes) +
               "</p>" +
+              (v.guardian
+                ? '<a class="profile-link" href="#guardians/' +
+                  esc(v.guardian) +
+                  '">View Guardian</a>'
+                : "") +
               v.links
                 .map(
                   (id) =>
@@ -496,17 +511,30 @@ try {
     };
   }
   function route() {
-    tab = location.hash.slice(1) || "play";
-    if (!["play", "codex", "foundry"].includes(tab)) tab = "play";
+    // The skip link targets the current screen and never changes the active route.
+    if (location.hash === "#main") return;
+    const [screen, name] = location.hash.slice(1).split("/");
+    tab = ["guardians", "codex", "foundry"].includes(screen) ? screen : "play";
+    const gate = canon.gates.find(
+      (entry) => entry.guardian.toLowerCase() === name,
+    );
     for (const a of document.querySelectorAll("nav a")) {
       a.removeAttribute("aria-current");
       if (a.hash === "#" + tab) a.setAttribute("aria-current", "page");
     }
-    if (tab === "codex") renderCodex();
+    if (tab === "guardians") renderGuardian(main, canon.gates, gate, esc);
+    else if (tab === "codex") renderCodex(gate);
     else if (tab === "foundry") renderFoundry();
     else renderPlay();
+    if (routeHasRendered) main.focus({ preventScroll: true });
+    routeHasRendered = true;
     window.scrollTo(0, 0);
   }
+  let routeHasRendered = false;
+  document.querySelector(".skip").addEventListener("click", (event) => {
+    event.preventDefault();
+    main.focus();
+  });
   window.addEventListener("hashchange", route);
   route();
 } catch (err) {
