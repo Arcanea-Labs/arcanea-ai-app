@@ -1,0 +1,99 @@
+{
+  "spec": {
+    "id": "starlight.edition-inventory",
+    "version": 1,
+    "deadline": 1796414271000,
+    "warningMs": 60000,
+    "impact": "moderate",
+    "limits": {
+      "attempts": 1,
+      "provider-cents": 0
+    },
+    "required": [
+      "release-inventory"
+    ],
+    "criteria": [
+      "contents",
+      "scope",
+      "signature"
+    ]
+  },
+  "status": "accepted",
+  "openedAt": 1796413071366,
+  "at": 1796413072208,
+  "spent": {
+    "attempts": 1,
+    "provider-cents": 0
+  },
+  "team": [
+    {
+      "id": "edition-worker",
+      "capabilities": [
+        "release-inventory"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "opened",
+      "at": 1796413071366
+    },
+    {
+      "type": "allocated",
+      "at": 1796413071367,
+      "team": [
+        "edition-worker"
+      ],
+      "verifier": "release-reviewer"
+    },
+    {
+      "type": "reserved",
+      "at": 1796413071624,
+      "costs": {
+        "attempts": 1,
+        "provider-cents": 0
+      }
+    },
+    {
+      "type": "escalated",
+      "at": 1796413071624,
+      "reason": "resource",
+      "impact": "moderate"
+    },
+    {
+      "type": "submitted",
+      "at": 1796413072113,
+      "subject": "a62e2ebcda2fdc4325bc77ed283cb6c8e2033e2b"
+    },
+    {
+      "type": "accepted",
+      "at": 1796413072208,
+      "reviewer": "release-reviewer",
+      "evidence": "03b4d20980d6ed20ec7481cf1f12e48942c939a4810a43ef2265e0c094702148",
+      "checks": {
+        "signature": true,
+        "contents": true,
+        "scope": true
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "capability": "release-inventory",
+      "actor": "edition-worker",
+      "subject": "a62e2ebcda2fdc4325bc77ed283cb6c8e2033e2b",
+      "evidence": "03b4d20980d6ed20ec7481cf1f12e48942c939a4810a43ef2265e0c094702148",
+      "status": "proposed",
+      "procedure": {
+        "capability": "release-inventory",
+        "input": "edition-files",
+        "output": "sha256-inventory",
+        "worker": "agents/produce.mjs",
+        "acceptance": "agents/verify.py",
+        "review": "agents/review.mjs"
+      }
+    }
+  ],
+  "verifier": "release-reviewer",
+  "subject": "a62e2ebcda2fdc4325bc77ed283cb6c8e2033e2b"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "starlight.receipt.v1",
+  "issuedAt": "2026-12-04T19:37:51.929Z",
+  "taskId": "starlight-edition-inventory",
+  "verdict": "accept",
+  "artifactSha": "a62e2ebcda2fdc4325bc77ed283cb6c8e2033e2b",
+  "targetSha": "f6acaaf5a3dfe5382ae3ef4abd63e593984bf9d9",
+  "contractId": "66a6cab2300195679d8d82df98e96d133985825c81539b687057f4af3249743c",
+  "evaluatorVersion": "kernel-eval-1",
+  "policyVersion": "p-91652a5bbeb8",
+  "maker": "shell:/workspace/scratch/9626fb3b66aa/arc/docs/gatekeeper/agents/produce.mjs",
+  "grader": "shell:/workspace/scratch/9626fb3b66aa/arc/docs/gatekeeper/agents/review.mjs",
+  "evidence": {
+    "testsPassed": true,
+    "violations": [],
+    "review": {
+      "verdict": "accept",
+      "findings": [
+        "Only the edition inventory was added."
+      ]
+    },
+    "isolation": "process",
+    "files": []
+  },
+  "keyId": "edfa5cc36998ad8a",
+  "signature": "USqBVmqN3aD+dDJSkHpURIbCKnNAO+JT26YHpB7vHoab9Uipg/wA+Ik19pkVsB+3eIrVUJprr4Ao4A2ycD1GBg=="
+}

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "bellwater-gate.html",
+      "bytes": 63435,
+      "sha256": "275676fdb5545cac6f8326a560a7d3f1c7052bed4c27ee794104fa613cf70481"
+    },
+    {
+      "path": "bellwater.world.arcanea.json",
+      "bytes": 534,
+      "sha256": "cb5cdd1eefc30842c1e63005bad1180f5870a541ec5fd79b51545e951017d8e9"
+    },
+    {
+      "path": "bellwater.json",
+      "bytes": 5564,
+      "sha256": "c7db10c50373fbdcaf44f48013403a37c8752c1dfe0ca0faab08e79bc88d1889"
+    }
+  ]
+}

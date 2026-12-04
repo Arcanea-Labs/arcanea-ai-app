@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#14201d" />
+    <title>The seventh tide · Arcanea</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      header,
+      .gate-footer {
+        max-width: 1400px;
+        margin: auto;
+      }
+      .clock {
+        font-variant-numeric: tabular-nums;
+      }
+      .ticks {
+        display: flex;
+        gap: 4px;
+        margin: 0.55rem 0 1rem;
+      }
+      .ticks i {
+        height: 5px;
+        flex: 1;
+        background: var(--arc-story-rule);
+      }
+      .ticks i.live {
+        background: var(--arc-story-rust);
+      }
+      .gate-note {
+        max-width: 70ch;
+      }
+      #feedback {
+        min-height: 1.6em;
+      }
+      #journal {
+        margin-top: 1.3rem;
+        border-top: 1px solid var(--arc-story-rule);
+        padding-top: 0.65rem;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #actions {
+        display: flex;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+      }
+      #actions button {
+        min-height: 44px;
+      }
+      @media (max-width: 720px) {
+        main {
+          padding-top: 1rem;
+        }
+        .art {
+          min-height: 180px;
+          max-height: 250px;
+          aspect-ratio: 1.8;
+          height: auto;
+        }
+        .spread {
+          gap: 0.8rem;
+        }
+        .copy {
+          padding-top: 0.3rem;
+        }
+        .gate-footer {
+          margin-top: 1.5rem;
+        }
+        header {
+          padding-block: 0.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="word">Arcanea <i>/</i> Bellwater</span
+      ><span>Field expedition</span>
+    </header>
+    <main>
+      <article class="spread">
+        <div class="art">
+          <canvas aria-label="Field drawing of Bellwater shell plates"></canvas
+          ><span class="plate">Keepers of the Draw</span
+          ><span class="legend" id="legend">Bellwater Sluice</span>
+        </div>
+        <div class="copy">
+          <p class="kicker" id="stage">Dimensional breach · Guild commission</p>
+          <h1 id="title" tabindex="-1">The seventh tide</h1>
+          <p id="story" class="lead">
+            Salt water is climbing the dry stair at Lantern Landing. You have
+            seven days to move the Bellmantle and seal the passage before the
+            upstream beds flood.
+          </p>
+          <div id="metrics"></div>
+          <p id="hint"></p>
+          <p
+            id="feedback"
+            class="feedback"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div id="actions"></div>
+          <details id="journal">
+            <summary>Guild field notes</summary>
+            <p id="notes"></p>
+          </details>
+        </div>
+      </article>
+    </main>
+    <footer class="gate-footer">
+      <span>Arcanea · Proposed Bellwater field lore</span
+      ><span>Gatekeeper edition</span>
+    </footer>
+    <script type="module" src="./gate-page.mjs"></script>
+  </body>
+</html>

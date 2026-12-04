@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mission specification v1",
+  "type": "object",
+  "required": [
+    "version",
+    "id",
+    "deadline",
+    "warningMs",
+    "impact",
+    "limits",
+    "required",
+    "criteria"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "deadline": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "Exclusive UTC epoch milliseconds in the host clock."
+    },
+    "warningMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "impact": { "enum": ["low", "moderate", "high", "critical"] },
+    "limits": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": { "$ref": "#/$defs/ids" },
+    "criteria": { "$ref": "#/$defs/ids" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{0,63}$" },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/id" }
+    }
+  }
+}
