@@ -198,6 +198,8 @@ export default function BestiaryPage() {
             obstacles so you may recognize them—and overcome them.
           </p>
 
+          <Link href="/bestiary/hollow-root" className="mt-5 inline-block text-gold-bright underline">Enter the Hollow Root field trial</Link>
+
           <blockquote className="mt-8 border-l-4 border-gold-bright/60 pl-6 italic text-gold-bright">
             "To name a thing is to gain power over it."
             <footer className="mt-2 text-sm text-text-muted not-italic">
