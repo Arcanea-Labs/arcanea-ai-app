@@ -199,7 +199,9 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
   },
 ];
 
-export function getArcaneaCollection(slug: string): ArcaneaCollection | undefined {
+export function getArcaneaCollection(
+  slug: string,
+): ArcaneaCollection | undefined {
   return ARCANEA_COLLECTION_REGISTRY.find((c) => c.slug === slug);
 }
 

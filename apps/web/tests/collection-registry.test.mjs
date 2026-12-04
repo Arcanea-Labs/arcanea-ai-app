@@ -40,12 +40,18 @@ describe("Arcanea unified collection registry (arcanea.collection_registry.v1)",
     for (const collection of ARCANEA_COLLECTION_REGISTRY) {
       assert.equal(collection.schemaVersion, "arcanea.collection_registry.v1");
       assert.ok(collection.canonicalPath.startsWith("/gallery/"));
-      assert.ok(!canonicals.has(collection.canonicalPath), `duplicate canonicalPath: ${collection.canonicalPath}`);
+      assert.ok(
+        !canonicals.has(collection.canonicalPath),
+        `duplicate canonicalPath: ${collection.canonicalPath}`,
+      );
       canonicals.add(collection.canonicalPath);
       assert.ok(collection.works.length >= 1);
 
       for (const work of collection.works) {
-        assert.ok(work.image.alt.trim().length >= 20, `${collection.slug}/${work.slug}: descriptive alt text missing`);
+        assert.ok(
+          work.image.alt.trim().length >= 20,
+          `${collection.slug}/${work.slug}: descriptive alt text missing`,
+        );
         assert.ok(work.image.width > 0 && work.image.height > 0);
         assert.ok(work.href.startsWith("/gallery/"));
       }
@@ -65,7 +71,13 @@ describe("Arcanea unified collection registry (arcanea.collection_registry.v1)",
     assert.equal(jsonLd["@type"], "CollectionPage");
     assert.equal(jsonLd.mainEntity.numberOfItems, 10);
     assert.equal(jsonLd.mainEntity.hasPart.length, 10);
-    assert.equal(jsonLd.mainEntity.hasPart[0].url, "https://www.arcanea.ai/gallery/the-ascent/lyssandria");
-    assert.equal(jsonLd.mainEntity.hasPart[9].url, "https://www.arcanea.ai/gallery/the-ascent/shinkami");
+    assert.equal(
+      jsonLd.mainEntity.hasPart[0].url,
+      "https://www.arcanea.ai/gallery/the-ascent/lyssandria",
+    );
+    assert.equal(
+      jsonLd.mainEntity.hasPart[9].url,
+      "https://www.arcanea.ai/gallery/the-ascent/shinkami",
+    );
   });
 });
