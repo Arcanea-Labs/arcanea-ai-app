@@ -30,25 +30,29 @@ export const CANON_ELEMENTS: readonly ElementMeta[] = [
   {
     id: "Water",
     aspect: "Memory, Flow & Healing",
-    principle: "Tidal permanence where every spell leaves a trace in living memory",
+    principle:
+      "Tidal permanence where every spell leaves a trace in living memory",
     tensionCue: "Forgetting preserves peace, yet remembering restores truth.",
   },
   {
     id: "Earth",
     aspect: "Foundation, Form & Growth",
-    principle: "Territories anchored by slow-built institutions and living stone",
+    principle:
+      "Territories anchored by slow-built institutions and living stone",
     tensionCue: "What endures longest resists adaptation until crisis strikes.",
   },
   {
     id: "Wind",
     aspect: "Freedom, Speed & Signal",
-    principle: "Message-runners, sky lanes, and covenants carried across distance",
+    principle:
+      "Message-runners, sky lanes, and covenants carried across distance",
     tensionCue: "Truth travels fast, but rumors mutate faster than couriers.",
   },
   {
     id: "Void",
     aspect: "Nero's fertile potential, balanced by Spirit",
-    principle: "Unformed possibility watched against Shadow (Void without Spirit)",
+    principle:
+      "Unformed possibility watched against Shadow (Void without Spirit)",
     tensionCue: "Unclaimed potential invites creation—or hollow extraction.",
   },
 ] as const;
@@ -183,8 +187,7 @@ export function estimateMonthlyPlan(
 
   let recommendedPlan: Plan = spark;
   if (!usage.byokOnly && totalCredits > 0) {
-    recommendedPlan =
-      totalCredits <= creator.monthlyCredits ? creator : studio;
+    recommendedPlan = totalCredits <= creator.monthlyCredits ? creator : studio;
   }
 
   const includedCredits = recommendedPlan.monthlyCredits;
@@ -241,8 +244,10 @@ export interface WorldSeedSpec {
 const MEDIUM_FOCUS: Record<WorldMedium, string> = {
   novel: "three-act character arcs and recurring motif continuity",
   game: "faction reputation states, biome hazards, and encounter tables",
-  "lore-bible": "canonical timeline locks, glossary invariants, and cross-author rules",
-  soundtrack: "motif intervals, elemental instrumentation, and scene transitions",
+  "lore-bible":
+    "canonical timeline locks, glossary invariants, and cross-author rules",
+  soundtrack:
+    "motif intervals, elemental instrumentation, and scene transitions",
 };
 
 export function normalizeCanonElement(raw?: string): ElementMeta {

@@ -227,7 +227,9 @@ export function WorldPlanCalculator({
                   onChange={(e) => setMedium(e.target.value as WorldMedium)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--arc-cosmic-surface)] border border-[var(--arc-cosmic-border-bright)] text-sm text-[var(--arc-text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--arc-brand-atlantean-teal)]"
                 >
-                  <option value="lore-bible">Lore Bible &amp; Canon Rules</option>
+                  <option value="lore-bible">
+                    Lore Bible &amp; Canon Rules
+                  </option>
                   <option value="novel">Novel &amp; Character Arcs</option>
                   <option value="game">Game World &amp; Factions</option>
                   <option value="soundtrack">World Soundtrack Motifs</option>

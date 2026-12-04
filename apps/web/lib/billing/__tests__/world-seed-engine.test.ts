@@ -33,7 +33,9 @@ test("estimateMonthlyPlan recommends Spark when byokOnly or zero usage", () => {
 test("estimateMonthlyPlan boundaries align with Creator and Studio catalog tiers", () => {
   const creator = PLANS.find((p) => p.id === "creator")!;
   const studio = PLANS.find((p) => p.id === "studio")!;
-  const stdImageCost = ACTION_COSTS.find((a) => a.id === "image.standard")!.credits;
+  const stdImageCost = ACTION_COSTS.find(
+    (a) => a.id === "image.standard",
+  )!.credits;
 
   const fitsCreator = estimateMonthlyPlan({
     standardImages: Math.floor(creator.monthlyCredits / stdImageCost),
@@ -70,7 +72,10 @@ test("estimateMonthlyPlan solves top-up packs above Studio monthly credits and c
     (sum, item) => sum + item.pack.priceCents * item.quantity,
     0,
   );
-  assert.equal(highUsage.estimatedMonthlyCents, studio.priceCents + expectedTopUpCents);
+  assert.equal(
+    highUsage.estimatedMonthlyCents,
+    studio.priceCents + expectedTopUpCents,
+  );
   assert.ok(CREDIT_PACKS.length > 0);
 });
 
