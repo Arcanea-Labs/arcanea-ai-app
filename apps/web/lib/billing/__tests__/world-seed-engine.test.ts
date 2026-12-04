@@ -79,10 +79,12 @@ test("estimateMonthlyPlan solves top-up packs above Studio monthly credits and c
   assert.ok(CREDIT_PACKS.length > 0);
 });
 
-test("estimateMonthlyPlan flags usage covered by Spark welcome credits", () => {
+test("estimateMonthlyPlan keeps usage within Spark welcome credits on Spark free tier", () => {
   const trial = estimateMonthlyPlan({ standardImages: 2 });
   assert.ok(trial.totalCredits <= WELCOME_CREDITS);
   assert.equal(trial.withinWelcomeTrial, true);
+  assert.equal(trial.recommendedPlan.id, "spark");
+  assert.equal(trial.estimatedMonthlyCents, 0);
 });
 
 test("buildWorldSeedSpec enforces locked Five Elements and exports valid Markdown + JSON", () => {

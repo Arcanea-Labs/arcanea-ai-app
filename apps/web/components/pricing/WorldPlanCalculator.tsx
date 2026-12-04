@@ -411,11 +411,14 @@ export function WorldPlanCalculator({
                     max={control.max}
                     disabled={byokOnly}
                     value={byokOnly ? 0 : control.value}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const parsed = Number.parseInt(e.target.value, 10);
                       control.setter(
-                        Math.max(0, Number.parseInt(e.target.value || "0", 10)),
-                      )
-                    }
+                        Number.isFinite(parsed)
+                          ? Math.min(control.max, Math.max(0, parsed))
+                          : 0,
+                      );
+                    }}
                     className="w-full px-3 py-1.5 rounded-lg bg-[var(--arc-cosmic-void)] border border-[var(--arc-cosmic-border-bright)] text-sm font-mono text-[var(--arc-text-primary)] disabled:opacity-40"
                   />
                 </div>

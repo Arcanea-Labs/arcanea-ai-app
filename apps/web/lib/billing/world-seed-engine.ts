@@ -186,7 +186,7 @@ export function estimateMonthlyPlan(
   );
 
   let recommendedPlan: Plan = spark;
-  if (!usage.byokOnly && totalCredits > 0) {
+  if (!usage.byokOnly && totalCredits > WELCOME_CREDITS) {
     recommendedPlan = totalCredits <= creator.monthlyCredits ? creator : studio;
   }
 
