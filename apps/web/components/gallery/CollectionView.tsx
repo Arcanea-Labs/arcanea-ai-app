@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   buildCollectionJsonLd,
@@ -80,13 +81,14 @@ export function CollectionView({
           <article key={work.slug} className={styles.card}>
             <div className={styles.mediaBox}>
               {/* Uses standard responsive dimensions with full alt text and zero floating badge overlap */}
-              <img
+              <Image
                 src={work.image.src}
                 alt={work.image.alt}
                 width={work.image.width}
                 height={work.image.height}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 loading={work.order <= 3 ? "eager" : "lazy"}
-                data-unoptimized={useUnoptimizedImg ? "true" : undefined}
+                unoptimized={useUnoptimizedImg}
               />
             </div>
             <div className={styles.body}>
