@@ -4,7 +4,11 @@ import { COLLECTIONS, getAllTexts } from "@/lib/content";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { SHOP_EDITIONS, SHOP_UPDATED } from "@/lib/shop/catalog";
 import { SHOP_GUIDES } from "@/lib/shop/guides";
-import { ASCENT_PATH, ASCENT_UPDATED, ASCENT_WORKS } from "@/lib/gallery/the-ascent";
+import {
+  ASCENT_PATH,
+  ASCENT_UPDATED,
+  ASCENT_WORKS,
+} from "@/lib/gallery/the-ascent";
 import constellationData from "@/data/arcanea-constellation.v1.json";
 import characterData from "@/data/arcanea-character-identities.v1.json";
 import campaignData from "@/data/arcanea-visual-campaign.v1.json";

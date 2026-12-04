@@ -4,7 +4,8 @@ import { ASCENT_WORKS } from "@/lib/gallery/the-ascent";
 export const runtime = "nodejs";
 export const size = ASCENT_OG_SIZE;
 export const contentType = "image/png";
-export const alt = "The Ascent: ten Guardians in liquid glass, from Foundation to Source";
+export const alt =
+  "The Ascent: ten Guardians in liquid glass, from Foundation to Source";
 
 export default async function Image() {
   const summit = ASCENT_WORKS[ASCENT_WORKS.length - 1];

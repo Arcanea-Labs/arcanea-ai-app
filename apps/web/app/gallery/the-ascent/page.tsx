@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import {
-  ASCENT_PATH,
-  ASCENT_WORKS,
-  gateLabel,
-} from "@/lib/gallery/the-ascent";
+import { ASCENT_PATH, ASCENT_WORKS, gateLabel } from "@/lib/gallery/the-ascent";
 import { ArrowIcon, glowStyle } from "./ascent-ui";
 import styles from "./the-ascent.module.css";
 

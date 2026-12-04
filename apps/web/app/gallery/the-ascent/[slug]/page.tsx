@@ -71,15 +71,33 @@ export default async function AscentWorkPage({ params }: Props) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Gallery", item: `${baseUrl}/gallery` },
-        { "@type": "ListItem", position: 2, name: "The Ascent", item: `${baseUrl}${ASCENT_PATH}` },
-        { "@type": "ListItem", position: 3, name: work.guardian, item: `${baseUrl}${ASCENT_PATH}/${work.slug}` },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Gallery",
+          item: `${baseUrl}/gallery`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "The Ascent",
+          item: `${baseUrl}${ASCENT_PATH}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: work.guardian,
+          item: `${baseUrl}${ASCENT_PATH}/${work.slug}`,
+        },
       ],
     },
   ];
 
   return (
-    <main className={`${styles.page} ${styles.detail}`} style={glowStyle(work.element)}>
+    <main
+      className={`${styles.page} ${styles.detail}`}
+      style={glowStyle(work.element)}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -115,11 +133,16 @@ export default async function AscentWorkPage({ params }: Props) {
             <p className={styles.gateLabel}>
               {gateLabel(work.order)} of 10 <span>{work.gate}</span>
             </p>
-            <h1 className={styles.detailTitle} translate="no">{work.guardian}</h1>
+            <h1 className={styles.detailTitle} translate="no">
+              {work.guardian}
+            </h1>
             <p className={styles.detailLine}>{work.line}</p>
             <p className={styles.detailCaption}>{work.caption}</p>
             <div className={styles.detailActions}>
-              <Link className={styles.action} href={`${ASCENT_PATH}#gate-${String(work.order).padStart(2, "0")}`}>
+              <Link
+                className={styles.action}
+                href={`${ASCENT_PATH}#gate-${String(work.order).padStart(2, "0")}`}
+              >
                 <ArrowIcon direction="left" /> Back to the climb
               </Link>
               <Link className={styles.action} href="/gallery/guardians">
@@ -150,8 +173,14 @@ export default async function AscentWorkPage({ params }: Props) {
 
         <nav className={styles.stepNav} aria-label="Neighbouring Gates">
           {previous && (
-            <Link className={styles.navLink} href={`${ASCENT_PATH}/${previous.slug}`} rel="prev">
-              <span>Previous · {gateLabel(previous.order)} {previous.gate}</span>
+            <Link
+              className={styles.navLink}
+              href={`${ASCENT_PATH}/${previous.slug}`}
+              rel="prev"
+            >
+              <span>
+                Previous · {gateLabel(previous.order)} {previous.gate}
+              </span>
               <strong>{previous.guardian}</strong>
             </Link>
           )}
@@ -161,11 +190,16 @@ export default async function AscentWorkPage({ params }: Props) {
               href={`${ASCENT_PATH}/${next.slug}`}
               rel="next"
             >
-              <span>Next · {gateLabel(next.order)} {next.gate}</span>
+              <span>
+                Next · {gateLabel(next.order)} {next.gate}
+              </span>
               <strong>{next.guardian}</strong>
             </Link>
           ) : (
-            <Link className={`${styles.navLink} ${styles.navNext}`} href={ASCENT_PATH}>
+            <Link
+              className={`${styles.navLink} ${styles.navNext}`}
+              href={ASCENT_PATH}
+            >
               <span>Source reached</span>
               <strong>Return to the climb</strong>
             </Link>

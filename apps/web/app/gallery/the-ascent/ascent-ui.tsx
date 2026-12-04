@@ -17,7 +17,11 @@ export function glowStyle(element: string): CSSProperties {
   } as CSSProperties;
 }
 
-export function ArrowIcon({ direction = "right" }: { direction?: "left" | "right" }) {
+export function ArrowIcon({
+  direction = "right",
+}: {
+  direction?: "left" | "right";
+}) {
   return (
     <svg
       width="16"

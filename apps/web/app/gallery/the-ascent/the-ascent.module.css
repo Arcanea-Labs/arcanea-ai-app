@@ -222,7 +222,11 @@
 }
 .plateLink:hover .plateCaption,
 .plateLink:focus-visible .plateCaption {
-  border-color: color-mix(in srgb, var(--plate-glow, var(--ascent-teal)) 45%, transparent);
+  border-color: color-mix(
+    in srgb,
+    var(--plate-glow, var(--ascent-teal)) 45%,
+    transparent
+  );
 }
 .plate:nth-child(even) .plateMedia {
   grid-column: 5 / span 8;

@@ -1,12 +1,17 @@
 import { notFound } from "next/navigation";
 
 import { ASCENT_OG_SIZE, renderAscentOG } from "@/lib/gallery/ascent-og";
-import { ASCENT_BY_SLUG, ASCENT_WORKS, gateLabel } from "@/lib/gallery/the-ascent";
+import {
+  ASCENT_BY_SLUG,
+  ASCENT_WORKS,
+  gateLabel,
+} from "@/lib/gallery/the-ascent";
 
 export const runtime = "nodejs";
 export const size = ASCENT_OG_SIZE;
 export const contentType = "image/png";
-export const alt = "A Guardian portrait from The Ascent, Arcanea's flagship gallery";
+export const alt =
+  "A Guardian portrait from The Ascent, Arcanea's flagship gallery";
 
 export function generateStaticParams() {
   return ASCENT_WORKS.map((work) => ({ slug: work.slug }));

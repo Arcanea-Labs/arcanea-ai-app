@@ -64,7 +64,10 @@ export default async function GalleryPage() {
         </div>
       </section>
       <div className={styles.wrap}>
-        <Link className={`${styles.action} ${styles.primary}`} href="/gallery/the-ascent">
+        <Link
+          className={`${styles.action} ${styles.primary}`}
+          href="/gallery/the-ascent"
+        >
           New: The Ascent, ten Guardians in liquid glass
         </Link>
       </div>
