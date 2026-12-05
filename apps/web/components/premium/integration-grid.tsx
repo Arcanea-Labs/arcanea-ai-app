@@ -5,6 +5,7 @@ import { FACTS } from "@/lib/facts";
 import { m } from "framer-motion";
 import { thirdPartyBrand, brand, competitorAccent } from "@arcanea/design-system";
 import { PUBLIC_REPO_SUMMARY } from "@/lib/public-repo-registry";
+import { EvidenceLadder } from "@/components/starlight-materials/evidence/EvidenceLadder";
 
 // ---------------------------------------------------------------------------
 // IntegrationGrid — Logo grid of all Arcanea integrations.
@@ -113,6 +114,15 @@ const STATUS_COLOR: Record<NonNullable<Integration["status"]>, string> = {
   soon: competitorAccent,        // muted gray for not-yet-built
 };
 
+// The declared maturity scale for this grid, lowest first. It is the same
+// three states the data already carries; the ladder only draws the position.
+const INTEGRATION_STATUS_STATES = ["soon", "beta", "live"] as const;
+
+// The date the integration statuses were last audited. Exported so the
+// homepage can stamp the grid with its real as-of date instead of implying
+// the states are current.
+export const INTEGRATION_STATUS_AS_OF = "2026-04-17";
+
 export function IntegrationGrid({
   filter,
   limit,
@@ -136,16 +146,9 @@ export function IntegrationGrid({
           transition={{ duration: 0.4, delay: i * 0.03, ease: [0.22, 1, 0.36, 1] }}
           className="group relative p-4 rounded-xl bg-white/[0.025] border border-white/[0.06] hover:border-white/[0.15] hover:bg-white/[0.04] transition-all duration-300"
         >
-          {/* Status dot */}
+          {/* Declared status: the label stays in text, the ladder shows position */}
           {intg.status && (
             <div className="absolute top-2 right-2 flex items-center gap-1">
-              <span
-                className="w-1.5 h-1.5 rounded-full"
-                style={{
-                  background: STATUS_COLOR[intg.status],
-                  boxShadow: intg.status === "live" ? `0 0 6px ${STATUS_COLOR[intg.status]}` : "none",
-                }}
-              />
               <span
                 className="text-[8px] font-mono tracking-wider"
                 style={{ color: `${STATUS_COLOR[intg.status]}aa` }}
@@ -188,6 +191,17 @@ export function IntegrationGrid({
             <p className="text-[10px] text-white/35 mt-0.5 font-body truncate">
               {intg.note}
             </p>
+          )}
+
+          {/* Position on the declared scale: soon < beta < live */}
+          {intg.status && (
+            <div className="mt-2 text-white/40">
+              <EvidenceLadder
+                state={intg.status}
+                states={INTEGRATION_STATUS_STATES}
+                color={STATUS_COLOR[intg.status]}
+              />
+            </div>
           )}
         </m.div>
       ))}
