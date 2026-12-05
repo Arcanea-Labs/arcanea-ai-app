@@ -122,9 +122,11 @@ export function Practice({ library = false }: { library?: boolean }) {
         Back to the collection
       </Link>
       <p className={s.kicker}>
-        {library ? "Collector library" : "Digital edition · Delivery rehearsal"}
+        {library
+          ? "Delivery rehearsal"
+          : "Digital edition · Delivery rehearsal"}
       </p>
-      <h1>{library ? "Your library" : "Inside the edition"}</h1>
+      <h1>{library ? "Collector’s Vault" : "Inside the edition"}</h1>
       <p className={s.lede}>
         {library
           ? "Your preview files, licenses and receipts live in this browser session."

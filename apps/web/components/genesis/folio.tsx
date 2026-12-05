@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import plates from "@/lib/genesis/published-plates.json";
 import s from "./folio.module.css";
+import { PlateInspector } from "./plate-inspector";
 import {
   museumPlate,
   plateSource,
@@ -38,7 +39,7 @@ export function Shell({
             Field plates
           </Link>
           {collection === collectionPath ? (
-            <Link href={libraryPath}>My library</Link>
+            <Link href={libraryPath}>Collector’s Vault</Link>
           ) : (
             <Link href="/commissions">Commissions</Link>
           )}
@@ -57,10 +58,12 @@ export function PlateImage({
   plate,
   priority = false,
   decorative = false,
+  sizes = "(max-width: 700px) 42vw, (max-width: 980px) 29vw, 18vw",
 }: {
   plate: Plate;
   priority?: boolean;
   decorative?: boolean;
+  sizes?: string;
 }) {
   // Only the published collection path is allowed by the existing image optimizer.
   return (
@@ -70,7 +73,7 @@ export function PlateImage({
       width={plate.width}
       height={plate.height}
       alt={decorative ? "" : plate.alt}
-      sizes="(max-width: 700px) 67vw, (max-width: 980px) 40vw, 32vw"
+      sizes={sizes}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
     />
@@ -82,12 +85,32 @@ export function Gallery() {
   return (
     <Shell>
       <section className={s.hero}>
+        <figure className={s.heroArt}>
+          <Link
+            href={`${collectionPath}/${featured.slug}`}
+            className={s.featuredPlate}
+          >
+            <PlateImage
+              plate={featured}
+              priority
+              decorative
+              sizes="(max-width: 700px) 86vw, (max-width: 980px) 40vw, 425px"
+            />
+            <span className={s.openPlate}>
+              Open {featured.name} field plate
+            </span>
+          </Link>
+          <figcaption>
+            <span>Featured plate {featured.plate}</span>
+            <span>
+              {featured.name} <i>/</i> {featured.subtitle}
+            </span>
+          </figcaption>
+        </figure>
         <div className={s.heroCopy}>
           <p className={s.kicker}>Arcanea Bestiary · Volume I</p>
           <h1 className={s.heroTitle}>
-            The Mythic
-            <br />
-            <em>Commons.</em>
+            The Mythic <em>Commons.</em>
           </h1>
           <p className={s.lede}>
             Ten illustrated field plates follow creatures from folklore into the
@@ -102,28 +125,6 @@ export function Gallery() {
             </Link>
           </div>
         </div>
-        <figure className={s.heroArt}>
-          <div className={s.fan}>
-            <div className={s.backLeft}>
-              <PlateImage plate={plates[2]} decorative />
-            </div>
-            <div className={s.backRight}>
-              <PlateImage plate={plates[1]} decorative />
-            </div>
-            <Link
-              href={collectionPath + "/" + featured.slug}
-              className={s.front}
-            >
-              <PlateImage plate={featured} priority />
-            </Link>
-          </div>
-          <figcaption>
-            <span>Featured plate {featured.plate}</span>
-            <span>
-              {featured.name} <i>/</i> {featured.subtitle}
-            </span>
-          </figcaption>
-        </figure>
       </section>
       <section id="plates" className={s.index} aria-labelledby="plate-heading">
         <header className={s.collectionHeader}>
@@ -174,9 +175,23 @@ export function PlateDetail({
   return (
     <Shell collection={collection}>
       <div className={s.detail}>
-        <figure className={s.singleArt}>
-          <PlateImage plate={plate} priority />
-        </figure>
+        <div>
+          <figure className={s.singleArt}>
+            <PlateImage
+              plate={plate}
+              priority
+              sizes="(max-width: 700px) 86vw, 42vw"
+            />
+          </figure>
+          <PlateInspector
+            name={plate.name}
+            src={plateSource(plate)}
+            alt={plate.alt}
+            width={plate.width}
+            height={plate.height}
+            unoptimized={localPlateCopiesEnabled()}
+          />
+        </div>
         <article className={s.detailCopy}>
           <Link
             href={
@@ -269,7 +284,7 @@ export function HeldEdition({ library = false }: { library?: boolean }) {
         Back to the collection
       </Link>
       <p className={s.kicker}>Read-only preview</p>
-      <h1>{library ? "Collector library" : GENESIS_STUDY_REVIEW.title}</h1>
+      <h1>{library ? "Collector’s Vault" : GENESIS_STUDY_REVIEW.title}</h1>
       <p className={s.lede}>
         {library
           ? "Your private downloads and receipts are available in the local delivery rehearsal."
@@ -288,6 +303,14 @@ export function HeldEdition({ library = false }: { library?: boolean }) {
           <div>
             <dt>Checkout</dt>
             <dd>Held for merchant and release review</dd>
+          </div>
+          <div>
+            <dt>Edition contents</dt>
+            <dd>{GENESIS_STUDY_REVIEW.includes.join(" · ")}</dd>
+          </div>
+          <div>
+            <dt>Proposed license</dt>
+            <dd>{GENESIS_STUDY_REVIEW.license}</dd>
           </div>
         </dl>
       )}
