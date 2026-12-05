@@ -96,9 +96,9 @@
 }
 .hero {
   display: grid;
-  grid-template-columns: 0.9fr 1.2fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: 2vw;
+  gap: clamp(2rem, 6vw, 7rem);
   padding: clamp(2rem, 4.5vw, 5rem) 0 clamp(2rem, 4.4vw, 4rem);
 }
 .heroCopy {
@@ -107,9 +107,10 @@
   padding-bottom: 2.5rem;
 }
 .shell .heroTitle {
-  font: 400 clamp(3.6rem, 6.6vw, 7.75rem)/0.96 var(--arc-font-display);
-  letter-spacing: -0.078em;
-  margin: 1.3rem 0;
+  font: 400 clamp(3rem, 5.2vw, 5.8rem)/1.02 var(--arc-font-display);
+  letter-spacing: -0.065em;
+  margin: 0.8rem 0 1.1rem;
+  max-width: 10ch;
 }
 .heroTitle em,
 .subtitle {
@@ -172,61 +173,35 @@ button.textLink {
   border: 0;
 }
 .heroArt {
-  position: relative;
   min-width: 0;
 }
-.fan {
-  position: relative;
-  isolation: isolate;
-  height: clamp(20rem, 34vw, 33rem);
-  background: radial-gradient(
-    ellipse at 52% 59%,
-    color-mix(in srgb, var(--brass) 14%, transparent),
-    transparent 69%
-  );
-}
-.fan > * {
-  position: absolute;
-  overflow: hidden;
-  border-radius: 1px;
-  box-shadow: 0 15px 32px color-mix(in srgb, var(--ink) 65%, transparent);
-  aspect-ratio: 2 / 3;
-}
-.fan img,
+.featuredPlate img,
 .singleArt img,
 .mount img {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: contain;
   display: block;
 }
-.backLeft {
-  height: 66%;
-  top: 17%;
-  left: 9%;
-  transform: rotate(-12deg);
-  filter: brightness(0.72);
+.featuredPlate {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--paper) 5%, var(--ink));
 }
-.backRight {
-  height: 67%;
-  top: 15%;
-  right: 7%;
-  transform: rotate(12deg);
-  filter: brightness(0.78);
+.featuredPlate img {
+  max-width: 425px;
+  max-height: 70svh;
 }
-.front {
-  height: 84%;
-  top: 5%;
-  left: 50%;
-  transform: translateX(-50%) rotate(2deg);
-  transition: transform 200ms var(--arc-ease-expo-out);
-}
-.front:hover {
-  transform: translateX(-50%) rotate(0deg);
+.openPlate {
+  justify-self: stretch;
+  padding: 0.6rem 0.8rem;
+  text-align: right;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 .heroArt figcaption {
   border-top: 1px solid var(--rule);
-  margin: 0 5%;
   padding: 0.8rem 0;
   font: 400 0.67rem/1.5 var(--arc-font-mono);
   color: var(--muted);
@@ -303,7 +278,101 @@ button.textLink {
   padding: clamp(1rem, 3vw, 3rem);
 }
 .singleArt img {
-  max-height: 78vh;
+  max-height: 78svh;
+}
+.inspectTrigger,
+.inspectControls button {
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  padding: 0.5rem 0.8rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 0.88rem/1.35 var(--arc-font-body);
+  cursor: pointer;
+}
+.inspectTrigger {
+  margin-top: 0.75rem;
+}
+.inspectTrigger:hover,
+.inspectControls button:hover,
+.inspectControls button[aria-pressed="true"] {
+  border-color: var(--paper);
+}
+.inspectControls button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.inspector[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  min-width: 0;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+.inspector::backdrop {
+  background: var(--ink);
+}
+.inspectBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+}
+.inspectBar h2 {
+  font: 400 1.6rem/1.1 var(--arc-font-editorial);
+}
+.inspectBar p {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.inspectControls {
+  display: flex;
+  gap: 0.45rem;
+}
+.inspectFit {
+  display: grid;
+  place-items: center;
+  padding: 0.8rem;
+  min-height: 0;
+}
+.inspectFit img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.inspectActual {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.inspectActual img {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+}
+.inspectActual:focus-visible {
+  outline: 2px solid var(--arc-brand-atlantean-teal);
+  outline-offset: -2px;
+}
+.inspectError {
+  padding: 1.5rem;
 }
 .detailCopy .kicker,
 .reading .kicker {
@@ -441,15 +510,16 @@ button.textLink {
   }
   .hero {
     grid-template-columns: 1fr;
-    gap: 0;
-    padding: 2rem 0 1rem;
+    gap: 1.25rem;
+    padding: 1rem 0 2rem;
   }
   .heroCopy {
     padding: 0;
   }
   .shell .heroTitle {
-    font-size: clamp(3.5rem, 14vw, 5.7rem);
-    margin: 0.75rem 0;
+    font-size: clamp(2.6rem, 9.5vw, 4.2rem);
+    max-width: none;
+    margin: 0.5rem 0;
   }
   .heroCopy .lede {
     max-width: 31rem;
@@ -457,17 +527,8 @@ button.textLink {
   .actions {
     margin-top: 1.15rem;
   }
-  .heroArt {
-    margin-top: 0.85rem !important;
-  }
-  .fan {
-    height: clamp(16rem, 70vw, 26rem);
-  }
-  .backLeft {
-    left: 15%;
-  }
-  .backRight {
-    right: 14%;
+  .featuredPlate img {
+    max-height: 48svh;
   }
   .collectionHeader {
     align-items: flex-start;
@@ -497,12 +558,8 @@ button.textLink {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .front,
   .mount {
     transition: none;
-  }
-  .front:hover {
-    transform: translateX(-50%) rotate(2deg);
   }
 }
 

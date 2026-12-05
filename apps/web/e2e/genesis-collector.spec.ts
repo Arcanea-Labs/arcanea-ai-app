@@ -26,6 +26,26 @@ test("published folio plates render and retain their source identity", async ({
   await expect(
     page.getByRole("heading", { name: "Phoenix", exact: true }),
   ).toBeVisible();
+  const inspect = page.getByRole("button", { name: "Inspect full image" });
+  await inspect.focus();
+  await page.keyboard.press("Enter");
+  const viewer = page.getByRole("dialog", { name: "Phoenix" });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole("button", { name: "Close" })).toBeFocused();
+  const actualSize = viewer.getByRole("button", { name: "Actual size" });
+  await actualSize.click();
+  await expect(actualSize).toHaveAttribute("aria-pressed", "true");
+  await expect(viewer.getByRole("img")).toHaveAttribute("width", "1024");
+  await expect
+    .poll(() =>
+      viewer
+        .getByRole("img")
+        .evaluate((image) => image.getBoundingClientRect().width),
+    )
+    .toBe(1024);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+  await expect(inspect).toBeFocused();
   await page.getByText("Image provenance", { exact: true }).click();
   await expect(
     page.getByText(
@@ -58,7 +78,9 @@ test("rehearsal delivers only the displayed file, permission and receipt", async
   await expect(page.getByRole("heading", { name: offer.title })).toBeVisible();
   const submit = page.getByRole("button", { name: "Rehearse checkout" });
   await submit.click();
-  await expect(page.locator("input:invalid")).toHaveCount(3);
+  await expect(
+    submit.locator("xpath=ancestor::form").locator("input:invalid"),
+  ).toHaveCount(3);
   for (const check of await page.getByRole("checkbox").all())
     await check.check();
   await submit.click();
