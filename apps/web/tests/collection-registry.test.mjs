@@ -29,7 +29,9 @@ registerHooks({
 const {
   ARCANEA_COLLECTION_REGISTRY,
   buildCollectionJsonLd,
+  getAdjacentWorks,
   getArcaneaCollection,
+  getCollectionNavSummary,
 } = await import("../lib/gallery/collection-registry.ts");
 
 describe("Arcanea unified collection registry (arcanea.collection_registry.v1)", () => {
@@ -79,5 +81,27 @@ describe("Arcanea unified collection registry (arcanea.collection_registry.v1)",
       jsonLd.mainEntity.hasPart[9].url,
       "https://www.arcanea.ai/gallery/the-ascent/shinkami",
     );
+  });
+
+  test("nav summary and circular lightbox traversal expose visualRevision and adjacent works", () => {
+    const summary = getCollectionNavSummary();
+    assert.equal(summary.length, ARCANEA_COLLECTION_REGISTRY.length);
+    for (const item of summary) {
+      assert.ok(item.workCount >= 1);
+      assert.match(item.visualRevision, /^v\d+@arcanea|^v\d+@\d{4}-\d{2}-\d{2}-arcanea-/);
+    }
+
+    const ascent = getArcaneaCollection("the-ascent");
+    assert.ok(ascent);
+    const first = getAdjacentWorks(ascent, "lyssandria");
+    assert.ok(first);
+    assert.equal(first.index, 0);
+    assert.equal(first.previous.slug, "shinkami");
+    assert.equal(first.next.slug, "leyla");
+
+    const last = getAdjacentWorks(ascent, "shinkami");
+    assert.ok(last);
+    assert.equal(last.index, 9);
+    assert.equal(last.next.slug, "lyssandria");
   });
 });

@@ -26,6 +26,7 @@ export interface ArcaneaCollection {
   schemaVersion: "arcanea.collection_registry.v1";
   id: string;
   slug: string;
+  visualRevision: string;
   season: "Genesis Season" | "Expansion";
   title: string;
   subtitle: string;
@@ -43,6 +44,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     schemaVersion: "arcanea.collection_registry.v1",
     id: "the-ascent",
     slug: "the-ascent",
+    visualRevision: "v1@2026-12-05-arcanea-the-ascent",
     season: "Genesis Season",
     title: "The Ascent",
     subtitle: "Ten Guardians in liquid glass · Foundation to Source",
@@ -69,6 +71,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     schemaVersion: "arcanea.collection_registry.v1",
     id: "sovereign-depths",
     slug: "sovereign-depths",
+    visualRevision: "v1@2026-12-05-arcanea-sovereign-depths",
     season: "Genesis Season",
     title: "The Sovereign Depths",
     subtitle: "Submerged cathedrals & ancient dungeon encounters",
@@ -102,6 +105,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     schemaVersion: "arcanea.collection_registry.v1",
     id: "firstlight-02",
     slug: "firstlight-02",
+    visualRevision: "v1@2026-12-05-arcanea-firstlight-02",
     season: "Genesis Season",
     title: "The Kindred Realms (Firstlight 02)",
     subtitle: "Companions, glasshouse towns & cooperation trials",
@@ -135,6 +139,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     schemaVersion: "arcanea.collection_registry.v1",
     id: "weight-of-wonders",
     slug: "weight-of-wonders",
+    visualRevision: "v1@2026-12-05-arcanea-weight-of-wonders",
     season: "Genesis Season",
     title: "The Weight of Wonders",
     subtitle: "Architectural constructs & dam infrastructure",
@@ -168,6 +173,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     schemaVersion: "arcanea.collection_registry.v1",
     id: "gentle-powers",
     slug: "gentle-powers",
+    visualRevision: "v1@2026-12-05-arcanea-gentle-powers",
     season: "Genesis Season",
     title: "Gentle Powers",
     subtitle: "Quiet elemental harmonies across Arcanea",
@@ -203,6 +209,53 @@ export function getArcaneaCollection(
   slug: string,
 ): ArcaneaCollection | undefined {
   return ARCANEA_COLLECTION_REGISTRY.find((c) => c.slug === slug);
+}
+
+export interface CollectionNavSummaryItem {
+  slug: string;
+  title: string;
+  season: ArcaneaCollection["season"];
+  canonicalPath: string;
+  workCount: number;
+  visualRevision: string;
+}
+
+export function getCollectionNavSummary(): CollectionNavSummaryItem[] {
+  return ARCANEA_COLLECTION_REGISTRY.map((c) => ({
+    slug: c.slug,
+    title: c.title,
+    season: c.season,
+    canonicalPath: c.canonicalPath,
+    workCount: c.works.length,
+    visualRevision: c.visualRevision,
+  }));
+}
+
+export interface AdjacentWorksResult {
+  current: ArcaneaCollectionWork;
+  previous: ArcaneaCollectionWork;
+  next: ArcaneaCollectionWork;
+  index: number;
+  total: number;
+}
+
+export function getAdjacentWorks(
+  collection: ArcaneaCollection,
+  workSlug: string,
+): AdjacentWorksResult | null {
+  const works = collection.works;
+  if (works.length === 0) return null;
+  const idx = works.findIndex((w) => w.slug === workSlug);
+  const currentIndex = idx >= 0 ? idx : 0;
+  const prevIndex = (currentIndex + works.length - 1) % works.length;
+  const nextIndex = (currentIndex + 1) % works.length;
+  return {
+    current: works[currentIndex],
+    previous: works[prevIndex],
+    next: works[nextIndex],
+    index: currentIndex,
+    total: works.length,
+  };
 }
 
 export function buildCollectionJsonLd(
