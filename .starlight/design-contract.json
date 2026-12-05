@@ -1,10 +1,10 @@
 {
   "schema_version": "starlight.design_contract.v1",
-  "repository": "frankxai/arcanea-ai-app",
-  "kernel_commit_sha": "80830c60040967956580c761772469664c44dd55",
+  "repository": "Arcanea-Labs/arcanea-ai-app",
+  "kernel_commit_sha": "a10b5b847d5f8a04da691be5d037738e8fad6e2b",
   "brand": {
     "id": "arcanea",
-    "pack_sha256": "5c571f19ac8288d618e453a0e233624dedcef1c16868b382e570dbe8899293ad"
+    "pack_sha256": "b773cccb03256605076a7d4708379e02d056a5b24a3c19457905f87fd08465d3"
   },
   "surfaces": [
     {
