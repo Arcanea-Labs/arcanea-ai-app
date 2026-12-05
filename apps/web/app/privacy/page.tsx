@@ -360,10 +360,10 @@ export default function PrivacyPage() {
             <p className="text-text-secondary mb-2">
               <span className="text-white font-semibold">Email:</span>{' '}
               <a
-                href="mailto:privacy@arcanea.ai"
+                href="mailto:frank@frankx.ai?subject=Arcanea%20privacy%20request"
                 className="text-atlantean-teal-aqua hover:underline"
               >
-                privacy@arcanea.ai
+                frank@frankx.ai
               </a>
             </p>
             <p className="text-text-secondary">
@@ -375,7 +375,7 @@ export default function PrivacyPage() {
           </div>
 
           <Paragraph>
-            We will respond to all privacy-related inquiries within 30 days.
+            For privacy requests, <a href="mailto:frank@frankx.ai?subject=Arcanea%20privacy%20request">email Frank Riemer</a>. You can request access, correction, erasure, restriction or portability where applicable, object to processing, or withdraw consent. You may lodge a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/">Dutch Data Protection Authority</a>.
           </Paragraph>
         </article>
 

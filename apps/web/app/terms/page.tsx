@@ -74,7 +74,7 @@ export default function TermsPage() {
           </h1>
 
           <p className="text-lg text-text-secondary font-body italic">
-            You own what you create. These terms exist to protect that principle.
+            Your rights in your work depend on what you create and the licenses for any material and tools you use.
           </p>
 
           <div className="mt-6 text-sm text-text-muted">
@@ -350,10 +350,10 @@ export default function TermsPage() {
             <p className="text-text-secondary mb-2">
               <span className="text-white font-semibold">Email:</span>{' '}
               <a
-                href="mailto:legal@arcanea.ai"
+                href="mailto:frank@frankx.ai?subject=Arcanea%20terms%20and%20licensing"
                 className="text-atlantean-teal-aqua hover:underline"
               >
-                legal@arcanea.ai
+                frank@frankx.ai
               </a>
             </p>
             <p className="text-text-secondary">
