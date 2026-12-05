@@ -299,7 +299,7 @@ export default function TermsPage() {
           <BulletList
             items={[
               'Your right to access the Service ceases immediately',
-              'We will delete your personal data and creations within 30 days, subject to legal retention requirements',
+              'You can request deletion of personal data as described in the Privacy Policy, subject to statutory exceptions',
               'Any outstanding payment obligations remain enforceable',
               'Provisions that by their nature should survive (such as liability limitations and indemnification) will continue in effect',
             ]}

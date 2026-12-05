@@ -204,7 +204,7 @@ export default function PrivacyPage() {
               'Access — View all personal data we hold about you from your profile and settings pages',
               'Export — Download your creations and profile data in standard formats',
               'Correct — Update or correct any personal information in your account settings',
-              'Delete — Request complete deletion of your account and all associated data. This action is irreversible and will be processed within 30 days',
+              'Delete — Request deletion of personal data, subject to statutory exceptions',
               'Restrict — Opt out of non-essential data processing, including analytics and marketing communications',
               'Portability — Receive your data in a machine-readable format for transfer to another service',
             ]}
@@ -325,20 +325,13 @@ export default function PrivacyPage() {
           {/* 9. Data Retention */}
           <SectionHeading>9. Data Retention</SectionHeading>
           <Paragraph>
-            We retain your data for as long as your account is active. If you delete
-            your account, we will remove your personal data and creations within 30
-            days, except where retention is required by law. Anonymized, aggregated
-            analytics data may be retained indefinitely as it cannot be linked back to
-            you.
+            Account data is kept while it is needed to provide the account. You can request deletion through the privacy contact below. After a valid request, records are removed or de-identified unless continued retention is required or permitted by law. Data that is anonymous may be retained for aggregate measurement.
           </Paragraph>
 
           {/* 10. International Transfers */}
           <SectionHeading>10. International Data Transfers</SectionHeading>
           <Paragraph>
-            Arcanea&apos;s infrastructure is hosted in the United States. If you access
-            the platform from outside the US, your data will be transferred to and
-            processed in the US. We ensure appropriate safeguards are in place for
-            international transfers in compliance with applicable data protection laws.
+            Providers may process data outside the European Economic Area depending on the service and deployment. Use the privacy contact below for information about the providers and transfer safeguards applicable to your request.
           </Paragraph>
 
           {/* 11. Changes */}
