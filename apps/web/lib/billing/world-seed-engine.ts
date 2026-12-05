@@ -190,7 +190,10 @@ export function estimateMonthlyPlan(
     recommendedPlan = totalCredits <= creator.monthlyCredits ? creator : studio;
   }
 
-  const includedCredits = recommendedPlan.monthlyCredits;
+  const includedCredits =
+    recommendedPlan.id === "spark" && totalCredits <= WELCOME_CREDITS
+      ? WELCOME_CREDITS
+      : recommendedPlan.monthlyCredits;
   const deficitCredits = Math.max(0, totalCredits - includedCredits);
   const remainingPlanCredits = Math.max(0, includedCredits - totalCredits);
   const topUpPacks = solveTopUpPacks(deficitCredits);
