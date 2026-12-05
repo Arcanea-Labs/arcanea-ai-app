@@ -78,7 +78,7 @@ export default function TermsPage() {
           </p>
 
           <div className="mt-6 text-sm text-text-muted">
-            Last updated: February 27, 2026
+            Last updated: December 2026
           </div>
         </header>
 
@@ -88,7 +88,7 @@ export default function TermsPage() {
         {/* Content */}
         <article className="font-body">
           <Paragraph>
-            Welcome to Arcanea. By accessing or using the Arcanea platform
+            Arcanea is operated by Frank Riemer, proprietor of Starlight Intelligence (Dutch eenmanszaak), trading as Arcanea, based in Amsterdam, Netherlands (KVK 42186809). By accessing or using the Arcanea platform
             (&ldquo;Service&rdquo;), you agree to be bound by these Terms of Service
             (&ldquo;Terms&rdquo;). If you do not agree, please do not use the Service.
           </Paragraph>
@@ -313,16 +313,11 @@ export default function TermsPage() {
           {/* 12. Governing Law */}
           <SectionHeading>12. Governing Law and Disputes</SectionHeading>
           <Paragraph>
-            These Terms are governed by the laws of the State of Delaware, United
-            States, without regard to its conflict of laws principles. Any disputes
-            arising from these Terms or the Service shall be resolved through binding
-            arbitration in accordance with the rules of the American Arbitration
-            Association, except where prohibited by law.
+            Dutch law governs these Terms. Consumers retain any mandatory protections
+            and rights to bring proceedings in a competent court under applicable law.
           </Paragraph>
           <Paragraph>
-            You retain the right to bring claims in small claims court if your claim
-            qualifies. Nothing in these Terms waives your rights under applicable
-            consumer protection laws.
+            For a complaint about the Service, use the contact details below.
           </Paragraph>
 
           {/* 13. General */}

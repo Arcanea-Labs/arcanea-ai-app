@@ -78,7 +78,7 @@ export default function PrivacyPage() {
           </p>
 
           <div className="mt-6 text-sm text-text-muted">
-            Last updated: February 27, 2026
+            Last updated: December 2026
           </div>
         </header>
 
@@ -88,11 +88,7 @@ export default function PrivacyPage() {
         {/* Content */}
         <article className="font-body">
           <Paragraph>
-            Arcanea is a creative intelligence platform built on the principle that your
-            imagination and the works it produces belong to you. This Privacy Policy
-            describes what information we collect, why we collect it, and how you can
-            control it. We believe transparency is the foundation of trust, and trust is
-            the foundation of creation.
+            Frank Riemer, proprietor of Starlight Intelligence (Dutch eenmanszaak), trading as Arcanea, is the controller for personal data processed through the Arcanea platform. The business is based in Amsterdam, Netherlands (KVK 42186809). This Privacy Policy explains what information we collect, why we collect it, and how you can exercise your rights.
           </Paragraph>
 
           {/* 1. Information We Collect */}

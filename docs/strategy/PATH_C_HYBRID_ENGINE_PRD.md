@@ -95,22 +95,13 @@ To compound the ecosystem, developers can whitelabel the Arcanea engine:
 
 ---
 
-## 5 · Legal Moat & Compliance (Dutch BV)
+## 5 · Operator and privacy design
 
-To insulate the corporate entity (**Arcanea Labs BV**, registered in the Netherlands) from copyright and data hosting liabilities, Path C implements a zero-knowledge, BYOK architecture.
+Arcanea is a trade name of Starlight Intelligence, a Dutch eenmanszaak operated by Frank Riemer. Path C describes a proposed BYOK and client-side encryption design.
 
-### 5.1 Zero Copyright Liability (BYOK Moat)
-* The platform does not host model weights or execute raw generation APIs on its own accounts.
-* Users input their own API keys (Anthropic, OpenAI, Gemini), establishing a direct contractual relationship between the user and the LLM provider.
-* The platform serves solely as an orchestration interface.
-
-### 5.2 GDPR Compliance under ZK-Encryption
-* **Plaintext Access:** Because user documents and metadata are encrypted in the browser using keys derived from their private passphrase (via PBKDF2/AES-GCM-256), Arcanea Labs BV has no means of decrypting user data.
-* **Data Processor Status:** Under GDPR, encrypted bytes where the processor lacks access to the decryption key are not classified as personal data. This reduces the compliance burden, eliminates data leakage risks, and ensures user privacy.
-
-### 5.3 No-Hosting copyright Shields (EU Safe Harbor / DMCA)
-* All synchronized user assets (e.g. story bibles, lore, media) reside on the database as encrypted ciphertext.
-* Since the operator cannot inspect, search, or review the contents of these encrypted payloads, it operates as a neutral conduit, shielding the BV from copyright infringement liability.
+- Verify which infrastructure handles prompts, keys, encrypted assets, metadata and account records before enabling sync or managed execution.
+- Treat encrypted records that relate to identifiable people as potentially personal data. Assess controller and processor roles, retention, access, and transfers for each data flow.
+- Record which party handles model access, customer instructions, rights requests and copyright complaints. Confirm applicable obligations before launch.
 
 ---
 
