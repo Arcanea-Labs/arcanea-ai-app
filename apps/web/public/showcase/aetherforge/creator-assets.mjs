@@ -4,7 +4,6 @@ export const maxImageBytes = 1_000_000;
 export const maxReceiptBytes = 4_000;
 const receiptFormat = "arcanea.aetherforge.encounter-art.v1";
 const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
-const digestPattern = /^[a-f0-9]{64}$/;
 const fields = [
   "format",
   "namespace",
