@@ -212,7 +212,6 @@ const FAQS: FaqItem[] = [
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 export default function ContactPage() {
-
   return (
     <div className="relative min-h-screen">
       {/* Background */}
@@ -332,8 +331,9 @@ export default function ContactPage() {
               Customer support
             </h2>
             <p className="text-text-secondary mb-6">
-              Email us about account access, orders, technical issues, or licensing.
-              Include the relevant account email or order reference. Keep passwords and payment details out of the message.
+              Email us about account access, orders, technical issues, or
+              licensing. Include the relevant account email or order reference.
+              Keep passwords and payment details out of the message.
             </p>
             <a
               href="mailto:frank@frankx.ai?subject=Arcanea%20support"
