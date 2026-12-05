@@ -81,7 +81,10 @@ export function CollectionView({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav className={styles.switcherBar} aria-label="Genesis Season collections">
+      <nav
+        className={styles.switcherBar}
+        aria-label="Genesis Season collections"
+      >
         {navSummary.map((item) => (
           <Link
             key={item.slug}

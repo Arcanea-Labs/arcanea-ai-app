@@ -88,7 +88,10 @@ describe("Arcanea unified collection registry (arcanea.collection_registry.v1)",
     assert.equal(summary.length, ARCANEA_COLLECTION_REGISTRY.length);
     for (const item of summary) {
       assert.ok(item.workCount >= 1);
-      assert.match(item.visualRevision, /^v\d+@arcanea|^v\d+@\d{4}-\d{2}-\d{2}-arcanea-/);
+      assert.match(
+        item.visualRevision,
+        /^v\d+@arcanea|^v\d+@\d{4}-\d{2}-\d{2}-arcanea-/,
+      );
     }
 
     const ascent = getArcaneaCollection("the-ascent");
