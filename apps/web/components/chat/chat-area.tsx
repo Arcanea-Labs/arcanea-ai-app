@@ -330,17 +330,18 @@ export function ChatArea({
               );
             })}
 
-            {/* Thinking indicator */}
+            {/* Waiting for the first assistant message */}
             {isThinking && (
               <div
                 className="mb-6"
                 role="status"
-                aria-label="Arcanea is composing a response"
+                aria-atomic="true"
               >
                 <div className="flex gap-3">
                   {activeLuminor?.avatar ? (
                     <div
                       className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--arc-text-primary)] text-xs font-bold shrink-0"
+                      aria-hidden="true"
                       style={{
                         background: `linear-gradient(135deg, ${activeLuminor.color || ACCENT}, ${activeLuminor.color || ACCENT}80)`,
                       }}
@@ -349,7 +350,7 @@ export function ChatArea({
                     </div>
                   ) : (
                     <div className="w-8 h-8 rounded-full bg-[var(--arc-brand-atlantean-teal)]/5 flex items-center justify-center shrink-0 shadow-[0_0_8px_color-mix(in_srgb,var(--arc-brand-atlantean-teal)_12%,transparent)]">
-                      <ArcaneanMarkSmall className="animate-[breathe_2s_ease-in-out_infinite]" />
+                      <ArcaneanMarkSmall className="motion-safe:animate-[breathe_2s_ease-in-out_infinite]" />
                     </div>
                   )}
                   <div className="flex-1">
@@ -360,40 +361,31 @@ export function ChatArea({
                       >
                         {activeLuminor?.name || "Arcanea"}
                       </span>
-                      <span className="text-[10px] text-[var(--arc-text-secondary)] font-mono">
-                        {providerLabel}
-                      </span>
                     </div>
-                    {runtimeSummary && (
-                      <div className="mb-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-[11px] text-[var(--arc-text-secondary)]">
-                        {runtimeSummary}
-                      </div>
-                    )}
                     <div
                       className="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-[var(--arc-brand-atlantean-teal)]/[0.04] via-white/[0.02] to-[var(--arc-brand-cosmic-blue)]/[0.03] border border-[var(--arc-brand-atlantean-teal)]/[0.08] shadow-[0_0_16px_color-mix(in_srgb,var(--arc-brand-atlantean-teal)_10%,transparent)]"
-                      aria-live="assertive"
                     >
-                      <div className="relative w-5 h-5">
+                      <div aria-hidden="true" className="relative w-5 h-5">
                         <div className="absolute inset-0 rounded-full border-2 border-[var(--arc-brand-atlantean-teal)]/20" />
                         <div
-                          className="absolute inset-0 rounded-full border-2 border-[var(--arc-brand-atlantean-teal)] border-t-transparent animate-spin"
+                          className="absolute inset-0 rounded-full border-2 border-[var(--arc-brand-atlantean-teal)] border-t-transparent motion-safe:animate-spin"
                           style={{ animationDuration: "0.8s" }}
                         />
-                        <div className="absolute inset-[3px] rounded-full bg-[var(--arc-brand-atlantean-teal)]/10 animate-pulse" />
+                        <div className="absolute inset-[3px] rounded-full bg-[var(--arc-brand-atlantean-teal)]/10 motion-safe:animate-pulse" />
                       </div>
                       <span className="text-xs text-[var(--arc-text-secondary)] font-medium flex items-center gap-1">
-                        Composing
-                        <span className="flex gap-0.5">
+                        Waiting for a response
+                        <span aria-hidden="true" className="hidden gap-0.5 motion-safe:flex">
                           <span
-                            className="w-1 h-1 rounded-full bg-[var(--arc-brand-atlantean-teal)] animate-pulse"
+                            className="w-1 h-1 rounded-full bg-[var(--arc-brand-atlantean-teal)] motion-safe:animate-pulse"
                             style={{ animationDelay: "0ms" }}
                           />
                           <span
-                            className="w-1 h-1 rounded-full bg-[var(--arc-brand-atlantean-teal)] animate-pulse"
+                            className="w-1 h-1 rounded-full bg-[var(--arc-brand-atlantean-teal)] motion-safe:animate-pulse"
                             style={{ animationDelay: "150ms" }}
                           />
                           <span
-                            className="w-1 h-1 rounded-full bg-[var(--arc-brand-atlantean-teal)] animate-pulse"
+                            className="w-1 h-1 rounded-full bg-[var(--arc-brand-atlantean-teal)] motion-safe:animate-pulse"
                             style={{ animationDelay: "300ms" }}
                           />
                         </span>
