@@ -1,0 +1,102 @@
+{
+  "ontology": "aetherforge",
+  "version": "1.0.0",
+  "compatibility": "The runtime accepts exactly 1.0.0. A change to reference meaning or action semantics requires migration and replay verification before admission.",
+  "schema": "realm.schema.json",
+  "worldStandard": "Arcanea World Repo Standard 1.1.0; content.game locates the cartridge. Canon data is an optional separate reference.",
+  "identities": {
+    "realm": "creator namespace",
+    "entity": "namespace.local-id",
+    "displayName": "mutable",
+    "importPolicy": "read-only built-ins; imported names cannot overwrite an installed realm"
+  },
+  "authority": {
+    "locked": "explicit source tier and revision",
+    "staging": "existing unratified source concept",
+    "literary": "published repository text with its own continuity",
+    "proposal": "new Arcanea field expedition",
+    "creator": "independent local realm; no Arcanea canon promotion"
+  },
+  "domains": [
+    ["mana", "Stored energy with a source and finite charge", "mana"],
+    ["core", "Pattern-bearing cast linked to an ordinary creature", "core"],
+    [
+      "creature",
+      "Behavioral tell, pressure pattern and habitat",
+      "first, last"
+    ],
+    [
+      "ecology",
+      "Resources, feeding relationship, disturbance and recovery",
+      "records"
+    ],
+    [
+      "equipment",
+      "One playable action modifier per fitting",
+      "pulseTool, guardTool"
+    ],
+    [
+      "crafting",
+      "One crystal plus one core transforms at the bench",
+      "records"
+    ],
+    [
+      "combat",
+      "Turn advances on a committed action; announced movement is deterministic",
+      "firstPattern, lastPattern, cues"
+    ],
+    ["faction", "Organization, constituency and request", "records"],
+    ["civilization", "Shared custom and material dependency", "records"],
+    [
+      "progression",
+      "Expedition depth, observed movements and clear; separate from spiritual rank",
+      "records"
+    ],
+    [
+      "travel",
+      "Typed traversal unlocked by habitat clearance",
+      "destination, passage"
+    ],
+    ["location", "Named arrival with changed world condition", "passage.to"]
+  ],
+  "relations": [
+    {
+      "path": "records[].links[]",
+      "predicate": "references",
+      "range": "same-namespace existing entity",
+      "multiplicity": "0..100"
+    },
+    {
+      "path": "rules.core",
+      "predicate": "yields_pattern",
+      "range": "core",
+      "multiplicity": "1"
+    },
+    {
+      "path": "rules.mana",
+      "predicate": "supplies_charge",
+      "range": "mana",
+      "multiplicity": "1"
+    },
+    {
+      "path": "rules.first / rules.last",
+      "predicate": "encounters",
+      "range": "distinct creatures in order",
+      "multiplicity": "2"
+    },
+    {
+      "path": "rules.pulseTool / rules.guardTool",
+      "predicate": "crafts_one_of",
+      "range": "distinct equipment",
+      "multiplicity": "2 alternatives"
+    },
+    {
+      "path": "passage.from / passage.to",
+      "predicate": "connects",
+      "range": "travel to location; travelers allowed",
+      "multiplicity": "1 pair"
+    }
+  ],
+  "canon": "canon.json",
+  "examples": ["bellwater.world.arcanea.json", "reedglass.world.arcanea.json"]
+}
