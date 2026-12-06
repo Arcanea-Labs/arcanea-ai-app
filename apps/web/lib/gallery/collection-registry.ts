@@ -4,6 +4,10 @@
  * per-collection page trees and CSS modules.
  */
 import { ASCENT_PATH, ASCENT_WORKS } from "./the-ascent";
+import { SOVEREIGN_DEPTHS_WORKS } from "./sovereign-depths-works";
+import { FIRSTLIGHT_WORKS } from "./firstlight-02-works";
+import { WEIGHT_OF_WONDERS_WORKS } from "./weight-of-wonders-works";
+import { GENTLE_POWERS_WORKS } from "./gentle-powers-works";
 
 export interface ArcaneaCollectionWork {
   slug: string;
@@ -71,7 +75,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     schemaVersion: "arcanea.collection_registry.v1",
     id: "sovereign-depths",
     slug: "sovereign-depths",
-    visualRevision: "v1@2026-12-05-arcanea-sovereign-depths",
+    visualRevision: "v1@2026-12-06-arcanea-sovereign-depths",
     season: "Genesis Season",
     title: "The Sovereign Depths",
     subtitle: "Submerged cathedrals & ancient dungeon encounters",
@@ -80,15 +84,25 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     canonicalPath: "/gallery/sovereign-depths",
     loreCanonSource: "apps/web/lib/visual-encyclopedia/sovereign-depths.ts",
     rights: "Arcanea Original IP · Worldbuilding Encounters",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-06",
     status: "published",
-    works: [],
+    works: SOVEREIGN_DEPTHS_WORKS.map((work) => ({
+      slug: work.slug,
+      order: work.order,
+      title: work.title,
+      subtitle: work.subtitle,
+      caption: work.caption,
+      tags: work.tags,
+      image: work.image,
+      ogSource: work.ogSource,
+      href: work.href,
+    })),
   },
   {
     schemaVersion: "arcanea.collection_registry.v1",
     id: "firstlight-02",
     slug: "firstlight-02",
-    visualRevision: "v1@2026-12-05-arcanea-firstlight-02",
+    visualRevision: "v1@2026-12-06-arcanea-firstlight-02",
     season: "Genesis Season",
     title: "The Kindred Realms (Firstlight 02)",
     subtitle: "Companions, glasshouse towns & cooperation trials",
@@ -97,15 +111,25 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     canonicalPath: "/gallery/firstlight-02",
     loreCanonSource: "apps/web/app/gallery/firstlight-02/collection.tsx",
     rights: "Arcanea Original IP · Character Studies",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-06",
     status: "published",
-    works: [],
+    works: FIRSTLIGHT_WORKS.map((work) => ({
+      slug: work.slug,
+      order: work.order,
+      title: work.title,
+      subtitle: work.subtitle,
+      caption: work.caption,
+      tags: work.tags,
+      image: work.image,
+      ogSource: work.ogSource,
+      href: work.href,
+    })),
   },
   {
     schemaVersion: "arcanea.collection_registry.v1",
     id: "weight-of-wonders",
     slug: "weight-of-wonders",
-    visualRevision: "v1@2026-12-05-arcanea-weight-of-wonders",
+    visualRevision: "v1@2026-12-06-arcanea-weight-of-wonders",
     season: "Genesis Season",
     title: "The Weight of Wonders",
     subtitle: "Architectural constructs & dam infrastructure",
@@ -114,15 +138,25 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     canonicalPath: "/gallery/weight-of-wonders",
     loreCanonSource: "apps/web/lib/visual-encyclopedia/weight-of-wonders.ts",
     rights: "Arcanea Original IP · Construct Atlas",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-06",
     status: "published",
-    works: [],
+    works: WEIGHT_OF_WONDERS_WORKS.map((work) => ({
+      slug: work.slug,
+      order: work.order,
+      title: work.title,
+      subtitle: work.subtitle,
+      caption: work.caption,
+      tags: work.tags,
+      image: work.image,
+      ogSource: work.ogSource,
+      href: work.href,
+    })),
   },
   {
     schemaVersion: "arcanea.collection_registry.v1",
     id: "gentle-powers",
     slug: "gentle-powers",
-    visualRevision: "v1@2026-12-05-arcanea-gentle-powers",
+    visualRevision: "v1@2026-12-06-arcanea-gentle-powers",
     season: "Genesis Season",
     title: "Gentle Powers",
     subtitle: "Quiet elemental harmonies across Arcanea",
@@ -131,9 +165,19 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     canonicalPath: "/gallery/gentle-powers",
     loreCanonSource: "apps/web/lib/visual-encyclopedia/gentle-powers.ts",
     rights: "Arcanea Original IP · Genesis Archive",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-06",
     status: "published",
-    works: [],
+    works: GENTLE_POWERS_WORKS.map((work) => ({
+      slug: work.slug,
+      order: work.order,
+      title: work.title,
+      subtitle: work.subtitle,
+      caption: work.caption,
+      tags: work.tags,
+      image: work.image,
+      ogSource: work.ogSource,
+      href: work.href,
+    })),
   },
 ];
 
