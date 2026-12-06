@@ -386,7 +386,7 @@ function CreatorFlowBoard() {
               return (
                 <m.div
                   key={step.title}
-                  initial={{ opacity: 0, x: -12 }}
+                  initial={{ opacity: 0.9, x: -8 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{
@@ -446,7 +446,7 @@ function CreatorFlowBoard() {
             {FLOW_LANES.map((lane, i) => (
               <m.div
                 key={lane.title}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0.9, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{
@@ -590,7 +590,7 @@ function PortalAtlasSection() {
             return (
               <m.div
                 key={portal.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0.9, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{
@@ -740,7 +740,7 @@ function GuardianCouncilSection() {
             {GUARDIAN_PREVIEW.map((item, i) => (
               <m.div
                 key={item.name}
-                initial={{ opacity: 0, x: 18 }}
+                initial={{ opacity: 0.9, x: 10 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{
@@ -894,7 +894,7 @@ function DragonRiderScaleSection() {
 
 function WhyArcaneaSection() {
   return (
-    <SectionShell ambient="purple" size="default" id="why-arcanea">
+    <SectionShell ambient="teal" size="default" id="why-arcanea">
       <div className="max-w-5xl mx-auto px-6">
         <SectionHeader
           label="Why Arcanea"
@@ -910,7 +910,7 @@ function WhyArcaneaSection() {
               tasks can stay connected.
             </>
           }
-          accent="purple"
+          accent="teal"
         />
         <Reveal y={20}>
           <ComparisonMatrix />
@@ -977,7 +977,7 @@ function LuminorTeamSection() {
 
 function PersonasSection() {
   return (
-    <SectionShell ambient="purple" size="default" id="who-its-for">
+    <SectionShell ambient="gold" size="default" id="who-its-for">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeader
           label="Who it's for"
@@ -992,7 +992,7 @@ function PersonasSection() {
               .
             </>
           }
-          accent="purple"
+          accent="gold"
         />
         <PersonasShowcase />
       </div>
@@ -1126,7 +1126,7 @@ function PersonaOrb({ accent }: { accent: string }) {
 
 function VoicePresenceSection() {
   return (
-    <SectionShell ambient="purple" size="default" id="voice-presence">
+    <SectionShell ambient="teal" size="default" id="voice-presence">
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeader
           label="Agent Room & Telemetry"
@@ -1141,14 +1141,14 @@ function VoicePresenceSection() {
               , and local CLI hooks are being tightened into one creator room.
             </>
           }
-          accent="purple"
+          accent="teal"
         />
         <Reveal y={20}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {VOICE_PERSONAS.map((p, i) => (
               <m.div
                 key={p.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0.9, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{
@@ -1218,7 +1218,7 @@ function VoicePresenceSection() {
             ].map(({ label, body, color, Icon }, i) => (
               <m.div
                 key={label}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0.9, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.5 + i * 0.1 }}
@@ -1355,7 +1355,7 @@ function EarnTeaserSection() {
     },
   ];
   return (
-    <SectionShell ambient="purple" size="compact" id="earn-teaser">
+    <SectionShell ambient="gold" size="compact" id="earn-teaser">
       <div className="max-w-5xl mx-auto px-6">
         <div className="text-center mb-6">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--arc-void)]/25 bg-[var(--arc-void)]/10 px-3 py-1 text-xs font-body text-[var(--arc-void)]">
@@ -1376,7 +1376,7 @@ function EarnTeaserSection() {
               , and remix economics once the creation loop is proven end to end.
             </>
           }
-          accent="purple"
+          accent="gold"
         />
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
           {STREAMS.map((s, i) => {
@@ -1384,7 +1384,7 @@ function EarnTeaserSection() {
             return (
               <m.div
                 key={s.label}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0.9, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
@@ -1482,7 +1482,7 @@ function FAQItem({
 
   return (
     <m.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0.9, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
@@ -1531,9 +1531,9 @@ function FAQInline() {
       <div className="max-w-3xl mx-auto px-6">
         <m.div
           className="text-center mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0.9, y: 12 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 12 }}
+          transition={{ duration: 0.5 }}
         >
           <p className="mb-4 font-editorial text-lg italic leading-none text-white/35">
             Questions

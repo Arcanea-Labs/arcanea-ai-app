@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "ino-hero-v1",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v1",
+    "prompt_sha256": "60be8b23402c4942025907a0f38cd6f6164a892114ff104a571590518f2486d9"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/ino-hero.webp",
+      "mime_type": "image/webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 386612,
+      "sha256": "72815ebf517d7627971f9d41948ad38154f8bdf8d78b73faa146b1148a16ab52"
+    }
+  }
+}

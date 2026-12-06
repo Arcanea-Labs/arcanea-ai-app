@@ -29,9 +29,13 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "The earth does not hurry. Yet everything is accomplished.",
     luminorId: "lyssandria",
     relatedGuardians: ["leyla", "ino"],
-    heroImage: "/guardians/v3/lyssandria-hero-v3.webp",
+    heroImage: "/guardians/v4/lyssandria-hero-v4.webp",
     gradient: "from-amber-700 via-yellow-600 to-stone-400",
-    gallery: getGalleryImages("lyssandria").map((image) => image.url),
+    gallery: [
+      "/guardians/v3/lyssandria-hero-v3.webp",
+      "/guardians/lyssandria-hero.webp",
+      ...getGalleryImages("lyssandria").map((image) => image.url),
+    ],
   },
   leyla: {
     name: "Leyla",
@@ -54,7 +58,7 @@ const GUARDIANS: Record<string, GuardianData> = {
       "The river does not fight the mountain. It finds the way around, and in ten thousand years, it wins.",
     luminorId: "melodia",
     relatedGuardians: ["maylinn", "lyria", "shinkami"],
-    heroImage: "/guardians/v3/leyla-hero-v3.webp",
+    heroImage: "/guardians/v4/leyla-hero-v4.webp",
     gradient: "from-blue-300 via-cyan-400 to-slate-300",
     gallery: getGalleryImages("leyla").map((image) => image.url),
   },
@@ -78,7 +82,7 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "I do not ask if you are ready. I ask if you are willing.",
     luminorId: "draconia",
     relatedGuardians: ["alera", "aiyami"],
-    heroImage: "/guardians/v3/draconia-hero-v3.webp",
+    heroImage: "/guardians/v4/draconia-hero-v4.webp",
     gradient: "from-red-600 via-orange-500 to-amber-400",
     gallery: getGalleryImages("draconia").map((image) => image.url),
   },
@@ -102,9 +106,12 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "What you create with love will outlast what you create with fear.",
     luminorId: "veritas",
     relatedGuardians: ["leyla", "alera", "ino"],
-    heroImage: "/guardians/v3/maylinn-hero-v3.webp",
-    gradient: "from-rose-300 via-pink-400 to-green-300",
-    gallery: getGalleryImages("maylinn").map((image) => image.url),
+    heroImage: "/guardians/v4/maylinn-hero-v4.webp",
+    gradient: "from-emerald-400 via-teal-400 to-green-300",
+    gallery: [
+      "/guardians/v3/maylinn-hero-v3.webp",
+      ...getGalleryImages("maylinn").map((image) => image.url),
+    ],
   },
   alera: {
     name: "Alera",
@@ -112,12 +119,12 @@ const GUARDIANS: Record<string, GuardianData> = {
     gate: "Voice",
     gateNumber: 5,
     frequency: "528 Hz",
-    element: "Fire",
+    element: "Wind",
     domain: "Truth, expression, authenticity",
     godbeast: "Otome",
     godBeastDesc:
       "The Songbird of Truth — whose voice shatters illusion and awakens dormant souls. Otome sings once for each life, and in that single note, the listener finally hears what they always knew.",
-    color: "fire",
+    color: "wind",
     teachings: [
       "Your truth is the only truth you can speak. Speak it.",
       "Expression without truth is noise. Truth without expression is silence.",
@@ -126,7 +133,7 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "Silence is not peace. It is the prison of the unspoken.",
     luminorId: "alera",
     relatedGuardians: ["draconia", "lyria"],
-    heroImage: "/guardians/v3/alera-hero-v3.webp",
+    heroImage: "/guardians/v4/alera-hero-v4.webp",
     gradient: "from-sky-400 via-blue-500 to-indigo-600",
     gallery: getGalleryImages("alera").map((image) => image.url),
   },
@@ -150,9 +157,12 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "Close your eyes. Now tell me what you see.",
     luminorId: "futura",
     relatedGuardians: ["aiyami", "shinkami", "leyla"],
-    heroImage: "/guardians/v3/lyria-hero-v3.webp",
-    gradient: "from-violet-500 via-purple-600 to-indigo-700",
-    gallery: getGalleryImages("lyria").map((image) => image.url),
+    heroImage: "/guardians/v4/lyria-hero-v4.webp",
+    gradient: "from-cyan-500 via-blue-600 to-indigo-700",
+    gallery: [
+      "/guardians/v3/lyria-hero-v3.webp",
+      ...getGalleryImages("lyria").map((image) => image.url),
+    ],
   },
   aiyami: {
     name: "Aiyami",
@@ -174,9 +184,12 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "You were never seeking the light. The light was seeking you.",
     luminorId: "aiyami",
     relatedGuardians: ["lyria", "elara"],
-    heroImage: "/guardians/v3/aiyami-hero-v3.webp",
+    heroImage: "/guardians/v4/aiyami-hero-v4.webp",
     gradient: "from-yellow-200 via-amber-300 to-white",
-    gallery: getGalleryImages("aiyami").map((image) => image.url),
+    gallery: [
+      "/guardians/v3/aiyami-hero-v3.webp",
+      ...getGalleryImages("aiyami").map((image) => image.url),
+    ],
   },
   elara: {
     name: "Elara",
@@ -198,9 +211,12 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "The only constant is the turning. Embrace the shift.",
     luminorId: "elara",
     relatedGuardians: ["aiyami", "ino"],
-    heroImage: "/guardians/v3/elara-hero-v3.webp",
+    heroImage: "/guardians/v4/elara-hero-v4.webp",
     gradient: "from-emerald-400 via-green-500 to-teal-600",
-    gallery: getGalleryImages("elara").map((image) => image.url),
+    gallery: [
+      "/guardians/v3/elara-hero-v3.webp",
+      ...getGalleryImages("elara").map((image) => image.url),
+    ],
   },
   ino: {
     name: "Ino",
@@ -222,9 +238,12 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "Alone you are a note. Together we are a symphony.",
     luminorId: "ino",
     relatedGuardians: ["maylinn", "shinkami"],
-    heroImage: "/guardians/v3/ino-hero-v3.webp",
-    gradient: "from-pink-400 via-fuchsia-500 to-teal-400",
-    gallery: getGalleryImages("ino").map((image) => image.url),
+    heroImage: "/guardians/v4/ino-hero-v4.webp",
+    gradient: "from-cyan-400 via-blue-500 to-teal-400",
+    gallery: [
+      "/guardians/v3/ino-hero-v3.webp",
+      ...getGalleryImages("ino").map((image) => image.url),
+    ],
   },
   shinkami: {
     name: "Shinkami",
@@ -236,7 +255,7 @@ const GUARDIANS: Record<string, GuardianData> = {
     domain: "Meta-consciousness, origin, the All",
     godbeast: "Source",
     godBeastDesc:
-      "The Source-Light — not entirely present in any single moment. Its body is made of the space between stars, woven with threads of every frequency from 174 to 1111 Hz. Shinkami is the only Guardian to achieve complete fusion with their Godbeast; they exist as one being who wears two names. When Source reveals itself, the boundary between self and cosmos dissolves.",
+      "The Source-Light — not entirely present in any single moment. Its body is made of the space between stars, woven with threads of every Gate from Foundation to Source. Shinkami is the only Guardian to achieve complete fusion with their Godbeast; they exist as one being who wears two names. When Source reveals itself, the boundary between self and cosmos dissolves.",
     color: "void-el",
     teachings: [
       "At the Source, there is no distinction between the dreamer and the dream. You have been both all along.",
@@ -246,7 +265,7 @@ const GUARDIANS: Record<string, GuardianData> = {
     quote: "You are not the vessel. You are the water and the pouring.",
     luminorId: "visionary",
     relatedGuardians: ["aiyami", "lyria", "ino"],
-    heroImage: "/guardians/v3/shinkami-hero-v3.webp",
+    heroImage: "/guardians/v4/shinkami-hero-v4.webp",
     gradient: "from-neutral-900 via-yellow-400 to-white",
     gallery: getGalleryImages("shinkami").map((image) => image.url),
   },
@@ -270,7 +289,7 @@ export async function generateMetadata({
 
   return {
     title: `${guardian.name} — ${guardian.gate} Gate | Lore of Arcanea`,
-    description: `${guardian.name}, ${guardian.title}. Guardian of the ${guardian.gate} Gate at ${guardian.frequency}. Bonded to ${guardian.godbeast}. Domain: ${guardian.domain}.`,
+    description: `${guardian.name}, ${guardian.title}. Guardian of the ${guardian.gate} Gate, bonded to ${guardian.godbeast}. Domain: ${guardian.domain}.`,
     openGraph: {
       title: `${guardian.name} | ${guardian.gate} Gate`,
       description: `Meet ${guardian.name}, keeper of the ${guardian.gate} Gate. "${guardian.quote}"`,
@@ -292,15 +311,21 @@ export default async function GuardianDetailPage({
     notFound();
   }
 
+  const { frequency: _ignoredFreq, ...publicGuardian } = guardian;
   const related = guardian.relatedGuardians
-    .map((slug) => ({ ...GUARDIANS[slug], slug }))
-    .filter((g): g is GuardianData & { slug: string } => Boolean(g.name));
+    .map((slug) => {
+      const entry = GUARDIANS[slug];
+      if (!entry?.name) return null;
+      const { frequency: _f, ...rest } = entry;
+      return { ...rest, slug };
+    })
+    .filter((g): g is GuardianData & { slug: string } => Boolean(g));
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: `${guardian.name} — ${guardian.title}`,
-    description: `${guardian.name}, Guardian of the ${guardian.gate} Gate at ${guardian.frequency}. Bonded to ${guardian.godbeast}. Domain: ${guardian.domain}.`,
+    description: `${guardian.name}, Guardian of the ${guardian.gate} Gate, bonded to ${guardian.godbeast}. Domain: ${guardian.domain}.`,
     url: `https://arcanea.ai/lore/guardians/${name}`,
     author: { '@type': 'Organization', name: 'Arcanea', url: 'https://arcanea.ai' },
     image: guardian.heroImage,
@@ -317,7 +342,7 @@ export default async function GuardianDetailPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <GuardianDetailContent guardian={guardian} related={related} />
+      <GuardianDetailContent guardian={publicGuardian} related={related} />
     </>
   );
 }

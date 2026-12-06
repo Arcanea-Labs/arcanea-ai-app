@@ -55,9 +55,9 @@ export function HowItWorks() {
       <div className="max-w-5xl mx-auto px-6">
         <m.div
           className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0.9, y: 12 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 12 }}
+          transition={{ duration: 0.5 }}
         >
           <p className="mb-4 font-editorial text-lg italic leading-none text-[var(--arc-brand-atlantean-teal)]/70">
             How It Works
@@ -77,9 +77,9 @@ export function HowItWorks() {
             return (
               <Link key={step.number} href={step.href} className="block focus:outline-none focus:ring-2 focus:ring-[var(--arc-brand-atlantean-teal)]/30 rounded-2xl">
               <m.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                initial={{ opacity: 0.9, y: 12 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 12 }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
                 onMouseEnter={() => setActiveStep(i)}
                 onClick={() => setActiveStep(i)}
                 className="group relative p-6 rounded-2xl border cursor-pointer card-lift transition-all duration-300"

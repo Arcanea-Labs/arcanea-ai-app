@@ -45,10 +45,10 @@ export function FeatureCard({
       onMouseMove={handleMove}
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0.9, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -4, transition: { duration: 0.3 } }}
       className={`
         group relative overflow-hidden rounded-2xl
@@ -138,10 +138,10 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <m.div
-      initial={{ opacity: 0, scale: 0.95 }}
+      initial={{ opacity: 0.92, scale: 0.98 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
+      transition={{ duration: 0.45, delay }}
       className="text-center"
     >
       <p

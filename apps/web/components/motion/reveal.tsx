@@ -26,21 +26,21 @@ export function Reveal({ children, className = '', delay = 0, y = 24, blur = tru
   const prefersReduced = useReducedMotion() && mounted;
   const variants: Variants = {
     hidden: {
-      opacity: 0,
-      y,
-      filter: blur ? 'blur(12px)' : 'blur(0px)',
+      opacity: 0.9,
+      y: Math.min(y, 12),
+      filter: blur ? 'blur(0px)' : 'blur(0px)',
     },
     visible: {
       opacity: 1,
       y: 0,
       filter: 'blur(0px)',
-      transition: { duration: 0.6, ease: EASE.smooth, delay },
+      transition: { duration: 0.52, ease: EASE.smooth, delay },
     },
   };
 
   const Component = as === 'section' ? m.section : as === 'article' ? m.article : as === 'span' ? m.span : m.div;
 
-  // Reduced motion: render in final state, skip the transform/blur reveal entirely.
+  // Reduced motion: render in final state, skip the transform reveal entirely.
   if (prefersReduced) {
     return (
       <LazyMotion features={domAnimation}>
@@ -53,7 +53,7 @@ export function Reveal({ children, className = '', delay = 0, y = 24, blur = tru
     <LazyMotion features={domAnimation}>
       <Component
         className={className}
-        initial="hidden"
+        initial={false}
         whileInView="visible"
         viewport={VIEWPORT}
         variants={variants}

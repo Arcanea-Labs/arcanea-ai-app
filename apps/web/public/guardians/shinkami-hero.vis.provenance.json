@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "shinkami-hero-v1",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v1",
+    "prompt_sha256": "62886a1c18efb632a3ba039d61afd8a12ef8b38fabba04805df8726fcb26ef13"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/shinkami-hero.webp",
+      "mime_type": "image/webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 371618,
+      "sha256": "440711fbdc385b44c9617c9769e85ec9ccc5407a4b74f2819d6520c551ecb95e"
+    }
+  }
+}

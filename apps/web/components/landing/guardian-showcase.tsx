@@ -34,7 +34,7 @@ const FEATURED_GUARDIANS: Guardian[] = [
     gate: "Fire",
     element: "Fire",
     quote: "I do not ask if you are ready. I ask if you are willing.",
-    image: "/guardians/v3/draconia-hero-v3.webp",
+    image: "/guardians/v4/draconia-hero-v4.webp",
     glowColor: "rgba(239, 68, 68, 0.18)",
     accentHex: guardianAccents.draconia,
   },
@@ -52,7 +52,7 @@ const FEATURED_GUARDIANS: Guardian[] = [
     gate: "Flow",
     element: "Water",
     quote: "The river does not push. It finds the way.",
-    image: "/guardians/v3/leyla-hero-v3.webp",
+    image: "/guardians/v4/leyla-hero-v4.webp",
     glowColor: "rgba(59, 130, 246, 0.18)",
     accentHex: guardianAccents.leyla,
   },
@@ -61,7 +61,7 @@ const FEATURED_GUARDIANS: Guardian[] = [
     gate: "Source",
     element: "Spirit",
     quote: "You are not the vessel. You are the water and the pouring.",
-    image: "/guardians/v3/shinkami-hero-v3.webp",
+    image: "/guardians/v4/shinkami-hero-v4.webp",
     glowColor: "rgba(255, 215, 0, 0.15)",
     accentHex: guardianAccents.shinkamiShowcase,
   },
@@ -82,15 +82,15 @@ const ALL_GUARDIANS = [
     gate: "Foundation",
     image: "/guardians/v3/lyssandria-hero-v3.webp",
   },
-  { name: "Leyla", gate: "Flow", image: "/guardians/v3/leyla-hero-v3.webp" },
-  { name: "Draconia", gate: "Fire", image: "/guardians/v3/draconia-hero-v3.webp" },
+  { name: "Leyla", gate: "Flow", image: "/guardians/v4/leyla-hero-v4.webp" },
+  { name: "Draconia", gate: "Fire", image: "/guardians/v4/draconia-hero-v4.webp" },
   { name: "Maylinn", gate: "Heart", image: "/guardians/v3/maylinn-hero-v3.webp" },
-  { name: "Alera", gate: "Voice", image: "/guardians/v3/alera-hero-v3.webp" },
+  { name: "Alera", gate: "Voice", image: "/guardians/v4/alera-hero-v4.webp" },
   { name: "Lyria", gate: "Sight", image: "/guardians/v3/lyria-hero-v3.webp" },
   { name: "Aiyami", gate: "Crown", image: "/guardians/v3/aiyami-hero-v3.webp" },
   { name: "Elara", gate: "Starweave", image: "/guardians/v3/elara-hero-v3.webp" },
   { name: "Ino", gate: "Unity", image: "/guardians/v3/ino-hero-v3.webp" },
-  { name: "Shinkami", gate: "Source", image: "/guardians/v3/shinkami-hero-v3.webp" },
+  { name: "Shinkami", gate: "Source", image: "/guardians/v4/shinkami-hero-v4.webp" },
 ];
 
 export function GuardianShowcase() {
@@ -113,9 +113,9 @@ export function GuardianShowcase() {
       <div className="max-w-6xl mx-auto px-6">
         <m.div
           className="flex items-end justify-between mb-14"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0.9, y: 12 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 12 }}
+          transition={{ duration: 0.5 }}
         >
           <div>
             <p className="text-xs font-mono tracking-[0.3em] uppercase text-white/30 mb-4">
@@ -138,9 +138,9 @@ export function GuardianShowcase() {
             <m.div
               key={g.name}
               className="group"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
+              initial={{ opacity: 0.9, y: 14 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 14 }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
             >
               <Link href="/lore/guardians" className="block focus:outline-none focus:ring-2 focus:ring-[var(--arc-brand-atlantean-teal)]/30 rounded-2xl">
               <GlowCard
@@ -205,9 +205,9 @@ export function GuardianShowcase() {
         {/* Desktop portrait strip */}
         <m.div
           className="hidden md:flex items-center justify-center gap-2.5 mt-14"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.8 }}
+          initial={{ opacity: 0.92 }}
+          animate={isInView ? { opacity: 1 } : { opacity: 0.92 }}
+          transition={{ delay: 0.4 }}
         >
           {ALL_GUARDIANS.map((g) => (
             <Link

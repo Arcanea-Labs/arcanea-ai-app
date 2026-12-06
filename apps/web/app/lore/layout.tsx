@@ -13,16 +13,16 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/guardians/v3/shinkami-hero-v3.webp',
-        width: 1024,
-        height: 1024,
+        url: '/guardians/v4/shinkami-hero-v4.webp',
+        width: 1408,
+        height: 768,
         alt: 'Shinkami — Guardian of the Source Gate',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/guardians/v3/shinkami-hero-v3.webp'],
+    images: ['/guardians/v4/shinkami-hero-v4.webp'],
   },
   alternates: { canonical: '/lore' },
 };

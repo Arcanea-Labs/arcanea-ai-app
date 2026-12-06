@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -31,7 +31,7 @@ export interface GuardianData {
   title: string;
   gate: string;
   gateNumber: number;
-  frequency: string;
+  frequency?: string;
   element: string;
   domain: string;
   godbeast: string;
@@ -177,6 +177,49 @@ export function GuardianDetailContent({
 }) {
   const config = ELEMENT_CONFIG[guardian.color];
   const [activeImage, setActiveImage] = useState<string | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = mainRef.current;
+    if (!root) return;
+
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (disposed || !root) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const mm = gsap.matchMedia();
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+          const sections = root.querySelectorAll<HTMLElement>("[data-guardian-section]");
+          if (sections.length === 0) return;
+          ScrollTrigger.batch(sections, {
+            start: "top 92%",
+            once: true,
+            interval: 0.1,
+            batchMax: 3,
+            onEnter: (batch) =>
+              gsap.from(batch, {
+                y: 14,
+                autoAlpha: 0.88,
+                duration: 0.5,
+                stagger: 0.06,
+                ease: "power3.out",
+                clearProps: "transform,opacity,visibility",
+                overwrite: true,
+              }),
+          });
+        });
+        cleanup = () => mm.revert();
+      },
+    );
+
+    return () => {
+      disposed = true;
+      cleanup?.();
+    };
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-cosmic-deep bg-cosmic-mesh">
@@ -203,13 +246,13 @@ export function GuardianDetailContent({
             Gate {String(guardian.gateNumber).padStart(2, "0")}
           </span>
           <span className="text-text-muted text-xs">·</span>
-          <span className={`text-xs font-mono text-crystal`}>
-            {guardian.frequency}
+          <span className="text-xs font-mono text-crystal">
+            {guardian.element}
           </span>
         </div>
       </nav>
 
-      <main className="relative z-10 max-w-5xl mx-auto px-6 pb-24">
+      <main ref={mainRef} className="relative z-10 max-w-5xl mx-auto px-6 pb-24">
         {/* SECTION 1 — HERO */}
         <section className="pt-8 pb-20">
           <div className="liquid-glass rounded-3xl overflow-hidden relative">
@@ -230,8 +273,8 @@ export function GuardianDetailContent({
                   {guardian.gate}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono text-crystal bg-crystal/10 border border-crystal/20">
-                  <PhLightning className="w-3 h-3" />
-                  {guardian.frequency}
+                  <PhSparkle className="w-3 h-3" />
+                  Godbeast · {guardian.godbeast}
                 </span>
               </div>
 
@@ -287,9 +330,9 @@ export function GuardianDetailContent({
                     aria-hidden="true"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-cosmic-deep/60 to-transparent" />
-                <div className="absolute right-4 top-4 rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[10px] font-sans uppercase tracking-[0.2em] text-white/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  Open image
+                <div className="absolute inset-0 bg-gradient-to-t from-cosmic-deep/90 via-cosmic-deep/30 to-transparent" />
+                <div className="absolute right-4 top-4 rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-white/80 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  Inspect plate
                 </div>
                 <div className="absolute bottom-4 left-4 right-4">
                   <p className="text-sm text-crystal font-sans">
@@ -302,7 +345,7 @@ export function GuardianDetailContent({
               <blockquote
                 className={`relative pl-5 border-l-2 ${config.borderColor} max-w-2xl`}
               >
-                <p className="text-xl md:text-2xl font-body italic text-text-primary leading-relaxed">
+                <p className="text-xl md:text-2xl font-editorial italic text-text-primary leading-relaxed">
                   &ldquo;{guardian.quote}&rdquo;
                 </p>
                 <cite className="mt-3 block text-sm text-text-muted not-italic font-sans">
@@ -314,7 +357,7 @@ export function GuardianDetailContent({
         </section>
 
         {/* SECTION 2 — DIVINE ASPECTS */}
-        <section className="mb-16">
+        <section data-guardian-section className="mb-16">
           <h2 className="text-xs font-sans font-semibold text-text-muted uppercase tracking-widest mb-6">
             Divine Aspects
           </h2>
@@ -341,13 +384,13 @@ export function GuardianDetailContent({
 
             <div className="card-3d liquid-glass rounded-2xl p-5 glow-card hover-lift transition-all">
               <div className="w-9 h-9 rounded-xl mb-3 flex items-center justify-center bg-crystal/10">
-                <PhLightning className="w-4 h-4 text-crystal" />
+                <PhSparkle className="w-4 h-4 text-crystal" />
               </div>
               <p className="text-xs text-text-muted font-sans uppercase tracking-wider mb-1">
-                Frequency
+                Godbeast
               </p>
-              <p className="text-base font-mono font-semibold text-crystal">
-                {guardian.frequency}
+              <p className="text-base font-display font-semibold text-crystal">
+                {guardian.godbeast}
               </p>
             </div>
 
@@ -385,7 +428,7 @@ export function GuardianDetailContent({
         </section>
 
         {/* SECTION 3 — GODBEAST */}
-        <section className="mb-16">
+        <section data-guardian-section className="mb-16">
           <h2 className="text-xs font-sans font-semibold text-text-muted uppercase tracking-widest mb-6">
             Sacred Companion
           </h2>
@@ -399,14 +442,26 @@ export function GuardianDetailContent({
 
             <div className="relative p-8 md:p-10">
               <div className="flex flex-col md:flex-row md:items-start gap-6">
-                <div
-                  className={`w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 ${config.badgeBg} border ${config.borderColor}`}
-                >
-                  <ElementIcon
-                    element={guardian.element}
-                    className={`w-9 h-9 ${config.accentText}`}
-                  />
-                </div>
+                {guardian.heroImage ? (
+                  <div className="relative w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 border border-white/[0.12] bg-[var(--arc-cosmic-void)]">
+                    <Image
+                      src={guardian.heroImage}
+                      alt={`${guardian.godbeast} — Godbeast of ${guardian.gate}`}
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 ${config.badgeBg} border ${config.borderColor}`}
+                  >
+                    <ElementIcon
+                      element={guardian.element}
+                      className={`w-9 h-9 ${config.accentText}`}
+                    />
+                  </div>
+                )}
 
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-3 mb-3">
@@ -429,7 +484,7 @@ export function GuardianDetailContent({
         </section>
 
         {/* SECTION 4 — SACRED TEACHINGS */}
-        <section className="mb-16">
+        <section data-guardian-section className="mb-16">
           <h2 className="text-xs font-sans font-semibold text-text-muted uppercase tracking-widest mb-6">
             Sacred Teachings
           </h2>
@@ -438,7 +493,7 @@ export function GuardianDetailContent({
             {guardian.teachings.map((teaching, i) => (
               <div
                 key={i}
-                className={`group flex gap-5 p-6 card-3d liquid-glass rounded-2xl border border-white/[0.06] hover:border-white/[0.12] glow-card hover-lift transition-all`}
+                className="group flex gap-5 p-6 card-3d liquid-glass rounded-2xl border border-white/[0.06] hover:border-white/[0.12] glow-card hover-lift transition-all"
               >
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 font-display font-bold text-sm ${config.badgeBg} ${config.accentText} border ${config.borderColor} group-hover:scale-110 transition-transform`}
@@ -456,14 +511,14 @@ export function GuardianDetailContent({
 
         {/* SECTION 5 — RELATIONSHIPS */}
         {related.length > 0 && (
-          <section className="mb-16">
+          <section data-guardian-section className="mb-16">
             <h2 className="text-xs font-sans font-semibold text-text-muted uppercase tracking-widest mb-6">
               Guardian Relationships
             </h2>
 
             <p className="text-text-secondary font-sans text-sm mb-6">
               {guardian.name} works in resonance with the Guardians who hold
-              adjacent Gates, their frequencies harmonizing to form the larger
+              adjacent Gates, their domains harmonizing to form the larger
               pattern of creation.
             </p>
 
@@ -488,7 +543,7 @@ export function GuardianDetailContent({
                         {rel.name}
                       </p>
                       <p className="text-sm text-text-muted font-sans truncate">
-                        {rel.gate} Gate · {rel.frequency}
+                        {rel.gate} Gate · {rel.godbeast}
                       </p>
                     </div>
 
@@ -502,7 +557,7 @@ export function GuardianDetailContent({
 
         {/* SECTION 6 — GALLERY */}
         {guardian.gallery && guardian.gallery.length > 0 && (
-          <section className="mb-16">
+          <section data-guardian-section className="mb-16">
             <h2 className="text-xs font-sans font-semibold text-text-muted uppercase tracking-widest mb-6">
               Gallery
             </h2>
@@ -613,7 +668,7 @@ export function GuardianDetailContent({
         )}
 
         {/* SECTION 7 — CTA */}
-        <section>
+        <section data-guardian-section>
           <div
             className={`relative liquid-glass-elevated rounded-3xl overflow-hidden ${config.glowColor}`}
           >
@@ -641,7 +696,7 @@ export function GuardianDetailContent({
               <p className="text-text-secondary font-body text-lg max-w-xl mx-auto mb-8 leading-relaxed">
                 {guardian.name} awaits those who seek the wisdom of the{" "}
                 {guardian.gate} Gate. Open a conversation and let the teachings
-                of {guardian.frequency} guide your creation.
+                of {guardian.element} and {guardian.godbeast} guide your creation.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

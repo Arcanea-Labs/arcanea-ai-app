@@ -99,7 +99,7 @@ export const GUARDIAN_ALT_TEXTS: Record<string, Record<string, string>> = {
     'ino-hero-v3.webp':
       'Ino, Unity Guardian, tiger-patterned warrior radiating quiet power and unshakeable presence',
     'shinkami-hero-v3.webp':
-      'Shinkami, Source Guardian, starlit wolf-humanoid merged with cosmic light at 1111 Hz',
+      'Shinkami, Source Guardian, starlit wolf-humanoid merged with cosmic light at Source Gate',
   },
 
   // ── v4: Cinematic landscape hero banners ──────────────────────────────────
@@ -197,7 +197,7 @@ export const GUARDIAN_ALT_TEXTS: Record<string, Record<string, string>> = {
     'shinkami-gallery-3.webp':
       'Shinkami, Source Guardian, cosmic artwork depicting meta-consciousness and remembrance',
     'shinkami-gallery-4.webp':
-      'Shinkami, Source Guardian, cosmic artwork with merged wolf-humanoid presence at 1111 Hz',
+      'Shinkami, Source Guardian, cosmic artwork with merged wolf-humanoid presence at Source Gate',
     'shinkami-gallery-5.webp':
       'Shinkami, Source Guardian, cosmic artwork depicting the Source Gate and primordial creation',
   },

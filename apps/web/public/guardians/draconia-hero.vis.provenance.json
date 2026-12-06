@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "draconia-hero-v1",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v1",
+    "prompt_sha256": "e11134e151db6c2417efaca6bf68605997eefed9df93290db415d1d319a87e03"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/draconia-hero.webp",
+      "mime_type": "image/webp",
+      "width": 816,
+      "height": 1456,
+      "bytes": 229484,
+      "sha256": "c2b8f95c6257749b4b584fc2457b06a98865dd87fd7323e7f8295c21bbbfd4ed"
+    }
+  }
+}

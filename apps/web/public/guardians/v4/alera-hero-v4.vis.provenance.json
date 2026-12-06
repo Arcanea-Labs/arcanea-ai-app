@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "alera-hero-v4",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v4-obsidian-studio",
+    "prompt_sha256": "a274fbe557fdf6455928e4fac3e63000add56c89d1a29f600c4aa4d47ee44c0b"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/v4/alera-hero-v4.webp",
+      "mime_type": "image/webp",
+      "width": 1408,
+      "height": 768,
+      "bytes": 88336,
+      "sha256": "b67e419be654a599280a46c34276821065e22454faca3b3a57f1f0bbb3309137"
+    }
+  }
+}

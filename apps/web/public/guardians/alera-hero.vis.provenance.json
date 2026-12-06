@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "alera-hero-v1",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v1",
+    "prompt_sha256": "08b46eb6221d0792fbc4742accfeaa4afc578b5b192073da8cfa674410c0d42c"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "flagged-off-canon-superseded-by-v4",
+  "claim_boundary": "Legacy v1 archive asset superseded on primary UI surfaces by zero-text v4 specimen plates.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/alera-hero.webp",
+      "mime_type": "image/webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 438248,
+      "sha256": "67da4ed23def815dfaa043d1177a9bde3fc4f447278edff41c03c7ae08165552"
+    }
+  }
+}
