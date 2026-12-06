@@ -82,24 +82,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     rights: "Arcanea Original IP · Worldbuilding Encounters",
     updatedAt: "2026-11-28",
     status: "published",
-    works: [
-      {
-        slug: "d02-limestone-cathedral",
-        order: 1,
-        title: "Submerged Limestone Cathedral",
-        subtitle: "Sovereign Depths · Cobalt Gulf Crossing",
-        caption:
-          "A submerged limestone cathedral and living reef descend into a cobalt gulf with black stairs and tiny divers.",
-        tags: ["Water", "Dungeon", "Environment"],
-        image: {
-          src: "/images/sovereign-depths/d02.webp",
-          width: 1672,
-          height: 940,
-          alt: "A submerged limestone cathedral and living reef descend into a cobalt gulf, with black stairs, a broken crossing and tiny divers.",
-        },
-        href: "/gallery/sovereign-depths",
-      },
-    ],
+    works: [],
   },
   {
     schemaVersion: "arcanea.collection_registry.v1",
@@ -116,24 +99,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     rights: "Arcanea Original IP · Character Studies",
     updatedAt: "2026-11-28",
     status: "published",
-    works: [
-      {
-        slug: "seli-pocket-weatherkeeper",
-        order: 1,
-        title: "Seli, The Pocket Weatherkeeper",
-        subtitle: "Firstlight 02 · Companion Study",
-        caption:
-          "Seli shelters travelling artisans beneath an umbrella-shaped raincloud in morning glasshouse light.",
-        tags: ["Companion", "Light", "Character"],
-        image: {
-          src: "/images/firstlight-02/seli-hero.webp",
-          width: 1680,
-          height: 960,
-          alt: "Seli, The Pocket Weatherkeeper sheltering travelling artisans in morning light inside a terraced glasshouse town.",
-        },
-        href: "/gallery/firstlight-02",
-      },
-    ],
+    works: [],
   },
   {
     schemaVersion: "arcanea.collection_registry.v1",
@@ -150,24 +116,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     rights: "Arcanea Original IP · Construct Atlas",
     updatedAt: "2026-11-28",
     status: "published",
-    works: [
-      {
-        slug: "orvess",
-        order: 1,
-        title: "Orvess of the Flooded Dam",
-        subtitle: "Weight of Wonders · Civic Construct",
-        caption:
-          "Orvess braces bronze and ceramic limbs across a flooded dam with a working water conduit through its torso.",
-        tags: ["Construct", "Earth", "Architecture"],
-        image: {
-          src: "/images/weight-of-wonders/orvess.webp",
-          width: 1536,
-          height: 798,
-          alt: "Orvess braces bronze and ceramic limbs across a flooded dam, a working water conduit through its torso and a tiny engineer on the foreground gantry.",
-        },
-        href: "/gallery/weight-of-wonders",
-      },
-    ],
+    works: [],
   },
   {
     schemaVersion: "arcanea.collection_registry.v1",
@@ -184,24 +133,7 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
     rights: "Arcanea Original IP · Genesis Archive",
     updatedAt: "2026-11-28",
     status: "published",
-    works: [
-      {
-        slug: "gentle-powers-study",
-        order: 1,
-        title: "Gentle Powers Plate",
-        subtitle: "Genesis Archive · Editorial Study",
-        caption:
-          "Representative work from Gentle Powers, registered in the unified collection catalog.",
-        tags: ["Spirit", "Study"],
-        image: {
-          src: "/images/gentle-powers/plate-01.webp",
-          width: 1408,
-          height: 768,
-          alt: "Calm nocturnal pavilion scene illuminated by warm amber lanterns in the Gentle Powers study.",
-        },
-        href: "/gallery/gentle-powers",
-      },
-    ],
+    works: [],
   },
 ];
 
@@ -246,7 +178,8 @@ export function getAdjacentWorks(
   const works = collection.works;
   if (works.length === 0) return null;
   const idx = works.findIndex((w) => w.slug === workSlug);
-  const currentIndex = idx >= 0 ? idx : 0;
+  if (idx < 0) return null;
+  const currentIndex = idx;
   const prevIndex = (currentIndex + works.length - 1) % works.length;
   const nextIndex = (currentIndex + 1) % works.length;
   return {
