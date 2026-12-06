@@ -23,7 +23,10 @@ export interface GentlePowersWork {
 function gentleWork(
   order: number,
   slug: string,
-  fields: Omit<GentlePowersWork, "slug" | "order" | "image" | "ogSource" | "href"> & {
+  fields: Omit<
+    GentlePowersWork,
+    "slug" | "order" | "image" | "ogSource" | "href"
+  > & {
     alt: string;
     width: number;
     height: number;

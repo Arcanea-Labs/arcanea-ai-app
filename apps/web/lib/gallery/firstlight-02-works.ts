@@ -29,7 +29,10 @@ const HERO_H = 1024;
 function firstlightWork(
   order: number,
   slug: string,
-  fields: Omit<FirstlightWork, "slug" | "order" | "image" | "ogSource" | "href"> & {
+  fields: Omit<
+    FirstlightWork,
+    "slug" | "order" | "image" | "ogSource" | "href"
+  > & {
     alt: string;
     assetKind: "sheet" | "hero";
   },

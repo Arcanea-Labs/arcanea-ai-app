@@ -28,7 +28,10 @@ const DUNGEON_H = 941;
 function bossWork(
   order: number,
   slug: string,
-  fields: Omit<SovereignDepthsWork, "slug" | "order" | "image" | "ogSource" | "href"> & {
+  fields: Omit<
+    SovereignDepthsWork,
+    "slug" | "order" | "image" | "ogSource" | "href"
+  > & {
     alt: string;
   },
 ): SovereignDepthsWork {
@@ -51,7 +54,10 @@ function bossWork(
 function dungeonWork(
   order: number,
   slug: string,
-  fields: Omit<SovereignDepthsWork, "slug" | "order" | "image" | "ogSource" | "href"> & {
+  fields: Omit<
+    SovereignDepthsWork,
+    "slug" | "order" | "image" | "ogSource" | "href"
+  > & {
     alt: string;
   },
 ): SovereignDepthsWork {
@@ -296,7 +302,13 @@ export const SOVEREIGN_DEPTHS_WORKS: readonly SovereignDepthsWork[] = [
     subtitle: "Mineral frontier · Dungeon d04",
     caption:
       "A disputed crossing forces surveyors to face an equally competent rival. Evidence of altered mineral growth makes Serevra a necessary witness.",
-    tags: ["Dungeon", "Mineral", "Meridian Survey", "Pale Line", "Boss: Corvin, Serevra"],
+    tags: [
+      "Dungeon",
+      "Mineral",
+      "Meridian Survey",
+      "Pale Line",
+      "Boss: Corvin, Serevra",
+    ],
     alt: "A disputed mineral crossing with altered growth patterns, surveyed by rival expeditions in a forest frontier",
   }),
   dungeonWork(29, "d05-mountain", {
@@ -336,7 +348,13 @@ export const SOVEREIGN_DEPTHS_WORKS: readonly SovereignDepthsWork[] = [
     subtitle: "Seed stock custody · Dungeon d09",
     caption:
       "The mountain court can open the final route, but its old apparatus contradicts fair trial terms. Kethrane testifies to the agreement.",
-    tags: ["Dungeon", "Trade Station", "Passage Compact", "White Vigil", "Boss: Isen, Kethrane"],
+    tags: [
+      "Dungeon",
+      "Trade Station",
+      "Passage Compact",
+      "White Vigil",
+      "Boss: Isen, Kethrane",
+    ],
     alt: "A mountain trade station court where seed stock custody is negotiated, with an old apparatus contradicting fair trial terms",
   }),
   dungeonWork(34, "d10-harbour", {
@@ -360,7 +378,13 @@ export const SOVEREIGN_DEPTHS_WORKS: readonly SovereignDepthsWork[] = [
     subtitle: "Exterior road · Dungeon d12",
     caption:
       "Records from the bells, survey and harbour campaign reveal a local bridge interdiction. The convoy is protected, but Malachar's prison remains untouched.",
-    tags: ["Dungeon", "Bridge", "Pale Line", "Void Ascendant", "Boss: Malachar"],
+    tags: [
+      "Dungeon",
+      "Bridge",
+      "Pale Line",
+      "Void Ascendant",
+      "Boss: Malachar",
+    ],
     alt: "An exterior road at the frontier edge with a local bridge interdiction revealed by campaign records, Malachar's prison untouched in the distance",
   }),
 ];
