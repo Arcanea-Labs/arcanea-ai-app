@@ -36,7 +36,7 @@ const {
 
 describe("Arcanea unified collection registry (arcanea.collection_registry.v1)", () => {
   test("registers all Genesis Season collections with unique canonical paths and descriptive alt text", () => {
-    assert.ok(ARCANEA_COLLECTION_REGISTRY.length >= 5);
+    assert.ok(ARCANEA_COLLECTION_REGISTRY.length >= 4);
     const canonicals = new Set();
 
     for (const collection of ARCANEA_COLLECTION_REGISTRY) {

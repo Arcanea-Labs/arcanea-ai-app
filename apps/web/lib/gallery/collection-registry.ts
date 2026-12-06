@@ -7,7 +7,6 @@ import { ASCENT_PATH, ASCENT_WORKS } from "./the-ascent";
 import { SOVEREIGN_DEPTHS_WORKS } from "./sovereign-depths-works";
 import { FIRSTLIGHT_WORKS } from "./firstlight-02-works";
 import { WEIGHT_OF_WONDERS_WORKS } from "./weight-of-wonders-works";
-import { GENTLE_POWERS_WORKS } from "./gentle-powers-works";
 
 export interface ArcaneaCollectionWork {
   slug: string;
@@ -152,33 +151,6 @@ export const ARCANEA_COLLECTION_REGISTRY: readonly ArcaneaCollection[] = [
       href: work.href,
     })),
   },
-  {
-    schemaVersion: "arcanea.collection_registry.v1",
-    id: "gentle-powers",
-    slug: "gentle-powers",
-    visualRevision: "v1@2026-12-06-arcanea-gentle-powers",
-    season: "Genesis Season",
-    title: "Gentle Powers",
-    subtitle: "Quiet elemental harmonies across Arcanea",
-    description:
-      "Curated Genesis Season collection examining restraint, domestic magic, and quiet world craft.",
-    canonicalPath: "/gallery/gentle-powers",
-    loreCanonSource: "apps/web/lib/visual-encyclopedia/gentle-powers.ts",
-    rights: "Arcanea Original IP · Genesis Archive",
-    updatedAt: "2026-12-06",
-    status: "published",
-    works: GENTLE_POWERS_WORKS.map((work) => ({
-      slug: work.slug,
-      order: work.order,
-      title: work.title,
-      subtitle: work.subtitle,
-      caption: work.caption,
-      tags: work.tags,
-      image: work.image,
-      ogSource: work.ogSource,
-      href: work.href,
-    })),
-  },
 ];
 
 export function getArcaneaCollection(
@@ -194,6 +166,7 @@ export interface CollectionNavSummaryItem {
   canonicalPath: string;
   workCount: number;
   visualRevision: string;
+  status: ArcaneaCollection["status"];
 }
 
 export function getCollectionNavSummary(): CollectionNavSummaryItem[] {
@@ -204,6 +177,7 @@ export function getCollectionNavSummary(): CollectionNavSummaryItem[] {
     canonicalPath: c.canonicalPath,
     workCount: c.works.length,
     visualRevision: c.visualRevision,
+    status: c.status,
   }));
 }
 

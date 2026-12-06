@@ -20,19 +20,33 @@ export function CollectionRibbon() {
       </div>
 
       <div className={styles.ribbonGrid}>
-        {collections.map((item) => (
-          <Link
-            key={item.slug}
-            href={item.canonicalPath}
-            className={styles.ribbonCard}
-          >
-            <span className={styles.ribbonCardMeta}>
-              {item.season} · {item.workCount}{" "}
-              {item.workCount === 1 ? "work" : "works"}
-            </span>
-            <span className={styles.ribbonCardTitle}>{item.title}</span>
-          </Link>
-        ))}
+        {collections.map((item) => {
+          const card = (
+            <>
+              <span className={styles.ribbonCardMeta}>
+                {item.season} · {item.workCount}{" "}
+                {item.workCount === 1 ? "work" : "works"}
+              </span>
+              <span className={styles.ribbonCardTitle}>{item.title}</span>
+            </>
+          );
+          if (item.status !== "published") {
+            return (
+              <span key={item.slug} className={styles.ribbonCard}>
+                {card}
+              </span>
+            );
+          }
+          return (
+            <Link
+              key={item.slug}
+              href={item.canonicalPath}
+              className={styles.ribbonCard}
+            >
+              {card}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
