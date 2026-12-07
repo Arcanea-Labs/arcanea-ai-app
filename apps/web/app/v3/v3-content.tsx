@@ -27,7 +27,7 @@ import { PUBLIC_REPO_SUMMARY } from "@/lib/public-repo-registry";
 const V3BelowFold = dynamic(
   () => import("./v3-below-fold").then((mod) => mod.V3BelowFold),
   {
-    ssr: false,
+    ssr: true,
     loading: () => (
       <div className="w-full space-y-4 px-6 py-28">
         <div className="h-96 animate-pulse bg-white/[0.02] rounded-2xl" />
