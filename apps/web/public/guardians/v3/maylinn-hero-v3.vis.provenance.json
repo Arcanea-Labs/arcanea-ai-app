@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "maylinn-hero-v3",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v3",
+    "prompt_sha256": "65fef40ad1e1efd0ee918db1b038d4ce8cf0a074e440403a0b79e504e1ef0ed2"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/v3/maylinn-hero-v3.webp",
+      "mime_type": "image/webp",
+      "width": 848,
+      "height": 1264,
+      "bytes": 62404,
+      "sha256": "f22eadeb5a4def0568e9a528cb6fadb840698321d7b1836da7975ce590ab877b"
+    }
+  }
+}

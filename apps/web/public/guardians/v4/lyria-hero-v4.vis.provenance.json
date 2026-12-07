@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "lyria-hero-v4",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v4-obsidian-studio",
+    "prompt_sha256": "27da96f1f2b756298cf40d0ff310e21df7c2d2bfce91f41caeb72d123e128aaf"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/v4/lyria-hero-v4.webp",
+      "mime_type": "image/webp",
+      "width": 1408,
+      "height": 768,
+      "bytes": 75658,
+      "sha256": "636ab13e78ed9f7037cad2013884355e5caea6f49e04de86129dfb227a3accf6"
+    }
+  }
+}

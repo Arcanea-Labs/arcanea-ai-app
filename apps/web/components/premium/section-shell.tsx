@@ -91,11 +91,11 @@ export function SectionShell({
         />
       )}
 
-      {/* Content with stagger reveal (snappier 0.5s; instant under reduced-motion) */}
+      {/* Content with subtle entrance (SSR-visible at opacity 1; instant under reduced-motion) */}
       <m.div
-        initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+        initial={prefersReduced ? false : { opacity: 0.92, y: 12 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.92, y: 12 }}
+        transition={{ duration: prefersReduced ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10"
       >
         {children}

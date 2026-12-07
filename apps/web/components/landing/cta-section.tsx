@@ -16,12 +16,12 @@ const BENEFITS = [
 
 const ORBITING_GUARDIANS = [
   { name: "Lyria", image: "/guardians/v3/lyria-hero-v3.webp", angle: 0 },
-  { name: "Alera", image: "/guardians/v3/alera-hero-v3.webp", angle: 72 },
-  { name: "Leyla", image: "/guardians/v3/leyla-hero-v3.webp", angle: 144 },
+  { name: "Alera", image: "/guardians/v4/alera-hero-v4.webp", angle: 72 },
+  { name: "Leyla", image: "/guardians/v4/leyla-hero-v4.webp", angle: 144 },
   { name: "Maylinn", image: "/guardians/v3/maylinn-hero-v3.webp", angle: 216 },
   {
     name: "Draconia",
-    image: "/guardians/v3/draconia-hero-v3.webp",
+    image: "/guardians/v4/draconia-hero-v4.webp",
     angle: 288,
   },
 ];

@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "aiyami-hero-v1",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v1",
+    "prompt_sha256": "c3560d6b2dc5663a6a3f9b33fdf3c4920f08eaeb1aa89a5878a4803a12882d33"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/aiyami-hero.webp",
+      "mime_type": "image/webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 280764,
+      "sha256": "484050bef43eddeecfd7d94db1c208590642ca1262cd4e686099401e513d3cf0"
+    }
+  }
+}

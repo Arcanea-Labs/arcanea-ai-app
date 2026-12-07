@@ -51,15 +51,15 @@ export function WorldsShowcase() {
   return (
     <section ref={ref} className="py-24 md:py-32 relative overflow-hidden">
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-[radial-gradient(ellipse,rgba(124,58,237,0.05),transparent_60%)] pointer-events-none" />
+        <div className="top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-[radial-gradient(ellipse,rgba(0,188,212,0.05),transparent_60%)] pointer-events-none absolute" />
       </div>
 
       <div className="max-w-6xl mx-auto px-6">
         <m.div
           className="text-center mb-12 md:mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0.9, y: 12 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 12 }}
+          transition={{ duration: 0.5 }}
         >
           <p className="mb-4 font-editorial text-lg italic leading-none text-[var(--arc-void)]/62">
             The Multiverse
@@ -77,9 +77,9 @@ export function WorldsShowcase() {
           {SHOWCASE_WORLDS.map((world, i) => (
             <m.div
               key={world.name}
-              initial={{ opacity: 0, y: 22 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
+              initial={{ opacity: 0.9, y: 12 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.9, y: 12 }}
+              transition={{ duration: 0.45, delay: i * 0.08 }}
             >
               <Link href={world.href} className="group block h-full">
                 <GlowCard
@@ -131,9 +131,9 @@ export function WorldsShowcase() {
         {/* Action links */}
         <m.div
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          initial={{ opacity: 0.92, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.92, y: 10 }}
+          transition={{ duration: 0.45, delay: 0.25 }}
         >
           <Link
             href="/worlds"

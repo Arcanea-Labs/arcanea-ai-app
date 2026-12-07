@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "leyla-hero-v3",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v3",
+    "prompt_sha256": "b3494ed1c1a9dde0d27e53189894a98ab03b78d5781fc6a9f1eb5209463c61e0"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "flagged-baked-text-superseded-by-v4",
+  "claim_boundary": "Legacy v3 portrait containing baked-in prompt metadata/annotations; superseded on primary UI surfaces by zero-text v4 specimen plates.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/v3/leyla-hero-v3.webp",
+      "mime_type": "image/webp",
+      "width": 848,
+      "height": 1264,
+      "bytes": 185750,
+      "sha256": "b42de7f4e9ab9a672f0352e62e5715e3d3924c297b6910925d8f85ce1b2b60c3"
+    }
+  }
+}

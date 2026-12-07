@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "lyssandria-hero-v1",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v1",
+    "prompt_sha256": "b004f600aab3c16c4973d8726b42dce38942a0ce153ccb20341d409eb0ff5fb7"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Canonical Arcanea Guardian hero artwork. Concept character visual, not live product telemetry.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/lyssandria-hero.webp",
+      "mime_type": "image/webp",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 172016,
+      "sha256": "3e761c8da5f0471fbf34e1f663363dd0acc5b586dcc8bf7c15671a81cf4cff01"
+    }
+  }
+}

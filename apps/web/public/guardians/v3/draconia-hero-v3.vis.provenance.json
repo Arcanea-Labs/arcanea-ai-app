@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "draconia-hero-v3",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v3",
+    "prompt_sha256": "dadbf8192052adbf18e4f84dc8146ff94cb3f309a6e53182117088f7d3230d93"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "flagged-baked-text-superseded-by-v4",
+  "claim_boundary": "Legacy v3 portrait containing baked-in prompt metadata/annotations; superseded on primary UI surfaces by zero-text v4 specimen plates.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/v3/draconia-hero-v3.webp",
+      "mime_type": "image/webp",
+      "width": 848,
+      "height": 1264,
+      "bytes": 186638,
+      "sha256": "bfcb507f268dd7d5d2c75e53d7869261bd61eaa2f763eb5c3b20369fa61cdf9d"
+    }
+  }
+}

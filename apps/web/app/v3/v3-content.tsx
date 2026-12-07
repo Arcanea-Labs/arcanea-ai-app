@@ -3,7 +3,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useEffect, useRef } from "react";
 import navLogo from "@/assets/brand/arcanea-mark.jpg";
 import type { V3BelowFoldProps } from "./v3-below-fold";
 import { HeroShowcase } from "./hero-showcase";
@@ -75,95 +75,109 @@ export function V3Loading() {
 // ---------------------------------------------------------------------------
 
 function HeroPortal() {
-  // No JS entrance or scroll motion here: the image, H1, sub-line and chat
-  // box paint at full opacity from the server HTML. The desktop video loop
-  // below is the only hero motion.
-  const [showVideo, setShowVideo] = useState(false);
-  // The video stays transparent until it is actually playing, then fades in
-  // over the identical still (opacity only), so its first frame never jumps.
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
 
-  // The motion loop is a ~1.6 MB video. Mount it only after the page has
-  // loaded, on md+ screens, when motion is allowed and Save-Data is off, so the
-  // optimized still image stays the LCP element and phones skip the download.
-  // A matchMedia listener also starts it if the viewport becomes eligible
-  // later (e.g. resized from phone width to desktop). No poster: the
-  // next/image still underneath shows until the first frame, instead of the
-  // 2.3 MB source PNG.
+  // GSAP 3.x subtle hero entrance guarded by performance.now() <= 450 and
+  // prefers-reduced-motion. SSR renders at full opacity (opacity: 1) so LCP
+  // never flashes or hides behind a pre-hydration trap.
   useEffect(() => {
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    if (connection?.saveData) return;
-    const query = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-    );
-    let loaded = document.readyState === "complete";
-    const maybeStart = () => {
-      if (loaded && query.matches) setShowVideo(true);
-    };
-    const onLoad = () => {
-      loaded = true;
-      maybeStart();
-    };
-    maybeStart();
-    if (!loaded) window.addEventListener("load", onLoad, { once: true });
-    query.addEventListener("change", maybeStart);
+    if (typeof window === "undefined") return;
+    if (window.performance.now() > 450) return;
+
+    const root = heroRef.current;
+    if (!root) return;
+
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+
+    void import("gsap").then(({ gsap }) => {
+      if (disposed || !root) return;
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const items = root.querySelectorAll<HTMLElement>("[data-hero-arrive]");
+        if (items.length === 0) return;
+        gsap.fromTo(
+          items,
+          { y: 10, opacity: 0.92 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.52,
+            stagger: 0.06,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            overwrite: "auto",
+          },
+        );
+      });
+      cleanup = () => mm.revert();
+    });
+
     return () => {
-      window.removeEventListener("load", onLoad);
-      query.removeEventListener("change", maybeStart);
+      disposed = true;
+      cleanup?.();
     };
   }, []);
 
   return (
     <section
+      ref={heroRef}
       className="relative flex items-center justify-center overflow-hidden py-14 md:py-20"
       style={{ minHeight: "calc(92svh - var(--nav-h, 64px))" }}
     >
-      {/* Background: clinical AI-Lab void canvas with precision structural grid */}
-      <div className="absolute inset-0 z-0 bg-[#090a0c]">
-        {/* Subtle radial illumination */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(16,185,129,0.06)_0%,transparent_65%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(59,130,246,0.03)_0%,transparent_70%)]" />
+      {/* Background: AI-lab dark glass void canvas with precision structural grid */}
+      <div className="absolute inset-0 z-0 bg-[var(--arc-cosmic-void)]">
+        {/* Subtle Atlantean Teal + Cosmic Blue radial illumination */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_24%,rgba(0,188,212,0.08)_0%,transparent_62%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(13,71,161,0.06)_0%,transparent_68%)]" />
 
-        {/* Clinical fine engineering grid */}
+        {/* Fine engineering grid */}
         <div
           className="absolute inset-0 opacity-[0.035]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px)",
+              "linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090a0c]/40 via-transparent to-[#090a0c]" />
-        <div className="absolute left-1/2 top-0 h-px w-[min(800px,90vw)] -translate-x-1/2 bg-gradient-to-r from-transparent via-emerald-400/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--arc-cosmic-void)]/40 via-transparent to-[var(--arc-cosmic-void)]" />
+        <div className="absolute left-1/2 top-0 h-px w-[min(800px,90vw)] -translate-x-1/2 bg-gradient-to-r from-transparent via-[var(--arc-brand-atlantean-teal)]/35 to-transparent" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-6">
         <div className="flex flex-col items-center text-center">
-          {/* Clinical Lab System Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-3.5 py-1 text-xs font-mono text-emerald-400 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>arcanea ai lab · frontier world-graph runtime</span>
+          {/* AI-Lab System Badge */}
+          <div
+            data-hero-arrive
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3.5 py-1.5 text-[11px] font-mono tracking-[0.08em] text-[var(--arc-brand-atlantean-teal)] backdrop-blur-md"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--arc-brand-atlantean-teal)] animate-pulse" />
+            <span>arcanea ai lab · world-graph runtime</span>
           </div>
 
-          {/* Headline — Geist Sans Clinical AI-Lab Standard */}
-          <h1 className="text-[clamp(2.25rem,5.1vw,4.45rem)] font-sans font-semibold tracking-[-0.03em] leading-[1.04] mb-4 md:mb-5 text-white">
+          {/* Headline — Geist Sans AI-Lab Standard */}
+          <h1
+            data-hero-arrive
+            className="text-[clamp(2.25rem,5.1vw,4.45rem)] font-sans font-semibold tracking-[-0.03em] leading-[1.04] mb-4 md:mb-5 text-white [text-wrap:balance]"
+          >
             <span className="block">Build persistent world graphs</span>{" "}
             <span className="block text-white/60">with autonomous agents.</span>
           </h1>
 
           {/* Value prop */}
-          <p className="max-w-2xl mx-auto text-base md:text-lg text-white/60 leading-relaxed mb-6 md:mb-8 font-sans">
+          <p
+            data-hero-arrive
+            className="max-w-2xl mx-auto text-base md:text-lg text-white/60 leading-relaxed mb-6 md:mb-8 font-sans"
+          >
             Turn creative brief into a living intelligence graph. Lore,
             characters, relational physics, and multi-agent pipelines stay
             persistent across every run.
           </p>
 
           {/* Chat box */}
-          <div className="w-full mb-5 md:mb-9">
+          <div data-hero-arrive className="w-full mb-5 md:mb-9">
             <HeroChatBox />
           </div>
 

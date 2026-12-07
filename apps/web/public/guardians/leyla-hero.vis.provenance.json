@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "leyla-hero-v1",
+  "generator": "arcanea-guardian-library-existing",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "arcanea-asset-pipeline",
+    "model": "arcanea-v1",
+    "prompt_sha256": "1ef70d1f86804e2c1e7714110850b9fe4703ef8a01d5ad85f371836c7c2337e1"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "flagged-off-canon-superseded-by-v4",
+  "claim_boundary": "Legacy v1 archive asset superseded on primary UI surfaces by zero-text v4 specimen plates.",
+  "generated_on": "2026-12-06",
+  "exports": {
+    "webp": {
+      "path": "/guardians/leyla-hero.webp",
+      "mime_type": "image/webp",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 280764,
+      "sha256": "484050bef43eddeecfd7d94db1c208590642ca1262cd4e686099401e513d3cf0"
+    }
+  }
+}
