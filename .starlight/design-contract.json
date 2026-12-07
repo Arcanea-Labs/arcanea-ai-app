@@ -10,18 +10,10 @@
     {
       "id": "homepage",
       "mode": "mythic-world",
-      "claim_classes": [
-        "availability",
-        "capability",
-        "provenance"
-      ]
+      "claim_classes": ["availability", "capability", "provenance"]
     }
   ],
-  "local_contracts": [
-    "AGENTS.md",
-    "DESIGN.md",
-    "TASTE.md"
-  ],
+  "local_contracts": ["AGENTS.md", "DESIGN.md", "TASTE.md"],
   "release_evidence": {
     "schema_version": "starlight.web_release_evidence.v1",
     "receipt_directory": ".starlight/release-evidence"
