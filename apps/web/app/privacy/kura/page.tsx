@@ -243,10 +243,10 @@ export default function KuraPrivacyPage() {
             </Link>{" "}
             or email{" "}
             <a
-              href="mailto:frank@arcanea.ai"
+              href="mailto:frank@frankx.ai?subject=Arcanea%20Kura%20privacy%20request"
               className="text-[#00bcd4] underline-offset-4 hover:underline"
             >
-              frank@arcanea.ai
+              frank@frankx.ai
             </a>
             .
           </p>
