@@ -48,13 +48,29 @@ export const metadata: Metadata = {
 type InlineSvgProps = { className?: string; style?: React.CSSProperties };
 const Icons: Record<string, React.FC<InlineSvgProps>> = {
   ArrowLeft: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <line x1="19" y1="12" x2="5" y2="12" />
       <polyline points="12 19 5 12 12 5" />
     </svg>
   ),
   Calendar: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
       <line x1="16" y1="2" x2="16" y2="6" />
       <line x1="8" y1="2" x2="8" y2="6" />
@@ -62,42 +78,100 @@ const Icons: Record<string, React.FC<InlineSvgProps>> = {
     </svg>
   ),
   Clock: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <circle cx="12" cy="12" r="10" />
       <polyline points="12 6 12 12 16 14" />
     </svg>
   ),
   User: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
       <circle cx="12" cy="7" r="4" />
     </svg>
   ),
   Tag: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
       <line x1="7" y1="7" x2="7.01" y2="7" />
     </svg>
   ),
   Share2: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
       <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
       <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
     </svg>
   ),
   Bookmark: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
     </svg>
   ),
   ThumbsUp: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
     </svg>
   ),
   MessageCircle: () => (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
     </svg>
   ),
@@ -130,7 +204,7 @@ const PRINCIPLES: Principle[] = [
     title: "Read Before Write",
     tagline: "Never modify code you haven't read.",
     body: [
-      "The single most common failure mode in AI-assisted development is blind mutation. An agent receives an instruction — \"fix the auth middleware\" — and immediately begins generating code. It invents function signatures that don't match the existing codebase. It duplicates utilities that already exist three directories over. It introduces naming conventions that contradict every other file in the project. The fix compiles. The fix is also wrong, because the agent never understood what it was fixing.",
+      'The single most common failure mode in AI-assisted development is blind mutation. An agent receives an instruction — "fix the auth middleware" — and immediately begins generating code. It invents function signatures that don\'t match the existing codebase. It duplicates utilities that already exist three directories over. It introduces naming conventions that contradict every other file in the project. The fix compiles. The fix is also wrong, because the agent never understood what it was fixing.',
       "This principle is non-negotiable because it separates productive AI collaboration from expensive autocomplete. Before an agent touches a file, it reads that file. Before it refactors a module, it reads the modules that import it. Before it adds a dependency, it checks the lockfile. The cost of reading is measured in seconds. The cost of not reading is measured in hours of debugging code that was generated against a hallucinated version of your codebase.",
       "In practice, this means your agent configuration should enforce read-before-edit at the tooling level. Every edit command should require a preceding read of the target file. Every refactoring session should start with a scan of the affected dependency graph. The agent that reads first writes code that belongs in your project. The agent that writes first generates code that belongs in a tutorial.",
     ],
@@ -192,7 +266,7 @@ const [config, schema, types] = await Promise.all([
     title: "Measure Everything",
     tagline: "No change without before/after metrics.",
     body: [
-      "Performance optimization without measurement is superstition. An agent refactors a database query \"for performance\" and the team celebrates — until someone actually benchmarks it and discovers the new query is slower because it lost an index hint. An agent \"optimizes\" a React component by memoizing it, adding complexity without evidence that the component was ever re-rendering unnecessarily. Without numbers, you are guessing. Guessing at scale is how you ship regressions.",
+      'Performance optimization without measurement is superstition. An agent refactors a database query "for performance" and the team celebrates — until someone actually benchmarks it and discovers the new query is slower because it lost an index hint. An agent "optimizes" a React component by memoizing it, adding complexity without evidence that the component was ever re-rendering unnecessarily. Without numbers, you are guessing. Guessing at scale is how you ship regressions.',
       "The practice is this: before you change anything for performance, record the current state. Response time. Bundle size. Memory usage. Lighthouse score. Whatever metric motivated the change. Then make the change. Then measure again. If the number didn't improve, the change didn't work, and it should not land. This is not bureaucracy — it is the scientific method applied to engineering. You would not accept a drug that was never tested. Do not accept an optimization that was never measured.",
       "For AI agents, this principle must be encoded into the workflow. The agent captures baseline metrics before starting optimization work. It captures the same metrics after. It includes both numbers in its report. A human reviews the delta and decides whether to merge. This creates an audit trail of evidence-based decisions rather than a commit history of vibes-based refactoring.",
     ],
@@ -212,7 +286,7 @@ lighthouse http://localhost:3000 --output=json > after.json
     title: "Feedback is Gold",
     tagline: "Every correction is a pattern. Store it.",
     body: [
-      "When a human developer reviews AI-generated code and says \"we don't use default exports in this project,\" that correction contains a rule. Not a suggestion, not a preference — a rule that applies to every future file the agent generates. If that rule lives only in the conversation where it was spoken, it will be violated again in the next session. The agent has no memory. The human has to correct the same mistake across dozens of conversations. Both sides waste energy on a problem that was solved the first time it was encountered.",
+      'When a human developer reviews AI-generated code and says "we don\'t use default exports in this project," that correction contains a rule. Not a suggestion, not a preference — a rule that applies to every future file the agent generates. If that rule lives only in the conversation where it was spoken, it will be violated again in the next session. The agent has no memory. The human has to correct the same mistake across dozens of conversations. Both sides waste energy on a problem that was solved the first time it was encountered.',
       "The fix is a persistent feedback system. Every correction gets stored as a pattern: the context that triggered the mistake, the correction that was applied, and the rule that prevents recurrence. This can be as simple as a CLAUDE.md file that accumulates project conventions, or as sophisticated as a vector database of past corrections that agents query before generating code. The mechanism matters less than the habit: every correction is captured, and every captured correction is consulted.",
       "Over time, this transforms the AI-human collaboration from a repetitive correction loop into a genuine learning system. The agent makes fewer mistakes because it checks the pattern bank before writing. The human spends less time reviewing because the common errors are already handled. The codebase converges on consistency not through enforcement, but through accumulated wisdom. This is the compound interest of good feedback hygiene.",
     ],
@@ -245,8 +319,8 @@ npm audit --production --audit-level=high
     title: "Document the Why",
     tagline: "Commit messages explain intent, not mechanics.",
     body: [
-      "\"Updated file\" is not a commit message. \"Fixed bug\" is barely one. \"Refactored auth module to use middleware pattern because the previous inline approach couldn't support per-route permission checks\" — that is a commit message. The diff tells you what changed. The message tells you why it changed. Six months from now, when someone is debugging a regression and running git blame on the auth middleware, the diff will show them the code. Only the message will tell them the reasoning that produced it.",
-      "AI agents are particularly prone to generating meaningless commit messages because most of them are prompted to \"commit after making changes\" without guidance on what a useful message contains. The result is a git history full of \"Updated auth.ts\" and \"Fixed issue\" — a wasteland of information-free noise that makes the project's history useless for archaeology.",
+      '"Updated file" is not a commit message. "Fixed bug" is barely one. "Refactored auth module to use middleware pattern because the previous inline approach couldn\'t support per-route permission checks" — that is a commit message. The diff tells you what changed. The message tells you why it changed. Six months from now, when someone is debugging a regression and running git blame on the auth middleware, the diff will show them the code. Only the message will tell them the reasoning that produced it.',
+      'AI agents are particularly prone to generating meaningless commit messages because most of them are prompted to "commit after making changes" without guidance on what a useful message contains. The result is a git history full of "Updated auth.ts" and "Fixed issue" — a wasteland of information-free noise that makes the project\'s history useless for archaeology.',
       "The standard is this: every commit message starts with what was done (fix, add, refactor, remove) and ends with why it was done. The body includes context that the diff cannot convey — the decision that led to this approach over alternatives, the ticket or conversation that motivated the change, the tradeoff that was accepted. Write commit messages for the developer who will read them at 2 AM while debugging production. That developer might be you.",
     ],
     code: `# Bad: describes the what (the diff already shows this)
@@ -271,7 +345,7 @@ EOF
     tagline: "Brand guidelines are not suggestions.",
     body: [
       "Every project has a canon — the accumulated set of decisions about naming conventions, architecture patterns, component structures, error handling approaches, and visual design that make the codebase coherent rather than a patchwork of individual preferences. In most projects, this canon is implicit, living in the heads of senior developers and enforced through code review. AI agents cannot read minds. If the canon is not written down, the agent will violate it constantly and confidently.",
-      "This is why projects that succeed with agentic engineering invest heavily in explicit documentation of their conventions. A CLAUDE.md file that specifies \"we use named exports, never default exports\" prevents a thousand corrections. A design system document that defines color tokens prevents agents from hardcoding hex values. An architecture decision record that explains \"we chose server components by default, client components only when interactivity requires it\" prevents agents from wrapping everything in useState.",
+      'This is why projects that succeed with agentic engineering invest heavily in explicit documentation of their conventions. A CLAUDE.md file that specifies "we use named exports, never default exports" prevents a thousand corrections. A design system document that defines color tokens prevents agents from hardcoding hex values. An architecture decision record that explains "we chose server components by default, client components only when interactivity requires it" prevents agents from wrapping everything in useState.',
       "Respecting the canon also means knowing when to challenge it. A convention that made sense six months ago may not make sense today. But the way to change a convention is to propose the change explicitly, update the documentation, and then write code that follows the new convention. The way to NOT change a convention is to ignore it and hope nobody notices. Agents that respect the canon produce code that belongs in the project. Agents that ignore it produce code that looks like it was pasted from Stack Overflow.",
     ],
   },
@@ -281,7 +355,7 @@ EOF
     tagline: "A deployed feature beats a perfect branch.",
     body: [
       "Perfectionism is the most expensive bug in software development, and AI agents make it worse by making iteration cheap. When generating code costs nothing, the temptation is to keep refining — one more abstraction, one more edge case, one more optimization pass. The branch grows. The diff becomes unreviewable. The feature that could have shipped on Tuesday is still in progress on Friday because someone (human or agent) decided the error messages needed to be more poetic.",
-      "The discipline is: define what \"done\" means before you start, and stop when you reach it. A feature is done when it works correctly for the primary use case, handles errors gracefully, has test coverage for the critical path, and passes the quality gates. It does not need to handle every conceivable edge case on the first iteration. It does not need a custom animation. It does not need to be the most elegant implementation possible. It needs to be deployed where users can reach it.",
+      'The discipline is: define what "done" means before you start, and stop when you reach it. A feature is done when it works correctly for the primary use case, handles errors gracefully, has test coverage for the critical path, and passes the quality gates. It does not need to handle every conceivable edge case on the first iteration. It does not need a custom animation. It does not need to be the most elegant implementation possible. It needs to be deployed where users can reach it.',
       "This is not an argument for sloppy work. It is an argument for iteration over perfection. Ship the working version. Collect feedback. Improve based on real usage data instead of imagined scenarios. The best code is not the code that anticipated every edge case in advance — it is the code that shipped early enough to learn from production. A feature behind a feature flag in production teaches you more in one day than a feature on a branch teaches you in a month.",
     ],
   },
@@ -395,10 +469,15 @@ function renderInlineFormatting(text: string) {
     const italicMatch = remaining.match(/^(.*?)\*([^*]+)\*(.*)$/s);
 
     // Find earliest match
-    type EarliestMatch = { type: string; index: number; match: RegExpMatchArray };
+    type EarliestMatch = {
+      type: string;
+      index: number;
+      match: RegExpMatchArray;
+    };
     let earliest: EarliestMatch | null = null;
 
-    const isBefore = (idx: number) => earliest === null || idx < (earliest as EarliestMatch).index;
+    const isBefore = (idx: number) =>
+      earliest === null || idx < (earliest as EarliestMatch).index;
 
     if (codeMatch && codeMatch[1] !== undefined) {
       const idx = codeMatch[1].length;
@@ -412,7 +491,11 @@ function renderInlineFormatting(text: string) {
         earliest = { type: "bold", index: idx, match: boldMatch };
       }
     }
-    if (italicMatch && italicMatch[1] !== undefined && isBefore(italicMatch[1].length)) {
+    if (
+      italicMatch &&
+      italicMatch[1] !== undefined &&
+      isBefore(italicMatch[1].length)
+    ) {
       const idx = italicMatch[1].length;
       if (isBefore(idx)) {
         earliest = { type: "italic", index: idx, match: italicMatch };
@@ -429,13 +512,18 @@ function renderInlineFormatting(text: string) {
 
     if (earliest.type === "code") {
       parts.push(
-        <code key={keyIdx++} className="px-1.5 py-0.5 rounded bg-white/[0.06] text-atlantean-teal font-mono text-sm">
+        <code
+          key={keyIdx++}
+          className="px-1.5 py-0.5 rounded bg-white/[0.06] text-atlantean-teal font-mono text-sm"
+        >
           {m[2]}
-        </code>
+        </code>,
       );
     } else if (earliest.type === "bold") {
       parts.push(
-        <strong key={keyIdx++} className="text-white font-semibold">{m[2]}</strong>
+        <strong key={keyIdx++} className="text-white font-semibold">
+          {m[2]}
+        </strong>,
       );
     } else {
       parts.push(<em key={keyIdx++}>{m[2]}</em>);
@@ -494,9 +582,7 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
             >
               Technology
             </span>
-            <span
-              className="text-xs font-mono px-3 py-1 rounded-full border border-brand-gold/40 bg-brand-gold/20 text-brand-gold"
-            >
+            <span className="text-xs font-mono px-3 py-1 rounded-full border border-brand-gold/40 bg-brand-gold/20 text-brand-gold">
               Manifesto
             </span>
           </div>
@@ -506,8 +592,9 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
           </h1>
 
           <p className="text-xl text-text-secondary mb-6 max-w-2xl">
-            Ten battle-tested principles for building production software with AI agents.
-            Not theory. Not aspiration. The rules we enforce on every commit.
+            Ten battle-tested principles for building production software with
+            AI agents. Not theory. Not aspiration. The rules we enforce on every
+            commit.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 text-sm text-text-secondary">
@@ -531,30 +618,41 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
           <div className="prose prose-invert prose-lg max-w-none">
             {/* Introduction */}
             <p className="my-4 text-text-secondary leading-relaxed text-lg">
-              Software engineering is being rewritten. Not by a new framework, not by a new language, but by a
-              fundamental shift in <strong className="text-white font-semibold">who writes the code</strong>. AI agents
-              are no longer autocomplete tools that suggest the next line. They are autonomous contributors that read
-              codebases, make architectural decisions, spawn parallel workers, and ship pull requests. They operate at a
-              speed and scale that human developers never could.
+              Software engineering is being rewritten. Not by a new framework,
+              not by a new language, but by a fundamental shift in{" "}
+              <strong className="text-white font-semibold">
+                who writes the code
+              </strong>
+              . AI agents are no longer autocomplete tools that suggest the next
+              line. They are autonomous contributors that read codebases, make
+              architectural decisions, spawn parallel workers, and ship pull
+              requests. They operate at a speed and scale that human developers
+              never could.
             </p>
 
             <p className="my-4 text-text-secondary leading-relaxed">
-              This changes everything about how we build software — and most teams are getting it wrong. They hand an
-              agent a vague instruction, accept whatever comes back, and wonder why their codebase is deteriorating. The
-              problem is not the technology. The problem is the absence of engineering discipline adapted to this new
-              reality.
+              This changes everything about how we build software — and most
+              teams are getting it wrong. They hand an agent a vague
+              instruction, accept whatever comes back, and wonder why their
+              codebase is deteriorating. The problem is not the technology. The
+              problem is the absence of engineering discipline adapted to this
+              new reality.
             </p>
 
             <p className="my-4 text-text-secondary leading-relaxed">
-              The Arcanean Code of Agentic Engineering is our answer. These ten principles emerged from building a
-              production platform — <strong className="text-white font-semibold">Arcanea</strong> — where AI agents
-              routinely generate thousands of lines of code per session across dozens of parallel workers. Every
-              principle was learned the hard way: by shipping code that violated it and paying the cost.
+              The Arcanean Code of Agentic Engineering is our answer. These ten
+              principles emerged from building a production platform —{" "}
+              <strong className="text-white font-semibold">Arcanea</strong> —
+              where AI agents routinely generate thousands of lines of code per
+              session across dozens of parallel workers. Every principle was
+              learned the hard way: by shipping code that violated it and paying
+              the cost.
             </p>
 
             <p className="my-4 text-text-secondary leading-relaxed">
-              This is not a set of suggestions. It is a manifesto for engineering teams that use AI agents as first-class
-              contributors to production codebases.
+              This is not a set of suggestions. It is a manifesto for
+              engineering teams that use AI agents as first-class contributors
+              to production codebases.
             </p>
 
             <div className="my-8 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -577,7 +675,10 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
                 </p>
 
                 {principle.body.map((paragraph, i) => (
-                  <p key={i} className="my-4 text-text-secondary leading-relaxed">
+                  <p
+                    key={i}
+                    className="my-4 text-text-secondary leading-relaxed"
+                  >
                     {renderInlineFormatting(paragraph)}
                   </p>
                 ))}
@@ -585,10 +686,14 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
                 {principle.code && (
                   <div className="my-6 rounded-xl overflow-hidden border border-white/[0.06]">
                     <div className="bg-white/[0.03] px-4 py-2 border-b border-white/[0.06]">
-                      <span className="text-xs font-mono text-text-muted">Example</span>
+                      <span className="text-xs font-mono text-text-muted">
+                        Example
+                      </span>
                     </div>
                     <pre className="p-4 overflow-x-auto text-sm leading-relaxed">
-                      <code className="text-text-secondary font-mono">{principle.code}</code>
+                      <code className="text-text-secondary font-mono">
+                        {principle.code}
+                      </code>
                     </pre>
                   </div>
                 )}
@@ -603,33 +708,41 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
             </h2>
 
             <p className="my-4 text-text-secondary leading-relaxed">
-              These ten principles are not aspirational. They are the operational rules encoded into Arcanea's
-              multi-agent development system. Every agent that contributes to our codebase is configured to follow them.
-              Every human reviewer enforces them. They are checked automatically by pre-commit hooks, CI pipelines, and
+              These ten principles are not aspirational. They are the
+              operational rules encoded into Arcanea's multi-agent development
+              system. Every agent that contributes to our codebase is configured
+              to follow them. Every human reviewer enforces them. They are
+              checked automatically by pre-commit hooks, CI pipelines, and
               quality gates that run on every push.
             </p>
 
             <p className="my-4 text-text-secondary leading-relaxed">
-              The result is a codebase where AI agents and human developers contribute side by side at production
-              quality. Not because the agents are perfect — they are not — but because the system of principles,
-              guardrails, and feedback loops catches mistakes before they reach users and converts every correction into
-              a permanent improvement.
+              The result is a codebase where AI agents and human developers
+              contribute side by side at production quality. Not because the
+              agents are perfect — they are not — but because the system of
+              principles, guardrails, and feedback loops catches mistakes before
+              they reach users and converts every correction into a permanent
+              improvement.
             </p>
 
             <p className="my-4 text-text-secondary leading-relaxed">
-              Agentic engineering is not about replacing human developers. It is about establishing the discipline that
-              allows human judgment and machine speed to compound rather than conflict. The teams that master this
-              discipline will build at a pace that was previously impossible. The teams that don't will drown in the
-              technical debt that undisciplined AI generates.
+              Agentic engineering is not about replacing human developers. It is
+              about establishing the discipline that allows human judgment and
+              machine speed to compound rather than conflict. The teams that
+              master this discipline will build at a pace that was previously
+              impossible. The teams that don't will drown in the technical debt
+              that undisciplined AI generates.
             </p>
 
             <p className="my-4 text-text-secondary leading-relaxed">
-              The Arcanean Code is how we build. It is open for anyone to adopt, adapt, and improve.
+              The Arcanean Code is how we build. It is open for anyone to adopt,
+              adapt, and improve.
             </p>
 
             <blockquote className="border-l-4 border-brand-primary pl-4 my-8 italic text-text-secondary text-lg">
-              The Arc turns: Potential becomes Manifestation becomes Experience becomes Dissolution becomes Evolved
-              Potential. Every session leaves the codebase better than it was found.
+              The Arc turns: Potential becomes Manifestation becomes Experience
+              becomes Dissolution becomes Evolved Potential. Every session
+              leaves the codebase better than it was found.
             </blockquote>
           </div>
         </article>
