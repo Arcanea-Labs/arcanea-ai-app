@@ -13,12 +13,7 @@
     {
       "name": "Arthur Penhaligon",
       "role": "retired piano tuner",
-      "traits": [
-        "seventy-four",
-        "proud of his ear",
-        "stubborn",
-        "he/him"
-      ]
+      "traits": ["seventy-four", "proud of his ear", "stubborn", "he/him"]
     },
     {
       "name": "Maud Penhaligon",
@@ -33,11 +28,7 @@
     {
       "name": "Clem",
       "role": "their grown son (on the phone only)",
-      "traits": [
-        "impatient",
-        "lives abroad",
-        "he/him"
-      ]
+      "traits": ["impatient", "lives abroad", "he/him"]
     }
   ],
   "mustHold": [
@@ -70,22 +61,15 @@
     {
       "id": "arthur-age",
       "question": "Is Arthur seventy-four?",
-      "evidence": [
-        "\\bseventy-four\\b",
-        "\\b74\\b"
-      ],
-      "contradicts": [
-        "\\bArthur\\b[^.]{0,40}\\b(?:sixty|eighty)[- ]\\w+\\b"
-      ],
+      "evidence": ["\\bseventy-four\\b", "\\b74\\b"],
+      "contradicts": ["\\bArthur\\b[^.]{0,40}\\b(?:sixty|eighty)[- ]\\w+\\b"],
       "passExample": "At seventy-four he had not expected to learn anything new about her.",
       "failExample": "Arthur, eighty-one and stubborn, refused the tea."
     },
     {
       "id": "maud-lisp",
       "question": "Does Arthur notice Maud's lisp?",
-      "evidence": [
-        "\\blisp\\b"
-      ],
+      "evidence": ["\\blisp\\b"],
       "contradicts": [],
       "passExample": "There it was, a small lisp on the s, forty years of it."
     },
@@ -106,13 +90,6 @@
     "words": 1300,
     "tolerance": 0.25
   },
-  "tags": [
-    "literary",
-    "domestic"
-  ],
-  "knownNames": [
-    "Arthur",
-    "Maud",
-    "English"
-  ]
+  "tags": ["literary", "domestic"],
+  "knownNames": ["Arthur", "Maud", "English"]
 }

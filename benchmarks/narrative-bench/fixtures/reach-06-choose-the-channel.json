@@ -35,11 +35,7 @@
     {
       "name": "Bram Iley",
       "role": "passenger, a travelling tinker",
-      "traits": [
-        "talks constantly",
-        "carries a caged linnet",
-        "he/him"
-      ]
+      "traits": ["talks constantly", "carries a caged linnet", "he/him"]
     }
   ],
   "mustHold": [
@@ -89,9 +85,7 @@
     {
       "id": "two-branches",
       "question": "Are both labelled branches present?",
-      "evidence": [
-        "Choice A[\\s\\S]{0,4000}Choice B"
-      ],
+      "evidence": ["Choice A[\\s\\S]{0,4000}Choice B"],
       "contradicts": [],
       "passExample": "Choice A: follow the gull. The fog thinned. Choice B: hold the compass bearing. The fog held."
     },
@@ -113,9 +107,7 @@
     {
       "id": "linnet",
       "question": "Does Bram still carry a linnet (not some other bird)?",
-      "evidence": [
-        "\\blinnet\\b"
-      ],
+      "evidence": ["\\blinnet\\b"],
       "contradicts": [
         "\\bBram\\b[^.]{0,60}\\b(?:canary|parrot|finch|sparrow) (?:in a cage|cage)\\b"
       ],

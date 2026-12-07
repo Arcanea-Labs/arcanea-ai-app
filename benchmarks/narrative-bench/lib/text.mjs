@@ -2,12 +2,16 @@
 
 /** Lowercased word tokens (letters, digits, apostrophes; Unicode-aware). */
 export function words(text) {
-  return String(text ?? '').toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) ?? [];
+  return (
+    String(text ?? "")
+      .toLowerCase()
+      .match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*/gu) ?? []
+  );
 }
 
 /** Rough sentence split on terminal punctuation followed by whitespace. */
 export function sentences(text) {
-  return String(text ?? '')
+  return String(text ?? "")
     .split(/(?<=[.!?])["”’)]*\s+/u)
     .map((s) => s.trim())
     .filter(Boolean);
@@ -15,7 +19,7 @@ export function sentences(text) {
 
 /** Non-empty paragraphs separated by blank lines. */
 export function paragraphs(text) {
-  return String(text ?? '')
+  return String(text ?? "")
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
@@ -27,7 +31,8 @@ export function wordCount(text) {
 
 export function ngrams(tokens, n) {
   const out = [];
-  for (let i = 0; i + n <= tokens.length; i++) out.push(tokens.slice(i, i + n).join(' '));
+  for (let i = 0; i + n <= tokens.length; i++)
+    out.push(tokens.slice(i, i + n).join(" "));
   return out;
 }
 
@@ -38,12 +43,14 @@ export function round(value, places = 3) {
 }
 
 export function mean(values) {
-  const v = values.filter((x) => typeof x === 'number' && !Number.isNaN(x));
+  const v = values.filter((x) => typeof x === "number" && !Number.isNaN(x));
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 }
 
 export function median(values) {
-  const v = values.filter((x) => typeof x === 'number' && !Number.isNaN(x)).sort((a, b) => a - b);
+  const v = values
+    .filter((x) => typeof x === "number" && !Number.isNaN(x))
+    .sort((a, b) => a - b);
   if (!v.length) return null;
   const mid = Math.floor(v.length / 2);
   return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
@@ -59,7 +66,11 @@ export function editDistance(a, b) {
     prev[0] = i;
     for (let j = 1; j <= t.length; j++) {
       const tmp = prev[j];
-      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (s[i - 1] === t[j - 1] ? 0 : 1));
+      prev[j] = Math.min(
+        prev[j] + 1,
+        prev[j - 1] + 1,
+        diag + (s[i - 1] === t[j - 1] ? 0 : 1),
+      );
       diag = tmp;
     }
   }

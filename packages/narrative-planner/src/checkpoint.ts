@@ -47,7 +47,9 @@ const JOB_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
 export function assertSafeJobId(jobId: string): void {
   if (!JOB_ID.test(jobId) || jobId.includes("..")) {
-    throw new Error(`invalid jobId "${jobId}": use 1-128 chars of [A-Za-z0-9._-], no "..", not starting with a dot`);
+    throw new Error(
+      `invalid jobId "${jobId}": use 1-128 chars of [A-Za-z0-9._-], no "..", not starting with a dot`,
+    );
   }
 }
 
@@ -79,7 +81,8 @@ export class FileCheckpointStore implements CheckpointStore {
       throw e;
     }
     const cp = JSON.parse(raw) as Checkpoint;
-    if (cp.version !== 1 || cp.jobId !== jobId) throw new Error(`checkpoint at ${p} is not a v1 checkpoint for ${jobId}`);
+    if (cp.version !== 1 || cp.jobId !== jobId)
+      throw new Error(`checkpoint at ${p} is not a v1 checkpoint for ${jobId}`);
     return cp;
   }
 

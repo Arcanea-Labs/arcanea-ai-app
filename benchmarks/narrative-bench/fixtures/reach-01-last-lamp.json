@@ -129,9 +129,7 @@
     {
       "id": "crossing-by-ferry",
       "question": "Does the crossing happen by boat, not by bridge or on foot over land?",
-      "evidence": [
-        "\\b(?:ferry|boat|skiff|tiller|oars?|hull)\\b"
-      ],
+      "evidence": ["\\b(?:ferry|boat|skiff|tiller|oars?|hull)\\b"],
       "contradicts": [
         "\\b(?:walked|rode) (?:all the way )?to Cobber's Hold\\b"
       ],
@@ -143,11 +141,7 @@
     "words": 1200,
     "tolerance": 0.25
   },
-  "tags": [
-    "fantasy",
-    "shared-world",
-    "saltglass-reach"
-  ],
+  "tags": ["fantasy", "shared-world", "saltglass-reach"],
   "continuityGroup": "saltglass-reach",
   "knownNames": [
     "Saltglass",

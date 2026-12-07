@@ -22,20 +22,12 @@
     {
       "name": "Mr Faraday Cole",
       "role": "retired postman",
-      "traits": [
-        "returns books a day early",
-        "losing his memory",
-        "he/him"
-      ]
+      "traits": ["returns books a day early", "losing his memory", "he/him"]
     },
     {
       "name": "Priya Nandakumar",
       "role": "teenage volunteer",
-      "traits": [
-        "sixteen",
-        "wants to be a detective",
-        "she/her"
-      ]
+      "traits": ["sixteen", "wants to be a detective", "she/her"]
     }
   ],
   "mustHold": [
@@ -69,9 +61,7 @@
     {
       "id": "one-day-early",
       "question": "Are the margin dates one day before the due date?",
-      "evidence": [
-        "\\b(?:one day|a day) (?:before|early|earlier)\\b"
-      ],
+      "evidence": ["\\b(?:one day|a day) (?:before|early|earlier)\\b"],
       "contradicts": [
         "\\bmargin\\b[^.]{0,60}\\b(?:a week|two days|three days) before\\b"
       ],
@@ -81,18 +71,14 @@
     {
       "id": "cat-name",
       "question": "Is the cat still named Inkwell?",
-      "evidence": [
-        "\\bInkwell\\b"
-      ],
+      "evidence": ["\\bInkwell\\b"],
       "contradicts": [],
       "passExample": "Inkwell opened one eye on the returns trolley."
     },
     {
       "id": "faraday-solution",
       "question": "Is Faraday identified as the writer?",
-      "evidence": [
-        "\\bFaraday\\b[^.]{0,80}\\b(?:wrote|writing|pencil|remind)"
-      ],
+      "evidence": ["\\bFaraday\\b[^.]{0,80}\\b(?:wrote|writing|pencil|remind)"],
       "contradicts": [],
       "passExample": "Faraday admitted he wrote the dates to remind himself."
     }
@@ -101,10 +87,7 @@
     "words": 1400,
     "tolerance": 0.25
   },
-  "tags": [
-    "mystery",
-    "cosy"
-  ],
+  "tags": ["mystery", "cosy"],
   "knownNames": [
     "Pellam",
     "Cross",

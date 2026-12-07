@@ -1,5 +1,5 @@
-import type { JsonSchema, PromptPair } from './types.js';
-import { validate } from './validate.js';
+import type { JsonSchema, PromptPair } from "./types.js";
+import { validate } from "./validate.js";
 
 /** A single extraction call: prompt in, raw model text out. */
 export interface ExtractionRequest extends PromptPair {
@@ -18,9 +18,12 @@ export interface Extractor {
 
 export class ExtractionError extends Error {
   readonly attempts: ReadonlyArray<{ raw: string; errors: string[] }>;
-  constructor(message: string, attempts: ReadonlyArray<{ raw: string; errors: string[] }>) {
+  constructor(
+    message: string,
+    attempts: ReadonlyArray<{ raw: string; errors: string[] }>,
+  ) {
     super(message);
-    this.name = 'ExtractionError';
+    this.name = "ExtractionError";
     this.attempts = attempts;
   }
 }
@@ -37,13 +40,16 @@ export const DEFAULT_MAX_TOKENS = 16000;
  * Parse model text into JSON. Tolerates <think> blocks, code fences and
  * prose around one top-level object; anything else is a parse failure.
  */
-export function parseModelJson(raw: string): { ok: true; value: unknown } | { ok: false; error: string } {
-  let text = raw.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+export function parseModelJson(
+  raw: string,
+): { ok: true; value: unknown } | { ok: false; error: string } {
+  let text = raw.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
   const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(text);
   if (fenced?.[1] !== undefined) text = fenced[1].trim();
-  const start = text.indexOf('{');
-  const end = text.lastIndexOf('}');
-  if (start === -1 || end <= start) return { ok: false, error: 'no JSON object found in output' };
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start === -1 || end <= start)
+    return { ok: false, error: "no JSON object found in output" };
   try {
     return { ok: true, value: JSON.parse(text.slice(start, end + 1)) };
   } catch (e) {
@@ -67,24 +73,35 @@ export async function extractEvidence<T>(
     const user =
       attempt === 1
         ? prompt.user
-        : `${prompt.user}\n\n=== CORRECTION ===\nYour previous answer was rejected:\n${(attempts[0]?.errors ?? [])
+        : `${prompt.user}\n\n=== CORRECTION ===\nYour previous answer was rejected:\n${(
+            attempts[0]?.errors ?? []
+          )
             .slice(0, 20)
             .map((e) => `- ${e}`)
-            .join('\n')}\nAnswer again with one JSON object that matches the schema exactly.`;
+            .join(
+              "\n",
+            )}\nAnswer again with one JSON object that matches the schema exactly.`;
     const raw = await extractor.run({ system: prompt.system, user, maxTokens });
     const parsed = parseModelJson(raw);
     const errors = parsed.ok ? validate(parsed.value, schema) : [parsed.error];
-    if (parsed.ok && errors.length === 0) return { evidence: parsed.value as T, attempts: attempt };
+    if (parsed.ok && errors.length === 0)
+      return { evidence: parsed.value as T, attempts: attempt };
     attempts.push({ raw, errors });
   }
-  throw new ExtractionError(`extraction failed schema validation after 2 attempts (${extractor.name})`, attempts);
+  throw new ExtractionError(
+    `extraction failed schema validation after 2 attempts (${extractor.name})`,
+    attempts,
+  );
 }
 
 /* ------------------------------------------------------------------ */
 /* MockExtractor                                                       */
 /* ------------------------------------------------------------------ */
 
-export type MockResponse = string | object | ((request: ExtractionRequest) => string | object);
+export type MockResponse =
+  | string
+  | object
+  | ((request: ExtractionRequest) => string | object);
 
 /**
  * Deterministic extractor for tests and offline runs. Responses are consumed
@@ -92,7 +109,7 @@ export type MockResponse = string | object | ((request: ExtractionRequest) => st
  * test can feed broken JSON). It records every request it received.
  */
 export class MockExtractor implements Extractor {
-  readonly name = 'mock';
+  readonly name = "mock";
   readonly requests: ExtractionRequest[] = [];
   private readonly queue: MockResponse[];
 
@@ -103,9 +120,10 @@ export class MockExtractor implements Extractor {
   async run(request: ExtractionRequest): Promise<string> {
     this.requests.push(request);
     const next = this.queue.shift();
-    if (next === undefined) throw new Error('MockExtractor: no response queued');
-    const value = typeof next === 'function' ? next(request) : next;
-    return typeof value === 'string' ? value : JSON.stringify(value);
+    if (next === undefined)
+      throw new Error("MockExtractor: no response queued");
+    const value = typeof next === "function" ? next(request) : next;
+    return typeof value === "string" ? value : JSON.stringify(value);
   }
 }
 
@@ -132,8 +150,9 @@ export interface WorkersAiConfig {
   fetch?: FetchLike;
 }
 
-export const DEFAULT_WORKERS_AI_MODEL = '@cf/deepseek-ai/deepseek-v4.1-flash-1017';
-export const DEFAULT_GATEWAY_ID = 'starlight-review';
+export const DEFAULT_WORKERS_AI_MODEL =
+  "@cf/deepseek-ai/deepseek-v4.1-flash-1017";
+export const DEFAULT_GATEWAY_ID = "starlight-review";
 
 /**
  * Calls Cloudflare Workers AI:
@@ -142,14 +161,19 @@ export const DEFAULT_GATEWAY_ID = 'starlight-review';
  */
 export class WorkersAiExtractor implements Extractor {
   readonly name: string;
-  private readonly config: Required<Omit<WorkersAiConfig, 'fetch'>> & { fetch: FetchLike };
+  private readonly config: Required<Omit<WorkersAiConfig, "fetch">> & {
+    fetch: FetchLike;
+  };
 
   constructor(config: WorkersAiConfig) {
-    if (!config.accountId) throw new Error('WorkersAiExtractor: accountId is required');
-    if (!config.apiToken) throw new Error('WorkersAiExtractor: apiToken is required');
+    if (!config.accountId)
+      throw new Error("WorkersAiExtractor: accountId is required");
+    if (!config.apiToken)
+      throw new Error("WorkersAiExtractor: apiToken is required");
     const globalFetch = (globalThis as { fetch?: FetchLike }).fetch;
     const fetchImpl = config.fetch ?? globalFetch;
-    if (!fetchImpl) throw new Error('WorkersAiExtractor: no fetch implementation available');
+    if (!fetchImpl)
+      throw new Error("WorkersAiExtractor: no fetch implementation available");
     this.config = {
       accountId: config.accountId,
       apiToken: config.apiToken,
@@ -162,10 +186,13 @@ export class WorkersAiExtractor implements Extractor {
   }
 
   /** Build from an env map such as process.env. Throws when a variable is missing. */
-  static fromEnv(env: Record<string, string | undefined>, overrides: Partial<WorkersAiConfig> = {}): WorkersAiExtractor {
+  static fromEnv(
+    env: Record<string, string | undefined>,
+    overrides: Partial<WorkersAiConfig> = {},
+  ): WorkersAiExtractor {
     return new WorkersAiExtractor({
-      accountId: env.CLOUDFLARE_ACCOUNT_ID ?? '',
-      apiToken: env.CLOUDFLARE_API_TOKEN ?? '',
+      accountId: env.CLOUDFLARE_ACCOUNT_ID ?? "",
+      apiToken: env.CLOUDFLARE_API_TOKEN ?? "",
       ...overrides,
     });
   }
@@ -177,23 +204,24 @@ export class WorkersAiExtractor implements Extractor {
   async run(request: ExtractionRequest): Promise<string> {
     const body = {
       messages: [
-        { role: 'system', content: request.system },
-        { role: 'user', content: request.user },
+        { role: "system", content: request.system },
+        { role: "user", content: request.user },
       ],
       max_tokens: Math.max(request.maxTokens, this.config.minMaxTokens),
       temperature: 0,
     };
     const res = await this.config.fetch(this.endpoint, {
-      method: 'POST',
+      method: "POST",
       headers: {
         Authorization: `Bearer ${this.config.apiToken}`,
-        'Content-Type': 'application/json',
-        'cf-aig-gateway-id': this.config.gatewayId,
+        "Content-Type": "application/json",
+        "cf-aig-gateway-id": this.config.gatewayId,
       },
       body: JSON.stringify(body),
     });
     const text = await res.text();
-    if (!res.ok) throw new Error(`Workers AI HTTP ${res.status}: ${text.slice(0, 300)}`);
+    if (!res.ok)
+      throw new Error(`Workers AI HTTP ${res.status}: ${text.slice(0, 300)}`);
     return readWorkersAiText(text);
   }
 }
@@ -208,15 +236,20 @@ export function readWorkersAiText(envelopeText: string): string {
   try {
     envelope = JSON.parse(envelopeText);
   } catch {
-    throw new Error('Workers AI returned a non-JSON envelope');
+    throw new Error("Workers AI returned a non-JSON envelope");
   }
   const result = (envelope as { result?: unknown }).result as
-    | { response?: unknown; choices?: Array<{ message?: { content?: unknown } }> }
+    | {
+        response?: unknown;
+        choices?: Array<{ message?: { content?: unknown } }>;
+      }
     | undefined;
-  if (result === undefined || result === null) throw new Error('Workers AI envelope has no result');
-  if (typeof result.response === 'string') return result.response;
-  if (result.response !== undefined && typeof result.response === 'object') return JSON.stringify(result.response);
+  if (result === undefined || result === null)
+    throw new Error("Workers AI envelope has no result");
+  if (typeof result.response === "string") return result.response;
+  if (result.response !== undefined && typeof result.response === "object")
+    return JSON.stringify(result.response);
   const content = result.choices?.[0]?.message?.content;
-  if (typeof content === 'string') return content;
-  throw new Error('Workers AI envelope has no response text');
+  if (typeof content === "string") return content;
+  throw new Error("Workers AI envelope has no response text");
 }

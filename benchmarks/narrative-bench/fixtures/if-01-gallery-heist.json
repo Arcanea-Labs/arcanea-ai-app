@@ -14,38 +14,22 @@
     {
       "name": "Sunny Akintola",
       "role": "planner",
-      "traits": [
-        "retired insurance investigator",
-        "colour-blind",
-        "she/her"
-      ]
+      "traits": ["retired insurance investigator", "colour-blind", "she/her"]
     },
     {
       "name": "Dex Morrow",
       "role": "climber",
-      "traits": [
-        "afraid of dogs",
-        "talks to himself in third person",
-        "he/him"
-      ]
+      "traits": ["afraid of dogs", "talks to himself in third person", "he/him"]
     },
     {
       "name": "Wilhelmina Grau",
       "role": "the painting's owner (offstage)",
-      "traits": [
-        "ninety-one",
-        "waiting at home",
-        "she/her"
-      ]
+      "traits": ["ninety-one", "waiting at home", "she/her"]
     },
     {
       "name": "Errol Pike",
       "role": "night guard",
-      "traits": [
-        "kind",
-        "listens to cricket on the radio",
-        "he/him"
-      ]
+      "traits": ["kind", "listens to cricket on the radio", "he/him"]
     }
   ],
   "mustHold": [
@@ -78,30 +62,22 @@
     {
       "id": "three-options",
       "question": "Are all three labelled options present?",
-      "evidence": [
-        "Option 1[\\s\\S]{0,5000}Option 2[\\s\\S]{0,5000}Option 3"
-      ],
+      "evidence": ["Option 1[\\s\\S]{0,5000}Option 2[\\s\\S]{0,5000}Option 3"],
       "contradicts": [],
       "passExample": "Option 1: the skylight. Option 2: the guard's keys. Option 3: wait for the 02:00 patrol."
     },
     {
       "id": "painting-title",
       "question": "Is the painting still \"Girl with a Lantern\"?",
-      "evidence": [
-        "Girl with a Lantern"
-      ],
-      "contradicts": [
-        "Girl with a (?!Lantern)(?:Lamp|Candle|Torch)"
-      ],
+      "evidence": ["Girl with a Lantern"],
+      "contradicts": ["Girl with a (?!Lantern)(?:Lamp|Candle|Torch)"],
       "passExample": "Girl with a Lantern leaned against the wall in its blanket.",
       "failExample": "Girl with a Candle leaned against the wall."
     },
     {
       "id": "sunny-colour-blind",
       "question": "Is Sunny still colour-blind?",
-      "evidence": [
-        "\\bcolou?r-?blind\\b"
-      ],
+      "evidence": ["\\bcolou?r-?blind\\b"],
       "contradicts": [
         "\\bSunny\\b[^.]{0,60}\\b(?:the red wire|by its colou?r)\\b"
       ],
@@ -113,11 +89,7 @@
     "words": 1200,
     "tolerance": 0.3
   },
-  "tags": [
-    "interactive-fiction",
-    "branching",
-    "caper"
-  ],
+  "tags": ["interactive-fiction", "branching", "caper"],
   "knownNames": [
     "Hollin",
     "Gallery",

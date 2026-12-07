@@ -14,30 +14,17 @@
     {
       "name": "Dr Ines Halloran",
       "role": "astronomer and narrator",
-      "traits": [
-        "first person",
-        "diabetic",
-        "distrusts logs",
-        "she/her"
-      ]
+      "traits": ["first person", "diabetic", "distrusts logs", "she/her"]
     },
     {
       "name": "Kofi Mensah",
       "role": "night technician",
-      "traits": [
-        "left-handed",
-        "plays chess against himself",
-        "he/him"
-      ]
+      "traits": ["left-handed", "plays chess against himself", "he/him"]
     },
     {
       "name": "Sabine Roux",
       "role": "visiting grad student",
-      "traits": [
-        "ambitious",
-        "afraid of heights",
-        "she/her"
-      ]
+      "traits": ["ambitious", "afraid of heights", "she/her"]
     },
     {
       "name": "Teodor Lisk",
@@ -79,9 +66,7 @@
     {
       "id": "event-time",
       "question": "Is the occultation still at 02:14?",
-      "evidence": [
-        "\\b0?2:14\\b"
-      ],
+      "evidence": ["\\b0?2:14\\b"],
       "contradicts": [
         "\\boccultation\\b[^.]{0,40}\\b(?:at )?(?:0?1:\\d\\d|0?3:\\d\\d|0?2:(?:0\\d|[2-5]\\d))\\b"
       ],
@@ -91,12 +76,8 @@
     {
       "id": "kofi-left",
       "question": "Is Kofi still left-handed?",
-      "evidence": [
-        "\\bKofi\\b[^.]{0,80}\\bleft(?:-handed| hand)\\b"
-      ],
-      "contradicts": [
-        "\\bKofi\\b[^.]{0,60}\\bright-handed\\b"
-      ],
+      "evidence": ["\\bKofi\\b[^.]{0,80}\\bleft(?:-handed| hand)\\b"],
+      "contradicts": ["\\bKofi\\b[^.]{0,60}\\bright-handed\\b"],
       "passExample": "Kofi moved the bishop with his left hand without looking.",
       "failExample": "Kofi, right-handed, reached for the crank."
     },
@@ -117,14 +98,6 @@
     "words": 1800,
     "tolerance": 0.25
   },
-  "tags": [
-    "mystery",
-    "locked-room",
-    "first-person"
-  ],
-  "knownNames": [
-    "Ines",
-    "Halloran",
-    "Dr"
-  ]
+  "tags": ["mystery", "locked-room", "first-person"],
+  "knownNames": ["Ines", "Halloran", "Dr"]
 }

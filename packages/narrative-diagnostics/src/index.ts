@@ -1,12 +1,25 @@
-import type { DiagnosticId, DiagnosticInput, DiagnosticResult, DiagnosticSpec, ScoreOptions } from './types.js';
-import { type Extractor, DEFAULT_MAX_TOKENS, extractEvidence } from './extractor.js';
-import { setupLiveProblem } from './diagnostics/setup-live-problem.js';
-import { sameGoalActive } from './diagnostics/same-goal-active.js';
-import { blockedGoalResponse } from './diagnostics/blocked-goal-response.js';
-import { mysteryUnresolved } from './diagnostics/mystery-unresolved.js';
-import { initialSituationClear } from './diagnostics/initial-situation-clear.js';
-import { viewpointControl, openingLengthOf } from './diagnostics/viewpoint-control.js';
-import { expositionLocalNeed } from './diagnostics/exposition-local-need.js';
+import type {
+  DiagnosticId,
+  DiagnosticInput,
+  DiagnosticResult,
+  DiagnosticSpec,
+  ScoreOptions,
+} from "./types.js";
+import {
+  type Extractor,
+  DEFAULT_MAX_TOKENS,
+  extractEvidence,
+} from "./extractor.js";
+import { setupLiveProblem } from "./diagnostics/setup-live-problem.js";
+import { sameGoalActive } from "./diagnostics/same-goal-active.js";
+import { blockedGoalResponse } from "./diagnostics/blocked-goal-response.js";
+import { mysteryUnresolved } from "./diagnostics/mystery-unresolved.js";
+import { initialSituationClear } from "./diagnostics/initial-situation-clear.js";
+import {
+  viewpointControl,
+  openingLengthOf,
+} from "./diagnostics/viewpoint-control.js";
+import { expositionLocalNeed } from "./diagnostics/exposition-local-need.js";
 import {
   type ChapterPlanInput,
   type PlanFollowingEvidence,
@@ -16,20 +29,20 @@ import {
   planFollowingSchema,
   scoreChapterPlan,
   scorePlanCurve,
-} from './diagnostics/plan-following.js';
+} from "./diagnostics/plan-following.js";
 
-export * from './types.js';
-export * from './validate.js';
-export * from './text.js';
-export * from './extractor.js';
-export * from './diagnostics/setup-live-problem.js';
-export * from './diagnostics/same-goal-active.js';
-export * from './diagnostics/blocked-goal-response.js';
-export * from './diagnostics/mystery-unresolved.js';
-export * from './diagnostics/initial-situation-clear.js';
-export * from './diagnostics/viewpoint-control.js';
-export * from './diagnostics/exposition-local-need.js';
-export * from './diagnostics/plan-following.js';
+export * from "./types.js";
+export * from "./validate.js";
+export * from "./text.js";
+export * from "./extractor.js";
+export * from "./diagnostics/setup-live-problem.js";
+export * from "./diagnostics/same-goal-active.js";
+export * from "./diagnostics/blocked-goal-response.js";
+export * from "./diagnostics/mystery-unresolved.js";
+export * from "./diagnostics/initial-situation-clear.js";
+export * from "./diagnostics/viewpoint-control.js";
+export * from "./diagnostics/exposition-local-need.js";
+export * from "./diagnostics/plan-following.js";
 
 /** The seven single-pass diagnostics. plan_following runs per chapter via runPlanFollowing. */
 export const DIAGNOSTICS = {
@@ -65,9 +78,15 @@ export async function runDiagnostic(
 ): Promise<DiagnosticRun> {
   const spec = DIAGNOSTICS[id] as DiagnosticSpec<unknown>;
   for (const need of spec.needs) {
-    if (!input[need] || !input[need]?.trim()) throw new Error(`${id} needs ${need} text`);
+    if (!input[need] || !input[need]?.trim())
+      throw new Error(`${id} needs ${need} text`);
   }
-  const outcome = await extractEvidence<unknown>(extractor, spec.buildPrompt(input), spec.schema, options.maxTokens ?? DEFAULT_MAX_TOKENS);
+  const outcome = await extractEvidence<unknown>(
+    extractor,
+    spec.buildPrompt(input),
+    spec.schema,
+    options.maxTokens ?? DEFAULT_MAX_TOKENS,
+  );
   const scoreOptions: ScoreOptions = { ...options };
   if (scoreOptions.openingLength === undefined) {
     const len = openingLengthOf(input.chapter);
@@ -83,11 +102,16 @@ export async function runDiagnostic(
 }
 
 /** Run every single-pass diagnostic whose inputs are present, sequentially. */
-export async function runAll(extractor: Extractor, input: DiagnosticInput, options: RunOptions = {}): Promise<DiagnosticRun[]> {
+export async function runAll(
+  extractor: Extractor,
+  input: DiagnosticInput,
+  options: RunOptions = {},
+): Promise<DiagnosticRun[]> {
   const runs: DiagnosticRun[] = [];
   for (const id of Object.keys(DIAGNOSTICS) as SinglePassDiagnosticId[]) {
     const spec = DIAGNOSTICS[id] as DiagnosticSpec<unknown>;
-    if (spec.needs.every((n) => input[n]?.trim())) runs.push(await runDiagnostic(extractor, id, input, options));
+    if (spec.needs.every((n) => input[n]?.trim()))
+      runs.push(await runDiagnostic(extractor, id, input, options));
   }
   return runs;
 }
@@ -101,9 +125,22 @@ export async function runPlanFollowing(
   const scores = [];
   const attempts: number[] = [];
   for (const ch of chapters) {
-    const outcome = await extractEvidence<PlanFollowingEvidence>(extractor, buildPlanPrompt(ch), planFollowingSchema, options.maxTokens ?? DEFAULT_MAX_TOKENS);
+    const outcome = await extractEvidence<PlanFollowingEvidence>(
+      extractor,
+      buildPlanPrompt(ch),
+      planFollowingSchema,
+      options.maxTokens ?? DEFAULT_MAX_TOKENS,
+    );
     attempts.push(outcome.attempts);
-    scores.push(scoreChapterPlan(ch.chapter, ch.planBullets.length, outcome.evidence));
+    scores.push(
+      scoreChapterPlan(ch.chapter, ch.planBullets.length, outcome.evidence),
+    );
   }
-  return { ...scorePlanCurve(scores, options.thresholdPct ?? DEFAULT_PLAN_THRESHOLD_PCT), attempts };
+  return {
+    ...scorePlanCurve(
+      scores,
+      options.thresholdPct ?? DEFAULT_PLAN_THRESHOLD_PCT,
+    ),
+    attempts,
+  };
 }

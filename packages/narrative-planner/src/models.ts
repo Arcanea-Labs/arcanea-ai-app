@@ -111,7 +111,8 @@ export class AiSdkNarrativeModel implements NarrativeModel {
   private readonly opts: AiSdkNarrativeModelOptions;
 
   constructor(opts: AiSdkNarrativeModelOptions) {
-    if (typeof opts.generateText !== "function") throw new TypeError("generateText must be a function");
+    if (typeof opts.generateText !== "function")
+      throw new TypeError("generateText must be a function");
     if (!opts.modelId) throw new TypeError("modelId is required");
     this.opts = opts;
     this.provider = opts.provider ?? "ai-sdk";
@@ -141,12 +142,23 @@ export class AiSdkNarrativeModel implements NarrativeModel {
 
 // ── PageStorm via vLLM ──────────────────────────────────────────────────────
 
-export const PAGESTORM_DEFAULT_MODEL = "Pageshift-Entertainment/pagestorm-research-preview-14b-full-book";
+export const PAGESTORM_DEFAULT_MODEL =
+  "Pageshift-Entertainment/pagestorm-research-preview-14b-full-book";
 
 export type FetchLike = (
   url: string,
-  init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal },
-) => Promise<{ ok: boolean; status: number; json(): Promise<unknown>; text(): Promise<string> }>;
+  init: {
+    method: string;
+    headers: Record<string, string>;
+    body: string;
+    signal?: AbortSignal;
+  },
+) => Promise<{
+  ok: boolean;
+  status: number;
+  json(): Promise<unknown>;
+  text(): Promise<string>;
+}>;
 
 export interface PageStormVllmModelOptions {
   /** Required. PageStorm was trained without safety tuning and cannot refuse. */
@@ -180,22 +192,33 @@ export class PageStormVllmModel implements NarrativeModel {
     const env = opts.env ?? (typeof process !== "undefined" ? process.env : {});
     const base = opts.baseUrl ?? env["PAGESTORM_BASE_URL"];
     if (!base) {
-      throw new TypeError("PageStormVllmModel needs baseUrl or PAGESTORM_BASE_URL; there is no default endpoint.");
+      throw new TypeError(
+        "PageStormVllmModel needs baseUrl or PAGESTORM_BASE_URL; there is no default endpoint.",
+      );
     }
     this.baseUrl = base.replace(/\/+$/, "").replace(/\/v1$/, "");
     this.model = opts.model ?? PAGESTORM_DEFAULT_MODEL;
     this.safety = opts.safety;
     this.apiKey = opts.apiKey;
     this.temperature = opts.temperature;
-    const f = opts.fetch ?? (globalThis.fetch as unknown as FetchLike | undefined);
+    const f =
+      opts.fetch ?? (globalThis.fetch as unknown as FetchLike | undefined);
     if (!f) throw new TypeError("no fetch implementation available");
     this.fetchImpl = f;
   }
 
-  private async classify(phase: "prompt" | "output", stage: StageName, text: string): Promise<void> {
+  private async classify(
+    phase: "prompt" | "output",
+    stage: StageName,
+    text: string,
+  ): Promise<void> {
     const verdict = await this.safety.check(text);
     if (!verdict || verdict.allowed !== true) {
-      throw new SafetyRefusalError(phase, stage, verdict?.reason ?? "no reason given");
+      throw new SafetyRefusalError(
+        phase,
+        stage,
+        verdict?.reason ?? "no reason given",
+      );
     }
   }
 
@@ -208,7 +231,9 @@ export class PageStormVllmModel implements NarrativeModel {
       max_tokens: req.maxTokens,
     };
     if (this.temperature !== undefined) body["temperature"] = this.temperature;
-    const headers: Record<string, string> = { "content-type": "application/json" };
+    const headers: Record<string, string> = {
+      "content-type": "application/json",
+    };
     if (this.apiKey) headers["authorization"] = `Bearer ${this.apiKey}`;
 
     const start = nowMs();
@@ -220,7 +245,9 @@ export class PageStormVllmModel implements NarrativeModel {
     });
     if (!res.ok) {
       const detail = (await res.text().catch(() => "")).slice(0, 300);
-      throw new Error(`vLLM /v1/completions returned HTTP ${res.status}${detail ? `: ${detail}` : ""}`);
+      throw new Error(
+        `vLLM /v1/completions returned HTTP ${res.status}${detail ? `: ${detail}` : ""}`,
+      );
     }
     const json = (await res.json()) as {
       model?: string;
@@ -228,7 +255,8 @@ export class PageStormVllmModel implements NarrativeModel {
       usage?: { prompt_tokens?: number; completion_tokens?: number };
     };
     const text = json.choices?.[0]?.text;
-    if (typeof text !== "string") throw new Error("vLLM response had no choices[0].text");
+    if (typeof text !== "string")
+      throw new Error("vLLM response had no choices[0].text");
     const latencyMs = Math.max(0, Math.round(nowMs() - start));
     await this.classify("output", req.stage, text);
     return {
@@ -245,7 +273,9 @@ export class PageStormVllmModel implements NarrativeModel {
 
 // ── Mock ────────────────────────────────────────────────────────────────────
 
-export type MockOverride = string | ((req: GenerateRequest, call: number) => string);
+export type MockOverride =
+  | string
+  | ((req: GenerateRequest, call: number) => string);
 
 export interface MockNarrativeModelOptions {
   model?: string;
@@ -274,11 +304,16 @@ export class MockNarrativeModel implements NarrativeModel {
     this.opts = {
       model: opts.model ?? "mock-narrative-1",
       latencyMs: opts.latencyMs ?? 5,
-      characterNames: opts.characterNames ?? ["Mira Tallow", "Oren Vask", "Sefa Quill"],
+      characterNames: opts.characterNames ?? [
+        "Mira Tallow",
+        "Oren Vask",
+        "Sefa Quill",
+      ],
       forbiddenTerms: opts.forbiddenTerms ?? ["teleportation"],
     };
     this.overrides = { ...(opts.overrides ?? {}) };
-    for (const k of Object.keys(this.overrides) as StageName[]) this.overrides[k] = [...(this.overrides[k] ?? [])];
+    for (const k of Object.keys(this.overrides) as StageName[])
+      this.overrides[k] = [...(this.overrides[k] ?? [])];
   }
 
   async generate(req: GenerateRequest): Promise<GenerateResult> {
@@ -289,34 +324,64 @@ export class MockNarrativeModel implements NarrativeModel {
     const queue = this.overrides[req.stage];
     let text: string;
     const next = queue && queue.length > 0 ? queue.shift() : undefined;
-    if (next !== undefined) text = typeof next === "function" ? next(req, n) : next;
+    if (next !== undefined)
+      text = typeof next === "function" ? next(req, n) : next;
     else text = this.defaultOutput(req);
     return {
       text,
-      usage: { inputTokens: Math.ceil(req.prompt.length / 4), outputTokens: Math.ceil(text.length / 4) },
+      usage: {
+        inputTokens: Math.ceil(req.prompt.length / 4),
+        outputTokens: Math.ceil(text.length / 4),
+      },
       model: this.opts.model,
       latencyMs: this.opts.latencyMs,
     };
   }
 
   private defaultOutput(req: GenerateRequest): string {
-    const chapterCount = Number(/CHAPTER_COUNT:\s*(\d+)/.exec(req.prompt)?.[1] ?? "2");
-    const chapterIndex = Number(/CHAPTER_INDEX:\s*(\d+)/.exec(req.prompt)?.[1] ?? "1");
+    const chapterCount = Number(
+      /CHAPTER_COUNT:\s*(\d+)/.exec(req.prompt)?.[1] ?? "2",
+    );
+    const chapterIndex = Number(
+      /CHAPTER_INDEX:\s*(\d+)/.exec(req.prompt)?.[1] ?? "1",
+    );
     const names = this.opts.characterNames;
     switch (req.stage) {
       case "book_preview":
         return "A lighthouse keeper discovers that the tide carries letters from a city that drowned a century ago.";
       case "book_plan":
-        return "```json\n" + JSON.stringify({
-          title: "The Drowned Post",
-          worldRules: [
-            { key: "tide-letters", rule: "Letters arrive only on the spring tide.", forbiddenTerms: this.opts.forbiddenTerms },
-            { key: "no-reply", rule: "A letter can never be answered by the same hand twice.", forbiddenTerms: [] },
-          ],
-          storyArcs: [{ name: "Correspondence", description: "The keeper learns who is writing." }],
-          characterArchetypes: [{ archetype: "Seeker", role: "protagonist" }],
-          writingStyle: { pov: "third limited", tense: "past", tone: "quiet, salt-worn", notes: "short paragraphs" },
-        }) + "\n```";
+        return (
+          "```json\n" +
+          JSON.stringify({
+            title: "The Drowned Post",
+            worldRules: [
+              {
+                key: "tide-letters",
+                rule: "Letters arrive only on the spring tide.",
+                forbiddenTerms: this.opts.forbiddenTerms,
+              },
+              {
+                key: "no-reply",
+                rule: "A letter can never be answered by the same hand twice.",
+                forbiddenTerms: [],
+              },
+            ],
+            storyArcs: [
+              {
+                name: "Correspondence",
+                description: "The keeper learns who is writing.",
+              },
+            ],
+            characterArchetypes: [{ archetype: "Seeker", role: "protagonist" }],
+            writingStyle: {
+              pov: "third limited",
+              tense: "past",
+              tone: "quiet, salt-worn",
+              notes: "short paragraphs",
+            },
+          }) +
+          "\n```"
+        );
       case "chapters_plan":
         return JSON.stringify({
           chapters: Array.from({ length: chapterCount }, (_, i) => ({
@@ -326,7 +391,14 @@ export class MockNarrativeModel implements NarrativeModel {
             summary: [`Letter ${i + 1} arrives.`, "The keeper hesitates."],
             narrativeFocus: i === 0 ? "setup" : "escalation",
             ruleKeys: ["tide-letters"],
-            embeddingSpace: { action: 20, dialog: 30, world_building: 60, exposition: 25, romantic: 10, pacing: 40 + i },
+            embeddingSpace: {
+              action: 20,
+              dialog: 30,
+              world_building: 60,
+              exposition: 25,
+              romantic: 10,
+              pacing: 40 + i,
+            },
           })),
         });
       case "characters_list":
@@ -342,8 +414,20 @@ export class MockNarrativeModel implements NarrativeModel {
         return JSON.stringify({
           chapterIndex,
           scenes: [
-            { index: 1, summary: "The tide brings a sealed letter.", characters: [names[0] ?? "Keeper"], location: "the lighthouse", ruleKeys: ["tide-letters"] },
-            { index: 2, summary: "A neighbour recognises the handwriting.", characters: names.slice(0, 2), location: "the harbour", ruleKeys: [] },
+            {
+              index: 1,
+              summary: "The tide brings a sealed letter.",
+              characters: [names[0] ?? "Keeper"],
+              location: "the lighthouse",
+              ruleKeys: ["tide-letters"],
+            },
+            {
+              index: 2,
+              summary: "A neighbour recognises the handwriting.",
+              characters: names.slice(0, 2),
+              location: "the harbour",
+              ruleKeys: [],
+            },
           ],
         });
       case "chapter_text":

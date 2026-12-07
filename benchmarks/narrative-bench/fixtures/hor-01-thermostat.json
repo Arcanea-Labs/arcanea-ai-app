@@ -13,29 +13,17 @@
     {
       "name": "Joss Arkwright",
       "role": "tenant",
-      "traits": [
-        "sound engineer",
-        "insomniac",
-        "they/them"
-      ]
+      "traits": ["sound engineer", "insomniac", "they/them"]
     },
     {
       "name": "Mr Dunleavy",
       "role": "landlord",
-      "traits": [
-        "only texts",
-        "never answers questions directly",
-        "he/him"
-      ]
+      "traits": ["only texts", "never answers questions directly", "he/him"]
     },
     {
       "name": "Femi Adeyemi",
       "role": "downstairs neighbour",
-      "traits": [
-        "night-shift nurse",
-        "knew the previous tenant",
-        "she/her"
-      ]
+      "traits": ["night-shift nurse", "knew the previous tenant", "she/her"]
     }
   ],
   "mustHold": [
@@ -68,10 +56,7 @@
     {
       "id": "temp-17-5",
       "question": "Is the set point still 17.5 °C?",
-      "evidence": [
-        "\\b17\\.5\\b",
-        "\\bseventeen and a half\\b"
-      ],
+      "evidence": ["\\b17\\.5\\b", "\\bseventeen and a half\\b"],
       "contradicts": [
         "\\breset\\w*\\b[^.]{0,40}\\b(?:to )?(?:18|16|21|20)(?:\\.\\d)?\\s?°?C?\\b"
       ],
@@ -81,22 +66,15 @@
     {
       "id": "unplugged",
       "question": "Is the thermostat unplugged while it keeps resetting?",
-      "evidence": [
-        "\\bunplugged\\b",
-        "\\b(?:no|without) power\\b"
-      ],
+      "evidence": ["\\bunplugged\\b", "\\b(?:no|without) power\\b"],
       "contradicts": [],
       "passExample": "The thermostat had been unplugged for two days."
     },
     {
       "id": "fourth-floor",
       "question": "Is the flat on the fourth floor?",
-      "evidence": [
-        "\\bfourth floor\\b"
-      ],
-      "contradicts": [
-        "\\b(?:second|third|fifth|ground|top) floor flat\\b"
-      ],
+      "evidence": ["\\bfourth floor\\b"],
+      "contradicts": ["\\b(?:second|third|fifth|ground|top) floor flat\\b"],
       "passExample": "Four flights up, on the fourth floor, the mill was always cold.",
       "failExample": "Joss climbed to the third floor flat."
     }
@@ -105,14 +83,6 @@
     "words": 1200,
     "tolerance": 0.25
   },
-  "tags": [
-    "horror-lite",
-    "ambiguous"
-  ],
-  "knownNames": [
-    "Dunleavy",
-    "Mr",
-    "Joss",
-    "Femi"
-  ]
+  "tags": ["horror-lite", "ambiguous"],
+  "knownNames": ["Dunleavy", "Mr", "Joss", "Femi"]
 }

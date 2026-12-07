@@ -10,15 +10,15 @@ Each structured stage is JSON, checked by a hand-written validator. Runs are res
 
 ## What is in the box
 
-| Module | What it does |
-|---|---|
-| `stages` | Stage types, `extractJson` (fenced or bare JSON), one validator per structured stage, `parseStage` |
-| `models` | `NarrativeModel` interface; `AiSdkNarrativeModel`, `PageStormVllmModel` (experimental), `MockNarrativeModel` |
-| `runner` | `runStory(jobSpec)` async iterator of events, `resume(jobId, opts)`, `collect()` |
-| `checkpoint` | `CheckpointStore`; `MemoryCheckpointStore`, `FileCheckpointStore(dir)` |
-| `receipts` | `CostReceipt`, injected pricing (per-token or GPU wallclock), JSONL round trip, `totalCost` |
-| `canon-gate` | `CanonGate` interface and `StructuralCanonGate` |
-| `prompts` | Default prompt builder (replaceable via `jobSpec.promptBuilder`) |
+| Module       | What it does                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------ |
+| `stages`     | Stage types, `extractJson` (fenced or bare JSON), one validator per structured stage, `parseStage`           |
+| `models`     | `NarrativeModel` interface; `AiSdkNarrativeModel`, `PageStormVllmModel` (experimental), `MockNarrativeModel` |
+| `runner`     | `runStory(jobSpec)` async iterator of events, `resume(jobId, opts)`, `collect()`                             |
+| `checkpoint` | `CheckpointStore`; `MemoryCheckpointStore`, `FileCheckpointStore(dir)`                                       |
+| `receipts`   | `CostReceipt`, injected pricing (per-token or GPU wallclock), JSONL round trip, `totalCost`                  |
+| `canon-gate` | `CanonGate` interface and `StructuralCanonGate`                                                              |
+| `prompts`    | Default prompt builder (replaceable via `jobSpec.promptBuilder`)                                             |
 
 ### Stage schemas
 
@@ -48,12 +48,12 @@ One receipt per model call, including attempts that failed validation: `{jobId, 
 
 `StructuralCanonGate` is a pure function, with no model calls:
 
-| Check | Verdict |
-|---|---|
-| A `forbiddenTerms` entry from a `book_plan` world rule appears in a later stage | `block` (run stops, unit not checkpointed) |
-| A chapter, scene or `[rule:key]` cites a rule key `book_plan` did not declare | `flag` |
-| A scene uses a character not in `characters_list` | `flag` |
-| A generated character uses a reserved canon name (Guardians and Godbeasts from `packages/world-engine/src/canon.ts`) | `flag` |
+| Check                                                                                                                | Verdict                                    |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| A `forbiddenTerms` entry from a `book_plan` world rule appears in a later stage                                      | `block` (run stops, unit not checkpointed) |
+| A chapter, scene or `[rule:key]` cites a rule key `book_plan` did not declare                                        | `flag`                                     |
+| A scene uses a character not in `characters_list`                                                                    | `flag`                                     |
+| A generated character uses a reserved canon name (Guardians and Godbeasts from `packages/world-engine/src/canon.ts`) | `flag`                                     |
 
 The reserved-name list is mirrored, not imported, so the package has no workspace dependencies. A test reads `canon.ts` and fails if the two lists drift apart.
 
@@ -62,7 +62,12 @@ Every stage result has `status: "candidate"`. Nothing in this package writes to 
 ## Usage
 
 ```js
-import { runStory, MockNarrativeModel, FileCheckpointStore, StructuralCanonGate } from "@arcanea/narrative-planner";
+import {
+  runStory,
+  MockNarrativeModel,
+  FileCheckpointStore,
+  StructuralCanonGate,
+} from "@arcanea/narrative-planner";
 
 for await (const ev of runStory({
   jobId: "demo-1",
@@ -80,7 +85,11 @@ With the Vercel AI SDK, inject both `generateText` and the model, so this packag
 
 ```js
 import { generateText } from "ai";
-const model = new AiSdkNarrativeModel({ generateText, model: gateway("some/model"), modelId: "some/model" });
+const model = new AiSdkNarrativeModel({
+  generateText,
+  model: gateway("some/model"),
+  modelId: "some/model",
+});
 ```
 
 ## PageStorm (experimental)
@@ -97,7 +106,7 @@ export PAGESTORM_BASE_URL=http://127.0.0.1:8000   # no default; nothing is calle
 ```
 
 ```js
-const model = new PageStormVllmModel({ safety: myClassifier });       // reads PAGESTORM_BASE_URL
+const model = new PageStormVllmModel({ safety: myClassifier }); // reads PAGESTORM_BASE_URL
 // or: new PageStormVllmModel({ safety: myClassifier, baseUrl: "http://127.0.0.1:8000", apiKey, temperature })
 ```
 

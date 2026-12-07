@@ -36,20 +36,36 @@ export type NarrativeErrorCode =
   | "engine_unavailable"
   | "planner_stopped";
 
-function fail(tool: string, code: NarrativeErrorCode, message: string, extra: Record<string, unknown> = {}): TextEnvelope {
-  return { ...json({ tool, status: "error", error: { code, message }, ...extra }), isError: true };
+function fail(
+  tool: string,
+  code: NarrativeErrorCode,
+  message: string,
+  extra: Record<string, unknown> = {},
+): TextEnvelope {
+  return {
+    ...json({ tool, status: "error", error: { code, message }, ...extra }),
+    isError: true,
+  };
 }
 
 function engineFailure(tool: string, err: unknown): TextEnvelope {
   if (err instanceof NarrativeEngineUnavailable) {
-    return fail(tool, "engine_unavailable", err.message, { engine: err.engine, buildCommand: err.buildCommand });
+    return fail(tool, "engine_unavailable", err.message, {
+      engine: err.engine,
+      buildCommand: err.buildCommand,
+    });
   }
   // Engine functions throw TypeError/RangeError on malformed input (e.g. mixed time models).
   return fail(tool, "invalid_input", (err as Error)?.message ?? String(err));
 }
 
 /** The book-level stages the plan tool runs. Chapter stages (scenes, prose) never run. */
-export const PLANNING_STAGES = ["book_preview", "book_plan", "chapters_plan", "characters_list"] as const;
+export const PLANNING_STAGES = [
+  "book_preview",
+  "book_plan",
+  "chapters_plan",
+  "characters_list",
+] as const;
 
 // ── narrative_plan_story ────────────────────────────────────────────────────
 
@@ -81,21 +97,37 @@ function premiseFrom(args: PlanStoryArgs): string {
 }
 
 function planInputProblem(args: PlanStoryArgs): string | null {
-  if (typeof args?.prompt !== "string" || args.prompt.trim().length < 3) return "prompt must be at least 3 characters";
-  if (args.chapters !== undefined && (!Number.isInteger(args.chapters) || args.chapters < 1 || args.chapters > 200)) {
+  if (typeof args?.prompt !== "string" || args.prompt.trim().length < 3)
+    return "prompt must be at least 3 characters";
+  if (
+    args.chapters !== undefined &&
+    (!Number.isInteger(args.chapters) ||
+      args.chapters < 1 ||
+      args.chapters > 200)
+  ) {
     return "chapters must be an integer from 1 to 200";
   }
-  if (args.worldRules !== undefined && (!Array.isArray(args.worldRules) || args.worldRules.some((r) => typeof r !== "string"))) {
+  if (
+    args.worldRules !== undefined &&
+    (!Array.isArray(args.worldRules) ||
+      args.worldRules.some((r) => typeof r !== "string"))
+  ) {
     return "worldRules must be an array of strings";
   }
   return null;
 }
 
-export async function planStory(args: PlanStoryArgs, deps: PlanStoryDeps = {}): Promise<TextEnvelope> {
+export async function planStory(
+  args: PlanStoryArgs,
+  deps: PlanStoryDeps = {},
+): Promise<TextEnvelope> {
   const tool = "narrative_plan_story";
   const problem = planInputProblem(args);
   if (problem) return fail(tool, "invalid_input", problem);
-  if (!deps.model) return fail(tool, "no_model_configured", NO_MODEL_MESSAGE, { canonWritten: false });
+  if (!deps.model)
+    return fail(tool, "no_model_configured", NO_MODEL_MESSAGE, {
+      canonWritten: false,
+    });
 
   let planner;
   try {
@@ -107,7 +139,11 @@ export async function planStory(args: PlanStoryArgs, deps: PlanStoryDeps = {}): 
   const planning = new Set<string>(PLANNING_STAGES);
   const stages: PlannerStageResult[] = [];
   const receipts: Array<Record<string, unknown>> = [];
-  const validationFailures: Array<{ stage: string; attempt: number; errors: string[] }> = [];
+  const validationFailures: Array<{
+    stage: string;
+    attempt: number;
+    errors: string[];
+  }> = [];
   let stopped: { code: string; message: string; stage?: string } | undefined;
 
   const run = planner.runStory({
@@ -125,11 +161,17 @@ export async function planStory(args: PlanStoryArgs, deps: PlanStoryDeps = {}): 
       // stage_start is yielded before the model call, so stopping here means
       // no scene_breakdown or chapter_text call is ever made.
       if (ev.type === "stage_start" && !planning.has(String(ev.stage))) break;
-      if (ev.type === "stage_complete") stages.push((ev as { result: PlannerStageResult }).result);
-      else if (ev.type === "receipt") receipts.push((ev as { receipt: Record<string, unknown> }).receipt);
+      if (ev.type === "stage_complete")
+        stages.push((ev as { result: PlannerStageResult }).result);
+      else if (ev.type === "receipt")
+        receipts.push((ev as { receipt: Record<string, unknown> }).receipt);
       else if (ev.type === "validation_failed") {
         const v = ev as { stage: string; attempt: number; errors: string[] };
-        validationFailures.push({ stage: v.stage, attempt: v.attempt, errors: v.errors });
+        validationFailures.push({
+          stage: v.stage,
+          attempt: v.attempt,
+          errors: v.errors,
+        });
       } else if (ev.type === "error") {
         const e = ev as { code: string; message: string; stage?: string };
         stopped = { code: e.code, message: e.message, stage: e.stage };
@@ -137,13 +179,27 @@ export async function planStory(args: PlanStoryArgs, deps: PlanStoryDeps = {}): 
       if (stages.length === PLANNING_STAGES.length) break;
     }
   } catch (err) {
-    return fail(tool, "planner_stopped", (err as Error)?.message ?? String(err), { canonWritten: false });
+    return fail(
+      tool,
+      "planner_stopped",
+      (err as Error)?.message ?? String(err),
+      { canonWritten: false },
+    );
   } finally {
     await run.return(undefined);
   }
 
   const byStage = Object.fromEntries(
-    stages.map((s) => [s.stage, { status: "candidate", model: s.model, attempts: s.attempts, data: s.data, canonReview: s.canon ?? null }]),
+    stages.map((s) => [
+      s.stage,
+      {
+        status: "candidate",
+        model: s.model,
+        attempts: s.attempts,
+        data: s.data,
+        canonReview: s.canon ?? null,
+      },
+    ]),
   );
   const body = {
     tool,
@@ -157,7 +213,18 @@ export async function planStory(args: PlanStoryArgs, deps: PlanStoryDeps = {}): 
     receipts,
   };
   if (stopped) {
-    return { ...json({ ...body, error: { code: "planner_stopped", plannerCode: stopped.code, message: stopped.message, stage: stopped.stage } }), isError: true };
+    return {
+      ...json({
+        ...body,
+        error: {
+          code: "planner_stopped",
+          plannerCode: stopped.code,
+          message: stopped.message,
+          stage: stopped.stage,
+        },
+      }),
+      isError: true,
+    };
   }
   return json(body);
 }
@@ -176,17 +243,35 @@ export interface CheckContinuityArgs {
 }
 
 function summarise(findings: EngineFinding[]) {
-  const count = (s: EngineFinding["severity"]) => findings.filter((f) => f.severity === s).length;
-  return { errors: count("error"), warnings: count("warning"), info: count("info"), total: findings.length };
+  const count = (s: EngineFinding["severity"]) =>
+    findings.filter((f) => f.severity === s).length;
+  return {
+    errors: count("error"),
+    warnings: count("warning"),
+    info: count("info"),
+    total: findings.length,
+  };
 }
 
-export async function checkContinuity(args: CheckContinuityArgs, deps: NarrativeEngines = {}): Promise<TextEnvelope> {
+export async function checkContinuity(
+  args: CheckContinuityArgs,
+  deps: NarrativeEngines = {},
+): Promise<TextEnvelope> {
   const tool = "narrative_check_continuity";
-  for (const key of ["characterEvents", "timelineEvents", "constraints"] as const) {
-    if (!Array.isArray(args?.[key])) return fail(tool, "invalid_input", `${key} must be an array`);
+  for (const key of [
+    "characterEvents",
+    "timelineEvents",
+    "constraints",
+  ] as const) {
+    if (!Array.isArray(args?.[key]))
+      return fail(tool, "invalid_input", `${key} must be an array`);
   }
   if (args.sceneFacts !== undefined && !Array.isArray(args.sceneFacts)) {
-    return fail(tool, "invalid_input", "sceneFacts must be an array when given");
+    return fail(
+      tool,
+      "invalid_input",
+      "sceneFacts must be an array when given",
+    );
   }
   try {
     const we = await (deps.worldEngine ?? loadWorldEngine)();
@@ -194,9 +279,15 @@ export async function checkContinuity(args: CheckContinuityArgs, deps: Narrative
       model: args.timeModel,
       initial: args.initialStates,
     });
-    const timeline = we.checkTimeline(args.timelineEvents, args.constraints, args.timeModel);
+    const timeline = we.checkTimeline(
+      args.timelineEvents,
+      args.constraints,
+      args.timeModel,
+    );
     const rules = we.buildCanonRules();
-    const worldRules = (args.sceneFacts ?? []).flatMap((facts) => we.validateScene(facts, rules));
+    const worldRules = (args.sceneFacts ?? []).flatMap((facts) =>
+      we.validateScene(facts, rules),
+    );
     const findings = [...ledger, ...timeline, ...worldRules];
     return json({
       tool,
@@ -205,7 +296,11 @@ export async function checkContinuity(args: CheckContinuityArgs, deps: Narrative
       modelCalls: 0,
       summary: {
         ...summarise(findings),
-        byCheck: { ledger: ledger.length, timeline: timeline.length, worldRules: worldRules.length },
+        byCheck: {
+          ledger: ledger.length,
+          timeline: timeline.length,
+          worldRules: worldRules.length,
+        },
         scenesChecked: (args.sceneFacts ?? []).length,
       },
       findings,
@@ -230,31 +325,62 @@ export interface ScoreDiversityArgs {
 
 const round = (x: number) => Math.round(x * 10000) / 10000;
 
-export async function scoreDiversity(args: ScoreDiversityArgs, deps: NarrativeEngines = {}): Promise<TextEnvelope> {
+export async function scoreDiversity(
+  args: ScoreDiversityArgs,
+  deps: NarrativeEngines = {},
+): Promise<TextEnvelope> {
   const tool = "narrative_score_diversity";
   const texts = args?.texts ?? [];
   const plans = args?.plans ?? [];
-  if (!Array.isArray(texts) || !Array.isArray(plans)) return fail(tool, "invalid_input", "texts and plans must be arrays");
-  if (texts.length === 0 && plans.length === 0) return fail(tool, "invalid_input", "provide texts[] or plans[] (at least one item)");
-  const docs = texts.map((t, i) => (typeof t === "string" ? { id: `text-${i + 1}`, text: t } : t));
-  if (docs.some((d) => !d || typeof d.id !== "string" || typeof d.text !== "string")) {
-    return fail(tool, "invalid_input", "each text must be a string or {id, text}");
+  if (!Array.isArray(texts) || !Array.isArray(plans))
+    return fail(tool, "invalid_input", "texts and plans must be arrays");
+  if (texts.length === 0 && plans.length === 0)
+    return fail(
+      tool,
+      "invalid_input",
+      "provide texts[] or plans[] (at least one item)",
+    );
+  const docs = texts.map((t, i) =>
+    typeof t === "string" ? { id: `text-${i + 1}`, text: t } : t,
+  );
+  if (
+    docs.some(
+      (d) => !d || typeof d.id !== "string" || typeof d.text !== "string",
+    )
+  ) {
+    return fail(
+      tool,
+      "invalid_input",
+      "each text must be a string or {id, text}",
+    );
   }
-  if (new Set(docs.map((d) => d.id)).size !== docs.length) return fail(tool, "invalid_input", "text ids must be unique");
+  if (new Set(docs.map((d) => d.id)).size !== docs.length)
+    return fail(tool, "invalid_input", "text ids must be unique");
 
   try {
     const we = await (deps.worldEngine ?? loadWorldEngine)();
-    const out: Record<string, unknown> = { tool, status: "ok", deterministic: true, modelCalls: 0 };
+    const out: Record<string, unknown> = {
+      tool,
+      status: "ok",
+      deterministic: true,
+      modelCalls: 0,
+    };
 
     if (docs.length > 0) {
       const corpus = docs.map((d) => d.text);
-      const phrases = we.detectRepetition(docs, { n: args.repetitionN ?? 4, minChapters: 2 });
+      const phrases = we.detectRepetition(docs, {
+        n: args.repetitionN ?? 4,
+        minChapters: 2,
+      });
       out.texts = {
         count: docs.length,
         distinct1: round(we.distinctN(corpus, 1)),
         distinct2: round(we.distinctN(corpus, 2)),
         distinct3: round(we.distinctN(corpus, 3)),
-        perText: docs.map((d) => ({ id: d.id, distinct2: round(we.distinctN(d.text, 2)) })),
+        perText: docs.map((d) => ({
+          id: d.id,
+          distinct2: round(we.distinctN(d.text, 2)),
+        })),
         repetition: {
           n: args.repetitionN ?? 4,
           repeatedPhraseCount: phrases.length,
@@ -279,9 +405,14 @@ export async function scoreDiversity(args: ScoreDiversityArgs, deps: NarrativeEn
       });
       out.plans = {
         count: plans.length,
-        meanNovelty: round(scored.reduce((s, p) => s + p.score, 0) / scored.length),
+        meanNovelty: round(
+          scored.reduce((s, p) => s + p.score, 0) / scored.length,
+        ),
         perPlan: scored,
-        note: plans.length === 1 ? "only one plan supplied: there is nothing to compare it with, so novelty is 1 by definition" : undefined,
+        note:
+          plans.length === 1
+            ? "only one plan supplied: there is nothing to compare it with, so novelty is 1 by definition"
+            : undefined,
       };
     }
     return json(out);

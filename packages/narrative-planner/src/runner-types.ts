@@ -3,7 +3,11 @@ import type { StageDataMap, StageName } from "./stages.js";
 export type CanonVerdict = "pass" | "flag" | "block";
 
 export interface CanonFinding {
-  code: "forbidden_term" | "undeclared_rule_key" | "unknown_character" | "reserved_canon_name";
+  code:
+    | "forbidden_term"
+    | "undeclared_rule_key"
+    | "unknown_character"
+    | "reserved_canon_name";
   severity: "flag" | "block";
   message: string;
   /** The offending value: the term, key or name. */

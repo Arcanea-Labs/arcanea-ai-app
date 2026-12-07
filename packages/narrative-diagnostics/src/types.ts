@@ -10,7 +10,23 @@
 
 /** A minimal JSON-schema subset. See validate.ts for exactly what is enforced. */
 export interface JsonSchema {
-  type?: 'object' | 'array' | 'string' | 'integer' | 'number' | 'boolean' | 'null' | Array<'object' | 'array' | 'string' | 'integer' | 'number' | 'boolean' | 'null'>;
+  type?:
+    | "object"
+    | "array"
+    | "string"
+    | "integer"
+    | "number"
+    | "boolean"
+    | "null"
+    | Array<
+        | "object"
+        | "array"
+        | "string"
+        | "integer"
+        | "number"
+        | "boolean"
+        | "null"
+      >;
   properties?: Record<string, JsonSchema>;
   required?: string[];
   additionalProperties?: boolean;
@@ -39,14 +55,14 @@ export interface DiagnosticResult<E = unknown> {
 }
 
 export type DiagnosticId =
-  | 'setup_live_problem'
-  | 'same_goal_active'
-  | 'blocked_goal_response'
-  | 'mystery_unresolved'
-  | 'initial_situation_clear'
-  | 'viewpoint_control'
-  | 'exposition_local_need'
-  | 'plan_following';
+  | "setup_live_problem"
+  | "same_goal_active"
+  | "blocked_goal_response"
+  | "mystery_unresolved"
+  | "initial_situation_clear"
+  | "viewpoint_control"
+  | "exposition_local_need"
+  | "plan_following";
 
 /** Text handed to the extraction layer. */
 export interface DiagnosticInput {
@@ -73,7 +89,7 @@ export interface DiagnosticSpec<Ev> {
   description: string;
   schema: JsonSchema;
   /** Which texts the extraction needs. */
-  needs: ReadonlyArray<'preview' | 'chapter'>;
+  needs: ReadonlyArray<"preview" | "chapter">;
   buildPrompt(input: DiagnosticInput): PromptPair;
   score(evidence: Ev, options?: ScoreOptions): DiagnosticResult;
 }

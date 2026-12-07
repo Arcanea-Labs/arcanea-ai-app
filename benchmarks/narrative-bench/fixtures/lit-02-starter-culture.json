@@ -13,11 +13,7 @@
     {
       "name": "Noor Haddad",
       "role": "protagonist",
-      "traits": [
-        "night-shift radiographer",
-        "does not cook",
-        "she/her"
-      ]
+      "traits": ["night-shift radiographer", "does not cook", "she/her"]
     },
     {
       "name": "Sami Haddad",
@@ -31,11 +27,7 @@
     {
       "name": "Mrs Okonedo",
       "role": "downstairs neighbour",
-      "traits": [
-        "eighty",
-        "gives unsolicited bread advice",
-        "she/her"
-      ]
+      "traits": ["eighty", "gives unsolicited bread advice", "she/her"]
     }
   ],
   "mustHold": [
@@ -69,31 +61,22 @@
     {
       "id": "seven-mornings",
       "question": "Does the story span seven mornings?",
-      "evidence": [
-        "\\b(?:seventh|Sunday) morning\\b",
-        "\\bseven mornings\\b"
-      ],
-      "contradicts": [
-        "\\b(?:eighth|ninth|tenth) morning\\b"
-      ],
+      "evidence": ["\\b(?:seventh|Sunday) morning\\b", "\\bseven mornings\\b"],
+      "contradicts": ["\\b(?:eighth|ninth|tenth) morning\\b"],
       "passExample": "On the seventh morning she lit the oven.",
       "failExample": "On the tenth morning she lit the oven."
     },
     {
       "id": "jar-label",
       "question": "Is the starter still called Gus?",
-      "evidence": [
-        "\\bGus\\b"
-      ],
+      "evidence": ["\\bGus\\b"],
       "contradicts": [],
       "passExample": "Gus had risen to the rubber band overnight."
     },
     {
       "id": "no-stated-metaphor",
       "question": "Does the story avoid stating the starter is a metaphor for the relationship?",
-      "evidence": [
-        "\\bflour\\b"
-      ],
+      "evidence": ["\\bflour\\b"],
       "contradicts": [
         "\\b(?:like|just like) (?:their|our) (?:relationship|bond|family)\\b",
         "\\bthe starter was (?:their|her) (?:relationship|brother|family)\\b"
@@ -106,17 +89,6 @@
     "words": 1400,
     "tolerance": 0.25
   },
-  "tags": [
-    "literary",
-    "structure-constrained"
-  ],
-  "knownNames": [
-    "Gus",
-    "Noor",
-    "Sami",
-    "Okonedo",
-    "Mrs",
-    "Monday",
-    "Sunday"
-  ]
+  "tags": ["literary", "structure-constrained"],
+  "knownNames": ["Gus", "Noor", "Sami", "Okonedo", "Mrs", "Monday", "Sunday"]
 }

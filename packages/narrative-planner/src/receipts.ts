@@ -74,7 +74,12 @@ export function makeReceipt(args: {
   pricing?: PricingTable;
   now?: () => Date;
 }): CostReceipt {
-  const { usdEstimate, pricingSource } = estimateUsd(args.model, args.usage, args.latencyMs, args.pricing);
+  const { usdEstimate, pricingSource } = estimateUsd(
+    args.model,
+    args.usage,
+    args.latencyMs,
+    args.pricing,
+  );
   return {
     jobId: args.jobId,
     stage: args.stage,
@@ -91,12 +96,24 @@ export function makeReceipt(args: {
 }
 
 export function receiptsToJsonl(receipts: readonly CostReceipt[]): string {
-  return receipts.map((r) => JSON.stringify(r)).join("\n") + (receipts.length ? "\n" : "");
+  return (
+    receipts.map((r) => JSON.stringify(r)).join("\n") +
+    (receipts.length ? "\n" : "")
+  );
 }
 
 const RECEIPT_KEYS: ReadonlyArray<keyof CostReceipt> = [
-  "jobId", "stage", "unit", "model", "provider", "inputTokens", "outputTokens",
-  "latencyMs", "usdEstimate", "pricingSource", "ts",
+  "jobId",
+  "stage",
+  "unit",
+  "model",
+  "provider",
+  "inputTokens",
+  "outputTokens",
+  "latencyMs",
+  "usdEstimate",
+  "pricingSource",
+  "ts",
 ];
 
 export function receiptsFromJsonl(jsonl: string): CostReceipt[] {
@@ -108,7 +125,9 @@ export function receiptsFromJsonl(jsonl: string): CostReceipt[] {
       if (!(k in v)) throw new Error(`receipt line ${i + 1} is missing "${k}"`);
     }
     if (v["usdEstimate"] !== null && typeof v["usdEstimate"] !== "number") {
-      throw new Error(`receipt line ${i + 1}: usdEstimate must be a number or null`);
+      throw new Error(
+        `receipt line ${i + 1}: usdEstimate must be a number or null`,
+      );
     }
     out.push(v as unknown as CostReceipt);
   });

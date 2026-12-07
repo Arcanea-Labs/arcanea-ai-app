@@ -1,5 +1,5 @@
 // Lexical diversity and repetition.
-import { words, ngrams, sentences, paragraphs } from '../lib/text.mjs';
+import { words, ngrams, sentences, paragraphs } from "../lib/text.mjs";
 
 /** distinct-n = unique n-grams / total n-grams (Li et al. 2016 style). */
 export function distinctN(tokens, n) {
@@ -19,7 +19,9 @@ export function repeatedNgramRate(tokens, n = 4) {
 }
 
 function duplicateRate(units) {
-  const norm = units.map((u) => u.toLowerCase().replace(/\s+/g, ' ').trim()).filter((u) => u.length > 20);
+  const norm = units
+    .map((u) => u.toLowerCase().replace(/\s+/g, " ").trim())
+    .filter((u) => u.length > 20);
   if (!norm.length) return 0;
   const seen = new Set();
   let dup = 0;

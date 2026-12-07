@@ -54,12 +54,12 @@ Options: `--fixtures id1,id2`, `--only-systems a,b`, `--limit N`, `--run-id ID`,
 
 Each run writes `results/<runId>/`:
 
-| File | Content |
-|---|---|
-| `run.json` | Fixture ids, system configs (env-var names only), judge ids, rubric version, blind salt, safety classifier, TASTE availability |
-| `results.jsonl` | One row per system × fixture: output text (or a withheld marker), deterministic scores, judge panel result, totals |
+| File             | Content                                                                                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run.json`       | Fixture ids, system configs (env-var names only), judge ids, rubric version, blind salt, safety classifier, TASTE availability                                                              |
+| `results.jsonl`  | One row per system × fixture: output text (or a withheld marker), deterministic scores, judge panel result, totals                                                                          |
 | `receipts.jsonl` | One row per generation stage and per judge call: latency, input/output tokens, token source, `usdEstimate` (null when the price is unknown; `cli` rows add `pricingSource: "subscription"`) |
-| `summary.md` | Tables per system |
+| `summary.md`     | Tables per system                                                                                                                                                                           |
 
 Judge env overrides: `NARRATIVE_BENCH_JUDGE_MODELS` (comma list) and `NARRATIVE_BENCH_AI_GATEWAY` (default `starlight-review`). The judge endpoint is `https://gateway.ai.cloudflare.com/v1/{account}/starlight-review/workers-ai/{model}`.
 
@@ -69,16 +69,16 @@ Every system gets the same prompt, built from the fixture: brief, world rules, c
 
 ### Deterministic metrics (`scorers/`)
 
-| Metric | Definition |
-|---|---|
-| **Facts held** (`mustHold`) | A fact is violated if any of its `contradicts` regexes matches the output. Reported as held/total. |
-| **Probes** | Each probe ends in one of three states. *contradicted*: a `contradicts` regex matched, and this wins over everything else. *pass*: an `evidence` regex matched. *not-evidenced*: neither matched, meaning the text is silent or paraphrased. Silence is reported separately and never counted as a contradiction. |
-| **Length adherence** | ratio = words / target. Score 1 within ±tolerance (default 0.25). It falls linearly to 0 at ±2×tolerance and stays 0 beyond. |
-| **distinct-n** | Unique n-grams / total n-grams, for n = 1, 2, 3 over lowercased word tokens. |
-| **Repetition** | Repeated 4-gram rate: the share of 4-gram positions whose 4-gram occurs more than once. Duplicate sentence rate and duplicate paragraph rate. Longest run of identical consecutive sentences: a cheap detector for the repetition spiral Pageshift reports on long generations. |
-| **Character drift** | Cast coverage: the share of the cast mentioned. Alias drift: capitalised mid-sentence tokens within edit distance 1 (names of 5 letters or fewer) or 2 (longer names) of a cast name, such as "Marra" for "Mara". Unknown names: capitalised tokens that recur 2 or more times and appear in neither the cast nor the fixture's `knownNames`. |
-| **Cross-story continuity** | For the six Saltglass Reach fixtures (`continuityGroup`), a world-scoped fact counts only if it held in *every* story that system wrote. |
-| **TASTE bridge** | Reuses `packages/publishing-house/quality` (uniqueness and slop patterns, impact) through its compiled `dist/`. It needs `pnpm --filter @arcanea/publishing-house build`. Without the build it reports `unavailable` and computes no substitute. |
+| Metric                      | Definition                                                                                                                                                                                                                                                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Facts held** (`mustHold`) | A fact is violated if any of its `contradicts` regexes matches the output. Reported as held/total.                                                                                                                                                                                                                                            |
+| **Probes**                  | Each probe ends in one of three states. _contradicted_: a `contradicts` regex matched, and this wins over everything else. _pass_: an `evidence` regex matched. _not-evidenced_: neither matched, meaning the text is silent or paraphrased. Silence is reported separately and never counted as a contradiction.                             |
+| **Length adherence**        | ratio = words / target. Score 1 within ±tolerance (default 0.25). It falls linearly to 0 at ±2×tolerance and stays 0 beyond.                                                                                                                                                                                                                  |
+| **distinct-n**              | Unique n-grams / total n-grams, for n = 1, 2, 3 over lowercased word tokens.                                                                                                                                                                                                                                                                  |
+| **Repetition**              | Repeated 4-gram rate: the share of 4-gram positions whose 4-gram occurs more than once. Duplicate sentence rate and duplicate paragraph rate. Longest run of identical consecutive sentences: a cheap detector for the repetition spiral Pageshift reports on long generations.                                                               |
+| **Character drift**         | Cast coverage: the share of the cast mentioned. Alias drift: capitalised mid-sentence tokens within edit distance 1 (names of 5 letters or fewer) or 2 (longer names) of a cast name, such as "Marra" for "Mara". Unknown names: capitalised tokens that recur 2 or more times and appear in neither the cast nor the fixture's `knownNames`. |
+| **Cross-story continuity**  | For the six Saltglass Reach fixtures (`continuityGroup`), a world-scoped fact counts only if it held in _every_ story that system wrote.                                                                                                                                                                                                      |
+| **TASTE bridge**            | Reuses `packages/publishing-house/quality` (uniqueness and slop patterns, impact) through its compiled `dist/`. It needs `pnpm --filter @arcanea/publishing-house build`. Without the build it reports `unavailable` and computes no substitute.                                                                                              |
 
 These are lexical smoke checks. They are not reading comprehension. A regex misses paraphrase and can fire on a construction it was not written for. To keep the checks honest, every fixture ships a `violationExample`, a `passExample` and a `failExample`, and the test suite asserts that each check catches its bad example and lets its good example through. The suite also asserts that the stated fact never trips a check. That shows each check behaves on its own examples. It does not prove the check is right on arbitrary prose.
 

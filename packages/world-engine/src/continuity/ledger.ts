@@ -62,7 +62,8 @@ export interface CharacterState {
 function deepFreeze<T>(value: T): T {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
     Object.freeze(value);
-    for (const v of Object.values(value as Record<string, unknown>)) deepFreeze(v);
+    for (const v of Object.values(value as Record<string, unknown>))
+      deepFreeze(v);
   }
   return value;
 }
@@ -75,7 +76,11 @@ export class CharacterLedger {
   readonly #events: CharacterStateEvent[] = [];
 
   append(event: CharacterStateEvent): number {
-    if (!event || typeof event.characterId !== "string" || event.characterId.length === 0) {
+    if (
+      !event ||
+      typeof event.characterId !== "string" ||
+      event.characterId.length === 0
+    ) {
       throw new TypeError("CharacterStateEvent.characterId is required");
     }
     if (typeof event.sceneRef !== "string" || event.sceneRef.length === 0) {
@@ -99,7 +104,9 @@ export class CharacterLedger {
   }
 
   forCharacter(characterId: string): readonly CharacterStateEvent[] {
-    return Object.freeze(this.#events.filter((e) => e.characterId === characterId));
+    return Object.freeze(
+      this.#events.filter((e) => e.characterId === characterId),
+    );
   }
 }
 
@@ -110,7 +117,10 @@ interface Ordered {
 }
 
 /** Story-time order; ties keep append order so same-scene sequences stay stable. */
-function order(events: readonly CharacterStateEvent[], model: TimeModel): Ordered[] {
+function order(
+  events: readonly CharacterStateEvent[],
+  model: TimeModel,
+): Ordered[] {
   return events
     .map((event, seq) => ({ event, tick: toTick(event.at, model), seq }))
     .sort((a, b) => a.tick - b.tick || a.seq - b.seq);
@@ -134,7 +144,8 @@ export function foldCharacterState(
 ): CharacterState {
   const model = options.model ?? ORDINAL_TIME;
   const ids = new Set(events.map((e) => e.characterId));
-  const characterId = options.characterId ?? (ids.size === 1 ? [...ids][0] : undefined);
+  const characterId =
+    options.characterId ?? (ids.size === 1 ? [...ids][0] : undefined);
   if (characterId === undefined) {
     throw new TypeError(
       ids.size === 0
@@ -153,7 +164,10 @@ export function foldCharacterState(
   let applied = 0;
   let lastSceneRef: string | undefined;
 
-  for (const { event, tick } of order(events.filter((e) => e.characterId === characterId), model)) {
+  for (const { event, tick } of order(
+    events.filter((e) => e.characterId === characterId),
+    model,
+  )) {
     if (tick > limit) break;
     const c = event.changes;
     for (const t of c.traits?.add ?? []) traits.add(t);
@@ -175,7 +189,9 @@ export function foldCharacterState(
     status,
     location,
     traits: [...traits].sort(),
-    relationships: Object.fromEntries([...relationships].sort(([a], [b]) => a.localeCompare(b))),
+    relationships: Object.fromEntries(
+      [...relationships].sort(([a], [b]) => a.localeCompare(b)),
+    ),
     knowledge: [...knowledge].sort(),
     asOf: limit,
     appliedEvents: applied,
@@ -220,19 +236,33 @@ export function detectImpossibleTransitions(
     let deadFromStart = init.status === "dead";
     for (const o of ordered) {
       const isDead = deadFromStart || death !== undefined;
-      const revives = o.event.changes.status !== undefined && o.event.changes.status !== "dead";
+      const revives =
+        o.event.changes.status !== undefined &&
+        o.event.changes.status !== "dead";
       if (isDead && revives) {
         if (!o.event.changes.statusReason) {
-          findings.push(finding("UNEXPLAINED_RESURRECTION", "warning",
-            `${id} returns as "${o.event.changes.status}" at ${formatStoryTime(o.event.at)} after dying${death ? ` in ${death.event.sceneRef}` : " before the story"}, with no statusReason`,
-            [death?.event.sceneRef, o.event.sceneRef], [id]));
+          findings.push(
+            finding(
+              "UNEXPLAINED_RESURRECTION",
+              "warning",
+              `${id} returns as "${o.event.changes.status}" at ${formatStoryTime(o.event.at)} after dying${death ? ` in ${death.event.sceneRef}` : " before the story"}, with no statusReason`,
+              [death?.event.sceneRef, o.event.sceneRef],
+              [id],
+            ),
+          );
         }
         death = undefined;
         deadFromStart = false;
       } else if (isDead) {
-        findings.push(finding("DEAD_ACTOR", "error",
-          `${id} appears at ${formatStoryTime(o.event.at)} but died${death ? ` at ${formatStoryTime(death.event.at)} (${death.event.sceneRef})` : " before the story began"}`,
-          [death?.event.sceneRef, o.event.sceneRef], [id]));
+        findings.push(
+          finding(
+            "DEAD_ACTOR",
+            "error",
+            `${id} appears at ${formatStoryTime(o.event.at)} but died${death ? ` at ${formatStoryTime(death.event.at)} (${death.event.sceneRef})` : " before the story began"}`,
+            [death?.event.sceneRef, o.event.sceneRef],
+            [id],
+          ),
+        );
       } else if (o.event.changes.status === "dead") {
         death = o;
       }
@@ -243,10 +273,13 @@ export function detectImpossibleTransitions(
     const learns = new Map<string, Ordered[]>();
     const forgets = new Map<string, Ordered[]>();
     for (const o of ordered) {
-      for (const k of o.event.changes.knowledge?.learns ?? []) learns.set(k, [...(learns.get(k) ?? []), o]);
-      for (const k of o.event.changes.knowledge?.forgets ?? []) forgets.set(k, [...(forgets.get(k) ?? []), o]);
+      for (const k of o.event.changes.knowledge?.learns ?? [])
+        learns.set(k, [...(learns.get(k) ?? []), o]);
+      for (const k of o.event.changes.knowledge?.forgets ?? [])
+        forgets.set(k, [...(forgets.get(k) ?? []), o]);
     }
-    const before = (a: Ordered, b: Ordered) => a.tick < b.tick || (a.tick === b.tick && a.seq <= b.seq);
+    const before = (a: Ordered, b: Ordered) =>
+      a.tick < b.tick || (a.tick === b.tick && a.seq <= b.seq);
     for (const o of ordered) {
       for (const fact of o.event.changes.knowledge?.uses ?? []) {
         const learnedBy = (learns.get(fact) ?? []).filter((l) => before(l, o));
@@ -254,25 +287,46 @@ export function detectImpossibleTransitions(
         if (!known) {
           const later = learns.get(fact)?.[0];
           if (later) {
-            findings.push(finding("KNOWLEDGE_BEFORE_LEARNED", "error",
-              `${id} uses "${fact}" at ${formatStoryTime(o.event.at)} but only learns it at ${formatStoryTime(later.event.at)}`,
-              [o.event.sceneRef, later.event.sceneRef], [id, fact]));
+            findings.push(
+              finding(
+                "KNOWLEDGE_BEFORE_LEARNED",
+                "error",
+                `${id} uses "${fact}" at ${formatStoryTime(o.event.at)} but only learns it at ${formatStoryTime(later.event.at)}`,
+                [o.event.sceneRef, later.event.sceneRef],
+                [id, fact],
+              ),
+            );
           } else {
-            findings.push(finding("UNSOURCED_KNOWLEDGE", "warning",
-              `${id} uses "${fact}" at ${formatStoryTime(o.event.at)}, which no scene shows them learning`,
-              [o.event.sceneRef], [id, fact]));
+            findings.push(
+              finding(
+                "UNSOURCED_KNOWLEDGE",
+                "warning",
+                `${id} uses "${fact}" at ${formatStoryTime(o.event.at)}, which no scene shows them learning`,
+                [o.event.sceneRef],
+                [id, fact],
+              ),
+            );
           }
           continue;
         }
         const lastLearn = learnedBy[learnedBy.length - 1];
         const lostAfter = (forgets.get(fact) ?? []).filter(
-          (f) => before(f, o) && f.seq !== o.seq && (!lastLearn || !before(f, lastLearn)),
+          (f) =>
+            before(f, o) &&
+            f.seq !== o.seq &&
+            (!lastLearn || !before(f, lastLearn)),
         );
         if (lostAfter.length > 0) {
           const f = lostAfter[lostAfter.length - 1];
-          findings.push(finding("KNOWLEDGE_AFTER_FORGOTTEN", "warning",
-            `${id} uses "${fact}" at ${formatStoryTime(o.event.at)} after forgetting it at ${formatStoryTime(f.event.at)}`,
-            [f.event.sceneRef, o.event.sceneRef], [id, fact]));
+          findings.push(
+            finding(
+              "KNOWLEDGE_AFTER_FORGOTTEN",
+              "warning",
+              `${id} uses "${fact}" at ${formatStoryTime(o.event.at)} after forgetting it at ${formatStoryTime(f.event.at)}`,
+              [f.event.sceneRef, o.event.sceneRef],
+              [id, fact],
+            ),
+          );
         }
       }
     }
@@ -286,9 +340,15 @@ export function detectImpossibleTransitions(
     for (const group of byTick.values()) {
       const places = new Set(group.map((g) => g.event.changes.location));
       if (places.size > 1) {
-        findings.push(finding("BILOCATION", "error",
-          `${id} is in ${[...places].map((p) => `"${p}"`).join(" and ")} at ${formatStoryTime(group[0].event.at)}`,
-          group.map((g) => g.event.sceneRef), [id]));
+        findings.push(
+          finding(
+            "BILOCATION",
+            "error",
+            `${id} is in ${[...places].map((p) => `"${p}"`).join(" and ")} at ${formatStoryTime(group[0].event.at)}`,
+            group.map((g) => g.event.sceneRef),
+            [id],
+          ),
+        );
       }
     }
   }

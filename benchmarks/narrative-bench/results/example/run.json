@@ -42,10 +42,7 @@
       }
     }
   ],
-  "judges": [
-    "mock-judge-lexical",
-    "mock-judge-hash"
-  ],
+  "judges": ["mock-judge-lexical", "mock-judge-hash"],
   "rubric": "narrative-bench-rubric-v0",
   "blindSalt": "narrative-bench-dry-run",
   "safetyClassifier": null,

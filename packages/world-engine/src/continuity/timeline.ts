@@ -59,7 +59,10 @@ function constraintLabel(c: TemporalConstraint): string {
 }
 
 /** Tarjan's SCC. Returns component index per node. */
-function stronglyConnected(nodes: string[], adj: Map<string, Edge[]>): Map<string, number> {
+function stronglyConnected(
+  nodes: string[],
+  adj: Map<string, Edge[]>,
+): Map<string, number> {
   let index = 0;
   let comp = 0;
   const idx = new Map<string, number>();
@@ -97,7 +100,12 @@ function stronglyConnected(nodes: string[], adj: Map<string, Edge[]>): Map<strin
 }
 
 /** Shortest edge path from `from` to `to` using only nodes in one component. */
-function pathWithin(from: string, to: string, adj: Map<string, Edge[]>, comp: Map<string, number>): Edge[] {
+function pathWithin(
+  from: string,
+  to: string,
+  adj: Map<string, Edge[]>,
+  comp: Map<string, number>,
+): Edge[] {
   const c = comp.get(from);
   const prev = new Map<string, Edge>();
   const queue = [from];
@@ -142,8 +150,15 @@ export function checkTimeline(
   const byId = new Map<string, TimelineEvent>();
   for (const ev of events) {
     if (byId.has(ev.id)) {
-      findings.push(finding("DUPLICATE_EVENT", "error", `timeline event "${ev.id}" is defined twice`,
-        [byId.get(ev.id)!.sceneRef, ev.sceneRef], [ev.id]));
+      findings.push(
+        finding(
+          "DUPLICATE_EVENT",
+          "error",
+          `timeline event "${ev.id}" is defined twice`,
+          [byId.get(ev.id)!.sceneRef, ev.sceneRef],
+          [ev.id],
+        ),
+      );
     }
     byId.set(ev.id, ev);
   }
@@ -159,7 +174,14 @@ export function checkTimeline(
     const s = startOf(ev.id);
     const t = endOf(ev.id);
     nodes.push(s, t);
-    addEdge({ from: s, to: t, strict: false, intrinsic: true, why: `${ev.id} starts before it ends`, sceneRefs: ev.sceneRef ? [ev.sceneRef] : [] });
+    addEdge({
+      from: s,
+      to: t,
+      strict: false,
+      intrinsic: true,
+      why: `${ev.id} starts before it ends`,
+      sceneRefs: ev.sceneRef ? [ev.sceneRef] : [],
+    });
     try {
       if (ev.at !== undefined) {
         anchors.set(s, toTick(ev.at, model));
@@ -168,12 +190,31 @@ export function checkTimeline(
         anchors.set(t, toTick(ev.end, model));
       }
     } catch (err) {
-      findings.push(finding("BAD_STORY_TIME", "error", `event "${ev.id}": ${(err as Error).message}`, [ev.sceneRef], [ev.id]));
+      findings.push(
+        finding(
+          "BAD_STORY_TIME",
+          "error",
+          `event "${ev.id}": ${(err as Error).message}`,
+          [ev.sceneRef],
+          [ev.id],
+        ),
+      );
     }
-    if (ev.at !== undefined && ev.end !== undefined && anchors.has(s) && anchors.get(t)! < anchors.get(s)!) {
-      findings.push(finding("NEGATIVE_DURATION", "error",
-        `event "${ev.id}" ends (${formatStoryTime(ev.end)}) before it starts (${formatStoryTime(ev.at)})`,
-        [ev.sceneRef], [ev.id]));
+    if (
+      ev.at !== undefined &&
+      ev.end !== undefined &&
+      anchors.has(s) &&
+      anchors.get(t)! < anchors.get(s)!
+    ) {
+      findings.push(
+        finding(
+          "NEGATIVE_DURATION",
+          "error",
+          `event "${ev.id}" ends (${formatStoryTime(ev.end)}) before it starts (${formatStoryTime(ev.at)})`,
+          [ev.sceneRef],
+          [ev.id],
+        ),
+      );
       // Already reported; keep the bad end from echoing as a contradiction.
       anchors.delete(t);
     }
@@ -182,22 +223,42 @@ export function checkTimeline(
   for (const c of constraints) {
     const missing = [c.a, c.b].filter((id) => !byId.has(id));
     if (missing.length > 0) {
-      findings.push(finding("UNKNOWN_EVENT", "error",
-        `constraint "${constraintLabel(c)}" references unknown event(s): ${missing.join(", ")}`, [c.sceneRef], missing));
+      findings.push(
+        finding(
+          "UNKNOWN_EVENT",
+          "error",
+          `constraint "${constraintLabel(c)}" references unknown event(s): ${missing.join(", ")}`,
+          [c.sceneRef],
+          missing,
+        ),
+      );
       continue;
     }
     if (c.a === c.b) {
-      findings.push(finding("SELF_CONSTRAINT", c.relation === "during" ? "info" : "error",
-        `constraint "${constraintLabel(c)}" relates "${c.a}" to itself`, [c.sceneRef], [c.a]));
+      findings.push(
+        finding(
+          "SELF_CONSTRAINT",
+          c.relation === "during" ? "info" : "error",
+          `constraint "${constraintLabel(c)}" relates "${c.a}" to itself`,
+          [c.sceneRef],
+          [c.a],
+        ),
+      );
       // Already reported. A strict self-edge would also surface as a
       // duplicate TIMELINE_CYCLE, so no self-constraint adds edges.
       continue;
     }
-    const refs = [c.sceneRef, byId.get(c.a)!.sceneRef, byId.get(c.b)!.sceneRef].filter((r): r is string => !!r);
+    const refs = [
+      c.sceneRef,
+      byId.get(c.a)!.sceneRef,
+      byId.get(c.b)!.sceneRef,
+    ].filter((r): r is string => !!r);
     const why = `${c.a} ${c.relation} ${c.b}`;
     const base = { why, sceneRefs: refs, constraintId: constraintLabel(c) };
-    if (c.relation === "before") addEdge({ ...base, from: endOf(c.a), to: startOf(c.b), strict: true });
-    else if (c.relation === "after") addEdge({ ...base, from: endOf(c.b), to: startOf(c.a), strict: true });
+    if (c.relation === "before")
+      addEdge({ ...base, from: endOf(c.a), to: startOf(c.b), strict: true });
+    else if (c.relation === "after")
+      addEdge({ ...base, from: endOf(c.b), to: startOf(c.a), strict: true });
     else {
       addEdge({ ...base, from: startOf(c.b), to: startOf(c.a), strict: false });
       addEdge({ ...base, from: endOf(c.a), to: endOf(c.b), strict: false });
@@ -211,13 +272,24 @@ export function checkTimeline(
   for (const edges of adj.values()) {
     for (const e of edges) {
       const c = comp.get(e.from);
-      if (!e.strict || c !== comp.get(e.to) || reportedComponents.has(c!)) continue;
+      if (!e.strict || c !== comp.get(e.to) || reportedComponents.has(c!))
+        continue;
       reportedComponents.add(c!);
       const cycle = [e, ...pathWithin(e.to, e.from, adj, comp)];
       const involved = [...new Set(cycle.map((x) => eventOf(x.from)))];
-      findings.push(finding("TIMELINE_CYCLE", "error",
-        `impossible ordering cycle: ${cycle.filter((x) => !x.intrinsic).map((x) => x.why).filter((w, i, a) => a.indexOf(w) === i).join(" -> ")}`,
-        cycle.flatMap((x) => x.sceneRefs), involved));
+      findings.push(
+        finding(
+          "TIMELINE_CYCLE",
+          "error",
+          `impossible ordering cycle: ${cycle
+            .filter((x) => !x.intrinsic)
+            .map((x) => x.why)
+            .filter((w, i, a) => a.indexOf(w) === i)
+            .join(" -> ")}`,
+          cycle.flatMap((x) => x.sceneRefs),
+          involved,
+        ),
+      );
     }
   }
 
@@ -229,7 +301,8 @@ export function checkTimeline(
     // With no strict cycle, every component is a set of points forced equal
     // (a cycle of "<="). Collapse each to one node so the graph is a DAG.
     const members = new Map<number, string[]>();
-    for (const n of nodes) members.set(comp.get(n)!, [...(members.get(comp.get(n)!) ?? []), n]);
+    for (const n of nodes)
+      members.set(comp.get(n)!, [...(members.get(comp.get(n)!) ?? []), n]);
 
     const compAnchor = new Map<number, { tick: number; point: string }>();
     for (const [c, pts] of members) {
@@ -238,16 +311,26 @@ export function checkTimeline(
         const first = compAnchor.get(c);
         if (!first) compAnchor.set(c, { tick: anchors.get(p)!, point: p });
         else if (first.tick !== anchors.get(p)) {
-          findings.push(finding("TIMELINE_CONTRADICTION", "error",
-            `${first.point.replace("@", " ")} (tick ${first.tick}) and ${p.replace("@", " ")} (tick ${anchors.get(p)}) are forced to the same instant by mutual "during" constraints`,
-            [byId.get(eventOf(first.point))?.sceneRef, byId.get(eventOf(p))?.sceneRef],
-            [eventOf(first.point), eventOf(p)]));
+          findings.push(
+            finding(
+              "TIMELINE_CONTRADICTION",
+              "error",
+              `${first.point.replace("@", " ")} (tick ${first.tick}) and ${p.replace("@", " ")} (tick ${anchors.get(p)}) are forced to the same instant by mutual "during" constraints`,
+              [
+                byId.get(eventOf(first.point))?.sceneRef,
+                byId.get(eventOf(p))?.sceneRef,
+              ],
+              [eventOf(first.point), eventOf(p)],
+            ),
+          );
         }
       }
     }
 
     const compEdges = new Map<number, Edge[]>();
-    const indeg = new Map<number, number>([...members.keys()].map((c) => [c, 0]));
+    const indeg = new Map<number, number>(
+      [...members.keys()].map((c) => [c, 0]),
+    );
     for (const edges of adj.values()) {
       for (const e of edges) {
         const [a, b] = [comp.get(e.from)!, comp.get(e.to)!];
@@ -263,13 +346,29 @@ export function checkTimeline(
       const c = queue.shift()!;
       const own = compAnchor.get(c);
       const incoming = bound.get(c);
-      const violated = !!own && !!incoming && (own.tick < incoming.tick || (own.tick === incoming.tick && incoming.strict));
+      const violated =
+        !!own &&
+        !!incoming &&
+        (own.tick < incoming.tick ||
+          (own.tick === incoming.tick && incoming.strict));
       if (own && incoming && violated) {
-        const chain = incoming.trail.filter((x) => !x.intrinsic).map((x) => x.why).filter((w, i, a) => a.indexOf(w) === i);
-        findings.push(finding("TIMELINE_CONTRADICTION", "error",
-          `${own.point.replace("@", " ")} is anchored at tick ${own.tick}, but ${incoming.anchor.replace("@", " ")} (tick ${incoming.tick}) must come ${incoming.strict ? "strictly " : ""}earlier via ${chain.join(" -> ")}`,
-          [byId.get(eventOf(incoming.anchor))?.sceneRef, ...incoming.trail.flatMap((x) => x.sceneRefs), byId.get(eventOf(own.point))?.sceneRef],
-          [eventOf(incoming.anchor), eventOf(own.point)]));
+        const chain = incoming.trail
+          .filter((x) => !x.intrinsic)
+          .map((x) => x.why)
+          .filter((w, i, a) => a.indexOf(w) === i);
+        findings.push(
+          finding(
+            "TIMELINE_CONTRADICTION",
+            "error",
+            `${own.point.replace("@", " ")} is anchored at tick ${own.tick}, but ${incoming.anchor.replace("@", " ")} (tick ${incoming.tick}) must come ${incoming.strict ? "strictly " : ""}earlier via ${chain.join(" -> ")}`,
+            [
+              byId.get(eventOf(incoming.anchor))?.sceneRef,
+              ...incoming.trail.flatMap((x) => x.sceneRefs),
+              byId.get(eventOf(own.point))?.sceneRef,
+            ],
+            [eventOf(incoming.anchor), eventOf(own.point)],
+          ),
+        );
       }
       // An anchor restarts the bound from itself unless the incoming one is
       // tighter, so a trail always names the nearest binding anchor. After a
@@ -278,13 +377,23 @@ export function checkTimeline(
       // later point (e.g. the violated event's own end).
       let out: Bound | undefined = incoming;
       if (own) {
-        const self: Bound = { tick: own.tick, strict: false, anchor: own.point, trail: [] };
+        const self: Bound = {
+          tick: own.tick,
+          strict: false,
+          anchor: own.point,
+          trail: [],
+        };
         if (violated || tighter(self, incoming)) out = self;
       }
       for (const e of compEdges.get(c) ?? []) {
         const to = comp.get(e.to)!;
         if (out) {
-          const next: Bound = { tick: out.tick, strict: out.strict || e.strict, anchor: out.anchor, trail: [...out.trail, e] };
+          const next: Bound = {
+            tick: out.tick,
+            strict: out.strict || e.strict,
+            anchor: out.anchor,
+            trail: [...out.trail, e],
+          };
           if (tighter(next, bound.get(to))) bound.set(to, next);
         }
         indeg.set(to, indeg.get(to)! - 1);
@@ -306,7 +415,12 @@ export function orderTimeline(
   constraints: readonly TemporalConstraint[],
   model: TimeModel = ORDINAL_TIME,
 ): string[] | null {
-  if (checkTimeline(events, constraints, model).some((f) => f.severity === "error")) return null;
+  if (
+    checkTimeline(events, constraints, model).some(
+      (f) => f.severity === "error",
+    )
+  )
+    return null;
   const ids = events.map((e) => e.id);
   const succ = new Map<string, Set<string>>(ids.map((i) => [i, new Set()]));
   const indeg = new Map<string, number>(ids.map((i) => [i, 0]));

@@ -34,16 +34,28 @@ export type PromotionResult<T> =
   | { ok: false; reason: string; entity: GeneratedEntity<T> };
 
 /** Prefixes that identify non-human approvers in this estate. */
-const NON_HUMAN_APPROVER = /^(agent|bot|model|llm|ai|claude|gpt|gemini|codex)\s*[:/@-]/i;
+const NON_HUMAN_APPROVER =
+  /^(agent|bot|model|llm|ai|claude|gpt|gemini|codex)\s*[:/@-]/i;
 
 /** Returns why an approval is unacceptable, or null when it is acceptable. */
-export function approvalProblem(approval: unknown, now: Date = new Date()): string | null {
-  if (!approval || typeof approval !== "object") return "an approval record {approver, ts, ref} is required";
+export function approvalProblem(
+  approval: unknown,
+  now: Date = new Date(),
+): string | null {
+  if (!approval || typeof approval !== "object")
+    return "an approval record {approver, ts, ref} is required";
   const a = approval as Partial<HumanApproval>;
-  if (typeof a.approver !== "string" || a.approver.trim() === "") return "approval.approver is required";
-  if (NON_HUMAN_APPROVER.test(a.approver.trim())) return `approver "${a.approver}" is not a human; agents cannot approve canon`;
-  if (typeof a.ref !== "string" || a.ref.trim() === "") return "approval.ref must point to where the decision is recorded";
-  if (typeof a.ts !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(a.ts) || Number.isNaN(Date.parse(a.ts))) {
+  if (typeof a.approver !== "string" || a.approver.trim() === "")
+    return "approval.approver is required";
+  if (NON_HUMAN_APPROVER.test(a.approver.trim()))
+    return `approver "${a.approver}" is not a human; agents cannot approve canon`;
+  if (typeof a.ref !== "string" || a.ref.trim() === "")
+    return "approval.ref must point to where the decision is recorded";
+  if (
+    typeof a.ts !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}T/.test(a.ts) ||
+    Number.isNaN(Date.parse(a.ts))
+  ) {
     return "approval.ts must be an ISO-8601 timestamp";
   }
   if (Date.parse(a.ts) > now.getTime()) return "approval.ts is in the future";
@@ -51,9 +63,19 @@ export function approvalProblem(approval: unknown, now: Date = new Date()): stri
 }
 
 /** Wraps freshly generated material. It always starts as a candidate. */
-export function asCandidate<T>(id: string, kind: string, payload: T): GeneratedEntity<T> {
+export function asCandidate<T>(
+  id: string,
+  kind: string,
+  payload: T,
+): GeneratedEntity<T> {
   if (!id) throw new TypeError("generated entity needs an id");
-  return Object.freeze({ id, kind, origin: "generated" as const, status: "candidate" as const, payload });
+  return Object.freeze({
+    id,
+    kind,
+    origin: "generated" as const,
+    status: "candidate" as const,
+    payload,
+  });
 }
 
 /**
@@ -81,9 +103,18 @@ export function attachHumanApproval<T>(
  * The explicit refusal: asking this layer to mark something as canon always
  * fails. Approved entities get a pointer to the human lock process instead.
  */
-export function promoteToCanon<T>(entity: GeneratedEntity<T>): PromotionResult<T> {
-  if (entity.status !== "human-approved" || approvalProblem(entity.approval) !== null) {
-    return { ok: false, reason: `"${entity.id}" is a candidate; attach a valid human approval first`, entity };
+export function promoteToCanon<T>(
+  entity: GeneratedEntity<T>,
+): PromotionResult<T> {
+  if (
+    entity.status !== "human-approved" ||
+    approvalProblem(entity.approval) !== null
+  ) {
+    return {
+      ok: false,
+      reason: `"${entity.id}" is a candidate; attach a valid human approval first`,
+      entity,
+    };
   }
   return {
     ok: false,
@@ -97,14 +128,22 @@ export function promoteToCanon<T>(entity: GeneratedEntity<T>): PromotionResult<T
  * have been tampered with: any status other than the two known ones, or an
  * approved status without a valid approval, is rejected.
  */
-export function assertPromotionState(entity: unknown): asserts entity is GeneratedEntity {
+export function assertPromotionState(
+  entity: unknown,
+): asserts entity is GeneratedEntity {
   const e = entity as Partial<GeneratedEntity> | null;
-  if (!e || typeof e !== "object" || e.origin !== "generated") throw new TypeError("not a generated entity");
+  if (!e || typeof e !== "object" || e.origin !== "generated")
+    throw new TypeError("not a generated entity");
   if (e.status !== "candidate" && e.status !== "human-approved") {
-    throw new TypeError(`generated entity "${String(e.id)}" has forbidden status "${String(e.status)}"`);
+    throw new TypeError(
+      `generated entity "${String(e.id)}" has forbidden status "${String(e.status)}"`,
+    );
   }
   if (e.status === "human-approved") {
     const problem = approvalProblem(e.approval);
-    if (problem) throw new TypeError(`generated entity "${String(e.id)}" claims approval but ${problem}`);
+    if (problem)
+      throw new TypeError(
+        `generated entity "${String(e.id)}" claims approval but ${problem}`,
+      );
   }
 }

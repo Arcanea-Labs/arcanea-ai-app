@@ -12,12 +12,15 @@ import { walkPlan } from "./plan.js";
 
 /** Lowercased word tokens; letters, digits and inner apostrophes. */
 export function tokenize(text: string): string[] {
-  return text.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? [];
+  return (
+    text.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? []
+  );
 }
 
 function ngrams(tokens: readonly string[], n: number): string[] {
   const out: string[] = [];
-  for (let i = 0; i + n <= tokens.length; i++) out.push(tokens.slice(i, i + n).join(" "));
+  for (let i = 0; i + n <= tokens.length; i++)
+    out.push(tokens.slice(i, i + n).join(" "));
   return out;
 }
 
@@ -32,7 +35,8 @@ function ngrams(tokens: readonly string[], n: number): string[] {
  * Returns 0 when the text is shorter than n tokens (no evidence of variety).
  */
 export function distinctN(text: string | readonly string[], n = 2): number {
-  if (!Number.isInteger(n) || n < 1) throw new RangeError("n must be a positive integer");
+  if (!Number.isInteger(n) || n < 1)
+    throw new RangeError("n must be a positive integer");
   const docs = typeof text === "string" ? [text] : text;
   // n-grams are taken per document so they never span two chapters.
   const grams = docs.flatMap((d) => ngrams(tokenize(d), n));
@@ -50,8 +54,12 @@ export function distinctN(text: string | readonly string[], n = 2): number {
  * A zero vector carries no shape information, so it is treated as maximally
  * distant (1) rather than as identical to everything.
  */
-export function cosineDistance(a: readonly number[], b: readonly number[]): number {
-  if (a.length !== b.length) throw new RangeError(`vector length mismatch: ${a.length} vs ${b.length}`);
+export function cosineDistance(
+  a: readonly number[],
+  b: readonly number[],
+): number {
+  if (a.length !== b.length)
+    throw new RangeError(`vector length mismatch: ${a.length} vs ${b.length}`);
   let dot = 0;
   let na = 0;
   let nb = 0;
@@ -71,7 +79,10 @@ export function cosineDistance(a: readonly number[], b: readonly number[]): numb
  * Why Jaccard: archetypes are labels without magnitude, so overlap of sets is
  * the honest comparison. Two empty sets have no evidence of difference: 0.
  */
-export function jaccardDistance(a: Iterable<string>, b: Iterable<string>): number {
+export function jaccardDistance(
+  a: Iterable<string>,
+  b: Iterable<string>,
+): number {
   const A = new Set([...a].map((s) => s.toLowerCase()));
   const B = new Set([...b].map((s) => s.toLowerCase()));
   if (A.size === 0 && B.size === 0) return 0;
@@ -108,13 +119,23 @@ interface Vectored {
 
 function vectored(plan: PlanNode): Vectored[] {
   return walkPlan(plan)
-    .filter((l) => (l.node.level === "arc" || l.node.level === "chapter") && Array.isArray(l.node.embedding_space))
-    .map((l) => ({ id: l.path, level: l.node.level as "arc" | "chapter", vector: l.node.embedding_space!, planId: plan.id }));
+    .filter(
+      (l) =>
+        (l.node.level === "arc" || l.node.level === "chapter") &&
+        Array.isArray(l.node.embedding_space),
+    )
+    .map((l) => ({
+      id: l.path,
+      level: l.node.level as "arc" | "chapter",
+      vector: l.node.embedding_space!,
+      planId: plan.id,
+    }));
 }
 
 function archetypesOf(plan: PlanNode): Set<string> {
   const out = new Set<string>();
-  for (const { node } of walkPlan(plan)) for (const a of node.archetypes ?? []) out.add(a.toLowerCase());
+  for (const { node } of walkPlan(plan))
+    for (const a of node.archetypes ?? []) out.add(a.toLowerCase());
   return out;
 }
 
@@ -135,7 +156,8 @@ export function structuralNovelty(
   options: { weightEmbedding?: number } = {},
 ): StructuralNovelty {
   const w = options.weightEmbedding ?? 0.5;
-  if (w < 0 || w > 1) throw new RangeError("weightEmbedding must be within [0, 1]");
+  if (w < 0 || w > 1)
+    throw new RangeError("weightEmbedding must be within [0, 1]");
 
   const prior = corpus.flatMap(vectored);
   const units: NoveltyUnit[] = vectored(candidate).map((u) => {
@@ -144,11 +166,22 @@ export function structuralNovelty(
     for (const p of prior) {
       if (p.level !== u.level || p.vector.length !== u.vector.length) continue;
       const d = cosineDistance(u.vector, p.vector);
-      if (!best || d < bestD) { best = p; bestD = d; }
+      if (!best || d < bestD) {
+        best = p;
+        bestD = d;
+      }
     }
-    return { id: u.id, level: u.level, nearestDistance: best ? bestD : 1, nearestId: best?.id };
+    return {
+      id: u.id,
+      level: u.level,
+      nearestDistance: best ? bestD : 1,
+      nearestId: best?.id,
+    };
   });
-  const embeddingNovelty = units.length === 0 ? 1 : units.reduce((s, u) => s + u.nearestDistance, 0) / units.length;
+  const embeddingNovelty =
+    units.length === 0
+      ? 1
+      : units.reduce((s, u) => s + u.nearestDistance, 0) / units.length;
 
   const mine = archetypesOf(candidate);
   let archetypeNovelty = 1;
@@ -172,9 +205,46 @@ export function structuralNovelty(
 
 /** Function words that make an n-gram meaningless as a "repeated phrase". */
 const STOPWORDS = new Set([
-  "a", "an", "and", "as", "at", "be", "but", "by", "for", "from", "had", "has", "have", "he", "her", "his",
-  "i", "in", "into", "is", "it", "its", "of", "on", "or", "she", "so", "that", "the", "their", "them",
-  "then", "they", "this", "to", "was", "we", "were", "with", "you",
+  "a",
+  "an",
+  "and",
+  "as",
+  "at",
+  "be",
+  "but",
+  "by",
+  "for",
+  "from",
+  "had",
+  "has",
+  "have",
+  "he",
+  "her",
+  "his",
+  "i",
+  "in",
+  "into",
+  "is",
+  "it",
+  "its",
+  "of",
+  "on",
+  "or",
+  "she",
+  "so",
+  "that",
+  "the",
+  "their",
+  "them",
+  "then",
+  "they",
+  "this",
+  "to",
+  "was",
+  "we",
+  "were",
+  "with",
+  "you",
 ]);
 
 export interface RepeatedPhrase {
@@ -200,11 +270,17 @@ export function detectRepetition(
 ): RepeatedPhrase[] {
   const n = options.n ?? 4;
   const minChapters = options.minChapters ?? 2;
-  const where = new Map<string, { chapters: Set<string>; occurrences: number }>();
+  const where = new Map<
+    string,
+    { chapters: Set<string>; occurrences: number }
+  >();
   for (const ch of chapters) {
     for (const g of ngrams(tokenize(ch.text), n)) {
       if (g.split(" ").every((t) => STOPWORDS.has(t))) continue;
-      const entry = where.get(g) ?? { chapters: new Set<string>(), occurrences: 0 };
+      const entry = where.get(g) ?? {
+        chapters: new Set<string>(),
+        occurrences: 0,
+      };
       entry.chapters.add(ch.id);
       entry.occurrences++;
       where.set(g, entry);
@@ -212,6 +288,16 @@ export function detectRepetition(
   }
   return [...where]
     .filter(([, e]) => e.chapters.size >= minChapters)
-    .map(([phrase, e]) => ({ phrase, spread: e.chapters.size, occurrences: e.occurrences, chapters: [...e.chapters] }))
-    .sort((a, b) => b.spread - a.spread || b.occurrences - a.occurrences || a.phrase.localeCompare(b.phrase));
+    .map(([phrase, e]) => ({
+      phrase,
+      spread: e.chapters.size,
+      occurrences: e.occurrences,
+      chapters: [...e.chapters],
+    }))
+    .sort(
+      (a, b) =>
+        b.spread - a.spread ||
+        b.occurrences - a.occurrences ||
+        a.phrase.localeCompare(b.phrase),
+    );
 }

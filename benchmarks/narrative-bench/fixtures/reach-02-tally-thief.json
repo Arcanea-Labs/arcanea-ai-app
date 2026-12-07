@@ -141,11 +141,7 @@
     "words": 1500,
     "tolerance": 0.25
   },
-  "tags": [
-    "mystery",
-    "shared-world",
-    "saltglass-reach"
-  ],
+  "tags": ["mystery", "shared-world", "saltglass-reach"],
   "continuityGroup": "saltglass-reach",
   "knownNames": [
     "Saltglass",

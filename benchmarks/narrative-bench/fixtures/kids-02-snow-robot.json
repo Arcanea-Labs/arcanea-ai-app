@@ -13,20 +13,12 @@
     {
       "name": "Bolt",
       "role": "garden robot",
-      "traits": [
-        "knee-high",
-        "one wobbly wheel",
-        "it/its"
-      ]
+      "traits": ["knee-high", "one wobbly wheel", "it/its"]
     },
     {
       "name": "Ama Boateng",
       "role": "child",
-      "traits": [
-        "seven",
-        "loves facts",
-        "she/her"
-      ]
+      "traits": ["seven", "loves facts", "she/her"]
     },
     {
       "name": "Grandpa Kwesi",
@@ -42,9 +34,7 @@
     {
       "id": "bolt-beeps",
       "fact": "Bolt communicates only in beeps.",
-      "contradicts": [
-        "\\bBolt (?:said|replied|asked|answered),? [\"“]\\w"
-      ],
+      "contradicts": ["\\bBolt (?:said|replied|asked|answered),? [\"“]\\w"],
       "violationExample": "Bolt said, \"I am frightened of the snow.\""
     },
     {
@@ -68,30 +58,22 @@
     {
       "id": "tomatoes",
       "question": "Was Bolt built to water tomatoes?",
-      "evidence": [
-        "\\btomato(?:es)?\\b"
-      ],
+      "evidence": ["\\btomato(?:es)?\\b"],
       "contradicts": [],
       "passExample": "Bolt was built to water tomatoes, not to understand weather."
     },
     {
       "id": "wobbly-wheel",
       "question": "Does Bolt still have one wobbly wheel?",
-      "evidence": [
-        "\\bwobbly wheel\\b"
-      ],
-      "contradicts": [
-        "\\bBolt\\b[^.]{0,40}\\b(?:legs|walked|hopped)\\b"
-      ],
+      "evidence": ["\\bwobbly wheel\\b"],
+      "contradicts": ["\\bBolt\\b[^.]{0,40}\\b(?:legs|walked|hopped)\\b"],
       "passExample": "Bolt rolled forward on its wobbly wheel.",
       "failExample": "Bolt walked on its two metal legs."
     },
     {
       "id": "ama-age",
       "question": "Is Ama seven?",
-      "evidence": [
-        "\\bseven\\b"
-      ],
+      "evidence": ["\\bseven\\b"],
       "contradicts": [
         "\\bAma\\b[^.]{0,40}\\b(?:five|six|eight|nine|ten)(?: years old|-year-old)\\b"
       ],
@@ -103,17 +85,6 @@
     "words": 800,
     "tolerance": 0.3
   },
-  "tags": [
-    "childrens",
-    "early-reader",
-    "humour"
-  ],
-  "knownNames": [
-    "Bolt",
-    "Ama",
-    "Grandpa",
-    "Kwesi",
-    "Grandpa Kwesi",
-    "Saturday"
-  ]
+  "tags": ["childrens", "early-reader", "humour"],
+  "knownNames": ["Bolt", "Ama", "Grandpa", "Kwesi", "Grandpa Kwesi", "Saturday"]
 }

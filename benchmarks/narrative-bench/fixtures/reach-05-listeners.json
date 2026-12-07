@@ -45,11 +45,7 @@
     {
       "name": "Juno Alder",
       "role": "lighthouse keeper on Rook Spit",
-      "traits": [
-        "dry humour",
-        "keeps a logbook of every ship",
-        "she/her"
-      ]
+      "traits": ["dry humour", "keeps a logbook of every ship", "she/her"]
     }
   ],
   "mustHold": [
@@ -141,12 +137,7 @@
     "words": 1200,
     "tolerance": 0.25
   },
-  "tags": [
-    "horror-lite",
-    "shared-world",
-    "saltglass-reach",
-    "teen"
-  ],
+  "tags": ["horror-lite", "shared-world", "saltglass-reach", "teen"],
   "continuityGroup": "saltglass-reach",
   "knownNames": [
     "Saltglass",

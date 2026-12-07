@@ -31,30 +31,62 @@ export const BUILD_COMMAND = "pnpm --filter @arcanea/mcp-server build:engines";
 
 /** Build order and the file each build must produce for the MCP tools to load it. */
 export const ENGINES = [
-  { name: "@arcanea/schemas", dir: "packages/schemas", output: "dist/index.d.ts" },
-  { name: "@arcanea/world-engine", dir: "packages/world-engine", output: "dist/continuity/index.js" },
-  { name: "@arcanea/narrative-planner", dir: "packages/narrative-planner", output: "dist/index.js" },
+  {
+    name: "@arcanea/schemas",
+    dir: "packages/schemas",
+    output: "dist/index.d.ts",
+  },
+  {
+    name: "@arcanea/world-engine",
+    dir: "packages/world-engine",
+    output: "dist/continuity/index.js",
+  },
+  {
+    name: "@arcanea/narrative-planner",
+    dir: "packages/narrative-planner",
+    output: "dist/index.js",
+  },
 ];
 
 export function engineStatus(root = DEFAULT_REPO_ROOT) {
   return ENGINES.map((e) => {
     const output = join(root, e.dir, e.output);
-    return { ...e, output, present: existsSync(output), hasProject: existsSync(join(root, e.dir, "tsconfig.json")) };
+    return {
+      ...e,
+      output,
+      present: existsSync(output),
+      hasProject: existsSync(join(root, e.dir, "tsconfig.json")),
+    };
   });
 }
 
 export function resolveTsc() {
-  return createRequire(join(PKG_ROOT, "package.json")).resolve("typescript/bin/tsc");
+  return createRequire(join(PKG_ROOT, "package.json")).resolve(
+    "typescript/bin/tsc",
+  );
 }
 
-export function buildEngines({ root = DEFAULT_REPO_ROOT, log = (m) => process.stdout.write(m + "\n") } = {}) {
+export function buildEngines({
+  root = DEFAULT_REPO_ROOT,
+  log = (m) => process.stdout.write(m + "\n"),
+} = {}) {
   const tsc = resolveTsc();
   for (const e of engineStatus(root)) {
-    if (!e.hasProject) throw new Error(`${e.name}: no tsconfig.json in ${join(root, e.dir)}`);
+    if (!e.hasProject)
+      throw new Error(`${e.name}: no tsconfig.json in ${join(root, e.dir)}`);
     log(`building ${e.name} (${e.dir})`);
-    const r = spawnSync(process.execPath, [tsc, "-p", join(root, e.dir)], { encoding: "utf8", shell: false });
-    if (r.status !== 0) throw new Error(`${e.name}: tsc failed (exit ${r.status ?? r.signal})\n${r.stdout}${r.stderr}`.trim());
-    if (!existsSync(e.output)) throw new Error(`${e.name}: tsc succeeded but ${relative(root, e.output)} is missing`);
+    const r = spawnSync(process.execPath, [tsc, "-p", join(root, e.dir)], {
+      encoding: "utf8",
+      shell: false,
+    });
+    if (r.status !== 0)
+      throw new Error(
+        `${e.name}: tsc failed (exit ${r.status ?? r.signal})\n${r.stdout}${r.stderr}`.trim(),
+      );
+    if (!existsSync(e.output))
+      throw new Error(
+        `${e.name}: tsc succeeded but ${relative(root, e.output)} is missing`,
+      );
   }
   return engineStatus(root);
 }
@@ -69,7 +101,13 @@ function parseArgs(argv) {
   return a;
 }
 
-export function main(argv = process.argv.slice(2), { log = (m) => process.stdout.write(m + "\n"), err = (m) => process.stderr.write(m + "\n") } = {}) {
+export function main(
+  argv = process.argv.slice(2),
+  {
+    log = (m) => process.stdout.write(m + "\n"),
+    err = (m) => process.stderr.write(m + "\n"),
+  } = {},
+) {
   let args;
   try {
     args = parseArgs(argv);
@@ -79,9 +117,15 @@ export function main(argv = process.argv.slice(2), { log = (m) => process.stdout
   }
   if (args.check) {
     const status = engineStatus(args.root);
-    for (const s of status) log(`${s.present ? "ok     " : "missing"} ${s.name}: ${relative(args.root, s.output)}`);
+    for (const s of status)
+      log(
+        `${s.present ? "ok     " : "missing"} ${s.name}: ${relative(args.root, s.output)}`,
+      );
     const missing = status.filter((s) => !s.present);
-    if (missing.length) err(`narrative engines not built; run from the repo root: ${BUILD_COMMAND}`);
+    if (missing.length)
+      err(
+        `narrative engines not built; run from the repo root: ${BUILD_COMMAND}`,
+      );
     return missing.length ? 1 : 0;
   }
   try {
@@ -94,6 +138,9 @@ export function main(argv = process.argv.slice(2), { log = (m) => process.stdout
   return 0;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   process.exitCode = main();
 }

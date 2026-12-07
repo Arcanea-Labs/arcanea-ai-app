@@ -11,7 +11,13 @@
  * may use a model, but validation must not.
  */
 
-import { ELEMENTS, GODBEASTS, GUARDIANS, HOUSES, getRankFromGates } from "../canon.js";
+import {
+  ELEMENTS,
+  GODBEASTS,
+  GUARDIANS,
+  HOUSES,
+  getRankFromGates,
+} from "../canon.js";
 import type { Godbeast, Guardian, MagicRank } from "../types.js";
 import { finding } from "./types.js";
 import type { Finding, Severity, StoryTime } from "./types.js";
@@ -105,7 +111,9 @@ const norm = (s: string) => s.trim().toLowerCase();
  * Builds the canon rule set. Each rule cites the data it came from in its
  * statement, so a finding can be traced back to a canon table, not a vibe.
  */
-export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldRule[] {
+export function buildCanonRules(
+  canon: CanonSource = WORLD_ENGINE_CANON,
+): WorldRule[] {
   const elements = new Set(canon.elements.map(norm));
   const houses = new Set(canon.houses.map(norm));
   const guardianByName = new Map(canon.guardians.map((g) => [norm(g.name), g]));
@@ -121,9 +129,14 @@ export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldR
       scope: "canon",
       severity: "error",
       check: (f) => {
-        const used = [...(f.elements ?? []), ...(f.magic ?? []).map((m) => m.element),
-          ...(f.characters ?? []).map((c) => c.element)].filter((e): e is string => !!e);
-        return used.filter((e) => !elements.has(norm(e))).map((e) => `unknown element "${e}"`);
+        const used = [
+          ...(f.elements ?? []),
+          ...(f.magic ?? []).map((m) => m.element),
+          ...(f.characters ?? []).map((c) => c.element),
+        ].filter((e): e is string => !!e);
+        return used
+          .filter((e) => !elements.has(norm(e)))
+          .map((e) => `unknown element "${e}"`);
       },
     },
     {
@@ -132,9 +145,13 @@ export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldR
       scope: "canon",
       severity: "error",
       check: (f) => {
-        const used = [...(f.houses ?? []), ...(f.characters ?? []).map((c) => c.house)]
-          .filter((h): h is string => !!h);
-        return used.filter((h) => !houses.has(norm(h.replace(/^house\s+/i, "")))).map((h) => `unknown House "${h}"`);
+        const used = [
+          ...(f.houses ?? []),
+          ...(f.characters ?? []).map((c) => c.house),
+        ].filter((h): h is string => !!h);
+        return used
+          .filter((h) => !houses.has(norm(h.replace(/^house\s+/i, ""))))
+          .map((h) => `unknown House "${h}"`);
       },
     },
     {
@@ -144,12 +161,26 @@ export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldR
       severity: "error",
       check: (f) => {
         const out: string[] = [];
-        const isGate = (n: number) => Number.isInteger(n) && n >= 1 && n <= canon.maxGate;
-        for (const m of f.magic ?? []) if (m.gate !== undefined && !isGate(m.gate)) out.push(`magic by ${m.casterId} at nonexistent Gate ${m.gate}`);
-        for (const g of f.guardians ?? []) if (g.gate !== undefined && !isGate(g.gate)) out.push(`${g.name} placed at nonexistent Gate ${g.gate}`);
-        for (const b of f.godbeasts ?? []) if (b.gate !== undefined && !isGate(b.gate)) out.push(`${b.name} placed at nonexistent Gate ${b.gate}`);
+        const isGate = (n: number) =>
+          Number.isInteger(n) && n >= 1 && n <= canon.maxGate;
+        for (const m of f.magic ?? [])
+          if (m.gate !== undefined && !isGate(m.gate))
+            out.push(`magic by ${m.casterId} at nonexistent Gate ${m.gate}`);
+        for (const g of f.guardians ?? [])
+          if (g.gate !== undefined && !isGate(g.gate))
+            out.push(`${g.name} placed at nonexistent Gate ${g.gate}`);
+        for (const b of f.godbeasts ?? [])
+          if (b.gate !== undefined && !isGate(b.gate))
+            out.push(`${b.name} placed at nonexistent Gate ${b.gate}`);
         for (const c of f.characters ?? []) {
-          if (c.gatesOpen !== undefined && !(Number.isInteger(c.gatesOpen) && c.gatesOpen >= 0 && c.gatesOpen <= canon.maxGate)) {
+          if (
+            c.gatesOpen !== undefined &&
+            !(
+              Number.isInteger(c.gatesOpen) &&
+              c.gatesOpen >= 0 &&
+              c.gatesOpen <= canon.maxGate
+            )
+          ) {
             out.push(`${c.id} has ${c.gatesOpen} Gates open`);
           }
         }
@@ -165,10 +196,19 @@ export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldR
         const out: string[] = [];
         for (const m of f.guardians ?? []) {
           const g = guardianByName.get(norm(m.name));
-          if (!g) { out.push(`"${m.name}" is not one of the Guardians`); continue; }
-          if (m.gate !== undefined && m.gate !== g.gate) out.push(`${g.name} keeps Gate ${g.gate}, not Gate ${m.gate}`);
-          if (m.domain !== undefined && norm(m.domain) !== norm(g.domain)) out.push(`${g.name}'s domain is ${g.domain}, not ${m.domain}`);
-          if (m.element !== undefined && norm(g.element) !== universalElement && norm(m.element) !== norm(g.element)) {
+          if (!g) {
+            out.push(`"${m.name}" is not one of the Guardians`);
+            continue;
+          }
+          if (m.gate !== undefined && m.gate !== g.gate)
+            out.push(`${g.name} keeps Gate ${g.gate}, not Gate ${m.gate}`);
+          if (m.domain !== undefined && norm(m.domain) !== norm(g.domain))
+            out.push(`${g.name}'s domain is ${g.domain}, not ${m.domain}`);
+          if (
+            m.element !== undefined &&
+            norm(g.element) !== universalElement &&
+            norm(m.element) !== norm(g.element)
+          ) {
             out.push(`${g.name}'s element is ${g.element}, not ${m.element}`);
           }
         }
@@ -184,8 +224,14 @@ export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldR
         const out: string[] = [];
         for (const m of f.godbeasts ?? []) {
           const b = godbeastByName.get(norm(m.name));
-          if (!b) { out.push(`"${m.name}" is not a canonical Godbeast`); continue; }
-          if (m.gate !== undefined && m.gate !== b.gate) out.push(`${b.name} is bound to Gate ${b.gate}, not Gate ${m.gate}`);
+          if (!b) {
+            out.push(`"${m.name}" is not a canonical Godbeast`);
+            continue;
+          }
+          if (m.gate !== undefined && m.gate !== b.gate)
+            out.push(
+              `${b.name} is bound to Gate ${b.gate}, not Gate ${m.gate}`,
+            );
         }
         // A Guardian paired with a Godbeast must share its Gate.
         for (const m of f.guardians ?? []) {
@@ -195,7 +241,9 @@ export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldR
           if (!g || !b) continue; // identity rules report unknown names
           if (g.gate !== b.gate) {
             const expected = godbeastByGate.get(g.gate);
-            out.push(`${g.name} (Gate ${g.gate}) is paired with ${b.name} (Gate ${b.gate})${expected ? `; Gate ${g.gate}'s Godbeast is ${expected.name}` : ""}`);
+            out.push(
+              `${g.name} (Gate ${g.gate}) is paired with ${b.name} (Gate ${b.gate})${expected ? `; Gate ${g.gate}'s Godbeast is ${expected.name}` : ""}`,
+            );
           }
         }
         return out;
@@ -203,14 +251,20 @@ export function buildCanonRules(canon: CanonSource = WORLD_ENGINE_CANON): WorldR
     },
     {
       id: "canon.rank.gates",
-      statement: "A character's magic rank is determined by how many Gates they have opened (getRankFromGates).",
+      statement:
+        "A character's magic rank is determined by how many Gates they have opened (getRankFromGates).",
       scope: "canon",
       severity: "error",
       check: (f) =>
         (f.characters ?? [])
           .filter((c) => c.rank !== undefined && c.gatesOpen !== undefined)
-          .filter((c) => norm(canon.rankForGates(c.gatesOpen!)) !== norm(c.rank!))
-          .map((c) => `${c.id} has ${c.gatesOpen} Gates open, which makes them ${canon.rankForGates(c.gatesOpen!)}, not ${c.rank}`),
+          .filter(
+            (c) => norm(canon.rankForGates(c.gatesOpen!)) !== norm(c.rank!),
+          )
+          .map(
+            (c) =>
+              `${c.id} has ${c.gatesOpen} Gates open, which makes them ${canon.rankForGates(c.gatesOpen!)}, not ${c.rank}`,
+          ),
     },
   ];
 }
@@ -226,7 +280,10 @@ function ruleApplies(rule: WorldRule, facts: SceneFacts): boolean {
  * documentation for humans and produce no findings. A check that throws is
  * reported as RULE_ERROR rather than crashing the whole validation.
  */
-export function validateScene(facts: SceneFacts, rules: readonly WorldRule[]): Finding[] {
+export function validateScene(
+  facts: SceneFacts,
+  rules: readonly WorldRule[],
+): Finding[] {
   const findings: Finding[] = [];
   for (const rule of rules) {
     if (!rule.check || !ruleApplies(rule, facts)) continue;
@@ -234,14 +291,29 @@ export function validateScene(facts: SceneFacts, rules: readonly WorldRule[]): F
     try {
       result = rule.check(facts);
     } catch (err) {
-      findings.push(finding("RULE_ERROR", "error",
-        `rule ${rule.id} threw: ${(err as Error).message}`, [facts.sceneRef], [rule.id]));
+      findings.push(
+        finding(
+          "RULE_ERROR",
+          "error",
+          `rule ${rule.id} threw: ${(err as Error).message}`,
+          [facts.sceneRef],
+          [rule.id],
+        ),
+      );
       continue;
     }
     if (result === true) continue;
     const messages = result === false ? [rule.statement] : [...result];
     for (const message of messages) {
-      findings.push(finding("WORLD_RULE_VIOLATION", rule.severity, `${rule.id}: ${message}`, [facts.sceneRef], [rule.id]));
+      findings.push(
+        finding(
+          "WORLD_RULE_VIOLATION",
+          rule.severity,
+          `${rule.id}: ${message}`,
+          [facts.sceneRef],
+          [rule.id],
+        ),
+      );
     }
   }
   return findings;

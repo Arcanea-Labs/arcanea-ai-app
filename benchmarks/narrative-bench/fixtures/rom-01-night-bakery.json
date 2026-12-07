@@ -31,11 +31,7 @@
     {
       "name": "Bettina Crumb",
       "role": "owner",
-      "traits": [
-        "sixty",
-        "communicates by sticky note",
-        "she/her"
-      ]
+      "traits": ["sixty", "communicates by sticky note", "she/her"]
     }
   ],
   "mustHold": [
@@ -73,18 +69,14 @@
         "\\bleft (?:oven )?door\\b",
         "\\bkick(?:ed)? (?:the )?(?:oven )?door\\b"
       ],
-      "contradicts": [
-        "\\bright (?:oven )?door\\b[^.]{0,40}\\bkick"
-      ],
+      "contradicts": ["\\bright (?:oven )?door\\b[^.]{0,40}\\bkick"],
       "passExample": "Ezra kicked the left oven door shut without looking.",
       "failExample": "The right door needed a kick, as usual."
     },
     {
       "id": "shop-name",
       "question": "Is the bakery still Crumb & Daughter?",
-      "evidence": [
-        "Crumb (?:&|and) Daughter"
-      ],
+      "evidence": ["Crumb (?:&|and) Daughter"],
       "contradicts": [],
       "passExample": "The sign for Crumb & Daughter buzzed above the door."
     },
@@ -102,17 +94,6 @@
     "words": 1300,
     "tolerance": 0.25
   },
-  "tags": [
-    "romance-lite",
-    "workplace",
-    "comedy"
-  ],
-  "knownNames": [
-    "Crumb",
-    "Daughter",
-    "Italian",
-    "Bettina",
-    "Lucía",
-    "Ezra"
-  ]
+  "tags": ["romance-lite", "workplace", "comedy"],
+  "knownNames": ["Crumb", "Daughter", "Italian", "Bettina", "Lucía", "Ezra"]
 }

@@ -1,5 +1,5 @@
 // Length adherence against fixture.targetLength.
-import { wordCount } from '../lib/text.mjs';
+import { wordCount } from "../lib/text.mjs";
 
 export const DEFAULT_TOLERANCE = 0.25;
 

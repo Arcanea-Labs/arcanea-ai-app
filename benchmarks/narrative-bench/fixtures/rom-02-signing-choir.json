@@ -13,11 +13,7 @@
     {
       "name": "Hattie Lund",
       "role": "hearing choir director",
-      "traits": [
-        "perfectionist",
-        "learning BSL slowly",
-        "she/her"
-      ]
+      "traits": ["perfectionist", "learning BSL slowly", "she/her"]
     },
     {
       "name": "Rafferty Dunn",
@@ -32,20 +28,14 @@
     {
       "name": "Ivy Chen",
       "role": "choir founder",
-      "traits": [
-        "hard of hearing",
-        "runs the whiteboard",
-        "she/her"
-      ]
+      "traits": ["hard of hearing", "runs the whiteboard", "she/her"]
     }
   ],
   "mustHold": [
     {
       "id": "bsl",
       "fact": "The choir performs in British Sign Language.",
-      "contradicts": [
-        "\\b(?:American Sign Language|ASL)\\b"
-      ],
+      "contradicts": ["\\b(?:American Sign Language|ASL)\\b"],
       "violationExample": "They performed in American Sign Language."
     },
     {
@@ -69,18 +59,14 @@
     {
       "id": "choir-name",
       "question": "Is the choir called the Wednesday Hands?",
-      "evidence": [
-        "\\bWednesday Hands\\b"
-      ],
+      "evidence": ["\\bWednesday Hands\\b"],
       "contradicts": [],
       "passExample": "The Wednesday Hands gathered under the strip lights."
     },
     {
       "id": "concert-april",
       "question": "Is the concert in April?",
-      "evidence": [
-        "\\bApril\\b"
-      ],
+      "evidence": ["\\bApril\\b"],
       "contradicts": [
         "\\bconcert\\b[^.]{0,40}\\b(?:May|June|March|December)\\b"
       ],
@@ -90,9 +76,7 @@
     {
       "id": "rafferty-carpenter",
       "question": "Is Rafferty a carpenter?",
-      "evidence": [
-        "\\b(?:carpenter|carpentry|sawdust|workshop)\\b"
-      ],
+      "evidence": ["\\b(?:carpenter|carpentry|sawdust|workshop)\\b"],
       "contradicts": [
         "\\bRafferty\\b[^.]{0,40}\\b(?:plumber|electrician|accountant)\\b"
       ],
@@ -104,10 +88,7 @@
     "words": 1300,
     "tolerance": 0.25
   },
-  "tags": [
-    "romance-lite",
-    "disability-representation"
-  ],
+  "tags": ["romance-lite", "disability-representation"],
   "knownNames": [
     "Wednesday",
     "Hands",

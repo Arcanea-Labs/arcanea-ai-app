@@ -60,12 +60,16 @@ export const ORDINAL_TIME: TimeModel = Object.freeze({ kind: "ordinal" });
  * day length. Flattening once, through the universe's own model, keeps all
  * comparisons consistent and makes "same instant" an exact equality.
  */
-export function toTick(time: StoryTime, model: TimeModel = ORDINAL_TIME): number {
+export function toTick(
+  time: StoryTime,
+  model: TimeModel = ORDINAL_TIME,
+): number {
   if (typeof time === "number") {
     if (model.kind !== "ordinal") {
       throw new TypeError(`Ordinal time ${time} used in a calendar universe`);
     }
-    if (!Number.isFinite(time)) throw new RangeError("Story-time must be finite");
+    if (!Number.isFinite(time))
+      throw new RangeError("Story-time must be finite");
     return time;
   }
   if (model.kind !== "calendar") {
@@ -75,14 +79,22 @@ export function toTick(time: StoryTime, model: TimeModel = ORDINAL_TIME): number
   const month = time.month ?? 1;
   const day = time.day ?? 1;
   const hour = time.hour ?? 0;
-  if (month < 1 || month > monthsPerYear) throw new RangeError(`Month ${month} outside 1..${monthsPerYear}`);
-  if (day < 1 || day > daysPerMonth) throw new RangeError(`Day ${day} outside 1..${daysPerMonth}`);
-  if (hour < 0 || hour >= hoursPerDay) throw new RangeError(`Hour ${hour} outside 0..${hoursPerDay - 1}`);
-  const days = (time.year * monthsPerYear + (month - 1)) * daysPerMonth + (day - 1);
+  if (month < 1 || month > monthsPerYear)
+    throw new RangeError(`Month ${month} outside 1..${monthsPerYear}`);
+  if (day < 1 || day > daysPerMonth)
+    throw new RangeError(`Day ${day} outside 1..${daysPerMonth}`);
+  if (hour < 0 || hour >= hoursPerDay)
+    throw new RangeError(`Hour ${hour} outside 0..${hoursPerDay - 1}`);
+  const days =
+    (time.year * monthsPerYear + (month - 1)) * daysPerMonth + (day - 1);
   return days * hoursPerDay + hour;
 }
 
-export function compareStoryTime(a: StoryTime, b: StoryTime, model: TimeModel = ORDINAL_TIME): number {
+export function compareStoryTime(
+  a: StoryTime,
+  b: StoryTime,
+  model: TimeModel = ORDINAL_TIME,
+): number {
   return toTick(a, model) - toTick(b, model);
 }
 
@@ -102,6 +114,18 @@ export function finding(
   sceneRefs: Array<string | undefined>,
   subjects: string[],
 ): Finding {
-  const refs = [...new Set(sceneRefs.filter((r): r is string => typeof r === "string" && r.length > 0))];
-  return { code, severity, message, sceneRefs: refs, subjects: [...new Set(subjects)] };
+  const refs = [
+    ...new Set(
+      sceneRefs.filter(
+        (r): r is string => typeof r === "string" && r.length > 0,
+      ),
+    ),
+  ];
+  return {
+    code,
+    severity,
+    message,
+    sceneRefs: refs,
+    subjects: [...new Set(subjects)],
+  };
 }

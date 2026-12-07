@@ -3,13 +3,32 @@
  * iterator of events, checkpointing after every completed unit.
  */
 
-import { assertSafeJobId, type Checkpoint, type CheckpointStore } from "./checkpoint.js";
+import {
+  assertSafeJobId,
+  type Checkpoint,
+  type CheckpointStore,
+} from "./checkpoint.js";
 import type { CanonGate } from "./canon-gate.js";
-import { SafetyRefusalError, type CompletedStageSummary, type NarrativeModel } from "./models.js";
+import {
+  SafetyRefusalError,
+  type CompletedStageSummary,
+  type NarrativeModel,
+} from "./models.js";
 import { defaultPromptBuilder, type PromptBuilder } from "./prompts.js";
-import { makeReceipt, totalCost, type CostReceipt, type CostTotal, type PricingTable } from "./receipts.js";
+import {
+  makeReceipt,
+  totalCost,
+  type CostReceipt,
+  type CostTotal,
+  type PricingTable,
+} from "./receipts.js";
 import type { CanonReview, StageResult } from "./runner-types.js";
-import { BOOK_STAGES, CHAPTER_STAGES, parseStage, type StageName } from "./stages.js";
+import {
+  BOOK_STAGES,
+  CHAPTER_STAGES,
+  parseStage,
+  type StageName,
+} from "./stages.js";
 
 export interface JobSpec {
   jobId: string;
@@ -37,18 +56,45 @@ export interface Unit {
   chapterIndex?: number;
 }
 
-export type ErrorCode = "validation_exhausted" | "canon_block" | "safety_refusal" | "model_error" | "job_mismatch";
+export type ErrorCode =
+  | "validation_exhausted"
+  | "canon_block"
+  | "safety_refusal"
+  | "model_error"
+  | "job_mismatch";
 
 export type StoryEvent =
   | { type: "resumed"; jobId: string; completedUnits: number }
   | { type: "stage_skipped"; stage: StageName; unit: string }
   | { type: "stage_start"; stage: StageName; unit: string; attempt: number }
   | { type: "receipt"; receipt: CostReceipt }
-  | { type: "validation_failed"; stage: StageName; unit: string; attempt: number; errors: string[] }
-  | { type: "canon_review"; stage: StageName; unit: string; review: CanonReview }
-  | { type: "stage_complete"; stage: StageName; unit: string; result: StageResult }
+  | {
+      type: "validation_failed";
+      stage: StageName;
+      unit: string;
+      attempt: number;
+      errors: string[];
+    }
+  | {
+      type: "canon_review";
+      stage: StageName;
+      unit: string;
+      review: CanonReview;
+    }
+  | {
+      type: "stage_complete";
+      stage: StageName;
+      unit: string;
+      result: StageResult;
+    }
   | { type: "checkpoint"; jobId: string; completedUnits: number }
-  | { type: "error"; code: ErrorCode; message: string; stage?: StageName; unit?: string }
+  | {
+      type: "error";
+      code: ErrorCode;
+      message: string;
+      stage?: StageName;
+      unit?: string;
+    }
   | { type: "aborted"; stage?: StageName; unit?: string }
   | { type: "done"; jobId: string; results: StageResult[]; cost: CostTotal };
 
@@ -69,36 +115,54 @@ export function unitKey(u: { stage: StageName; unit: string }): string {
 export function planUnits(chapterCount: number): Unit[] {
   const units: Unit[] = BOOK_STAGES.map((stage) => ({ stage, unit: "book" }));
   for (let i = 1; i <= chapterCount; i++) {
-    for (const stage of CHAPTER_STAGES) units.push({ stage, unit: `ch-${i}`, chapterIndex: i });
+    for (const stage of CHAPTER_STAGES)
+      units.push({ stage, unit: `ch-${i}`, chapterIndex: i });
   }
   return units;
 }
 
 function validateSpec(spec: JobSpec): void {
   assertSafeJobId(spec.jobId);
-  if (typeof spec.premise !== "string" || spec.premise.trim().length === 0) throw new TypeError("premise is required");
-  if (!Number.isInteger(spec.chapterCount) || spec.chapterCount < 1 || spec.chapterCount > 200) {
+  if (typeof spec.premise !== "string" || spec.premise.trim().length === 0)
+    throw new TypeError("premise is required");
+  if (
+    !Number.isInteger(spec.chapterCount) ||
+    spec.chapterCount < 1 ||
+    spec.chapterCount > 200
+  ) {
     throw new RangeError("chapterCount must be an integer in [1, 200]");
   }
-  if (!spec.model || typeof spec.model.generate !== "function") throw new TypeError("model is required");
+  if (!spec.model || typeof spec.model.generate !== "function")
+    throw new TypeError("model is required");
   if (!spec.store) throw new TypeError("store is required");
-  if (spec.maxAttempts !== undefined && (!Number.isInteger(spec.maxAttempts) || spec.maxAttempts < 1)) {
+  if (
+    spec.maxAttempts !== undefined &&
+    (!Number.isInteger(spec.maxAttempts) || spec.maxAttempts < 1)
+  ) {
     throw new RangeError("maxAttempts must be a positive integer");
   }
 }
 
 function isAbort(e: unknown, signal: AbortSignal | undefined): boolean {
-  return Boolean(signal?.aborted) || (e instanceof Error && e.name === "AbortError");
+  return (
+    Boolean(signal?.aborted) || (e instanceof Error && e.name === "AbortError")
+  );
 }
 
-export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void, undefined> {
+export async function* runStory(
+  spec: JobSpec,
+): AsyncGenerator<StoryEvent, void, undefined> {
   validateSpec(spec);
   const now = spec.now ?? (() => new Date());
   const maxAttempts = spec.maxAttempts ?? 3;
   const build = spec.promptBuilder ?? defaultPromptBuilder;
 
   const existing = await spec.store.load(spec.jobId);
-  if (existing && (existing.premise !== spec.premise || existing.chapterCount !== spec.chapterCount)) {
+  if (
+    existing &&
+    (existing.premise !== spec.premise ||
+      existing.chapterCount !== spec.chapterCount)
+  ) {
     yield {
       type: "error",
       code: "job_mismatch",
@@ -115,11 +179,18 @@ export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void,
     receipts: [],
     updatedAt: now().toISOString(),
   };
-  if (existing) yield { type: "resumed", jobId: spec.jobId, completedUnits: Object.keys(existing.completed).length };
+  if (existing)
+    yield {
+      type: "resumed",
+      jobId: spec.jobId,
+      completedUnits: Object.keys(existing.completed).length,
+    };
 
   const units = planUnits(spec.chapterCount);
   const orderedResults = (): StageResult[] =>
-    units.map((u) => cp.completed[unitKey(u)]).filter((r): r is StageResult => r !== undefined);
+    units
+      .map((u) => cp.completed[unitKey(u)])
+      .filter((r): r is StageResult => r !== undefined);
   const save = async (): Promise<void> => {
     cp.updatedAt = now().toISOString();
     await spec.store.save(cp);
@@ -149,7 +220,10 @@ export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void,
         completed,
         retryErrors,
       });
-      const completedStages: CompletedStageSummary[] = completed.map((r) => ({ stage: r.stage, unit: r.unit }));
+      const completedStages: CompletedStageSummary[] = completed.map((r) => ({
+        stage: r.stage,
+        unit: r.unit,
+      }));
 
       let gen;
       try {
@@ -165,9 +239,21 @@ export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void,
         if (isAbort(e, spec.signal)) {
           yield { type: "aborted", stage: u.stage, unit: u.unit };
         } else if (e instanceof SafetyRefusalError) {
-          yield { type: "error", code: "safety_refusal", message: e.message, stage: u.stage, unit: u.unit };
+          yield {
+            type: "error",
+            code: "safety_refusal",
+            message: e.message,
+            stage: u.stage,
+            unit: u.unit,
+          };
         } else {
-          yield { type: "error", code: "model_error", message: (e as Error).message ?? String(e), stage: u.stage, unit: u.unit };
+          yield {
+            type: "error",
+            code: "model_error",
+            message: (e as Error).message ?? String(e),
+            stage: u.stage,
+            unit: u.unit,
+          };
         }
         return;
       }
@@ -189,11 +275,18 @@ export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void,
 
       const parsed = parseStage(u.stage, gen.text, {
         chapterIndex: u.chapterIndex,
-        expectedChapters: u.stage === "chapters_plan" ? spec.chapterCount : undefined,
+        expectedChapters:
+          u.stage === "chapters_plan" ? spec.chapterCount : undefined,
       });
       if (!parsed.ok) {
         retryErrors = parsed.errors;
-        yield { type: "validation_failed", stage: u.stage, unit: u.unit, attempt, errors: parsed.errors };
+        yield {
+          type: "validation_failed",
+          stage: u.stage,
+          unit: u.unit,
+          attempt,
+          errors: parsed.errors,
+        };
         continue;
       }
       accepted = {
@@ -220,7 +313,9 @@ export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void,
     }
 
     if (spec.canonGate) {
-      const review = await spec.canonGate.review(accepted, { completed: orderedResults() });
+      const review = await spec.canonGate.review(accepted, {
+        completed: orderedResults(),
+      });
       accepted.canon = review;
       yield { type: "canon_review", stage: u.stage, unit: u.unit, review };
       if (review.verdict === "block") {
@@ -228,7 +323,10 @@ export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void,
         yield {
           type: "error",
           code: "canon_block",
-          message: review.findings.filter((f) => f.severity === "block").map((f) => f.message).join("; "),
+          message: review.findings
+            .filter((f) => f.severity === "block")
+            .map((f) => f.message)
+            .join("; "),
           stage: u.stage,
           unit: u.unit,
         };
@@ -238,25 +336,49 @@ export async function* runStory(spec: JobSpec): AsyncGenerator<StoryEvent, void,
 
     cp.completed[key] = accepted;
     await save();
-    yield { type: "stage_complete", stage: u.stage, unit: u.unit, result: accepted };
-    yield { type: "checkpoint", jobId: spec.jobId, completedUnits: Object.keys(cp.completed).length };
+    yield {
+      type: "stage_complete",
+      stage: u.stage,
+      unit: u.unit,
+      result: accepted,
+    };
+    yield {
+      type: "checkpoint",
+      jobId: spec.jobId,
+      completedUnits: Object.keys(cp.completed).length,
+    };
   }
 
-  yield { type: "done", jobId: spec.jobId, results: orderedResults(), cost: totalCost(cp.receipts) };
+  yield {
+    type: "done",
+    jobId: spec.jobId,
+    results: orderedResults(),
+    cost: totalCost(cp.receipts),
+  };
 }
 
 export type ResumeOptions = Omit<JobSpec, "jobId" | "premise" | "chapterCount">;
 
 /** Continue a checkpointed job. Finished units are skipped, not regenerated. */
-export async function* resume(jobId: string, opts: ResumeOptions): AsyncGenerator<StoryEvent, void, undefined> {
+export async function* resume(
+  jobId: string,
+  opts: ResumeOptions,
+): AsyncGenerator<StoryEvent, void, undefined> {
   assertSafeJobId(jobId);
   const cp = await opts.store.load(jobId);
   if (!cp) throw new Error(`no checkpoint found for job ${jobId}`);
-  yield* runStory({ ...opts, jobId, premise: cp.premise, chapterCount: cp.chapterCount });
+  yield* runStory({
+    ...opts,
+    jobId,
+    premise: cp.premise,
+    chapterCount: cp.chapterCount,
+  });
 }
 
 /** Drain an event stream into an array (handy for scripts and tests). */
-export async function collect(events: AsyncIterable<StoryEvent>): Promise<StoryEvent[]> {
+export async function collect(
+  events: AsyncIterable<StoryEvent>,
+): Promise<StoryEvent[]> {
   const out: StoryEvent[] = [];
   for await (const e of events) out.push(e);
   return out;

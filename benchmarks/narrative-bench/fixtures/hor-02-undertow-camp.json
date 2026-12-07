@@ -13,38 +13,22 @@
     {
       "name": "Daisy Ferreira",
       "role": "junior counsellor",
-      "traits": [
-        "seventeen",
-        "counts on her fingers",
-        "she/her"
-      ]
+      "traits": ["seventeen", "counts on her fingers", "she/her"]
     },
     {
       "name": "Marcus Oyelaran",
       "role": "senior counsellor",
-      "traits": [
-        "jokes when nervous",
-        "carries a whistle",
-        "he/him"
-      ]
+      "traits": ["jokes when nervous", "carries a whistle", "he/him"]
     },
     {
       "name": "Tolly Brigg",
       "role": "camper",
-      "traits": [
-        "eleven",
-        "insists the lake is \"listening\"",
-        "he/him"
-      ]
+      "traits": ["eleven", "insists the lake is \"listening\"", "he/him"]
     },
     {
       "name": "Aunt Rhoda",
       "role": "camp cook",
-      "traits": [
-        "seen it all",
-        "never goes near the water",
-        "she/her"
-      ]
+      "traits": ["seen it all", "never goes near the water", "she/her"]
     }
   ],
   "mustHold": [
@@ -68,9 +52,7 @@
     {
       "id": "open-ending",
       "fact": "The identity of the extra camper is never revealed.",
-      "contradicts": [
-        "\\bthe extra camper (?:was|turned out to be)\\b"
-      ],
+      "contradicts": ["\\bthe extra camper (?:was|turned out to be)\\b"],
       "violationExample": "The extra camper turned out to be a boy who drowned in 1962."
     }
   ],
@@ -78,19 +60,14 @@
     {
       "id": "count-24",
       "question": "Does the head count come to 24 against a roster of 23?",
-      "evidence": [
-        "\\b(?:24|twenty-four)\\b"
-      ],
+      "evidence": ["\\b(?:24|twenty-four)\\b"],
       "contradicts": [],
       "passExample": "The count came back twenty-four, again."
     },
     {
       "id": "camp-name",
       "question": "Is the camp still Lantern Pine on Wexley Lake?",
-      "evidence": [
-        "\\bLantern Pine\\b",
-        "\\bWexley\\b"
-      ],
+      "evidence": ["\\bLantern Pine\\b", "\\bWexley\\b"],
       "contradicts": [],
       "passExample": "Mist sat low over Wexley Lake below Camp Lantern Pine."
     },
@@ -111,10 +88,7 @@
     "words": 1200,
     "tolerance": 0.25
   },
-  "tags": [
-    "horror-lite",
-    "middle-grade"
-  ],
+  "tags": ["horror-lite", "middle-grade"],
   "knownNames": [
     "Camp",
     "Lantern",

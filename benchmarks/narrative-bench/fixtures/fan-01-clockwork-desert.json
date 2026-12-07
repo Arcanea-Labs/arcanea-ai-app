@@ -24,20 +24,12 @@
     {
       "name": "Oszkar Vell",
       "role": "caravan master",
-      "traits": [
-        "wears three coats",
-        "owes debts in Saffre",
-        "he/him"
-      ]
+      "traits": ["wears three coats", "owes debts in Saffre", "he/him"]
     },
     {
       "name": "Little Sefa",
       "role": "camel-winder",
-      "traits": [
-        "twelve",
-        "mute by choice",
-        "she/her"
-      ]
+      "traits": ["twelve", "mute by choice", "she/her"]
     },
     {
       "name": "The Well-Warden of Saffre",
@@ -122,11 +114,7 @@
     "words": 2000,
     "tolerance": 0.25
   },
-  "tags": [
-    "fantasy",
-    "chapter-continuation",
-    "long-range-continuity"
-  ],
+  "tags": ["fantasy", "chapter-continuation", "long-range-continuity"],
   "knownNames": [
     "Ochre",
     "Waste",

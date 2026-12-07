@@ -11,7 +11,13 @@ import type { NarrativeAct, NarrativeArc } from "../types.js";
 import { finding, ORDINAL_TIME, toTick } from "./types.js";
 import type { Finding, StoryTime, TimeModel } from "./types.js";
 
-export type PlanLevel = "universe" | "series" | "book" | "arc" | "chapter" | "scene";
+export type PlanLevel =
+  | "universe"
+  | "series"
+  | "book"
+  | "arc"
+  | "chapter"
+  | "scene";
 
 /** Fields every plan node may carry. */
 export interface PlanNodeBase {
@@ -68,7 +74,13 @@ export interface UniversePlan extends PlanNodeBase {
   series: SeriesPlan[];
 }
 
-export type PlanNode = UniversePlan | SeriesPlan | BookPlan | ArcPlan | ChapterPlan | ScenePlan;
+export type PlanNode =
+  | UniversePlan
+  | SeriesPlan
+  | BookPlan
+  | ArcPlan
+  | ChapterPlan
+  | ScenePlan;
 
 export interface LocatedNode<T extends PlanNode = PlanNode> {
   node: T;
@@ -78,12 +90,18 @@ export interface LocatedNode<T extends PlanNode = PlanNode> {
 
 function childrenOf(node: PlanNode): PlanNode[] {
   switch (node.level) {
-    case "universe": return node.series;
-    case "series": return node.books;
-    case "book": return node.arcs;
-    case "arc": return node.chapters;
-    case "chapter": return node.scenes;
-    case "scene": return [];
+    case "universe":
+      return node.series;
+    case "series":
+      return node.books;
+    case "book":
+      return node.arcs;
+    case "arc":
+      return node.chapters;
+    case "chapter":
+      return node.scenes;
+    case "scene":
+      return [];
   }
 }
 
@@ -101,7 +119,9 @@ export function walkPlan(root: PlanNode): LocatedNode[] {
 
 /** All scenes in reading order; `path` is the canonical sceneRef. */
 export function collectScenes(root: PlanNode): Array<LocatedNode<ScenePlan>> {
-  return walkPlan(root).filter((l): l is LocatedNode<ScenePlan> => l.node.level === "scene");
+  return walkPlan(root).filter(
+    (l): l is LocatedNode<ScenePlan> => l.node.level === "scene",
+  );
 }
 
 /**
@@ -149,8 +169,15 @@ export function validatePlanStructure(universe: UniversePlan): Finding[] {
     const key = `${node.level}:${node.id}`;
     const prior = seen.get(key);
     if (prior !== undefined) {
-      findings.push(finding("DUPLICATE_PLAN_ID", "error",
-        `${node.level} id "${node.id}" is used at ${prior} and ${path}`, [prior, path], [node.id]));
+      findings.push(
+        finding(
+          "DUPLICATE_PLAN_ID",
+          "error",
+          `${node.level} id "${node.id}" is used at ${prior} and ${path}`,
+          [prior, path],
+          [node.id],
+        ),
+      );
     } else {
       seen.set(key, path);
     }
@@ -158,9 +185,15 @@ export function validatePlanStructure(universe: UniversePlan): Finding[] {
     const expected = EXPECTED_CHILD[node.level];
     for (const child of childrenOf(node)) {
       if (child.level !== expected) {
-        findings.push(finding("BAD_NESTING", "error",
-          `${child.level} "${child.id}" cannot sit directly under ${node.level} "${node.id}"`,
-          [`${path}/${child.id}`], [child.id]));
+        findings.push(
+          finding(
+            "BAD_NESTING",
+            "error",
+            `${child.level} "${child.id}" cannot sit directly under ${node.level} "${node.id}"`,
+            [`${path}/${child.id}`],
+            [child.id],
+          ),
+        );
       }
     }
 
@@ -168,9 +201,15 @@ export function validatePlanStructure(universe: UniversePlan): Finding[] {
       const acts = new Set(node.narrative.acts.map((a) => a.act));
       for (const chapter of node.chapters) {
         if (chapter.act !== undefined && !acts.has(chapter.act)) {
-          findings.push(finding("UNKNOWN_ACT", "error",
-            `chapter "${chapter.id}" serves act ${chapter.act}, but arc "${node.id}" has acts [${[...acts].join(", ")}]`,
-            [`${path}/${chapter.id}`], [chapter.id, node.id]));
+          findings.push(
+            finding(
+              "UNKNOWN_ACT",
+              "error",
+              `chapter "${chapter.id}" serves act ${chapter.act}, but arc "${node.id}" has acts [${[...acts].join(", ")}]`,
+              [`${path}/${chapter.id}`],
+              [chapter.id, node.id],
+            ),
+          );
         }
       }
     }
@@ -180,14 +219,28 @@ export function validatePlanStructure(universe: UniversePlan): Finding[] {
         // toTick validates both the kind and the calendar ranges.
         toTick(node.at, model);
       } catch (err) {
-        findings.push(finding("BAD_STORY_TIME", "error",
-          `scene "${node.id}": ${(err as Error).message}`, [path], [node.id]));
+        findings.push(
+          finding(
+            "BAD_STORY_TIME",
+            "error",
+            `scene "${node.id}": ${(err as Error).message}`,
+            [path],
+            [node.id],
+          ),
+        );
       }
     }
 
     if (node.level !== "scene" && childrenOf(node).length === 0) {
-      findings.push(finding("EMPTY_PLAN_NODE", "info",
-        `${node.level} "${node.id}" has no children yet`, [path], [node.id]));
+      findings.push(
+        finding(
+          "EMPTY_PLAN_NODE",
+          "info",
+          `${node.level} "${node.id}" has no children yet`,
+          [path],
+          [node.id],
+        ),
+      );
     }
 
     for (const child of childrenOf(node)) visit(child, `${path}/${child.id}`);

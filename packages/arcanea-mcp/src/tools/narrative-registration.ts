@@ -1,6 +1,10 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { checkContinuity, planStory, scoreDiversity } from "./narrative-intelligence.js";
+import {
+  checkContinuity,
+  planStory,
+  scoreDiversity,
+} from "./narrative-intelligence.js";
 
 /**
  * Registration for the narrative_* tools. It lives beside the tools rather
@@ -36,9 +40,19 @@ export const characterEventSchema = z.object({
   sceneRef: id,
   at: storyTime,
   changes: z.object({
-    traits: z.object({ add: ids.optional(), remove: ids.optional() }).optional(),
-    relationships: z.record(z.string().max(200), z.string().max(200).nullable()).optional(),
-    knowledge: z.object({ learns: ids.optional(), forgets: ids.optional(), uses: ids.optional() }).optional(),
+    traits: z
+      .object({ add: ids.optional(), remove: ids.optional() })
+      .optional(),
+    relationships: z
+      .record(z.string().max(200), z.string().max(200).nullable())
+      .optional(),
+    knowledge: z
+      .object({
+        learns: ids.optional(),
+        forgets: ids.optional(),
+        uses: ids.optional(),
+      })
+      .optional(),
     location: z.string().max(200).optional(),
     status: z.enum(["alive", "dead", "missing", "transformed"]).optional(),
     statusReason: z.string().max(1000).optional(),
@@ -64,17 +78,56 @@ export const constraintSchema = z.object({
 export const sceneFactsSchema = z.object({
   sceneRef: id,
   at: storyTime.optional(),
-  context: z.object({ universeId: id.optional(), seriesId: id.optional(), bookId: id.optional() }).optional(),
+  context: z
+    .object({
+      universeId: id.optional(),
+      seriesId: id.optional(),
+      bookId: id.optional(),
+    })
+    .optional(),
   characters: z
-    .array(z.object({ id, gatesOpen: z.number().int().optional(), rank: z.string().max(100).optional(), house: z.string().max(100).optional(), element: z.string().max(100).optional() }))
+    .array(
+      z.object({
+        id,
+        gatesOpen: z.number().int().optional(),
+        rank: z.string().max(100).optional(),
+        house: z.string().max(100).optional(),
+        element: z.string().max(100).optional(),
+      }),
+    )
     .max(200)
     .optional(),
-  magic: z.array(z.object({ casterId: id, element: z.string().max(100).optional(), gate: z.number().int().optional() })).max(200).optional(),
+  magic: z
+    .array(
+      z.object({
+        casterId: id,
+        element: z.string().max(100).optional(),
+        gate: z.number().int().optional(),
+      }),
+    )
+    .max(200)
+    .optional(),
   guardians: z
-    .array(z.object({ name: z.string().max(100), gate: z.number().int().optional(), element: z.string().max(100).optional(), domain: z.string().max(200).optional(), godbeast: z.string().max(100).optional() }))
+    .array(
+      z.object({
+        name: z.string().max(100),
+        gate: z.number().int().optional(),
+        element: z.string().max(100).optional(),
+        domain: z.string().max(200).optional(),
+        godbeast: z.string().max(100).optional(),
+      }),
+    )
     .max(50)
     .optional(),
-  godbeasts: z.array(z.object({ name: z.string().max(100), gate: z.number().int().optional() })).max(50).optional(),
+  godbeasts: z
+    .array(
+      z.object({
+        name: z.string().max(100),
+        gate: z.number().int().optional(),
+      }),
+    )
+    .max(50)
+    .optional(),
   houses: z.array(z.string().max(100)).max(50).optional(),
   elements: z.array(z.string().max(100)).max(50).optional(),
 });
@@ -112,7 +165,12 @@ const planNode = z.looseObject({
 export const scoreDiversityInput = z
   .object({
     texts: z
-      .array(z.union([z.string().max(200_000), z.object({ id, text: z.string().max(200_000) })]))
+      .array(
+        z.union([
+          z.string().max(200_000),
+          z.object({ id, text: z.string().max(200_000) }),
+        ]),
+      )
       .max(200)
       .optional(),
     plans: z.array(planNode).max(50).optional(),

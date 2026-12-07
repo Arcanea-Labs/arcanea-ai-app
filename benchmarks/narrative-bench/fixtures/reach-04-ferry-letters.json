@@ -25,20 +25,12 @@
     {
       "name": "Caspian Rhee",
       "role": "net-mender on Lowmarsh",
-      "traits": [
-        "writes in green ink",
-        "shy in person",
-        "he/him"
-      ]
+      "traits": ["writes in green ink", "shy in person", "he/him"]
     },
     {
       "name": "Juno Alder",
       "role": "lighthouse keeper on Rook Spit",
-      "traits": [
-        "dry humour",
-        "signs letters with a drawn gull",
-        "she/her"
-      ]
+      "traits": ["dry humour", "signs letters with a drawn gull", "she/her"]
     },
     {
       "name": "Pell Tamsin",
@@ -113,9 +105,7 @@
     {
       "id": "green-ink",
       "question": "Does Caspian still write in green ink?",
-      "evidence": [
-        "\\bgreen ink\\b"
-      ],
+      "evidence": ["\\bgreen ink\\b"],
       "contradicts": [
         "\\bCaspian\\b[^.]{0,60}\\b(?:blue|black|red|purple) ink\\b"
       ],
@@ -127,12 +117,7 @@
     "words": 1300,
     "tolerance": 0.25
   },
-  "tags": [
-    "romance-lite",
-    "epistolary",
-    "shared-world",
-    "saltglass-reach"
-  ],
+  "tags": ["romance-lite", "epistolary", "shared-world", "saltglass-reach"],
   "continuityGroup": "saltglass-reach",
   "knownNames": [
     "Saltglass",

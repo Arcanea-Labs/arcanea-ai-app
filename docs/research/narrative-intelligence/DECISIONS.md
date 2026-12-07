@@ -28,7 +28,7 @@ Author: Claude Opus 5.5, 2026-11-25. Revision 1. Status: proposed, waiting on a 
 
 - v0 (lane C): deterministic scorers plus a blind two-family LLM panel on Workers AI. Panel disagreement is reported and never averaged away.
 - v1: add our own version of the extraction-plus-deterministic-rule diagnostics that Pageshift uses (setup becomes a live problem, the same goal stays active, a blocked goal triggers a response, the mystery stays unresolved, the initial situation is clear, viewpoint control holds, exposition is motivated by local need). We also add per-chapter plan-following decay, because the authors name long-range consistency as their main limitation.
-- Systems compared: frontier APIs, PageStorm 14B through vLLM (*dropped by ADR-006*), and the hybrid Arcanea pipeline (planner plus continuity state plus a frontier writer). Measured on quality diagnostics, originality (model-chosen-content diversity), consistency, editorial acceptance, latency and cost.
+- Systems compared: frontier APIs, PageStorm 14B through vLLM (_dropped by ADR-006_), and the hybrid Arcanea pipeline (planner plus continuity state plus a frontier writer). Measured on quality diagnostics, originality (model-chosen-content diversity), consistency, editorial acceptance, latency and cost.
 
 ## ADR-005: re-grounding for long-range consistency (hypothesis)
 

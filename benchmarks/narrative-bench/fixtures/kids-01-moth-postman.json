@@ -14,21 +14,12 @@
     {
       "name": "Pip",
       "role": "moth postman",
-      "traits": [
-        "small",
-        "brave",
-        "worries about getting lost",
-        "he/him"
-      ]
+      "traits": ["small", "brave", "worries about getting lost", "he/him"]
     },
     {
       "name": "Grandmother Hoot",
       "role": "owl",
-      "traits": [
-        "wise",
-        "wears spectacles",
-        "she/her"
-      ]
+      "traits": ["wise", "wears spectacles", "she/her"]
     },
     {
       "name": "Bramble",
@@ -42,10 +33,7 @@
     {
       "name": "Luna",
       "role": "glow-worm",
-      "traits": [
-        "helps Pip find the way",
-        "she/her"
-      ]
+      "traits": ["helps Pip find the way", "she/her"]
     }
   ],
   "mustHold": [
@@ -78,18 +66,14 @@
     {
       "id": "petal-letters",
       "question": "Are letters written on petals?",
-      "evidence": [
-        "\\bpetals?\\b"
-      ],
+      "evidence": ["\\bpetals?\\b"],
       "contradicts": [],
       "passExample": "Each letter was written on a petal, soft and pink."
     },
     {
       "id": "hoot-oak",
       "question": "Does Grandmother Hoot sort the post in a hollow oak?",
-      "evidence": [
-        "\\bhollow oak\\b"
-      ],
+      "evidence": ["\\bhollow oak\\b"],
       "contradicts": [
         "\\bGrandmother Hoot\\b[^.]{0,60}\\b(?:barn|pine|chimney|willow)\\b"
       ],
@@ -99,9 +83,7 @@
     {
       "id": "short-sentences",
       "question": "Are most sentences short (read-aloud)?",
-      "evidence": [
-        "\\.\\s+\\S+(?:\\s+\\S+){0,6}\\."
-      ],
+      "evidence": ["\\.\\s+\\S+(?:\\s+\\S+){0,6}\\."],
       "contradicts": [],
       "passExample": "Pip flew. The wind blew. The stars came out."
     }
@@ -110,11 +92,7 @@
     "words": 600,
     "tolerance": 0.3
   },
-  "tags": [
-    "childrens",
-    "picture-book",
-    "read-aloud"
-  ],
+  "tags": ["childrens", "picture-book", "read-aloud"],
   "knownNames": [
     "Pip",
     "Grandmother",

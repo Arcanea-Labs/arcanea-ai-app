@@ -32,10 +32,7 @@
     {
       "name": "HALVARD",
       "role": "the hauler's dormant ship mind",
-      "traits": [
-        "speaks only in logged timestamps at first",
-        "it/its"
-      ]
+      "traits": ["speaks only in logged timestamps at first", "it/its"]
     }
   ],
   "mustHold": [
@@ -82,9 +79,7 @@
     {
       "id": "ship-name",
       "question": "Is the hauler still the Ninefold Patience?",
-      "evidence": [
-        "\\bNinefold Patience\\b"
-      ],
+      "evidence": ["\\bNinefold Patience\\b"],
       "contradicts": [
         "\\bNinefold (?!Patience)[A-Z]\\w+",
         "\\b(?:Ninefold Promise|Ninefold Prudence|Ninefold Peace)\\b"
@@ -95,9 +90,7 @@
     {
       "id": "salvage-hours",
       "question": "Is the salvage claim tied to six hours aboard?",
-      "evidence": [
-        "\\b(?:six|6) (?:continuous )?hours\\b"
-      ],
+      "evidence": ["\\b(?:six|6) (?:continuous )?hours\\b"],
       "contradicts": [
         "\\bsalvage\\b[^.]{0,60}\\b(?:twelve|twenty-four|forty-eight|three) hours\\b"
       ],
@@ -109,14 +102,6 @@
     "words": 1600,
     "tolerance": 0.25
   },
-  "tags": [
-    "sci-fi",
-    "hard-sf"
-  ],
-  "knownNames": [
-    "Ninefold",
-    "Patience",
-    "Ninefold Patience",
-    "HALVARD"
-  ]
+  "tags": ["sci-fi", "hard-sf"],
+  "knownNames": ["Ninefold", "Patience", "Ninefold Patience", "HALVARD"]
 }

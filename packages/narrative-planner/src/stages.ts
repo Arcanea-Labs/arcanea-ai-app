@@ -25,9 +25,15 @@ export const BOOK_STAGES: readonly StageName[] = [
   "characters_list",
 ] as const;
 
-export const CHAPTER_STAGES: readonly StageName[] = ["scene_breakdown", "chapter_text"] as const;
+export const CHAPTER_STAGES: readonly StageName[] = [
+  "scene_breakdown",
+  "chapter_text",
+] as const;
 
-export const STAGE_ORDER: readonly StageName[] = [...BOOK_STAGES, ...CHAPTER_STAGES] as const;
+export const STAGE_ORDER: readonly StageName[] = [
+  ...BOOK_STAGES,
+  ...CHAPTER_STAGES,
+] as const;
 
 export interface BookPreview {
   text: string;
@@ -129,7 +135,9 @@ export interface StageDataMap {
   chapter_text: ChapterText;
 }
 
-export type ValidationResult<T> = { ok: true; value: T } | { ok: false; errors: string[] };
+export type ValidationResult<T> =
+  | { ok: true; value: T }
+  | { ok: false; errors: string[] };
 
 // ── JSON extraction ─────────────────────────────────────────────────────────
 
@@ -198,7 +206,13 @@ function isObj(v: unknown): v is Obj {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-function str(o: Obj, key: string, path: string, errors: string[], optional = false): string {
+function str(
+  o: Obj,
+  key: string,
+  path: string,
+  errors: string[],
+  optional = false,
+): string {
   const v = o[key];
   if (optional && (v === undefined || v === "")) return "";
   if (typeof v !== "string" || v.trim().length === 0) {
@@ -208,7 +222,13 @@ function str(o: Obj, key: string, path: string, errors: string[], optional = fal
   return v;
 }
 
-function strArray(o: Obj, key: string, path: string, errors: string[], optional = false): string[] {
+function strArray(
+  o: Obj,
+  key: string,
+  path: string,
+  errors: string[],
+  optional = false,
+): string[] {
   const v = o[key];
   if (v === undefined && optional) return [];
   if (!Array.isArray(v)) {
@@ -224,7 +244,14 @@ function strArray(o: Obj, key: string, path: string, errors: string[], optional 
   return out;
 }
 
-function int(o: Obj, key: string, path: string, errors: string[], min: number, max: number): number {
+function int(
+  o: Obj,
+  key: string,
+  path: string,
+  errors: string[],
+  min: number,
+  max: number,
+): number {
   const v = o[key];
   if (typeof v !== "number" || !Number.isInteger(v) || v < min || v > max) {
     errors.push(`${path}.${key} must be an integer in [${min}, ${max}]`);
@@ -233,10 +260,18 @@ function int(o: Obj, key: string, path: string, errors: string[], min: number, m
   return v;
 }
 
-function objArray(o: Obj, key: string, path: string, errors: string[], minLen = 1): Obj[] {
+function objArray(
+  o: Obj,
+  key: string,
+  path: string,
+  errors: string[],
+  minLen = 1,
+): Obj[] {
   const v = o[key];
   if (!Array.isArray(v) || v.length < minLen) {
-    errors.push(`${path}.${key} must be an array with at least ${minLen} item(s)`);
+    errors.push(
+      `${path}.${key} must be an array with at least ${minLen} item(s)`,
+    );
     return [];
   }
   const out: Obj[] = [];
@@ -248,7 +283,8 @@ function objArray(o: Obj, key: string, path: string, errors: string[], minLen = 
 }
 
 function root(input: unknown): { obj: Obj | null; errors: string[] } {
-  if (!isObj(input)) return { obj: null, errors: ["output must be a JSON object"] };
+  if (!isObj(input))
+    return { obj: null, errors: ["output must be a JSON object"] };
   return { obj: input, errors: [] };
 }
 
@@ -260,10 +296,17 @@ function done<T>(value: T, errors: string[]): ValidationResult<T> {
 
 const MIN_PROSE_CHARS = 20;
 
-export function validateBookPreview(text: string): ValidationResult<BookPreview> {
+export function validateBookPreview(
+  text: string,
+): ValidationResult<BookPreview> {
   const t = text.trim();
   if (t.length < MIN_PROSE_CHARS) {
-    return { ok: false, errors: [`book_preview must be at least ${MIN_PROSE_CHARS} characters of prose`] };
+    return {
+      ok: false,
+      errors: [
+        `book_preview must be at least ${MIN_PROSE_CHARS} characters of prose`,
+      ],
+    };
   }
   return { ok: true, value: { text: t } };
 }
@@ -273,21 +316,42 @@ export function validateBookPlan(input: unknown): ValidationResult<BookPlan> {
   if (!obj) return { ok: false, errors };
   const title = str(obj, "title", "book_plan", errors);
   const seenKeys = new Set<string>();
-  const worldRules = objArray(obj, "worldRules", "book_plan", errors).map((r, i) => {
-    const p = `book_plan.worldRules[${i}]`;
-    const key = str(r, "key", p, errors);
-    if (key && !/^[a-z0-9][a-z0-9_-]*$/.test(key)) errors.push(`${p}.key must match ^[a-z0-9][a-z0-9_-]*$`);
-    if (key && seenKeys.has(key)) errors.push(`${p}.key "${key}" is duplicated`);
-    seenKeys.add(key);
-    return { key, rule: str(r, "rule", p, errors), forbiddenTerms: strArray(r, "forbiddenTerms", p, errors, true) };
-  });
-  const storyArcs = objArray(obj, "storyArcs", "book_plan", errors).map((a, i) => {
-    const p = `book_plan.storyArcs[${i}]`;
-    return { name: str(a, "name", p, errors), description: str(a, "description", p, errors) };
-  });
-  const characterArchetypes = objArray(obj, "characterArchetypes", "book_plan", errors).map((a, i) => {
+  const worldRules = objArray(obj, "worldRules", "book_plan", errors).map(
+    (r, i) => {
+      const p = `book_plan.worldRules[${i}]`;
+      const key = str(r, "key", p, errors);
+      if (key && !/^[a-z0-9][a-z0-9_-]*$/.test(key))
+        errors.push(`${p}.key must match ^[a-z0-9][a-z0-9_-]*$`);
+      if (key && seenKeys.has(key))
+        errors.push(`${p}.key "${key}" is duplicated`);
+      seenKeys.add(key);
+      return {
+        key,
+        rule: str(r, "rule", p, errors),
+        forbiddenTerms: strArray(r, "forbiddenTerms", p, errors, true),
+      };
+    },
+  );
+  const storyArcs = objArray(obj, "storyArcs", "book_plan", errors).map(
+    (a, i) => {
+      const p = `book_plan.storyArcs[${i}]`;
+      return {
+        name: str(a, "name", p, errors),
+        description: str(a, "description", p, errors),
+      };
+    },
+  );
+  const characterArchetypes = objArray(
+    obj,
+    "characterArchetypes",
+    "book_plan",
+    errors,
+  ).map((a, i) => {
     const p = `book_plan.characterArchetypes[${i}]`;
-    return { archetype: str(a, "archetype", p, errors), role: str(a, "role", p, errors) };
+    return {
+      archetype: str(a, "archetype", p, errors),
+      role: str(a, "role", p, errors),
+    };
   });
   let writingStyle: WritingStyle = { pov: "", tense: "", tone: "", notes: "" };
   const ws = obj["writingStyle"];
@@ -301,88 +365,128 @@ export function validateBookPlan(input: unknown): ValidationResult<BookPlan> {
       notes: str(ws, "notes", p, errors, true),
     };
   }
-  return done({ title, worldRules, storyArcs, characterArchetypes, writingStyle }, errors);
+  return done(
+    { title, worldRules, storyArcs, characterArchetypes, writingStyle },
+    errors,
+  );
 }
 
-export function validateChaptersPlan(input: unknown, expectedChapters?: number): ValidationResult<ChaptersPlan> {
+export function validateChaptersPlan(
+  input: unknown,
+  expectedChapters?: number,
+): ValidationResult<ChaptersPlan> {
   const { obj, errors } = root(input);
   if (!obj) return { ok: false, errors };
-  const chapters = objArray(obj, "chapters", "chapters_plan", errors).map((c, i) => {
-    const p = `chapters_plan.chapters[${i}]`;
-    const index = int(c, "index", p, errors, 1, 10_000);
-    if (index !== i + 1) errors.push(`${p}.index must be ${i + 1} (chapters are numbered in order from 1)`);
-    const summary = strArray(c, "summary", p, errors);
-    if (summary.length === 0) errors.push(`${p}.summary must have at least one bullet`);
-    const embeddingSpace = {} as EmbeddingSpace;
-    const es = c["embeddingSpace"];
-    if (!isObj(es)) {
-      errors.push(`${p}.embeddingSpace must be an object`);
-      for (const axis of EMBEDDING_AXES) embeddingSpace[axis] = 0;
-    } else {
-      for (const axis of EMBEDDING_AXES) embeddingSpace[axis] = int(es, axis, `${p}.embeddingSpace`, errors, 0, 100);
-    }
-    return {
-      index,
-      name: str(c, "name", p, errors),
-      targetWords: int(c, "targetWords", p, errors, 1, 1_000_000),
-      summary,
-      narrativeFocus: str(c, "narrativeFocus", p, errors),
-      ruleKeys: strArray(c, "ruleKeys", p, errors, true),
-      embeddingSpace,
-    };
-  });
+  const chapters = objArray(obj, "chapters", "chapters_plan", errors).map(
+    (c, i) => {
+      const p = `chapters_plan.chapters[${i}]`;
+      const index = int(c, "index", p, errors, 1, 10_000);
+      if (index !== i + 1)
+        errors.push(
+          `${p}.index must be ${i + 1} (chapters are numbered in order from 1)`,
+        );
+      const summary = strArray(c, "summary", p, errors);
+      if (summary.length === 0)
+        errors.push(`${p}.summary must have at least one bullet`);
+      const embeddingSpace = {} as EmbeddingSpace;
+      const es = c["embeddingSpace"];
+      if (!isObj(es)) {
+        errors.push(`${p}.embeddingSpace must be an object`);
+        for (const axis of EMBEDDING_AXES) embeddingSpace[axis] = 0;
+      } else {
+        for (const axis of EMBEDDING_AXES)
+          embeddingSpace[axis] = int(
+            es,
+            axis,
+            `${p}.embeddingSpace`,
+            errors,
+            0,
+            100,
+          );
+      }
+      return {
+        index,
+        name: str(c, "name", p, errors),
+        targetWords: int(c, "targetWords", p, errors, 1, 1_000_000),
+        summary,
+        narrativeFocus: str(c, "narrativeFocus", p, errors),
+        ruleKeys: strArray(c, "ruleKeys", p, errors, true),
+        embeddingSpace,
+      };
+    },
+  );
   if (expectedChapters !== undefined && chapters.length !== expectedChapters) {
-    errors.push(`chapters_plan must contain exactly ${expectedChapters} chapters (got ${chapters.length})`);
+    errors.push(
+      `chapters_plan must contain exactly ${expectedChapters} chapters (got ${chapters.length})`,
+    );
   }
   return done({ chapters }, errors);
 }
 
-export function validateCharactersList(input: unknown): ValidationResult<CharactersList> {
+export function validateCharactersList(
+  input: unknown,
+): ValidationResult<CharactersList> {
   const { obj, errors } = root(input);
   if (!obj) return { ok: false, errors };
   const seen = new Set<string>();
-  const characters = objArray(obj, "characters", "characters_list", errors).map((c, i) => {
-    const p = `characters_list.characters[${i}]`;
-    const name = str(c, "name", p, errors);
-    const lower = name.toLowerCase();
-    if (name && seen.has(lower)) errors.push(`${p}.name "${name}" is duplicated`);
-    seen.add(lower);
-    return {
-      name,
-      role: str(c, "role", p, errors),
-      description: str(c, "description", p, errors),
-      archetype: str(c, "archetype", p, errors, true),
-    };
-  });
+  const characters = objArray(obj, "characters", "characters_list", errors).map(
+    (c, i) => {
+      const p = `characters_list.characters[${i}]`;
+      const name = str(c, "name", p, errors);
+      const lower = name.toLowerCase();
+      if (name && seen.has(lower))
+        errors.push(`${p}.name "${name}" is duplicated`);
+      seen.add(lower);
+      return {
+        name,
+        role: str(c, "role", p, errors),
+        description: str(c, "description", p, errors),
+        archetype: str(c, "archetype", p, errors, true),
+      };
+    },
+  );
   return done({ characters }, errors);
 }
 
-export function validateSceneBreakdown(input: unknown, chapterIndex?: number): ValidationResult<SceneBreakdown> {
+export function validateSceneBreakdown(
+  input: unknown,
+  chapterIndex?: number,
+): ValidationResult<SceneBreakdown> {
   const { obj, errors } = root(input);
   if (!obj) return { ok: false, errors };
   const ci = int(obj, "chapterIndex", "scene_breakdown", errors, 1, 10_000);
   if (chapterIndex !== undefined && ci !== chapterIndex) {
     errors.push(`scene_breakdown.chapterIndex must be ${chapterIndex}`);
   }
-  const scenes = objArray(obj, "scenes", "scene_breakdown", errors).map((s, i) => {
-    const p = `scene_breakdown.scenes[${i}]`;
-    const index = int(s, "index", p, errors, 1, 10_000);
-    if (index !== i + 1) errors.push(`${p}.index must be ${i + 1}`);
-    return {
-      index,
-      summary: str(s, "summary", p, errors),
-      characters: strArray(s, "characters", p, errors),
-      location: str(s, "location", p, errors),
-      ruleKeys: strArray(s, "ruleKeys", p, errors, true),
-    };
-  });
+  const scenes = objArray(obj, "scenes", "scene_breakdown", errors).map(
+    (s, i) => {
+      const p = `scene_breakdown.scenes[${i}]`;
+      const index = int(s, "index", p, errors, 1, 10_000);
+      if (index !== i + 1) errors.push(`${p}.index must be ${i + 1}`);
+      return {
+        index,
+        summary: str(s, "summary", p, errors),
+        characters: strArray(s, "characters", p, errors),
+        location: str(s, "location", p, errors),
+        ruleKeys: strArray(s, "ruleKeys", p, errors, true),
+      };
+    },
+  );
   return done({ chapterIndex: ci, scenes }, errors);
 }
 
-export function validateChapterText(text: string, chapterIndex: number): ValidationResult<ChapterText> {
+export function validateChapterText(
+  text: string,
+  chapterIndex: number,
+): ValidationResult<ChapterText> {
   const t = text.trim();
   if (t.length < MIN_PROSE_CHARS) {
-    return { ok: false, errors: [`chapter_text must be at least ${MIN_PROSE_CHARS} characters of prose`] };
+    return {
+      ok: false,
+      errors: [
+        `chapter_text must be at least ${MIN_PROSE_CHARS} characters of prose`,
+      ],
+    };
   }
   return { ok: true, value: { chapterIndex, text: t } };
 }
@@ -406,9 +510,14 @@ function parseStageUntyped(
   opts: { chapterIndex?: number; expectedChapters?: number },
 ): ValidationResult<unknown> {
   if (stage === "book_preview") return validateBookPreview(raw);
-  if (stage === "chapter_text") return validateChapterText(raw, opts.chapterIndex ?? 1);
+  if (stage === "chapter_text")
+    return validateChapterText(raw, opts.chapterIndex ?? 1);
   const json = extractJson(raw);
-  if (json === undefined) return { ok: false, errors: [`${stage}: no parseable JSON found in output`] };
+  if (json === undefined)
+    return {
+      ok: false,
+      errors: [`${stage}: no parseable JSON found in output`],
+    };
   switch (stage) {
     case "book_plan":
       return validateBookPlan(json);

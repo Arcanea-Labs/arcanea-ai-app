@@ -113,10 +113,7 @@
     {
       "id": "three-day-window",
       "question": "Is saltglass worked within three days of gathering?",
-      "evidence": [
-        "\\bthree days\\b",
-        "\\bclouds? and cracks?\\b"
-      ],
+      "evidence": ["\\bthree days\\b", "\\bclouds? and cracks?\\b"],
       "contradicts": [
         "\\bsaltglass\\b[^.]{0,60}\\b(?:a week|weeks|months|a fortnight) (?:after|later|old)\\b[^.]{0,40}\\b(?:still )?(?:clear|workable|good)"
       ],
@@ -137,11 +134,7 @@
     "words": 1400,
     "tolerance": 0.25
   },
-  "tags": [
-    "literary",
-    "shared-world",
-    "saltglass-reach"
-  ],
+  "tags": ["literary", "shared-world", "saltglass-reach"],
   "continuityGroup": "saltglass-reach",
   "knownNames": [
     "Saltglass",

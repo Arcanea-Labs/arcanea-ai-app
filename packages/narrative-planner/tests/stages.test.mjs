@@ -12,7 +12,13 @@ import {
 
 const goodPlan = {
   title: "T",
-  worldRules: [{ key: "tide-letters", rule: "Letters arrive on the spring tide.", forbiddenTerms: ["teleportation"] }],
+  worldRules: [
+    {
+      key: "tide-letters",
+      rule: "Letters arrive on the spring tide.",
+      forbiddenTerms: ["teleportation"],
+    },
+  ],
   storyArcs: [{ name: "A", description: "B" }],
   characterArchetypes: [{ archetype: "Seeker", role: "protagonist" }],
   writingStyle: { pov: "third", tense: "past", tone: "quiet" },
@@ -24,18 +30,32 @@ const chapter = (i, extra = {}) => ({
   targetWords: 2000,
   summary: ["x"],
   narrativeFocus: "setup",
-  embeddingSpace: { action: 1, dialog: 2, world_building: 3, exposition: 4, romantic: 5, pacing: 6 },
+  embeddingSpace: {
+    action: 1,
+    dialog: 2,
+    world_building: 3,
+    exposition: 4,
+    romantic: 5,
+    pacing: 6,
+  },
   ...extra,
 });
 
 test("stage order is preview, plan, chapters, characters, scenes, text", () => {
   assert.deepEqual(STAGE_ORDER, [
-    "book_preview", "book_plan", "chapters_plan", "characters_list", "scene_breakdown", "chapter_text",
+    "book_preview",
+    "book_plan",
+    "chapters_plan",
+    "characters_list",
+    "scene_breakdown",
+    "chapter_text",
   ]);
 });
 
 test("extractJson reads a ```json fenced block", () => {
-  assert.deepEqual(extractJson('Here:\n```json\n{"a": 1}\n```\nthanks'), { a: 1 });
+  assert.deepEqual(extractJson('Here:\n```json\n{"a": 1}\n```\nthanks'), {
+    a: 1,
+  });
 });
 
 test("extractJson reads an unlabelled fence", () => {
@@ -43,7 +63,10 @@ test("extractJson reads an unlabelled fence", () => {
 });
 
 test("extractJson reads bare JSON with surrounding prose and braces inside strings", () => {
-  assert.deepEqual(extractJson('Sure! {"a": "has } brace", "b": [1]} done'), { a: "has } brace", b: [1] });
+  assert.deepEqual(extractJson('Sure! {"a": "has } brace", "b": [1]} done'), {
+    a: "has } brace",
+    b: [1],
+  });
 });
 
 test("extractJson returns undefined when nothing parses", () => {
@@ -51,14 +74,20 @@ test("extractJson returns undefined when nothing parses", () => {
 });
 
 test("validateBookPlan accepts a valid plan and defaults notes and forbiddenTerms", () => {
-  const r = validateBookPlan({ ...goodPlan, worldRules: [{ key: "k1", rule: "r" }] });
+  const r = validateBookPlan({
+    ...goodPlan,
+    worldRules: [{ key: "k1", rule: "r" }],
+  });
   assert.equal(r.ok, true);
   assert.deepEqual(r.value.worldRules[0].forbiddenTerms, []);
   assert.equal(r.value.writingStyle.notes, "");
 });
 
 test("optional string fields accept an empty string, required ones do not", () => {
-  const ok = validateBookPlan({ ...goodPlan, writingStyle: { ...goodPlan.writingStyle, notes: "" } });
+  const ok = validateBookPlan({
+    ...goodPlan,
+    writingStyle: { ...goodPlan.writingStyle, notes: "" },
+  });
   assert.equal(ok.ok, true);
   const bad = validateBookPlan({ ...goodPlan, title: "" });
   assert.equal(bad.ok, false);
@@ -68,7 +97,11 @@ test("optional string fields accept an empty string, required ones do not", () =
 test("validateBookPlan rejects duplicate and malformed rule keys", () => {
   const r = validateBookPlan({
     ...goodPlan,
-    worldRules: [{ key: "Bad Key", rule: "r" }, { key: "a", rule: "r" }, { key: "a", rule: "r" }],
+    worldRules: [
+      { key: "Bad Key", rule: "r" },
+      { key: "a", rule: "r" },
+      { key: "a", rule: "r" },
+    ],
   });
   assert.equal(r.ok, false);
   assert.ok(r.errors.some((e) => e.includes("must match")));
@@ -83,7 +116,20 @@ test("validateBookPlan rejects a missing writingStyle", () => {
 });
 
 test("validateChaptersPlan enforces embedding_space range 0-100", () => {
-  const r = validateChaptersPlan({ chapters: [chapter(1, { embeddingSpace: { action: 101, dialog: 0, world_building: 0, exposition: 0, romantic: 0, pacing: -1 } })] });
+  const r = validateChaptersPlan({
+    chapters: [
+      chapter(1, {
+        embeddingSpace: {
+          action: 101,
+          dialog: 0,
+          world_building: 0,
+          exposition: 0,
+          romantic: 0,
+          pacing: -1,
+        },
+      }),
+    ],
+  });
   assert.equal(r.ok, false);
   assert.ok(r.errors.some((e) => e.includes("embeddingSpace.action")));
   assert.ok(r.errors.some((e) => e.includes("embeddingSpace.pacing")));
@@ -103,7 +149,13 @@ test("validateCharactersList rejects case-insensitive duplicate names", () => {
 });
 
 test("validateSceneBreakdown checks chapterIndex and scene characters", () => {
-  const r = validateSceneBreakdown({ chapterIndex: 2, scenes: [{ index: 1, summary: "s", characters: [], location: "l" }] }, 3);
+  const r = validateSceneBreakdown(
+    {
+      chapterIndex: 2,
+      scenes: [{ index: 1, summary: "s", characters: [], location: "l" }],
+    },
+    3,
+  );
   assert.equal(r.ok, false);
   assert.ok(r.errors.some((e) => e.includes("chapterIndex must be 3")));
 });
@@ -112,7 +164,11 @@ test("parseStage reports missing JSON for a structured stage and accepts prose s
   const bad = parseStage("book_plan", "I could not do it.");
   assert.equal(bad.ok, false);
   assert.match(bad.errors[0], /no parseable JSON/);
-  const prose = parseStage("chapter_text", "  The tide came in, slow and grey, over the stones.  ", { chapterIndex: 4 });
+  const prose = parseStage(
+    "chapter_text",
+    "  The tide came in, slow and grey, over the stones.  ",
+    { chapterIndex: 4 },
+  );
   assert.equal(prose.ok, true);
   assert.equal(prose.value.chapterIndex, 4);
 });

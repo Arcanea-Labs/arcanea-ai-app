@@ -44,7 +44,12 @@ export interface EngineStructuralNovelty {
   embeddingNovelty: number;
   archetypeNovelty: number;
   score: number;
-  units: Array<{ id: string; level: "arc" | "chapter"; nearestDistance: number; nearestId?: string }>;
+  units: Array<{
+    id: string;
+    level: "arc" | "chapter";
+    nearestDistance: number;
+    nearestId?: string;
+  }>;
   nearestPlanId?: string;
 }
 
@@ -53,7 +58,11 @@ export interface WorldEngineContinuity {
     events: readonly unknown[],
     options?: { model?: unknown; initial?: Record<string, unknown> },
   ): EngineFinding[];
-  checkTimeline(events: readonly unknown[], constraints: readonly unknown[], model?: unknown): EngineFinding[];
+  checkTimeline(
+    events: readonly unknown[],
+    constraints: readonly unknown[],
+    model?: unknown,
+  ): EngineFinding[];
   validateScene(facts: unknown, rules: readonly unknown[]): EngineFinding[];
   buildCanonRules(): unknown[];
   distinctN(text: string | readonly string[], n?: number): number;
@@ -86,10 +95,27 @@ export interface PlannerStageResult {
 
 export type PlannerEvent =
   | { type: "stage_start"; stage: string; unit: string; attempt: number }
-  | { type: "stage_complete"; stage: string; unit: string; result: PlannerStageResult }
+  | {
+      type: "stage_complete";
+      stage: string;
+      unit: string;
+      result: PlannerStageResult;
+    }
   | { type: "receipt"; receipt: Record<string, unknown> }
-  | { type: "validation_failed"; stage: string; unit: string; attempt: number; errors: string[] }
-  | { type: "error"; code: string; message: string; stage?: string; unit?: string }
+  | {
+      type: "validation_failed";
+      stage: string;
+      unit: string;
+      attempt: number;
+      errors: string[];
+    }
+  | {
+      type: "error";
+      code: string;
+      message: string;
+      stage?: string;
+      unit?: string;
+    }
   | { type: string; [key: string]: unknown };
 
 export interface NarrativePlannerModule {
@@ -114,9 +140,11 @@ export interface NarrativeEngines {
 }
 
 /** The command that builds the engines inside this monorepo (from the repo root). */
-export const ENGINE_BUILD_COMMAND = "pnpm --filter @arcanea/mcp-server build:engines";
+export const ENGINE_BUILD_COMMAND =
+  "pnpm --filter @arcanea/mcp-server build:engines";
 /** The same build without pnpm, from the repo root. */
-export const ENGINE_BUILD_SCRIPT = "node packages/arcanea-mcp/scripts/build-narrative-engines.mjs";
+export const ENGINE_BUILD_SCRIPT =
+  "node packages/arcanea-mcp/scripts/build-narrative-engines.mjs";
 
 export class NarrativeEngineUnavailable extends Error {
   readonly engine: string;
@@ -139,10 +167,17 @@ const WORLD_ENGINE_EXPORTS = [
   "structuralNovelty",
 ] as const;
 
-const PLANNER_EXPORTS = ["runStory", "MemoryCheckpointStore", "StructuralCanonGate"] as const;
+const PLANNER_EXPORTS = [
+  "runStory",
+  "MemoryCheckpointStore",
+  "StructuralCanonGate",
+] as const;
 
 /** Exported for tests: pure check that a loaded module has every required export. */
-export function missingExports(mod: unknown, names: readonly string[]): string[] {
+export function missingExports(
+  mod: unknown,
+  names: readonly string[],
+): string[] {
   const record = (mod ?? {}) as Record<string, unknown>;
   return names.filter((name) => typeof record[name] !== "function");
 }
@@ -178,7 +213,9 @@ export async function loadEngineFrom<T>(
     }
     const missing = missingExports(mod, required);
     if (missing.length === 0) return mod as T;
-    problems.push(`${specifier}: build is missing exports ${missing.join(", ")} (stale build of ${packageName})`);
+    problems.push(
+      `${specifier}: build is missing exports ${missing.join(", ")} (stale build of ${packageName})`,
+    );
   }
   throw new NarrativeEngineUnavailable(
     engine,
@@ -188,8 +225,18 @@ export async function loadEngineFrom<T>(
   );
 }
 
-function loadEngine<T>(engine: string, packageName: string, siblingDir: string, required: readonly string[]): Promise<T> {
-  return loadEngineFrom<T>(engine, packageName, siblingCandidates(packageName, siblingDir), required);
+function loadEngine<T>(
+  engine: string,
+  packageName: string,
+  siblingDir: string,
+  required: readonly string[],
+): Promise<T> {
+  return loadEngineFrom<T>(
+    engine,
+    packageName,
+    siblingCandidates(packageName, siblingDir),
+    required,
+  );
 }
 
 let worldEngineCache: Promise<WorldEngineContinuity> | undefined;

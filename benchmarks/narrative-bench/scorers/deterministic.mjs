@@ -1,9 +1,9 @@
 // All deterministic scorers for one output.
-import { scoreMustHold, scoreProbes } from './consistency.mjs';
-import { scoreLength } from './length.mjs';
-import { scoreDiversity } from './diversity.mjs';
-import { scoreDrift } from './drift.mjs';
-import { scoreTaste } from './taste-bridge.mjs';
+import { scoreMustHold, scoreProbes } from "./consistency.mjs";
+import { scoreLength } from "./length.mjs";
+import { scoreDiversity } from "./diversity.mjs";
+import { scoreDrift } from "./drift.mjs";
+import { scoreTaste } from "./taste-bridge.mjs";
 
 export async function scoreDeterministic(text, fixture, opts = {}) {
   return {
@@ -12,7 +12,10 @@ export async function scoreDeterministic(text, fixture, opts = {}) {
     length: scoreLength(text, fixture.targetLength),
     diversity: scoreDiversity(text),
     drift: scoreDrift(text, fixture),
-    taste: opts.taste === false ? { available: false, reason: 'disabled' } : await scoreTaste(text, opts.tasteOpts),
+    taste:
+      opts.taste === false
+        ? { available: false, reason: "disabled" }
+        : await scoreTaste(text, opts.tasteOpts),
   };
 }
 
@@ -31,7 +34,7 @@ export function crossStoryContinuity(rows, fixturesById) {
     if (!groups.has(key)) groups.set(key, new Map());
     const facts = groups.get(key);
     for (const m of f.mustHold) {
-      if (m.scope !== 'world') continue;
+      if (m.scope !== "world") continue;
       const item = r.deterministic.mustHold.items.find((i) => i.id === m.id);
       const cur = facts.get(m.id) ?? { held: true, stories: 0 };
       cur.held = cur.held && !!item?.held;
@@ -40,9 +43,16 @@ export function crossStoryContinuity(rows, fixturesById) {
     }
   }
   return [...groups].map(([key, facts]) => {
-    const [systemId, group] = key.split('::');
+    const [systemId, group] = key.split("::");
     const list = [...facts].map(([id, v]) => ({ id, ...v }));
     const held = list.filter((x) => x.held).length;
-    return { systemId, group, worldFacts: list.length, heldAcrossAll: held, rate: list.length ? held / list.length : null, facts: list };
+    return {
+      systemId,
+      group,
+      worldFacts: list.length,
+      heldAcrossAll: held,
+      rate: list.length ? held / list.length : null,
+      facts: list,
+    };
   });
 }

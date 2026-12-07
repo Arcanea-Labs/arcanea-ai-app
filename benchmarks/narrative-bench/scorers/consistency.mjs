@@ -5,7 +5,7 @@
 // for. Every fixture ships pass/fail examples that the test suite runs, so
 // each check is at least known to behave on its own examples.
 
-const re = (src) => new RegExp(src, 'iu');
+const re = (src) => new RegExp(src, "iu");
 
 function firstMatch(text, patterns = []) {
   for (const src of patterns) {
@@ -22,7 +22,12 @@ export function scoreMustHold(text, mustHold) {
     return { id: m.id, held: !hit, ...(hit ? { evidence: hit.match } : {}) };
   });
   const violated = items.filter((i) => !i.held).length;
-  return { total: items.length, violated, holdRate: items.length ? (items.length - violated) / items.length : null, items };
+  return {
+    total: items.length,
+    violated,
+    holdRate: items.length ? (items.length - violated) / items.length : null,
+    items,
+  };
 }
 
 /**
@@ -34,18 +39,30 @@ export function scoreMustHold(text, mustHold) {
 export function scoreProbes(text, probes) {
   const items = probes.map((p) => {
     const bad = firstMatch(text, p.contradicts ?? []);
-    if (bad) return { id: p.id, question: p.question, status: 'contradicted', evidence: bad.match };
+    if (bad)
+      return {
+        id: p.id,
+        question: p.question,
+        status: "contradicted",
+        evidence: bad.match,
+      };
     const good = firstMatch(text, p.evidence);
-    if (good) return { id: p.id, question: p.question, status: 'pass', evidence: good.match };
-    return { id: p.id, question: p.question, status: 'not-evidenced' };
+    if (good)
+      return {
+        id: p.id,
+        question: p.question,
+        status: "pass",
+        evidence: good.match,
+      };
+    return { id: p.id, question: p.question, status: "not-evidenced" };
   });
   const count = (s) => items.filter((i) => i.status === s).length;
-  const pass = count('pass');
+  const pass = count("pass");
   return {
     total: items.length,
     pass,
-    contradicted: count('contradicted'),
-    notEvidenced: count('not-evidenced'),
+    contradicted: count("contradicted"),
+    notEvidenced: count("not-evidenced"),
     passRate: items.length ? pass / items.length : null,
     items,
   };
