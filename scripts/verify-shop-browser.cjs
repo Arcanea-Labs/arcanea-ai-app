@@ -94,7 +94,22 @@ async function main() {
               .count(),
             1,
           );
-          assert.equal(await shop.locator(".shop-action button").count(), 0);
+          // An unavailable edition must not offer a checkout control. The checkout
+          // control is a <button class="shop-button">; the Founding Cohort waitlist
+          // below it is a form with its own submit button, which is not a purchase
+          // and is asserted separately so neither can regress into the other.
+          assert.equal(
+            await shop.locator(".shop-action button.shop-button").count(),
+            0,
+            "an unavailable edition must not offer a checkout button",
+          );
+          assert.equal(
+            await shop
+              .locator('form[aria-label="Founding cohort waitlist"]')
+              .count(),
+            1,
+            "an unavailable, unreleased edition must offer the founding waitlist",
+          );
           const product = await shop
             .locator('script[type="application/ld+json"]')
             .evaluateAll((nodes) =>
