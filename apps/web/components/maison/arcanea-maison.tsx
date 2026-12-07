@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { PlateImage } from "@/components/genesis/folio";
+import { PlateImage, practicePath } from "@/components/genesis/folio";
 import plates from "@/lib/genesis/published-plates.json";
 import {
   localPlateCopiesEnabled,
   museumPlate,
   plateSource,
 } from "@/lib/genesis/plate-preview";
+import { genesisPreviewEnabled } from "@/lib/genesis/preview";
+import { GENESIS_STUDY_REVIEW } from "@/lib/shop/catalog";
 import styles from "./maison.module.css";
 
 const museum = "https://www.clevelandart.org/art/1986.2.1";
@@ -216,6 +218,7 @@ export function GenesisRoom() {
 }
 
 export function PhoenixScreenRoom() {
+  const canReviewDelivery = genesisPreviewEnabled();
   return (
     <ArcaneaMaison room="genesis">
       <header className={`${styles.hero} ${styles.heroSplit}`}>
@@ -229,7 +232,15 @@ export function PhoenixScreenRoom() {
             attributed to Tosa Mitsuyoshi.
           </p>
           <div className={styles.actions}>
-            <a className={styles.button} href={museum}>
+            {canReviewDelivery && (
+              <Link className={styles.button} href={practicePath}>
+                Review the digital edition
+              </Link>
+            )}
+            <a
+              className={canReviewDelivery ? styles.textLink : styles.button}
+              href={museum}
+            >
               Read the museum record ↗︎
             </a>
           </div>
@@ -254,10 +265,11 @@ export function PhoenixScreenRoom() {
             Arcanea study folio has separate editorial terms.
           </p>
           <ul className={styles.facts}>
-            <li>Six-page reading folio and offline HTML</li>
-            <li>Full screen and two detail compositions</li>
-            <li>Writing exercise, rights sheet and provenance record</li>
+            {GENESIS_STUDY_REVIEW.includes.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
+          <p>Proposed retail €{GENESIS_STUDY_REVIEW.priceEur} · under review</p>
         </div>
       </section>
     </ArcaneaMaison>
