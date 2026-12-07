@@ -1,7 +1,7 @@
 // @starlight/materials vendored: component=evidence-ladder commit=5ebcaf2324c0d2484b3c5b5d340d5003f12d6060 file=src/evidence/EvidenceLadder.tsx
 // Vendored, not imported: the package is not on npm yet. Do not edit here;
 // fix the package, then re-vendor. Run: node bin/vendor.mjs check --at .
-import { EVIDENCE_STATES, evidenceRankIn } from './rank';
+import { EVIDENCE_STATES, evidenceRankIn } from "./rank";
 
 /**
  * The rungs of a declared evidence state, drawn from the state itself.
@@ -49,7 +49,12 @@ export function EvidenceLadder({
       focusable="false"
       data-evidence-ladder={states[rank.index]}
     >
-      <path d={`M6 ${Y}h${W - 12}`} stroke="currentColor" strokeOpacity="0.25" strokeWidth="1" />
+      <path
+        d={`M6 ${Y}h${W - 12}`}
+        stroke="currentColor"
+        strokeOpacity="0.25"
+        strokeWidth="1"
+      />
       {states.map((entry, i) => {
         const cx = 6 + i * gap;
         const active = i === rank.index;
@@ -59,8 +64,8 @@ export function EvidenceLadder({
             cx={cx}
             cy={Y}
             r={active ? 3.4 : 2.2}
-            fill={active ? (color ?? 'currentColor') : 'none'}
-            stroke={active ? (color ?? 'currentColor') : 'currentColor'}
+            fill={active ? (color ?? "currentColor") : "none"}
+            stroke={active ? (color ?? "currentColor") : "currentColor"}
             strokeOpacity={active ? 1 : 0.5}
             strokeWidth="1.2"
           />

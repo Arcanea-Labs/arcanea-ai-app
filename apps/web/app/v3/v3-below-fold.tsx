@@ -49,9 +49,16 @@ import { ComparisonMatrix } from "@/components/premium/comparison-matrix";
 import { SovereigntyPillars } from "@/components/premium/sovereignty-pillars";
 import { PersonasShowcase } from "@/components/premium/personas-showcase";
 import { LuminorTeamPreview } from "@/components/premium/luminor-team-preview";
-import { IntegrationGrid, INTEGRATION_STATUS_AS_OF } from "@/components/premium/integration-grid";
+import {
+  IntegrationGrid,
+  INTEGRATION_STATUS_AS_OF,
+} from "@/components/premium/integration-grid";
 import { ProvenanceStamp } from "@/components/starlight-materials/provenance/ProvenanceStamp";
-import { PUBLIC_REPOS, PUBLIC_REPO_SUMMARY, PUBLIC_REPO_REGISTRY_AS_OF } from "@/lib/public-repo-registry";
+import {
+  PUBLIC_REPOS,
+  PUBLIC_REPO_SUMMARY,
+  PUBLIC_REPO_REGISTRY_AS_OF,
+} from "@/lib/public-repo-registry";
 import {
   luminorAccents,
   tierAccents,
@@ -1290,7 +1297,10 @@ function StackTeaserSection() {
           <IntegrationGrid limit={18} />
         </Reveal>
         <div className="mt-4 flex justify-center text-white/45">
-          <ProvenanceStamp asOf={INTEGRATION_STATUS_AS_OF} subject="integration status" />
+          <ProvenanceStamp
+            asOf={INTEGRATION_STATUS_AS_OF}
+            subject="integration status"
+          />
         </div>
         <Reveal y={10} delay={0.4}>
           <div className="mt-10 text-center">

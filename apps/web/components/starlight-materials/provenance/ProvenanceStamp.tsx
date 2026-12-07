@@ -1,7 +1,7 @@
 // @starlight/materials vendored: component=provenance-stamp commit=5ebcaf2324c0d2484b3c5b5d340d5003f12d6060 file=src/provenance/ProvenanceStamp.tsx
 // Vendored, not imported: the package is not on npm yet. Do not edit here;
 // fix the package, then re-vendor. Run: node bin/vendor.mjs check --at .
-import { provenanceAge } from './age';
+import { provenanceAge } from "./age";
 
 /**
  * The stamp a baked number wears: its as-of date, its age, and whether it has
@@ -30,31 +30,37 @@ export function ProvenanceStamp({
   className,
 }: ProvenanceStampProps) {
   const age = provenanceAge(asOf, now, staleAfterDays);
-  const stale = age.tone === 'stale';
+  const stale = age.tone === "stale";
 
   return (
     <span
       className={className}
       data-provenance={age.tone}
-      data-provenance-days={age.days ?? ''}
-      title={age.reason ? `Provenance: ${age.reason}` : `Provenance: ${age.days} days old`}
+      data-provenance-days={age.days ?? ""}
+      title={
+        age.reason
+          ? `Provenance: ${age.reason}`
+          : `Provenance: ${age.days} days old`
+      }
       style={{
-        display: 'inline-flex',
-        alignItems: 'center',
+        display: "inline-flex",
+        alignItems: "center",
         gap: 6,
-        padding: '2px 8px',
+        padding: "2px 8px",
         borderRadius: 999,
-        border: `1px solid ${stale ? 'currentColor' : 'transparent'}`,
-        background: stale ? 'transparent' : 'currentColor',
-        color: stale ? 'inherit' : 'inherit',
-        fontFamily: 'ui-monospace, Consolas, monospace',
-        fontSize: '10px',
-        letterSpacing: '0.08em',
-        textTransform: 'uppercase',
+        border: `1px solid ${stale ? "currentColor" : "transparent"}`,
+        background: stale ? "transparent" : "currentColor",
+        color: stale ? "inherit" : "inherit",
+        fontFamily: "ui-monospace, Consolas, monospace",
+        fontSize: "10px",
+        letterSpacing: "0.08em",
+        textTransform: "uppercase",
         opacity: stale ? 0.62 : 0.9,
       }}
     >
-      <span aria-hidden="true" style={{ fontSize: '8px' }}>{stale ? '○' : '●'}</span>
+      <span aria-hidden="true" style={{ fontSize: "8px" }}>
+        {stale ? "○" : "●"}
+      </span>
       {subject ? <span>{subject}</span> : null}
       <span>as of {asOf.slice(0, 10)}</span>
       {age.days === null ? <span>age unknown</span> : <span>{age.days}d</span>}

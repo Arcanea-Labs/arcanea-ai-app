@@ -12,7 +12,7 @@
  * Dates are UTC calendar days. A missing or unparseable date is stale, never
  * fresh: an unknown age is not a recent one.
  */
-export type ProvenanceTone = 'fresh' | 'stale';
+export type ProvenanceTone = "fresh" | "stale";
 
 export interface ProvenanceAge {
   tone: ProvenanceTone;
@@ -22,17 +22,24 @@ export interface ProvenanceAge {
 
 const DAY_MS = 86_400_000;
 
-export function provenanceAge(asOf: string, now: Date = new Date(), staleAfterDays = 90): ProvenanceAge {
-  const trimmed = (asOf ?? '').trim();
-  if (!trimmed) return { tone: 'stale', days: null, reason: 'no date' };
+export function provenanceAge(
+  asOf: string,
+  now: Date = new Date(),
+  staleAfterDays = 90,
+): ProvenanceAge {
+  const trimmed = (asOf ?? "").trim();
+  if (!trimmed) return { tone: "stale", days: null, reason: "no date" };
 
-  const then = new Date(trimmed.length === 10 ? `${trimmed}T00:00:00Z` : trimmed);
+  const then = new Date(
+    trimmed.length === 10 ? `${trimmed}T00:00:00Z` : trimmed,
+  );
   const thenMs = then.getTime();
-  if (!Number.isFinite(thenMs)) return { tone: 'stale', days: null, reason: 'unreadable date' };
+  if (!Number.isFinite(thenMs))
+    return { tone: "stale", days: null, reason: "unreadable date" };
 
   const days = Math.floor((now.getTime() - thenMs) / DAY_MS);
   // A future date is not a fresh one either; it is a wrong one.
-  if (days < 0) return { tone: 'stale', days, reason: 'future date' };
+  if (days < 0) return { tone: "stale", days, reason: "future date" };
 
-  return { tone: days > staleAfterDays ? 'stale' : 'fresh', days };
+  return { tone: days > staleAfterDays ? "stale" : "fresh", days };
 }

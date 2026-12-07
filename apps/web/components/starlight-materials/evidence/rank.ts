@@ -14,7 +14,12 @@
  * draws nothing: a ladder must never invent a rung for a record that has not
  * declared one.
  */
-export const EVIDENCE_STATES = ['inferred', 'source-backed', 'hands-on', 'owned-and-tested'] as const;
+export const EVIDENCE_STATES = [
+  "inferred",
+  "source-backed",
+  "hands-on",
+  "owned-and-tested",
+] as const;
 export type EvidenceState = (typeof EVIDENCE_STATES)[number];
 
 export interface EvidenceRank {
@@ -28,7 +33,10 @@ export function evidenceRankIn(
   states: readonly string[] = EVIDENCE_STATES,
 ): EvidenceRank {
   const total = states.length;
-  const normalised = (state ?? '').trim().toLowerCase().replace(/[_\s]+/g, '-');
+  const normalised = (state ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[_\s]+/g, "-");
   const index = states.map((s) => s.toLowerCase()).indexOf(normalised);
   return { index, total, known: index >= 0 };
 }

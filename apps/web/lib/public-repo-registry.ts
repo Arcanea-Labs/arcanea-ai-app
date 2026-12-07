@@ -76,7 +76,9 @@ function statusFor(repo: ConfigRepo): PublicRepoStatus {
   return "public";
 }
 
-export const PUBLIC_REPOS: PublicRepo[] = (repoConfig.repos as ConfigRepo[]).map((repo) => ({
+export const PUBLIC_REPOS: PublicRepo[] = (
+  repoConfig.repos as ConfigRepo[]
+).map((repo) => ({
   name: repo.name,
   group: ROLE_GROUP[repo.role] ?? "tools",
   description: repo.description,
@@ -86,14 +88,24 @@ export const PUBLIC_REPOS: PublicRepo[] = (repoConfig.repos as ConfigRepo[]).map
   github: repo.github,
   role: repo.role,
   branch: repo.branch,
-  packages: "publishes" in repo ? repo.publishes ?? [] : [],
+  packages: "publishes" in repo ? (repo.publishes ?? []) : [],
 }));
 
-export const ARC_REPOS = PUBLIC_REPOS.filter((repo) => repo.group !== "upstream");
-export const ACTIVE_ARC_REPOS = ARC_REPOS.filter((repo) => repo.status !== "unresolved");
-export const PUBLIC_ARC_REPOS = ACTIVE_ARC_REPOS.filter((repo) => repo.url?.startsWith("https://github.com/"));
-export const UNRESOLVED_ARC_REPOS = ARC_REPOS.filter((repo) => repo.status === "unresolved");
-export const UPSTREAM_REPOS = PUBLIC_REPOS.filter((repo) => repo.group === "upstream");
+export const ARC_REPOS = PUBLIC_REPOS.filter(
+  (repo) => repo.group !== "upstream",
+);
+export const ACTIVE_ARC_REPOS = ARC_REPOS.filter(
+  (repo) => repo.status !== "unresolved",
+);
+export const PUBLIC_ARC_REPOS = ACTIVE_ARC_REPOS.filter((repo) =>
+  repo.url?.startsWith("https://github.com/"),
+);
+export const UNRESOLVED_ARC_REPOS = ARC_REPOS.filter(
+  (repo) => repo.status === "unresolved",
+);
+export const UPSTREAM_REPOS = PUBLIC_REPOS.filter(
+  (repo) => repo.group === "upstream",
+);
 
 export const PUBLIC_REPO_SUMMARY = {
   tracked: ARC_REPOS.length,
@@ -102,7 +114,8 @@ export const PUBLIC_REPO_SUMMARY = {
   private: ACTIVE_ARC_REPOS.filter((repo) => repo.status === "private").length,
   unresolved: UNRESOLVED_ARC_REPOS.length,
   upstream: UPSTREAM_REPOS.length,
-  packages: Array.from(new Set(PUBLIC_REPOS.flatMap((repo) => repo.packages))).length,
+  packages: Array.from(new Set(PUBLIC_REPOS.flatMap((repo) => repo.packages)))
+    .length,
 };
 
 // Every count above is derived from .arcanea/config/repos.json, so the
