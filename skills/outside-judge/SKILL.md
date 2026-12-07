@@ -9,20 +9,20 @@ metadata:
 
 # Outside judge
 
-The only sentence this skill exists to stop: *"I've fixed it."*
+The only sentence this skill exists to stop: _"I've fixed it."_
 
 ## The evidence ladder
 
 Rank the proof. Use the highest rung you can reach, and say which rung you used.
 
-| Rung | Proof | Trust |
-|---|---|---|
-| 5 | A held-out measurement that would fail if the work were wrong | Strong |
-| 4 | A test or benchmark that fails before and passes after | Strong |
-| 3 | A reproduction of the reported symptom, before and after | Good |
-| 2 | Running the thing and reading real output | Acceptable |
-| 1 | Reading the diff and reasoning about it | **Not evidence** |
-| 0 | Confidence, or "should work" | **Never** |
+| Rung | Proof                                                         | Trust            |
+| ---- | ------------------------------------------------------------- | ---------------- |
+| 5    | A held-out measurement that would fail if the work were wrong | Strong           |
+| 4    | A test or benchmark that fails before and passes after        | Strong           |
+| 3    | A reproduction of the reported symptom, before and after      | Good             |
+| 2    | Running the thing and reading real output                     | Acceptable       |
+| 1    | Reading the diff and reasoning about it                       | **Not evidence** |
+| 0    | Confidence, or "should work"                                  | **Never**        |
 
 If you are stuck at rung 1, say so in the claim. "I read it and it looks right; I did not run it" is
 an honest rung-1 statement and is worth more than a fake rung 4.
