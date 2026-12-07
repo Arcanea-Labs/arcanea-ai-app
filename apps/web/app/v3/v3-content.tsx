@@ -3,10 +3,9 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import navLogo from "@/assets/brand/arcanea-mark.jpg";
 import type { V3BelowFoldProps } from "./v3-below-fold";
-import { HeroShowcase } from "./hero-showcase";
 import { HeroChatBox } from "./hero-chat-box";
 import { SovereigntyBadge } from "@/components/premium/sovereignty-pillars";
 import { NumberTicker } from "@/components/motion/number-ticker";
@@ -253,7 +252,8 @@ export function V3Content({
   collectionsCount,
   textsCount,
   totalWords,
-}: V3BelowFoldProps) {
+  showcase,
+}: V3BelowFoldProps & { showcase: ReactNode }) {
   return (
     <div className="overflow-x-clip">
       <HeroPortal />
@@ -270,7 +270,7 @@ export function V3Content({
         />
       </div>
 
-      <HeroShowcase />
+      {showcase}
       <V3BelowFold
         collectionsCount={collectionsCount}
         textsCount={textsCount}

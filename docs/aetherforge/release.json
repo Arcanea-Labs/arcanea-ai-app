@@ -1,0 +1,42 @@
+{
+  "sourceBase": "65b58292fe06e960d92532bdd38facbf6c748cae",
+  "deployment": "dpl_AKhmhyXppVaKKYRGPPdXWg7cRsJt",
+  "url": "https://arcanea-aetherforge.vercel.app/",
+  "files": {
+    "app.mjs": "319a27014574fa9371fef425aea2b98801a8a81fdd73b783fdb878b98af197b9",
+    "bellwater.json": "c7db10c50373fbdcaf44f48013403a37c8752c1dfe0ca0faab08e79bc88d1889",
+    "bellwater.world.arcanea.json": "cb5cdd1eefc30842c1e63005bad1180f5870a541ec5fd79b51545e951017d8e9",
+    "canon.json": "a61bfc5cdf264b58eae9d9224d9cc6a0a611b4a9a74d723e32c2927efcee8937",
+    "engine.mjs": "833e8e2a2d9b46c7f7995d0ec8315cf202f2712428887190cc2ac284a6b2cd81",
+    "index.html": "966c185af1f2e91778d12c34bab76b7ab6ef5059d19ce365ab6b9d8c93feecaf",
+    "ontology.json": "87c87c41c8d5c088047aebafce7c68e63782ddf9df12350ddcb4ec31297c14af",
+    "plate.mjs": "434a38cdaf064b4150c782349f84817e9bf11bd1f1afbaca4dcc69738c1220ae",
+    "realm.schema.json": "8a00fbe42cd946a6b930d99dc9180f7f3b46e4b52475310076ae4296c4374b97",
+    "reedglass.json": "51753a08a75efe05e7e1b63014c8c0ec388c8212a14e8e3fe29e43613e7c12e7",
+    "reedglass.world.arcanea.json": "22e01537093ca65462b1f1a91233836d82cb80cbd75c7dbc0de8d2dc7a016b2f",
+    "style.css": "fc24f8eb6d56d6b5552bd9764301a49f487f0948f0c04fe6cbbfe4189a1f0ae5",
+    "tokens.css": "0a6e3061c89d2de3f36514adde10241fa914337c62a7b715a1d223d694c47191"
+  },
+  "engineAndCanon": {
+    "pass": 23,
+    "fail": 0
+  },
+  "worldSDK": {
+    "pass": 2,
+    "fail": 0
+  },
+  "jsonSchema": {
+    "pass": 2,
+    "fail": 0
+  },
+  "adoption": {
+    "independentHumanClears": null,
+    "independentCreatorExports": null,
+    "commercialRevenue": null,
+    "modelSpend": null
+  },
+  "browser": {
+    "bellwater": "Observed clear, crafted-tool reload, eight successful reads, print control",
+    "authoring": "New namespace, authored first creature and both cues; custom creature and opening cue verified in public browser"
+  }
+}
