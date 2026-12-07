@@ -74,6 +74,7 @@
     "arcanea:visual:test": "node --test scripts/tests/arcanea-image-metadata.test.mjs scripts/tests/arcanea-visual-governance.test.mjs",
     "arcanea:visual:typecheck": "tsc -p apps/web/tsconfig.constellation.json --pretty false",
     "verify:open-library": "node scripts/verify-open-library-content.mjs",
+    "verify:book-shelf": "node scripts/verify-book-shelf.mjs && node --test scripts/tests/book-shelf.test.mjs",
     "embed:library": "cd apps/web && npx tsx ../../scripts/embed-library.ts",
     "embed:library:dry-run": "cd apps/web && npx tsx ../../scripts/embed-library.ts --dry-run --verbose",
     "sis:sync": "node scripts/sis-context-bridge.mjs",
