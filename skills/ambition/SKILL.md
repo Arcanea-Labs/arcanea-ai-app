@@ -41,12 +41,12 @@ Rung 3 is where durable workflows live and where the human leaves the loop. It u
 
 ## Modes
 
-| Mode | Trigger | Shape |
-|---|---|---|
-| **l99** | "l99", "full power", "go all in" | Pick the highest rung you can actually finish. Escalate tooling and parallel work, not scope. |
-| **ultrawork** | "what needs doing", "keep going", open-ended estate ask | Sweep real state, do every reversible thing, hand back one batch of gated decisions. |
-| **omo** | "omo this", one named deliverable | Write success criteria with owner and verifier, loop until the verifier checks every box. |
-| **premium** | visual, brand, or user-facing artifact | Taste bar applies on top: design-canon, then a reviewer who did not make it. |
+| Mode          | Trigger                                                 | Shape                                                                                         |
+| ------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **l99**       | "l99", "full power", "go all in"                        | Pick the highest rung you can actually finish. Escalate tooling and parallel work, not scope. |
+| **ultrawork** | "what needs doing", "keep going", open-ended estate ask | Sweep real state, do every reversible thing, hand back one batch of gated decisions.          |
+| **omo**       | "omo this", one named deliverable                       | Write success criteria with owner and verifier, loop until the verifier checks every box.     |
+| **premium**   | visual, brand, or user-facing artifact                  | Taste bar applies on top: design-canon, then a reviewer who did not make it.                  |
 
 ## Output contract
 
