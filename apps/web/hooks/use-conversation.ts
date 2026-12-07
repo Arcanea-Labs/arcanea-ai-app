@@ -810,7 +810,9 @@ export function useConversation(
 
   const handleRetry = useCallback(() => {
     if (isLoading) return;
-    const lastUser = [...messages].reverse().find((message) => message.role === "user");
+    const lastUser = [...messages]
+      .reverse()
+      .find((message) => message.role === "user");
     if (!lastUser) return;
 
     // Reuse the failed turn's ID so the SDK replaces it and discards any partial reply.

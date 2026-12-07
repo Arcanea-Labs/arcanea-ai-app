@@ -332,11 +332,7 @@ export function ChatArea({
 
             {/* Waiting for the first assistant message */}
             {isThinking && (
-              <div
-                className="mb-6"
-                role="status"
-                aria-atomic="true"
-              >
+              <div className="mb-6" role="status" aria-atomic="true">
                 <div className="flex gap-3">
                   {activeLuminor?.avatar ? (
                     <div
@@ -362,9 +358,7 @@ export function ChatArea({
                         {activeLuminor?.name || "Arcanea"}
                       </span>
                     </div>
-                    <div
-                      className="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-[var(--arc-brand-atlantean-teal)]/[0.04] via-white/[0.02] to-[var(--arc-brand-cosmic-blue)]/[0.03] border border-[var(--arc-brand-atlantean-teal)]/[0.08] shadow-[0_0_16px_color-mix(in_srgb,var(--arc-brand-atlantean-teal)_10%,transparent)]"
-                    >
+                    <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-[var(--arc-brand-atlantean-teal)]/[0.04] via-white/[0.02] to-[var(--arc-brand-cosmic-blue)]/[0.03] border border-[var(--arc-brand-atlantean-teal)]/[0.08] shadow-[0_0_16px_color-mix(in_srgb,var(--arc-brand-atlantean-teal)_10%,transparent)]">
                       <div aria-hidden="true" className="relative w-5 h-5">
                         <div className="absolute inset-0 rounded-full border-2 border-[var(--arc-brand-atlantean-teal)]/20" />
                         <div
@@ -375,7 +369,10 @@ export function ChatArea({
                       </div>
                       <span className="text-xs text-[var(--arc-text-secondary)] font-medium flex items-center gap-1">
                         Waiting for a response
-                        <span aria-hidden="true" className="hidden gap-0.5 motion-safe:flex">
+                        <span
+                          aria-hidden="true"
+                          className="hidden gap-0.5 motion-safe:flex"
+                        >
                           <span
                             className="w-1 h-1 rounded-full bg-[var(--arc-brand-atlantean-teal)] motion-safe:animate-pulse"
                             style={{ animationDelay: "0ms" }}
