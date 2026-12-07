@@ -1,10 +1,8 @@
-/*
- * eslint-disable no-restricted-syntax -- Satori renders this card outside the
- * DOM and resolves no CSS custom properties, so `var(--arc-*)` throws at
- * render time. The parchment/aqua pair here is not part of the design-system
- * token set, so literals are the only faithful option (same tradeoff as
- * app/global-error.tsx). Keep these values in sync with the article brand.
- */
+/* eslint-disable no-restricted-syntax */
+// Satori renders this card outside the DOM and resolves no CSS custom
+// properties, so var(--arc-*) throws at render time. The parchment/aqua pair
+// here is not part of the design-system token set, so literals are the only
+// faithful option (same tradeoff as app/global-error.tsx).
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
