@@ -1,0 +1,297 @@
+.root {
+  color: #f4f1ea;
+  background: #0a0c12;
+  padding: 2.5rem max(1.25rem, calc((100vw - 1220px) / 2)) 4rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8ce3d5;
+}
+
+.title {
+  margin: 0;
+  font-family: "Newsreader Variable", Newsreader, Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.description {
+  margin: 0.75rem 0 0;
+  max-width: 64ch;
+  color: rgba(244, 241, 234, 0.76);
+  line-height: 1.6;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterBtn {
+  border: 1px solid rgba(244, 241, 234, 0.2);
+  background: transparent;
+  color: #f4f1ea;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.filterBtn[aria-pressed="true"] {
+  background: #8ce3d5;
+  border-color: #8ce3d5;
+  color: #0a0c12;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  background: #10141f;
+}
+
+.mediaBox {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #06080d;
+}
+
+.mediaBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.body {
+  padding: 1.25rem;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.workMeta {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8ce3d5;
+}
+
+.workTitle {
+  margin: 0;
+  font-family: "Newsreader Variable", Newsreader, Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+
+.workCaption {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(244, 241, 234, 0.74);
+}
+
+.workLink {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #f4f1ea;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.inspectBtn {
+  border: 1px solid rgba(140, 227, 213, 0.45);
+  background: rgba(140, 227, 213, 0.12);
+  color: #8ce3d5;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.switcherBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.switcherLink {
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  background: #10141f;
+  color: #f4f1ea;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.switcherLinkActive {
+  border-color: #8ce3d5;
+  background: rgba(140, 227, 213, 0.14);
+  color: #8ce3d5;
+}
+
+.ribbonSection {
+  max-width: 1220px;
+  margin: 2rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.ribbonHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.ribbonHeading {
+  margin: 0;
+  font-family: "Newsreader Variable", Newsreader, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #f4f1ea;
+}
+
+.ribbonGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ribbonCard {
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  background: #10141f;
+  padding: 0.85rem;
+  text-decoration: none;
+  color: #f4f1ea;
+}
+
+.ribbonCardMeta {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8ce3d5;
+}
+
+.ribbonCardTitle {
+  font-family: "Newsreader Variable", Newsreader, Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(6, 8, 13, 0.9);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.lightboxPanel {
+  width: min(980px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid rgba(244, 241, 234, 0.22);
+  background: #0e121c;
+  color: #f4f1ea;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.lightboxTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightboxNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lightboxBtn {
+  border: 1px solid rgba(244, 241, 234, 0.22);
+  background: #141a29;
+  color: #f4f1ea;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lightboxMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #06080d;
+  overflow: hidden;
+}
+
+.lightboxMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.root :is(button, a):focus-visible {
+  outline: 3px solid #f6cc86;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ribbonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid,
+  .ribbonGrid {
+    grid-template-columns: 1fr;
+  }
+}

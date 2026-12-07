@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Undertide Court · League of Arcanea</title>
+    <link rel="stylesheet" href="../aetherforge/tokens.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <span>League of Arcanea</span>
+      <a href="../aetherforge/index.html#play">Aetherforge expedition</a>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow">Local play · Two bot rivals</p>
+        <h1 id="title">Undertide Court</h1>
+        <p>
+          Read the rivals’ next moves. Hold the relay to bank four seals before
+          they do.
+        </p>
+      </section>
+      <section class="play" aria-label="Arena match">
+        <aside class="roster" aria-label="Choose a champion">
+          <h2>Choose a champion</h2>
+          <div class="champions" id="champions"></div>
+          <p class="art-description" id="art-description"></p>
+          <button type="button" class="reset" id="reset">Restart match</button>
+        </aside>
+        <div class="stage">
+          <div class="scoreboard" aria-label="Score">
+            <div class="score">
+              <span>You</span><strong id="player-score"></strong>
+            </div>
+            <span class="round" id="round" role="status"></span>
+            <div class="score rival">
+              <span>Rivals</span><strong id="bot-score"></strong>
+            </div>
+          </div>
+          <ul id="forecast" aria-label="Rival forecast"></ul>
+          <div class="field">
+            <div
+              class="court"
+              id="court"
+              role="group"
+              aria-label="Tactical board. Arrow keys move focus."
+            ></div>
+          </div>
+          <div
+            class="actions"
+            id="actions"
+            role="group"
+            aria-label="Choose an action"
+          ></div>
+          <p class="instruction" id="instruction" aria-live="polite"></p>
+        </div>
+        <aside class="intel" aria-label="Match intelligence">
+          <section>
+            <h2>Vitality</h2>
+            <div id="vitals"></div>
+          </section>
+          <section class="history">
+            <h2>Last exchange</h2>
+            <p id="history" role="status"></p>
+          </section>
+        </aside>
+      </section>
+      <details class="rules">
+        <summary>Court rules and controls</summary>
+        <p>
+          Move orthogonally. Pulse deals 2 damage within 2 tiles for 1 mana. A
+          champion art costs 2 mana. Hold absorbs 1 damage and restores 1 extra
+          mana. Recover 1 mana each round.
+        </p>
+        <p>
+          Rivals commit to the displayed tiles before you act. Strikes target a
+          tile, so moving can evade them. You bank a seal for each round you end
+          on the relay. You lose at zero vitality, four rival seals, or the end
+          of round 16.
+        </p>
+        <p>
+          Use 1–4 to select an action, arrows to focus a tile, and Enter or
+          Space to act. Tap an action and highlighted tile on touch. Champion
+          and arena names are proposals.
+        </p>
+      </details>
+      <noscript>Undertide Court requires JavaScript to play.</noscript>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

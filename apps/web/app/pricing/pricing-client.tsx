@@ -33,6 +33,7 @@ import {
   Warning,
   CircleNotch,
 } from "@/lib/phosphor-icons";
+import { WorldPlanCalculator } from "@/components/pricing/WorldPlanCalculator";
 import {
   ACTION_COSTS,
   CREDIT_PACKS,
@@ -410,6 +411,8 @@ export function PricingClient({ billing }: { billing: PricingBillingState }) {
               {checkout.state.error}
             </p>
           )}
+
+          <WorldPlanCalculator billing={billing} />
 
           <section className="max-w-5xl mx-auto mb-20 grid lg:grid-cols-[1.1fr_1fr] gap-8">
             <div>
