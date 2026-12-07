@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 
 // ─── Icons ─────────────────────────────────────────────────────────────────────
@@ -183,7 +182,7 @@ const CONTACT_METHODS: ContactMethod[] = [
     description:
       "For general inquiries and support, reach out to our team directly.",
     icon: "Mail",
-    link: "mailto:hello@arcanea.ai",
+    link: "mailto:frank@frankx.ai?subject=Arcanea%20support",
     color: "var(--arc-brand-atlantean-teal)",
   },
 ];
@@ -213,18 +212,6 @@ const FAQS: FaqItem[] = [
 
 // ─── Main Component ──────────────────────────────────────────────────────────
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [formSubmitted, setFormSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-  };
-
   return (
     <div className="relative min-h-screen">
       {/* Background */}
@@ -338,96 +325,23 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* Contact Form */}
         <section id="contact-form" className="mb-16">
-          <div className="liquid-glass rounded-2xl p-8">
-            <h2 className="font-display text-2xl font-semibold text-text-primary mb-6 text-center">
-              Send a Message
+          <div className="liquid-glass rounded-2xl p-8 text-center">
+            <h2 className="font-display text-2xl font-semibold text-text-primary mb-4">
+              Customer support
             </h2>
-
-            {formSubmitted ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 rounded-full bg-crystal/20 flex items-center justify-center mx-auto mb-4">
-                  <Icons.Check className="w-8 h-8 text-crystal" />
-                </div>
-                <h3 className="font-display text-xl font-semibold text-text-primary mb-2">
-                  Message Sent
-                </h3>
-                <p className="text-text-secondary">
-                  Thank you for reaching out. We'll respond as soon as possible.
-                </p>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubmit}
-                className="max-w-xl mx-auto space-y-6"
-              >
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-text-secondary mb-2"
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-cosmic-void/50 border border-white/[0.06] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand-primary/50 focus:ring-1 focus:ring-brand-primary/50 transition-all"
-                    placeholder="Your name"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-text-secondary mb-2"
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-cosmic-void/50 border border-white/[0.06] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand-primary/50 focus:ring-1 focus:ring-brand-primary/50 transition-all"
-                    placeholder="your@email.com"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-text-secondary mb-2"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-cosmic-void/50 border border-white/[0.06] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-brand-primary/50 focus:ring-1 focus:ring-brand-primary/50 transition-all resize-none"
-                    placeholder="Your message..."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-primary text-white font-semibold shadow-glow-brand hover:scale-[1.02] transition-all duration-200"
-                >
-                  <Icons.Send />
-                  Send Message
-                </button>
-              </form>
-            )}
+            <p className="text-text-secondary mb-6">
+              Email us about account access, orders, technical issues, or
+              licensing. Include the relevant account email or order reference.
+              Keep passwords and payment details out of the message.
+            </p>
+            <a
+              href="mailto:frank@frankx.ai?subject=Arcanea%20support"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-primary text-white font-semibold"
+            >
+              <Icons.Send />
+              Email Arcanea support
+            </a>
           </div>
         </section>
 
