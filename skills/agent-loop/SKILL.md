@@ -31,16 +31,14 @@ One per task, written to disk, not held in context:
 
 ```markdown
 # <task>
-
-goal: <one line>
-judge: <the command or measurement that decides success>
+goal:        <one line>
+judge:       <the command or measurement that decides success>
 units:
-
 - [x] <unit> — PASS (<rung>, <command>) <date>
 - [ ] <unit> — in progress
 - [ ] <unit> — blocked: <what is needed>
-      decisions: <one line per real decision, with the reason>
-      next: <the single next action>
+decisions:   <one line per real decision, with the reason>
+next:        <the single next action>
 ```
 
 Write it as `.loop/<slug>.md` in the working repo. `next:` must always be a single action. A loop

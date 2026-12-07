@@ -19,8 +19,8 @@ result is correct, it is not a spec — it is a wish.
 3. **Capability map.** Split the requirement into independently testable capabilities. One
    requirement spanning several capabilities is not one capability, and must be decomposed before
    it is specified.
-4. **Acceptance criteria.** Each criterion must be _checkable by someone who did not write the
-   code_, with the check named. "Works well" fails this test; "`pnpm test:e2e auth` passes and a
+4. **Acceptance criteria.** Each criterion must be *checkable by someone who did not write the
+   code*, with the check named. "Works well" fails this test; "`pnpm test:e2e auth` passes and a
    logged-out user hitting `/dashboard` gets 302 to `/login`" passes.
 5. **Constraints.** Performance floor, accessibility floor, security posture, cost ceiling. Numbers,
    not adjectives. `constraint-driven-development` holds the enforced version of these.
