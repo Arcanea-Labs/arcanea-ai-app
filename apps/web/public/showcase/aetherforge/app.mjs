@@ -1,6 +1,8 @@
 import { initial, step, choices, beat, validate, fork } from "./engine.mjs";
 import { draw } from "./plate.mjs";
 import { renderGuardian } from "./guardian.mjs";
+import { mountCreatorArt, paintCreatorArt } from "./creator-art-browser.mjs";
+import { fieldReceipt, summarizeJournal } from "./field-journal.mjs";
 const main = document.querySelector("main");
 const esc = (v) =>
   String(v).replace(
@@ -67,6 +69,7 @@ try {
       }
     }
     previous = read("notes." + pack.namespace) || {};
+    recordCrossing();
   }
   function switchPack(p) {
     pack = p;
@@ -98,6 +101,11 @@ try {
       edition: JSON.stringify(pack),
       actions: history,
     });
+    recordCrossing();
+  }
+  function recordCrossing() {
+    const receipt = fieldReceipt(pack, state, history);
+    if (receipt && !read(receipt.id)) write(receipt.id, receipt);
   }
   function renderPlay(focus = false) {
     const s = state,
@@ -185,6 +193,23 @@ try {
         " · " +
         s.reads +
         " successful reads.</p>";
+    if (arrival || s.stage === "complete") {
+      const journal = summarizeJournal(pack, read, (actions) =>
+        actions.reduce(
+          (result, action) => step(pack, result, action),
+          initial(),
+        ),
+      );
+      if (journal.crossings)
+        extra +=
+          '<div class="stats" aria-label="Local expedition progress"><span>Field XP ' +
+          journal.fieldXP +
+          "</span><span>Tool mastery " +
+          journal.mastery +
+          "/2</span><span>Routes and fittings " +
+          journal.crossings +
+          "/4</span></div>";
+    }
     main.innerHTML =
       '<article class="spread">' +
       region +
@@ -218,6 +243,9 @@ try {
       '<div class="actions">' +
       available +
       (s.stage === "complete" ? buttons("print", "Print field plate") : "") +
+      (s.stage === "complete"
+        ? buttons("receipt", "Export crossing receipt", true)
+        : "") +
       (["complete", "lost"].includes(s.stage)
         ? buttons("reset", "New expedition", true)
         : "") +
@@ -258,13 +286,15 @@ try {
       (!storageOK
         ? '<p class="feedback">This browser could not save progress. Keep this tab open to finish.</p>'
         : "");
+    const canvas = main.querySelector("canvas");
     draw(
-      main.querySelector("canvas"),
+      canvas,
       active === "open",
       pack.namespace !== "bellwater",
       s.stage === "complete",
       s.stage === "last",
     );
+    if (fight) void paintCreatorArt(canvas, pack, pack.rules[s.stage], active);
     if (focus) main.querySelector("h1").focus({ preventScroll: true });
   }
   function download(name, obj) {
@@ -309,6 +339,11 @@ try {
     if (!a) return;
     if (a === "print") {
       printPlate();
+      return;
+    }
+    if (a === "receipt") {
+      const receipt = fieldReceipt(pack, state, history);
+      if (receipt) download(pack.namespace + ".field-receipt.json", receipt);
       return;
     }
     if (a === "reset") {
@@ -509,6 +544,7 @@ try {
         msg.textContent = e.message;
       }
     };
+    mountCreatorArt(main, select, (namespace) => worlds.get(namespace));
   }
   function route() {
     // The skip link targets the current screen and never changes the active route.
