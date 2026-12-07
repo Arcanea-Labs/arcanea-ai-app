@@ -27,6 +27,68 @@ test("public landing examples expand and collapse with the keyboard", async ({
   await expect(page.locator("#apl-examples")).toHaveCount(0);
 });
 
+test("copy a public worldbuilding prompt without signing in", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: (text: string) =>
+          void document.body.setAttribute("data-copied", text),
+      },
+    });
+  });
+  await page.goto("/prompt-books");
+  await page
+    .getByRole("button", { name: "Arcanea Prompt Language examples" })
+    .click();
+  const world = page.getByRole("heading", {
+    name: "The World Where Memories Burn",
+  });
+  await expect(world).toBeVisible();
+  await page
+    .getByRole("button", { name: "Copy The World Where Memories Burn prompt" })
+    .click();
+  await expect(page.getByText("Prompt copied.")).toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-copied",
+    /WORLD SPARK: Memories are literally flammable/,
+  );
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-copied",
+    /What do they dream about\?/,
+  );
+});
+
+test("keep the public prompt selectable when clipboard permission is denied", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new DOMException("Denied", "NotAllowedError");
+        },
+      },
+    });
+  });
+  await page.goto("/prompt-books");
+  await page
+    .getByRole("button", { name: "Arcanea Prompt Language examples" })
+    .click();
+  await page
+    .getByRole("button", { name: "Copy The World Where Memories Burn prompt" })
+    .click();
+  await expect(
+    page.getByText("Clipboard unavailable. Select the prompt text to copy it."),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/WORLD SPARK: Memories are literally flammable/),
+  ).toBeVisible();
+});
+
 test("built editor autosaves the first edit and reloads the confirmed draft", async ({
   page,
 }) => {

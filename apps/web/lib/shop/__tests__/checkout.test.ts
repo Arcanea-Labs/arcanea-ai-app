@@ -9,6 +9,7 @@ import {
   editionDescription,
   editionPageCopy,
   isArtEdition,
+  isCatalogSlug,
   productStructuredData,
 } from "../catalog";
 import {
@@ -274,4 +275,45 @@ test("edition page and action render type-dependent copy only via the catalog", 
       assert.doesNotMatch(source, claim, `${file}: ${claim}`);
     }
   }
+});
+
+test("waitlist control serves only catalog slugs and fails closed otherwise", () => {
+  for (const edition of SHOP_EDITIONS) {
+    assert.equal(isCatalogSlug(edition.slug), true, edition.slug);
+  }
+  for (const slug of [
+    "",
+    " ",
+    "unknown",
+    "unknown-edition",
+    "worldbuilder",
+    "WORLDBUILDER-PRODUCTION-EDITION",
+    "worldbuilder-production-edition ",
+    " worldbuilder-production-edition",
+    "../worldbuilder-production-edition",
+    "worldbuilder-production-edition/../studio-license",
+  ]) {
+    assert.equal(isCatalogSlug(slug), false, JSON.stringify(slug));
+  }
+
+  const source = readFileSync(
+    join(webRoot, "components/shop/checkout-action.tsx"),
+    "utf8",
+  );
+  assert.match(
+    source,
+    /import \{ isCatalogSlug \} from "@\/lib\/shop\/catalog"/,
+  );
+  assert.match(source, /const inCatalog = isCatalogSlug\(slug\)/);
+  // The form renders only for a catalog slug...
+  assert.match(source, /\{!available && !released && inCatalog && \(/);
+  // ...and the handler refuses an unknown slug before it reaches the network.
+  const handler = source.slice(source.indexOf("handleJoinFoundingWaitlist"));
+  const guard = handler.indexOf("if (!inCatalog) {");
+  const submit = handler.indexOf("submitWaitlist(");
+  assert.ok(guard > 0, "handler must refuse non-catalog slugs");
+  assert.ok(
+    submit > guard,
+    "the catalog check must run before submitWaitlist is called",
+  );
 });
