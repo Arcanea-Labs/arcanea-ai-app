@@ -99,9 +99,7 @@ export async function extractEvidence<T>(
 /* ------------------------------------------------------------------ */
 
 export type MockResponse =
-  | string
-  | object
-  | ((request: ExtractionRequest) => string | object);
+  string | object | ((request: ExtractionRequest) => string | object);
 
 /**
  * Deterministic extractor for tests and offline runs. Responses are consumed

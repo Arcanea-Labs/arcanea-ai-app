@@ -12,12 +12,7 @@ import { finding, ORDINAL_TIME, toTick } from "./types.js";
 import type { Finding, StoryTime, TimeModel } from "./types.js";
 
 export type PlanLevel =
-  | "universe"
-  | "series"
-  | "book"
-  | "arc"
-  | "chapter"
-  | "scene";
+  "universe" | "series" | "book" | "arc" | "chapter" | "scene";
 
 /** Fields every plan node may carry. */
 export interface PlanNodeBase {
@@ -75,12 +70,7 @@ export interface UniversePlan extends PlanNodeBase {
 }
 
 export type PlanNode =
-  | UniversePlan
-  | SeriesPlan
-  | BookPlan
-  | ArcPlan
-  | ChapterPlan
-  | ScenePlan;
+  UniversePlan | SeriesPlan | BookPlan | ArcPlan | ChapterPlan | ScenePlan;
 
 export interface LocatedNode<T extends PlanNode = PlanNode> {
   node: T;

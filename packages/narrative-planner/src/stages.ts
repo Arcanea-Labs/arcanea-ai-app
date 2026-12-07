@@ -136,8 +136,7 @@ export interface StageDataMap {
 }
 
 export type ValidationResult<T> =
-  | { ok: true; value: T }
-  | { ok: false; errors: string[] };
+  { ok: true; value: T } | { ok: false; errors: string[] };
 
 // ── JSON extraction ─────────────────────────────────────────────────────────
 

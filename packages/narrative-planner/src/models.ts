@@ -274,8 +274,7 @@ export class PageStormVllmModel implements NarrativeModel {
 // ── Mock ────────────────────────────────────────────────────────────────────
 
 export type MockOverride =
-  | string
-  | ((req: GenerateRequest, call: number) => string);
+  string | ((req: GenerateRequest, call: number) => string);
 
 export interface MockNarrativeModelOptions {
   model?: string;
