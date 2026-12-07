@@ -1,0 +1,26 @@
+{
+  "$schema": "https://arcanea.ai/schemas/world.arcanea.schema.json",
+  "schemaVersion": "1.1.0",
+  "id": "wld_8QPFTK5FF4WN910PY3BJY3JSFP",
+  "name": "The Reedglass Loft",
+  "slug": "reedglass",
+  "creator": {
+    "handle": "aetherforge-example"
+  },
+  "content": {
+    "game": "reedglass.json"
+  },
+  "license": {
+    "spdx": "PROPRIETARY"
+  },
+  "game": {
+    "genre": "adventure",
+    "mechanics": [
+      "Read a movement",
+      "Recover a pattern",
+      "Tune one fitting",
+      "Cross a passage"
+    ]
+  },
+  "visibility": "public"
+}

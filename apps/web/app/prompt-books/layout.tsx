@@ -3,15 +3,14 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PromptBooksProvider } from "@/components/prompt-books/PromptBooksProvider";
 
+const title = "Worldbuilding Prompts & Arcanea Prompt Books";
+const description =
+  "Copy public Arcanean Prompt Language examples for worlds, characters, and scenes. Keep your own prompt collections in Arcanea Prompt Books.";
+
 export const metadata: Metadata = {
-  title: "Your AI Prompt Library",
-  description:
-    "Organize, search, and reuse your best AI prompts across every platform.",
-  openGraph: {
-    title: "Your AI Prompt Library",
-    description:
-      "Organize, search, and reuse your best AI prompts across every platform.",
-  },
+  title,
+  description,
+  openGraph: { title, description },
   alternates: { canonical: "/prompt-books" },
 };
 

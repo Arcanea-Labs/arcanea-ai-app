@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import { Metadata } from 'next';
-import Link from 'next/link';
+import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
+  title: "Terms of Service",
   description:
-    'Terms governing your use of the Arcanea creative intelligence platform. You own what you create.',
+    "Terms governing your use of the Arcanea creative intelligence platform. You own what you create.",
   openGraph: {
-    title: 'Terms of Service',
+    title: "Terms of Service",
     description:
-      'Terms governing your use of the Arcanea creative intelligence platform. You own what you create.',
+      "Terms governing your use of the Arcanea creative intelligence platform. You own what you create.",
   },
 };
 
@@ -29,8 +29,13 @@ function BulletList({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2 mb-6 ml-1">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-text-secondary leading-relaxed">
-          <span className="text-atlantean-teal-aqua mt-1.5 flex-shrink-0">&#x2022;</span>
+        <li
+          key={item}
+          className="flex gap-3 text-text-secondary leading-relaxed"
+        >
+          <span className="text-atlantean-teal-aqua mt-1.5 flex-shrink-0">
+            &#x2022;
+          </span>
           <span>{item}</span>
         </li>
       ))}
@@ -59,7 +64,11 @@ export default function TermsPage() {
         {/* Header */}
         <header className="mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-atlantean-teal-aqua/10 border border-atlantean-teal-aqua/20 mb-6">
-            <svg className="w-4 h-4 text-atlantean-teal-aqua" viewBox="0 0 256 256" fill="currentColor">
+            <svg
+              className="w-4 h-4 text-atlantean-teal-aqua"
+              viewBox="0 0 256 256"
+              fill="currentColor"
+            >
               <path d="M200,24H72A16,16,0,0,0,56,40V64H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V176h16a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM184,200H40V80H184ZM216,160H200V80a16,16,0,0,0-16-16H72V40H200Z" />
             </svg>
             <span className="text-xs font-medium text-atlantean-teal-aqua tracking-wide uppercase">
@@ -74,11 +83,12 @@ export default function TermsPage() {
           </h1>
 
           <p className="text-lg text-text-secondary font-body italic">
-            You own what you create. These terms exist to protect that principle.
+            Your rights in your work depend on what you create and the licenses
+            for any material and tools you use.
           </p>
 
           <div className="mt-6 text-sm text-text-muted">
-            Last updated: February 27, 2026
+            Last updated: December 2026
           </div>
         </header>
 
@@ -88,46 +98,51 @@ export default function TermsPage() {
         {/* Content */}
         <article className="font-body">
           <Paragraph>
-            Welcome to Arcanea. By accessing or using the Arcanea platform
-            (&ldquo;Service&rdquo;), you agree to be bound by these Terms of Service
-            (&ldquo;Terms&rdquo;). If you do not agree, please do not use the Service.
+            Arcanea is operated by Frank Riemer, proprietor of Starlight
+            Intelligence (Dutch eenmanszaak), trading as Arcanea, based in
+            Amsterdam, Netherlands (KVK 42186809). By accessing or using the
+            Arcanea platform (&ldquo;Service&rdquo;), you agree to be bound by
+            these Terms of Service (&ldquo;Terms&rdquo;). If you do not agree,
+            please do not use the Service.
           </Paragraph>
 
           {/* 1. Acceptance */}
           <SectionHeading>1. Acceptance of Terms</SectionHeading>
           <Paragraph>
             By creating an account, accessing the platform, or using any Arcanea
-            feature, you confirm that you are at least 13 years of age and that you
-            accept these Terms in full. If you are using Arcanea on behalf of an
-            organization, you represent that you have the authority to bind that
-            organization to these Terms.
+            feature, you confirm that you are at least 13 years of age and that
+            you accept these Terms in full. If you are using Arcanea on behalf
+            of an organization, you represent that you have the authority to
+            bind that organization to these Terms.
           </Paragraph>
           <Paragraph>
-            We may update these Terms from time to time. Continued use of the Service
-            after changes are posted constitutes acceptance of the revised Terms. We
-            will notify you of material changes via email or a prominent notice on the
-            platform.
+            We may update these Terms from time to time. Continued use of the
+            Service after changes are posted constitutes acceptance of the
+            revised Terms. We will notify you of material changes via email or a
+            prominent notice on the platform.
           </Paragraph>
 
           {/* 2. Account */}
-          <SectionHeading>2. Account Creation and Responsibilities</SectionHeading>
+          <SectionHeading>
+            2. Account Creation and Responsibilities
+          </SectionHeading>
           <Paragraph>
-            To use most features of Arcanea, you must create an account. When you do,
-            you agree to:
+            To use most features of Arcanea, you must create an account. When
+            you do, you agree to:
           </Paragraph>
           <BulletList
             items={[
-              'Provide accurate and complete information during registration',
-              'Maintain the security of your account credentials — your password, session tokens, and authentication methods are your responsibility',
-              'Notify us immediately if you suspect unauthorized access to your account',
-              'Not create accounts for the purpose of impersonating another person or entity',
-              'Not create multiple accounts to circumvent restrictions or abuse platform features',
+              "Provide accurate and complete information during registration",
+              "Maintain the security of your account credentials — your password, session tokens, and authentication methods are your responsibility",
+              "Notify us immediately if you suspect unauthorized access to your account",
+              "Not create accounts for the purpose of impersonating another person or entity",
+              "Not create multiple accounts to circumvent restrictions or abuse platform features",
             ]}
           />
           <Paragraph>
-            You are responsible for all activity that occurs under your account. Arcanea
-            is not liable for any loss or damage arising from your failure to secure
-            your credentials.
+            You are responsible for all activity that occurs under your account.
+            Arcanea is not liable for any loss or damage arising from your
+            failure to secure your credentials.
           </Paragraph>
 
           {/* 3. Content Ownership */}
@@ -138,28 +153,28 @@ export default function TermsPage() {
               The Creator&apos;s Covenant
             </p>
             <p className="text-text-secondary italic">
-              &ldquo;What you create on Arcanea belongs to you. We provide the forge;
-              the fire is yours.&rdquo;
+              &ldquo;What you create on Arcanea belongs to you. We provide the
+              forge; the fire is yours.&rdquo;
             </p>
           </div>
 
           <Paragraph>
-            You retain full ownership of all original content you create using Arcanea,
-            including but not limited to text, images, video, audio, code, and
-            mixed-media works (&ldquo;Your Content&rdquo;). Arcanea does not claim
-            ownership over Your Content.
+            You retain full ownership of all original content you create using
+            Arcanea, including but not limited to text, images, video, audio,
+            code, and mixed-media works (&ldquo;Your Content&rdquo;). Arcanea
+            does not claim ownership over Your Content.
           </Paragraph>
           <Paragraph>
-            By posting or sharing Your Content on Arcanea, you grant us a limited,
-            non-exclusive, worldwide, royalty-free license to host, display, and
-            distribute Your Content solely for the purpose of operating and improving
-            the Service. This license terminates when you delete Your Content or your
-            account.
+            By posting or sharing Your Content on Arcanea, you grant us a
+            limited, non-exclusive, worldwide, royalty-free license to host,
+            display, and distribute Your Content solely for the purpose of
+            operating and improving the Service. This license terminates when
+            you delete Your Content or your account.
           </Paragraph>
           <Paragraph>
-            You represent that you have the right to share any content you upload and
-            that it does not infringe on any third party&apos;s intellectual property
-            rights.
+            You represent that you have the right to share any content you
+            upload and that it does not infringe on any third party&apos;s
+            intellectual property rights.
           </Paragraph>
 
           {/* 4. AI-Generated Content */}
@@ -170,76 +185,76 @@ export default function TermsPage() {
           </Paragraph>
           <BulletList
             items={[
-              'AI-assisted creations that you direct, prompt, and curate are considered your work — you may use them freely',
-              'AI outputs are generated probabilistically and may occasionally produce similar results for different users. Arcanea does not guarantee the uniqueness of AI-generated content',
-              'You are responsible for reviewing AI-generated content before publishing or using it commercially',
-              'AI-generated content should not be represented as solely human-created when disclosure is relevant or required',
-              'We do not use your prompts or creations to train AI models without your explicit consent',
+              "AI-assisted creations that you direct, prompt, and curate are considered your work — you may use them freely",
+              "AI outputs are generated probabilistically and may occasionally produce similar results for different users. Arcanea does not guarantee the uniqueness of AI-generated content",
+              "You are responsible for reviewing AI-generated content before publishing or using it commercially",
+              "AI-generated content should not be represented as solely human-created when disclosure is relevant or required",
+              "We do not use your prompts or creations to train AI models without your explicit consent",
             ]}
           />
 
           {/* 5. Acceptable Use */}
           <SectionHeading>5. Acceptable Use</SectionHeading>
           <Paragraph>
-            Arcanea is a space for creation, learning, and community. You agree not to
-            use the Service to:
+            Arcanea is a space for creation, learning, and community. You agree
+            not to use the Service to:
           </Paragraph>
           <BulletList
             items={[
-              'Create, upload, or distribute content that is illegal, harmful, threatening, abusive, harassing, defamatory, or otherwise objectionable',
-              'Generate content that exploits, harms, or endangers minors',
-              'Infringe upon intellectual property rights, including copyright, trademark, or patent rights of others',
-              'Distribute malware, viruses, or any code designed to disrupt or damage the Service or other systems',
-              'Attempt to gain unauthorized access to other users\' accounts, data, or any Arcanea systems',
-              'Use the Service for spam, phishing, or unsolicited commercial messaging',
-              'Circumvent rate limits, access controls, or security measures',
-              'Scrape, crawl, or harvest data from the platform without written permission',
-              'Use the platform in any way that violates applicable local, national, or international law',
+              "Create, upload, or distribute content that is illegal, harmful, threatening, abusive, harassing, defamatory, or otherwise objectionable",
+              "Generate content that exploits, harms, or endangers minors",
+              "Infringe upon intellectual property rights, including copyright, trademark, or patent rights of others",
+              "Distribute malware, viruses, or any code designed to disrupt or damage the Service or other systems",
+              "Attempt to gain unauthorized access to other users' accounts, data, or any Arcanea systems",
+              "Use the Service for spam, phishing, or unsolicited commercial messaging",
+              "Circumvent rate limits, access controls, or security measures",
+              "Scrape, crawl, or harvest data from the platform without written permission",
+              "Use the platform in any way that violates applicable local, national, or international law",
             ]}
           />
           <Paragraph>
-            We reserve the right to suspend or terminate accounts that violate these
-            guidelines. Where possible, we will provide notice and an opportunity to
-            address the issue before taking action.
+            We reserve the right to suspend or terminate accounts that violate
+            these guidelines. Where possible, we will provide notice and an
+            opportunity to address the issue before taking action.
           </Paragraph>
 
           {/* 6. Subscriptions & Payment */}
           <SectionHeading>6. Subscriptions and Payment</SectionHeading>
           <Paragraph>
-            Arcanea may offer free and paid tiers of service. If you subscribe to a paid
-            plan:
+            Arcanea may offer free and paid tiers of service. If you subscribe
+            to a paid plan:
           </Paragraph>
           <BulletList
             items={[
-              'You agree to pay all applicable fees as described at the time of purchase',
-              'Subscriptions renew automatically unless cancelled before the renewal date',
-              'You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of the current billing period',
-              'Refunds are handled on a case-by-case basis. Contact us if you believe a refund is warranted',
-              'We reserve the right to change pricing with 30 days\' notice before the change takes effect',
+              "You agree to pay all applicable fees as described at the time of purchase",
+              "Subscriptions renew automatically unless cancelled before the renewal date",
+              "You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of the current billing period",
+              "Refunds are handled on a case-by-case basis. Contact us if you believe a refund is warranted",
+              "We reserve the right to change pricing with 30 days' notice before the change takes effect",
             ]}
           />
 
           {/* 7. Intellectual Property */}
           <SectionHeading>7. Arcanea Intellectual Property</SectionHeading>
           <Paragraph>
-            The Arcanea platform, including its mythology, lore, design system, brand
-            elements, code, documentation, and original creative works (the
-            &ldquo;Arcanea IP&rdquo;), is owned by Arcanea and protected by
+            The Arcanea platform, including its mythology, lore, design system,
+            brand elements, code, documentation, and original creative works
+            (the &ldquo;Arcanea IP&rdquo;), is owned by Arcanea and protected by
             intellectual property laws. This includes but is not limited to:
           </Paragraph>
           <BulletList
             items={[
-              'The Arcanea™ name, logo, and visual identity',
-              'The Ten Gates system, Guardian characters, Godbeast designs, and mythology',
-              'The Library of Arcanea texts and content',
-              'The Academy system, magic rank structure, and game mechanics',
-              'Platform source code and proprietary technology',
+              "The Arcanea™ name, logo, and visual identity",
+              "The Ten Gates system, Guardian characters, Godbeast designs, and mythology",
+              "The Library of Arcanea texts and content",
+              "The Academy system, magic rank structure, and game mechanics",
+              "Platform source code and proprietary technology",
             ]}
           />
           <Paragraph>
-            You may not reproduce, modify, or distribute Arcanea IP without written
-            permission, except as necessary for normal use of the Service (such as
-            sharing links or embedding permitted content).
+            You may not reproduce, modify, or distribute Arcanea IP without
+            written permission, except as necessary for normal use of the
+            Service (such as sharing links or embedding permitted content).
           </Paragraph>
 
           {/* 8. Disclaimers */}
@@ -252,10 +267,10 @@ export default function TermsPage() {
           </Paragraph>
           <BulletList
             items={[
-              'We do not guarantee that the Service will be uninterrupted, error-free, or secure at all times',
-              'AI-generated content is provided as creative assistance, not professional advice. Do not rely on it for legal, medical, financial, or other critical decisions',
-              'We are not responsible for content created or shared by users',
-              'Features may change, be deprecated, or be removed as the platform evolves',
+              "We do not guarantee that the Service will be uninterrupted, error-free, or secure at all times",
+              "AI-generated content is provided as creative assistance, not professional advice. Do not rely on it for legal, medical, financial, or other critical decisions",
+              "We are not responsible for content created or shared by users",
+              "Features may change, be deprecated, or be removed as the platform evolves",
             ]}
           />
 
@@ -263,76 +278,73 @@ export default function TermsPage() {
           <SectionHeading>9. Limitation of Liability</SectionHeading>
           <Paragraph>
             To the maximum extent permitted by applicable law, Arcanea and its
-            officers, directors, employees, and agents shall not be liable for any
-            indirect, incidental, special, consequential, or punitive damages,
-            including but not limited to loss of profits, data, use, or goodwill,
-            arising out of or related to your use of the Service.
+            officers, directors, employees, and agents shall not be liable for
+            any indirect, incidental, special, consequential, or punitive
+            damages, including but not limited to loss of profits, data, use, or
+            goodwill, arising out of or related to your use of the Service.
           </Paragraph>
           <Paragraph>
             Our total liability for any claim arising from the Service shall not
-            exceed the amount you paid to Arcanea in the twelve (12) months preceding
-            the claim, or fifty US dollars ($50), whichever is greater.
+            exceed the amount you paid to Arcanea in the twelve (12) months
+            preceding the claim, or fifty US dollars ($50), whichever is
+            greater.
           </Paragraph>
           <Paragraph>
-            Some jurisdictions do not allow the exclusion or limitation of certain
-            damages. In those jurisdictions, the limitations above apply to the
-            fullest extent permitted by law.
+            Some jurisdictions do not allow the exclusion or limitation of
+            certain damages. In those jurisdictions, the limitations above apply
+            to the fullest extent permitted by law.
           </Paragraph>
 
           {/* 10. Indemnification */}
           <SectionHeading>10. Indemnification</SectionHeading>
           <Paragraph>
-            You agree to indemnify and hold harmless Arcanea, its affiliates, and
-            their respective officers, directors, employees, and agents from any
-            claims, damages, losses, or expenses (including reasonable
+            You agree to indemnify and hold harmless Arcanea, its affiliates,
+            and their respective officers, directors, employees, and agents from
+            any claims, damages, losses, or expenses (including reasonable
             attorneys&apos; fees) arising from your use of the Service, your
-            violation of these Terms, or your infringement of any third party&apos;s
-            rights.
+            violation of these Terms, or your infringement of any third
+            party&apos;s rights.
           </Paragraph>
 
           {/* 11. Termination */}
           <SectionHeading>11. Termination</SectionHeading>
           <Paragraph>
-            You may close your account at any time through your account settings or
-            by contacting us. Upon termination:
+            You may close your account at any time through your account settings
+            or by contacting us. Upon termination:
           </Paragraph>
           <BulletList
             items={[
-              'Your right to access the Service ceases immediately',
-              'We will delete your personal data and creations within 30 days, subject to legal retention requirements',
-              'Any outstanding payment obligations remain enforceable',
-              'Provisions that by their nature should survive (such as liability limitations and indemnification) will continue in effect',
+              "Your right to access the Service ceases immediately",
+              "You can request deletion of personal data as described in the Privacy Policy, subject to statutory exceptions",
+              "Any outstanding payment obligations remain enforceable",
+              "Provisions that by their nature should survive (such as liability limitations and indemnification) will continue in effect",
             ]}
           />
           <Paragraph>
-            We may suspend or terminate your access to the Service if you violate
-            these Terms, if required by law, or if we discontinue the Service. Where
-            reasonably possible, we will provide advance notice.
+            We may suspend or terminate your access to the Service if you
+            violate these Terms, if required by law, or if we discontinue the
+            Service. Where reasonably possible, we will provide advance notice.
           </Paragraph>
 
           {/* 12. Governing Law */}
           <SectionHeading>12. Governing Law and Disputes</SectionHeading>
           <Paragraph>
-            These Terms are governed by the laws of the State of Delaware, United
-            States, without regard to its conflict of laws principles. Any disputes
-            arising from these Terms or the Service shall be resolved through binding
-            arbitration in accordance with the rules of the American Arbitration
-            Association, except where prohibited by law.
+            Dutch law governs these Terms. Consumers retain any mandatory
+            protections and rights to bring proceedings in a competent court
+            under applicable law.
           </Paragraph>
           <Paragraph>
-            You retain the right to bring claims in small claims court if your claim
-            qualifies. Nothing in these Terms waives your rights under applicable
-            consumer protection laws.
+            For a complaint about the Service, use the contact details below.
           </Paragraph>
 
           {/* 13. General */}
           <SectionHeading>13. General Provisions</SectionHeading>
           <BulletList
             items={[
-              'Severability — If any provision of these Terms is found unenforceable, the remaining provisions continue in full force and effect',
-              'Waiver — Our failure to enforce any provision does not constitute a waiver of that provision',
-              'Entire Agreement — These Terms, together with the Privacy Policy, constitute the entire agreement between you and Arcanea regarding the Service',
-              'Assignment — You may not assign your rights under these Terms without our consent. We may assign our rights to a successor or affiliate',
+              "Severability — If any provision of these Terms is found unenforceable, the remaining provisions continue in full force and effect",
+              "Waiver — Our failure to enforce any provision does not constitute a waiver of that provision",
+              "Entire Agreement — These Terms, together with the Privacy Policy, constitute the entire agreement between you and Arcanea regarding the Service",
+              "Assignment — You may not assign your rights under these Terms without our consent. We may assign our rights to a successor or affiliate",
             ]}
           />
 
@@ -340,10 +352,11 @@ export default function TermsPage() {
           <SectionHeading>14. Changes to These Terms</SectionHeading>
           <Paragraph>
             We reserve the right to modify these Terms at any time. When we make
-            material changes, we will update the &ldquo;Last updated&rdquo; date and
-            notify you via email or a prominent in-app notice at least 14 days before
-            the changes take effect. Your continued use of the Service after that
-            period constitutes acceptance of the revised Terms.
+            material changes, we will update the &ldquo;Last updated&rdquo; date
+            and notify you via email or a prominent in-app notice at least 14
+            days before the changes take effect. Your continued use of the
+            Service after that period constitutes acceptance of the revised
+            Terms.
           </Paragraph>
 
           {/* 15. Contact */}
@@ -353,17 +366,20 @@ export default function TermsPage() {
           </Paragraph>
           <div className="rounded-xl liquid-glass p-6 mb-8">
             <p className="text-text-secondary mb-2">
-              <span className="text-white font-semibold">Email:</span>{' '}
+              <span className="text-white font-semibold">Email:</span>{" "}
               <a
-                href="mailto:legal@arcanea.ai"
+                href="mailto:frank@frankx.ai?subject=Arcanea%20terms%20and%20licensing"
                 className="text-atlantean-teal-aqua hover:underline"
               >
-                legal@arcanea.ai
+                frank@frankx.ai
               </a>
             </p>
             <p className="text-text-secondary">
-              <span className="text-white font-semibold">Platform:</span>{' '}
-              <Link href="/feedback" className="text-atlantean-teal-aqua hover:underline">
+              <span className="text-white font-semibold">Platform:</span>{" "}
+              <Link
+                href="/feedback"
+                className="text-atlantean-teal-aqua hover:underline"
+              >
                 Feedback &amp; Support
               </Link>
             </p>
@@ -376,10 +392,16 @@ export default function TermsPage() {
         <footer className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-text-muted">
           <p>Arcanea™ &mdash; Build Your Universe</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-atlantean-teal-aqua transition-colors">
+            <Link
+              href="/privacy"
+              className="hover:text-atlantean-teal-aqua transition-colors"
+            >
               Privacy Policy
             </Link>
-            <Link href="/" className="hover:text-atlantean-teal-aqua transition-colors">
+            <Link
+              href="/"
+              className="hover:text-atlantean-teal-aqua transition-colors"
+            >
               Home
             </Link>
           </div>

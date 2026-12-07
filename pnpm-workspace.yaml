@@ -12,7 +12,7 @@ allowBuilds:
 
 # pnpm 11 reads settings only from this file (package.json "pnpm" is ignored).
 overrides:
-  "next": "16.4.1"
+  "next": "16.4.5"
   "@types/react": "^19.0.0"
   "@types/react-dom": "^19.0.0"
   "eslint": "9.39.4"
@@ -87,6 +87,8 @@ overrides:
   "body-parser@>=2.0.0 <2.4.0": ">=2.4.0"
   "@azure/msal-node@>=5.0.0-beta.0 <7.1.0": ">=7.1.0"
   "systeminformation@<5.33.16": "5.33.16"
+  "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
+  "ws@>=8.0.0 <8.23.0": "^8.23.0"
 
 patchedDependencies:
   minimatch@3.1.5: patches/minimatch@3.1.5.patch
