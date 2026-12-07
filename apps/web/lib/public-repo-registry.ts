@@ -10,19 +10,10 @@ type ConfigRepo = (typeof repoConfig.repos)[number] & {
 };
 
 export type PublicRepoGroup =
-  | "core"
-  | "intelligence"
-  | "tools"
-  | "protocol"
-  | "archive"
-  | "upstream";
+  "core" | "intelligence" | "tools" | "protocol" | "archive" | "upstream";
 
 export type PublicRepoStatus =
-  | "public"
-  | "private"
-  | "beta"
-  | "unresolved"
-  | "upstream";
+  "public" | "private" | "beta" | "unresolved" | "upstream";
 
 export interface PublicRepo {
   name: string;
