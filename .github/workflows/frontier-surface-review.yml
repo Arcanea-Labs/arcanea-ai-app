@@ -1,7 +1,16 @@
 name: Frontier surface review
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited, ready_for_review, labeled, unlabeled]
+    types:
+      [
+        opened,
+        synchronize,
+        reopened,
+        edited,
+        ready_for_review,
+        labeled,
+        unlabeled,
+      ]
   pull_request_review:
     types: [submitted, edited, dismissed]
 
