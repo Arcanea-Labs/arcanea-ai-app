@@ -47,19 +47,35 @@ function load(
 }
 test("checkBotId identifies bots from Vercel headers and user agents", () => {
   assert.equal(
-    checkBotId(new Request("https://test.invalid", { headers: { "x-vercel-bot-id": "true" } })).isBot,
+    checkBotId(
+      new Request("https://test.invalid", {
+        headers: { "x-vercel-bot-id": "true" },
+      }),
+    ).isBot,
     true,
   );
   assert.equal(
-    checkBotId(new Request("https://test.invalid", { headers: { "x-vercel-bot-score": "10" } })).isBot,
+    checkBotId(
+      new Request("https://test.invalid", {
+        headers: { "x-vercel-bot-score": "10" },
+      }),
+    ).isBot,
     true,
   );
   assert.equal(
-    checkBotId(new Request("https://test.invalid", { headers: { "x-vercel-bot-score": "80" } })).isBot,
+    checkBotId(
+      new Request("https://test.invalid", {
+        headers: { "x-vercel-bot-score": "80" },
+      }),
+    ).isBot,
     false,
   );
   assert.equal(
-    checkBotId(new Request("https://test.invalid", { headers: { "user-agent": "python-requests/2.28.1" } })).isBot,
+    checkBotId(
+      new Request("https://test.invalid", {
+        headers: { "user-agent": "python-requests/2.28.1" },
+      }),
+    ).isBot,
     true,
   );
   assert.equal(
@@ -79,7 +95,9 @@ test("paid routes refuse bot requests before credit admission or provider work",
   const requestKey = "00000000-0000-0000-0000-000000000001";
   let generateWorkCalled = false;
   const generateRoute = load("../../../app/api/imagine/generate/route.ts", {
-    "node:crypto": { createHash: () => ({ update: () => ({ digest: () => "fp" }) }) },
+    "node:crypto": {
+      createHash: () => ({ update: () => ({ digest: () => "fp" }) }),
+    },
     "next/server": { NextResponse: Response },
     "@/lib/security/bot-id": { checkBotId },
     "@/lib/supabase/server": {
@@ -87,11 +105,16 @@ test("paid routes refuse bot requests before credit admission or provider work",
         throw Error("Auth must not be reached for bot");
       },
     },
-    "@/lib/imagine/enhance-image-prompt": { enhanceImagePrompt: async () => "" },
+    "@/lib/imagine/enhance-image-prompt": {
+      enhanceImagePrompt: async () => "",
+    },
     "@/lib/imagine/styles": { applyStyle: (p: string) => ({ prompt: p }) },
     "@/lib/billing/catalog": { costFor },
     "@/lib/imagine/generate": { OPENROUTER_IMAGE_MODELS: [] },
-    "@/lib/imagine/video-jobs": { checkpointImageJob: async () => {}, readImageJob: async () => null },
+    "@/lib/imagine/video-jobs": {
+      checkpointImageJob: async () => {},
+      readImageJob: async () => null,
+    },
     "@/lib/billing/ledger": {
       BillingError,
       withReservation: async () => {
@@ -114,7 +137,9 @@ test("paid routes refuse bot requests before credit admission or provider work",
 
   let animateWorkCalled = false;
   const animateRoute = load("../../../app/api/imagine/animate/route.ts", {
-    "node:crypto": { createHash: () => ({ update: () => ({ digest: () => "fp" }) }) },
+    "node:crypto": {
+      createHash: () => ({ update: () => ({ digest: () => "fp" }) }),
+    },
     "next/server": { NextResponse: Response },
     "@/lib/security/bot-id": { checkBotId },
     "@/lib/supabase/server": {
@@ -129,14 +154,19 @@ test("paid routes refuse bot requests before credit admission or provider work",
         animateWorkCalled = true;
       },
     },
-    "@/lib/imagine/video-jobs": { checkpointVideoJob: async () => {}, readVideoJob: async () => null },
+    "@/lib/imagine/video-jobs": {
+      checkpointVideoJob: async () => {},
+      readVideoJob: async () => null,
+    },
     "@/lib/imagine/video": { generateVideo: async () => {} },
     "@/lib/imagine/video-admission": {
       isHttpsImageUrl: () => true,
       MAX_ANIMATION_PROMPT_LENGTH: 1000,
     },
     "@/lib/imagine/private-assets": privateAssets,
-    "@/lib/imagine/private-assets-server": { readOwnedPrivateImage: async () => {} },
+    "@/lib/imagine/private-assets-server": {
+      readOwnedPrivateImage: async () => {},
+    },
   });
 
   const resAnim = await animateRoute.POST(
