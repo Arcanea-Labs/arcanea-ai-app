@@ -33,6 +33,7 @@ import {
   type LuminorConfig,
 } from "@/lib/luminors/config";
 import type { ChatProject } from "@/lib/chat/project-store";
+import { buildRetryReplacement } from "@/lib/chat/retry-request";
 import {
   coerceArcaneaRuntimeMetadata,
   formatArcaneaRuntimeSummary,
@@ -815,13 +816,10 @@ export function useConversation(
       .find((message) => message.role === "user");
     if (!lastUser) return;
 
-    // Reuse the failed turn's ID so the SDK replaces it and discards any partial reply.
-    if (lastUser.parts?.length) {
-      sendMessage({ ...lastUser, messageId: lastUser.id });
-      return;
-    }
-    const text = getMessageText(lastUser);
-    if (text) sendMessage({ text, messageId: lastUser.id });
+    // Always carry the failed turn's id: that is the SDK's replace selector and
+    // what discards any partial reply instead of appending a second turn.
+    const replacement = buildRetryReplacement(lastUser);
+    if (replacement) sendMessage(replacement);
   }, [isLoading, messages, sendMessage]);
 
   // ---------------------------------------------------------------------------

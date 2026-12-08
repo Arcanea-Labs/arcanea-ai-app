@@ -1,0 +1,139 @@
+{
+  "base": "http://127.0.0.1:3098",
+  "generatedAt": "2026-12-08T03:26:07.517Z",
+  "widths": [
+    375,
+    768,
+    1440
+  ],
+  "axe": [
+    {
+      "label": "chat-375",
+      "violations": [
+        {
+          "id": "aria-required-children",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Certain ARIA roles must contain particular children"
+        }
+      ]
+    },
+    {
+      "label": "chat-waiting-375",
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    },
+    {
+      "label": "palette-375",
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must only use permitted ARIA attributes"
+        },
+        {
+          "id": "aria-required-children",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Certain ARIA roles must contain particular children"
+        }
+      ]
+    },
+    {
+      "label": "chat-768",
+      "violations": [
+        {
+          "id": "aria-required-children",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Certain ARIA roles must contain particular children"
+        }
+      ]
+    },
+    {
+      "label": "chat-waiting-768",
+      "violations": []
+    },
+    {
+      "label": "palette-768",
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must only use permitted ARIA attributes"
+        },
+        {
+          "id": "aria-required-children",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Certain ARIA roles must contain particular children"
+        }
+      ]
+    },
+    {
+      "label": "chat-1440",
+      "violations": [
+        {
+          "id": "aria-required-children",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Certain ARIA roles must contain particular children"
+        }
+      ]
+    },
+    {
+      "label": "chat-waiting-1440",
+      "violations": []
+    },
+    {
+      "label": "palette-1440",
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must only use permitted ARIA attributes"
+        },
+        {
+          "id": "aria-required-children",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Certain ARIA roles must contain particular children"
+        }
+      ]
+    }
+  ],
+  "timings": {
+    "chat-375": {
+      "domContentLoadedMs": 99,
+      "loadEventMs": 1179,
+      "firstPaintMs": 156,
+      "firstContentfulPaintMs": 156
+    },
+    "chat-768": {
+      "domContentLoadedMs": 61,
+      "loadEventMs": 358,
+      "firstPaintMs": 144,
+      "firstContentfulPaintMs": 144
+    },
+    "chat-1440": {
+      "domContentLoadedMs": 63,
+      "loadEventMs": 281,
+      "firstPaintMs": 156,
+      "firstContentfulPaintMs": 156
+    }
+  },
+  "paletteClosedOnSecondChord": {
+    "375": true,
+    "768": true,
+    "1440": true
+  }
+}

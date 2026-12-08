@@ -301,7 +301,7 @@ export function CommandPalette({
                         {item.name}
                       </span>
                       {item.description && (
-                        <span className="text-[10px] text-[var(--arc-text-muted)] truncate">
+                        <span className="text-[10px] text-[var(--arc-text-secondary)] truncate">
                           {item.description}
                         </span>
                       )}
