@@ -42,14 +42,23 @@ const subscription = {
 };
 
 test("entitlement is granted only for active and trialing", () => {
-  assert.equal(resolveEntitlement({ status: "active", mappedTier: "creator" }), "creator");
-  assert.equal(resolveEntitlement({ status: "trialing", mappedTier: "studio" }), "studio");
+  assert.equal(
+    resolveEntitlement({ status: "active", mappedTier: "creator" }),
+    "creator",
+  );
+  assert.equal(
+    resolveEntitlement({ status: "trialing", mappedTier: "studio" }),
+    "studio",
+  );
 });
 
 test("a granting status without a mapped price never upgrades", () => {
   // A price the app was not configured to sell maps to null, so an active
   // subscription on it changes nothing rather than picking a tier.
-  assert.equal(resolveEntitlement({ status: "active", mappedTier: null }), null);
+  assert.equal(
+    resolveEntitlement({ status: "active", mappedTier: null }),
+    null,
+  );
   assert.equal(tierForPriceId("price_unknown", env), null);
 });
 
@@ -65,7 +74,11 @@ test("terminal states revoke to the free tier", () => {
 
 test("dunning and unknown statuses leave the current tier untouched", () => {
   for (const status of ["past_due", "incomplete", "some_future_status"]) {
-    assert.equal(resolveEntitlement({ status, mappedTier: "creator" }), null, status);
+    assert.equal(
+      resolveEntitlement({ status, mappedTier: "creator" }),
+      null,
+      status,
+    );
   }
 });
 
@@ -98,7 +111,13 @@ test("optional quantity is never forced into the row as null", () => {
   const row = toSubscriptionRow({
     ...subscription,
     items: {
-      data: [{ price: { id: "price_creator" }, current_period_start: 1, current_period_end: 2 }],
+      data: [
+        {
+          price: { id: "price_creator" },
+          current_period_start: 1,
+          current_period_end: 2,
+        },
+      ],
     },
   });
   assert.equal(row.quantity, 1);
@@ -145,7 +164,10 @@ test("product and customer rows normalize optional fields", () => {
   assert.equal(product.active, true);
   assert.equal(product.description, null);
 
-  const customer = toCustomerRow({ id: "cus_1", email: "a@example.com" }, "user-1");
+  const customer = toCustomerRow(
+    { id: "cus_1", email: "a@example.com" },
+    "user-1",
+  );
   assert.equal(customer.user_id, "user-1");
   assert.equal(customer.email, "a@example.com");
 
