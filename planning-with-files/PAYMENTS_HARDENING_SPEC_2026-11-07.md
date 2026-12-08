@@ -33,65 +33,65 @@ Arcanea's billing rail is Polar; the Stripe checkout route predates it and is ga
 
 ## Design
 
-| Concern | Decision | Reason |
-| --- | --- | --- |
-| API version | `2026-02-25.clover`, explicit in `lib/stripe/server.ts` | it is the version stripe-node v20.4.1 ships; pinning makes an SDK bump a reviewed change |
-| Period bounds | read from `subscription.items.data[0].current_period_start/end` | API 2025-03-31 moved them off the subscription root |
-| Quantity | `item.quantity ?? 1`, never NOT NULL | the field is optional in the SDK types |
-| Idempotency | `stripe_processed_events.event_id` checked at start, written after success | a marker written first would swallow a failed delivery |
-| Duplicate writes | all mirror writes are upserts | replays are harmless even if two deliveries race |
-| Tier source | env price ids (`STRIPE_PRICE_CREATOR`, `STRIPE_PRICE_STUDIO`), the same vars the checkout gate requires | one mapping, no guessing from price nicknames |
-| Granting states | `active`, `trialing` | access follows paid/trial state |
-| Revoking states | `canceled`, `unpaid`, `incomplete_expired`, `paused` → `spark` | terminal states must not keep a paid tier |
-| Dunning | `past_due`, `incomplete`, unknown → no change | a retrying card should not instantly lose access; unknown states never upgrade |
-| Unmapped price | no tier change | fail closed on entitlement, never invent one |
-| Customer link | `session.metadata.user_id` at checkout; fallback `profiles.stripe_customer_id`; backfilled into the mirror | works for existing customers created before the mirror |
-| Access | RLS enabled on every mirror table, `anon`/`authenticated` revoked, `service_role` granted, no policies | payment rows are not browser-readable |
-| Foreign keys | none between Stripe ids | event order is not guaranteed; mirrors must accept any arrival order |
+| Concern          | Decision                                                                                                   | Reason                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| API version      | `2026-02-25.clover`, explicit in `lib/stripe/server.ts`                                                    | it is the version stripe-node v20.4.1 ships; pinning makes an SDK bump a reviewed change |
+| Period bounds    | read from `subscription.items.data[0].current_period_start/end`                                            | API 2025-03-31 moved them off the subscription root                                      |
+| Quantity         | `item.quantity ?? 1`, never NOT NULL                                                                       | the field is optional in the SDK types                                                   |
+| Idempotency      | `stripe_processed_events.event_id` checked at start, written after success                                 | a marker written first would swallow a failed delivery                                   |
+| Duplicate writes | all mirror writes are upserts                                                                              | replays are harmless even if two deliveries race                                         |
+| Tier source      | env price ids (`STRIPE_PRICE_CREATOR`, `STRIPE_PRICE_STUDIO`), the same vars the checkout gate requires    | one mapping, no guessing from price nicknames                                            |
+| Granting states  | `active`, `trialing`                                                                                       | access follows paid/trial state                                                          |
+| Revoking states  | `canceled`, `unpaid`, `incomplete_expired`, `paused` ÔåÆ `spark`                                           | terminal states must not keep a paid tier                                                |
+| Dunning          | `past_due`, `incomplete`, unknown ÔåÆ no change                                                            | a retrying card should not instantly lose access; unknown states never upgrade           |
+| Unmapped price   | no tier change                                                                                             | fail closed on entitlement, never invent one                                             |
+| Customer link    | `session.metadata.user_id` at checkout; fallback `profiles.stripe_customer_id`; backfilled into the mirror | works for existing customers created before the mirror                                   |
+| Access           | RLS enabled on every mirror table, `anon`/`authenticated` revoked, `service_role` granted, no policies     | payment rows are not browser-readable                                                    |
+| Foreign keys     | none between Stripe ids                                                                                    | event order is not guaranteed; mirrors must accept any arrival order                     |
 
 ### Entitlement matrix
 
-| Subscription status | Configured price | Result |
-| --- | --- | --- |
-| `active` | creator/studio | set that tier |
-| `trialing` | creator/studio | set that tier |
-| `active` | unmapped | leave profile unchanged |
-| `past_due` | any | leave profile unchanged |
-| `incomplete` | any | leave profile unchanged |
-| `canceled` / `unpaid` / `incomplete_expired` / `paused` | any | set `spark` |
-| unknown future status | any | leave profile unchanged |
+| Subscription status                                     | Configured price | Result                  |
+| ------------------------------------------------------- | ---------------- | ----------------------- |
+| `active`                                                | creator/studio   | set that tier           |
+| `trialing`                                              | creator/studio   | set that tier           |
+| `active`                                                | unmapped         | leave profile unchanged |
+| `past_due`                                              | any              | leave profile unchanged |
+| `incomplete`                                            | any              | leave profile unchanged |
+| `canceled` / `unpaid` / `incomplete_expired` / `paused` | any              | set `spark`             |
+| unknown future status                                   | any              | leave profile unchanged |
 
 ### Event coverage
 
-| Event | Action |
-| --- | --- |
+| Event                                            | Action                                                                                        |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | `checkout.session.completed` (subscription mode) | retrieve subscription, mirror customer + subscription, grant tier, write `stripe_customer_id` |
-| `customer.subscription.created/updated/deleted` | mirror subscription, resolve user via metadata → mirror → profile, apply entitlement |
-| `customer.created/updated` | mirror customer |
-| `product.created/updated` | mirror product |
-| `price.created/updated` | mirror price |
-| anything else | 200, no write |
+| `customer.subscription.created/updated/deleted`  | mirror subscription, resolve user via metadata ÔåÆ mirror ÔåÆ profile, apply entitlement      |
+| `customer.created/updated`                       | mirror customer                                                                               |
+| `product.created/updated`                        | mirror product                                                                                |
+| `price.created/updated`                          | mirror price                                                                                  |
+| anything else                                    | 200, no write                                                                                 |
 
 ## Files
 
-| File | Change |
-| --- | --- |
-| `supabase/migrations/20261107000001_payments_mirror.sql` | new mirror tables + event ledger, fail-closed grants |
-| `apps/web/lib/stripe/server.ts` | pinned Stripe client + webhook secret accessor |
-| `apps/web/lib/billing/stripe-mirror.ts` | pure row builders and entitlement decisions |
-| `apps/web/app/api/stripe/webhook/route.ts` | rewritten handler |
-| `apps/web/lib/billing/__tests__/stripe-mirror.test.ts` | decision/row tests |
-| `apps/web/lib/billing/__tests__/payments-mirror-contract.test.ts` | migration contract |
+| File                                                              | Change                                               |
+| ----------------------------------------------------------------- | ---------------------------------------------------- |
+| `supabase/migrations/20261107000001_payments_mirror.sql`          | new mirror tables + event ledger, fail-closed grants |
+| `apps/web/lib/stripe/server.ts`                                   | pinned Stripe client + webhook secret accessor       |
+| `apps/web/lib/billing/stripe-mirror.ts`                           | pure row builders and entitlement decisions          |
+| `apps/web/app/api/stripe/webhook/route.ts`                        | rewritten handler                                    |
+| `apps/web/lib/billing/__tests__/stripe-mirror.test.ts`            | decision/row tests                                   |
+| `apps/web/lib/billing/__tests__/payments-mirror-contract.test.ts` | migration contract                                   |
 
 ## Acceptance criteria
 
-| # | Criterion | Evidence | Status |
-| --- | --- | --- | --- |
-| 1 | Entitlement matrix holds, including unmapped price and unknown status | 13 node:test cases in `stripe-mirror.test.ts` | pass (run 2026-11-07) |
-| 2 | Migration is additive, fail-closed, and keeps the idempotency ledger | 5 node:test cases in `payments-mirror-contract.test.ts` | pass (run 2026-11-07) |
-| 3 | Route parses and transforms | esbuild transform of `route.ts` and `server.ts` | pass; not a typecheck |
-| 4 | Full `apps/web` typecheck/lint/build | not run on this branch | **not evidenced** — monorepo install and Next build exceed this lane's budget |
-| 5 | Live event replay | requires `stripe` CLI + test keys + applied migration | **not evidenced** — human-gated |
+| #   | Criterion                                                             | Evidence                                                | Status                                                                          |
+| --- | --------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1   | Entitlement matrix holds, including unmapped price and unknown status | 13 node:test cases in `stripe-mirror.test.ts`           | pass (run 2026-11-07)                                                           |
+| 2   | Migration is additive, fail-closed, and keeps the idempotency ledger  | 5 node:test cases in `payments-mirror-contract.test.ts` | pass (run 2026-11-07)                                                           |
+| 3   | Route parses and transforms                                           | esbuild transform of `route.ts` and `server.ts`         | pass; not a typecheck                                                           |
+| 4   | Full `apps/web` typecheck/lint/build                                  | not run on this branch                                  | **not evidenced** ÔÇö monorepo install and Next build exceed this lane's budget |
+| 5   | Live event replay                                                     | requires `stripe` CLI + test keys + applied migration   | **not evidenced** ÔÇö human-gated                                               |
 
 The honest limit: this branch has runnable evidence for the decision logic and the schema contract, and syntax evidence for the route. It does not have compiler or runtime evidence for the route in the app build. Treat criterion 4 as a merge gate, not a formality.
 
