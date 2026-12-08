@@ -69,6 +69,21 @@ export const typeScale = {
   lineHeight: { compact: 1.5, body: 1.6, reading: 1.7 },
 } as const;
 
+/** SVG survey styling. Keep the CSS mirror in tokens.css in sync. */
+export const atlasMap = {
+  emphasisStroke: "3px",
+  historyDash: "8 7",
+  markerRadius: "7px",
+  presenceRadius: "12px",
+  hitRadius: "24px",
+  regionLabelMobile: "3rem",
+  portLabelMobile: "2.25rem",
+  contourScales: [0.8, 0.6, 0.4],
+  regionLabelOffset: -25,
+  mobileRegionLabelOffset: -40,
+  portLabelOffset: 37,
+} as const;
+
 export const controlGeometry = {
   touchTarget: "44px",
   border: "1px",
@@ -124,6 +139,16 @@ export const glass = {
   strong: "bg-white/[0.05] border border-white/[0.08] backdrop-blur-md",
   liquid:
     "bg-gradient-to-br from-white/[0.04] to-white/[0.01] border border-white/[0.06] backdrop-blur-md",
+} as const;
+
+/** Mirrors the --arc-liquid-* CSS variables in tokens.css. Tints are contrast floors. */
+export const liquidSurface = {
+  tint: { control: "85%", floating: "82%", hero: "62%" },
+  blur: { control: "16px", floating: "22px", hero: "14px", compact: "12px" },
+  saturate: 1.5,
+  borderMix: "8%",
+  sheenMix: "6%",
+  edgeMix: "12%",
 } as const;
 
 /**

@@ -1,0 +1,5 @@
+# Arcanea install icon
+
+The web manifest at `/manifest.webmanifest` declares a 512px PNG. That URL returned 404 on 28 November 2026. Keep the teal A, dark tile and proportions already served from [the 192px export](../../../apps/web/public/icon-192.png). Use Pillow RGBA, Lanczos to 512 × 512 and lossless optimized PNG. The input has SHA-256 `facff19599d0b8ba636b8375c823ca1c75411cc2e73a61c32954ede2c304910e`. The [export](../../../apps/web/public/icon-512.png) has SHA-256 `d641e5801d6e638f09d84bc1e36867086f6fa4a5e87b2449ed7cc90bd3155eeb`.
+
+The three [Chromium comparisons](screens/) show these two real assets in a local optical proof. Device installation and physical display remain separate tests. Frank retains approval over the Arcanea identity and its candidate families. No new master is selected. [Source authority](https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/035da3e60ebd1ed38ddcf1e7983b58c7be8394c8/brand-packs/arcanea/SOURCE_AUTHORITY.md) · [Optical reference](https://www.figma.com/design/oRqlKKNwWyaNwUqdAGSymq?node-id=42-2).

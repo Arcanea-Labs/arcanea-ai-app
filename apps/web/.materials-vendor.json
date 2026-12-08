@@ -1,0 +1,19 @@
+{
+  "package": "Starlight-Intelligence/starlight-design-intelligence packages/materials",
+  "components": {
+    "evidence-ladder": {
+      "commit": "5ebcaf2324c0d2484b3c5b5d340d5003f12d6060",
+      "files": {
+        "components/starlight-materials/evidence/rank.ts": "e69de7a63d75feee959337e394cc9dd632583c9e300813f0845777d0eceabc9b",
+        "components/starlight-materials/evidence/EvidenceLadder.tsx": "76afa130aebaebc8f1a896c44423236b1c80accfab9b2651bb6ba34d264d787c"
+      }
+    },
+    "provenance-stamp": {
+      "commit": "5ebcaf2324c0d2484b3c5b5d340d5003f12d6060",
+      "files": {
+        "components/starlight-materials/provenance/age.ts": "9ffbd25138328c1120e16b3a6173243e14e3f6e4eef4625d2599343c60724fb6",
+        "components/starlight-materials/provenance/ProvenanceStamp.tsx": "67cd05acb4162a6f99a442c9c1e4855b41f14258e3e0150403cecb935fd2ffde"
+      }
+    }
+  }
+}

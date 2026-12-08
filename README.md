@@ -2,8 +2,8 @@
 
 # Arcanea
 
-**The imagination layer for AI.**
-Superintelligent prompts that make every model feel like magic.
+**Build living worlds with AI agents.**
+Start with the [free World Starter](https://www.arcanea.ai/shop/sample). Its worked scene shows how a world's rules shape a character's choices. Download the editable scene and continuity records to build your own.
 
 [![arcanea.ai](https://img.shields.io/badge/arcanea.ai-live-00bcd4?style=flat-square)](https://arcanea.ai)
 [![npm](https://img.shields.io/badge/npm-@arcanea-00bcd4?style=flat-square&logo=npm)](https://www.npmjs.com/org/arcanea)
@@ -61,11 +61,13 @@ Think **Unreal Engine** (not a game — the engine for making games), **D&D** (n
 ## For developers
 
 ```bash
-git clone https://github.com/frankxai/arcanea-ai-app.git
+git clone https://github.com/Arcanea-Labs/arcanea-ai-app.git
 cd arcanea-ai-app && pnpm install
 cp apps/web/.env.example apps/web/.env.local
 pnpm dev:web
 ```
+
+The copied example currently sets the former `GITHUB_OWNER`. Before using Author Studio publishing, set `GITHUB_OWNER=Arcanea-Labs` in your local configuration; the explicit value overrides the code default.
 
 The web app serves on http://localhost:3001. Environment variables are described in [`docs/guides/ENVIRONMENT_SETUP.md`](./docs/guides/ENVIRONMENT_SETUP.md).
 
