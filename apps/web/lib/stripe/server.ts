@@ -30,6 +30,8 @@ export async function getStripeServer(
   });
 }
 
-export function getStripeWebhookSecret(env: StripeEnv = process.env): string | null {
+export function getStripeWebhookSecret(
+  env: StripeEnv = process.env,
+): string | null {
   return env.STRIPE_WEBHOOK_SECRET?.trim() || null;
 }
