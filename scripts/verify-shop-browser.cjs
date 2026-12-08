@@ -67,7 +67,7 @@ async function main() {
           await hero.evaluate((img) => img.decode());
           await expect(
             shop.locator(".shop-edition-card").filter({ visible: true }),
-          ).toHaveCount(4);
+          ).toHaveCount(7);
           assert.equal(
             await shop
               .getByRole("link", {
