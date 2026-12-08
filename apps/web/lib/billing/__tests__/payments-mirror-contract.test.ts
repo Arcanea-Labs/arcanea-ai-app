@@ -51,7 +51,9 @@ test("browser roles are revoked and only the service role is granted", () => {
   for (const table of tables) {
     assert.match(
       migration,
-      new RegExp(`revoke all on table public\\.${table} from anon, authenticated`),
+      new RegExp(
+        `revoke all on table public\\.${table} from anon, authenticated`,
+      ),
       table,
     );
     assert.match(
@@ -69,10 +71,16 @@ test("subscription mirror stores status and item-level period bounds", () => {
   assert.match(migration, /status text not null/);
   assert.match(migration, /current_period_start timestamptz/);
   assert.match(migration, /current_period_end timestamptz/);
-  assert.match(migration, /cancel_at_period_end boolean not null default false/);
+  assert.match(
+    migration,
+    /cancel_at_period_end boolean not null default false/,
+  );
 });
 
 test("the event ledger is keyed by the Stripe event id", () => {
-  assert.match(migration, /create table if not exists public\.stripe_processed_events/);
+  assert.match(
+    migration,
+    /create table if not exists public\.stripe_processed_events/,
+  );
   assert.match(migration, /id text primary key/);
 });
