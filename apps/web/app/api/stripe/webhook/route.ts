@@ -60,10 +60,9 @@ async function upsertRow(
   row: Record<string, unknown>,
   onConflict: string = "id",
 ): Promise<void> {
-  const { error } = await db.from(table).upsert(
-    { ...row, updated_at: new Date().toISOString() },
-    { onConflict },
-  );
+  const { error } = await db
+    .from(table)
+    .upsert({ ...row, updated_at: new Date().toISOString() }, { onConflict });
   check(error, `upsert ${table}`);
 }
 
@@ -107,7 +106,8 @@ async function syncCustomer(
     ? toCustomerRow(customer, userId)
     : toCustomerRow(customer);
   await upsertRow(db, "stripe_customers", row);
-  if (userId) await updateProfile(db, userId, { stripe_customer_id: customerId });
+  if (userId)
+    await updateProfile(db, userId, { stripe_customer_id: customerId });
 }
 
 /** Resolve the Arcanea user behind a Stripe customer, backfilling the mirror
@@ -221,15 +221,18 @@ async function handleEvent(
     case "customer.subscription.created":
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
-      await syncSubscription(db, event.data.object as Stripe.Subscription, null);
+      await syncSubscription(
+        db,
+        event.data.object as Stripe.Subscription,
+        null,
+      );
       return;
     }
 
     case "customer.created":
     case "customer.updated": {
       const customer = event.data.object as
-        | Stripe.Customer
-        | Stripe.DeletedCustomer;
+        Stripe.Customer | Stripe.DeletedCustomer;
       if ("deleted" in customer && customer.deleted) return;
       await upsertRow(db, "stripe_customers", toCustomerRow(customer));
       return;
@@ -237,13 +240,21 @@ async function handleEvent(
 
     case "product.created":
     case "product.updated": {
-      await upsertRow(db, "stripe_products", toProductRow(event.data.object as Stripe.Product));
+      await upsertRow(
+        db,
+        "stripe_products",
+        toProductRow(event.data.object as Stripe.Product),
+      );
       return;
     }
 
     case "price.created":
     case "price.updated": {
-      await upsertRow(db, "stripe_prices", toPriceRow(event.data.object as Stripe.Price));
+      await upsertRow(
+        db,
+        "stripe_prices",
+        toPriceRow(event.data.object as Stripe.Price),
+      );
       return;
     }
 
@@ -256,7 +267,10 @@ async function handleEvent(
 export async function POST(req: NextRequest) {
   const webhookSecret = getStripeWebhookSecret();
   if (!process.env.STRIPE_SECRET_KEY || !webhookSecret) {
-    return NextResponse.json({ error: "Stripe not configured" }, { status: 503 });
+    return NextResponse.json(
+      { error: "Stripe not configured" },
+      { status: 503 },
+    );
   }
 
   const db = serviceDb();
@@ -276,7 +290,10 @@ export async function POST(req: NextRequest) {
   try {
     stripe = await getStripeServer();
   } catch {
-    return NextResponse.json({ error: "Stripe not configured" }, { status: 503 });
+    return NextResponse.json(
+      { error: "Stripe not configured" },
+      { status: 503 },
+    );
   }
 
   let event: Stripe.Event;
@@ -309,7 +326,10 @@ export async function POST(req: NextRequest) {
     if (marker.error) {
       // A concurrent delivery may have won the race. The mirror writes are
       // upserts, so this is a duplicate marker, not a lost event.
-      console.warn("Stripe webhook: event marker not written", marker.error.message);
+      console.warn(
+        "Stripe webhook: event marker not written",
+        marker.error.message,
+      );
     }
 
     return NextResponse.json({ received: true });
