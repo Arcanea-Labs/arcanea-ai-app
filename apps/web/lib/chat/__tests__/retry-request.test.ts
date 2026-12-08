@@ -117,4 +117,7 @@ async function main() {
   console.log("\n4 retry request test(s) passed");
 }
 
-void main();
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
