@@ -53,10 +53,7 @@ export function checkBotId(req: Request): BotVerificationResult {
 
   // 3. User-Agent pattern check for automated headless tools
   const userAgent = headers.get("user-agent") ?? "";
-  if (
-    userAgent &&
-    BOT_USER_AGENTS.some((pattern) => pattern.test(userAgent))
-  ) {
+  if (userAgent && BOT_USER_AGENTS.some((pattern) => pattern.test(userAgent))) {
     return { isBot: true, score: parsedScore, reason: "bot_user_agent" };
   }
 
