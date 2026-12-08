@@ -164,7 +164,8 @@ export function toPriceRow(price: StripePriceLike) {
     active: price.active !== false,
     currency: price.currency ?? null,
     type: price.type ?? null,
-    unit_amount: typeof price.unit_amount === "number" ? price.unit_amount : null,
+    unit_amount:
+      typeof price.unit_amount === "number" ? price.unit_amount : null,
     recurring_interval: price.recurring?.interval ?? null,
     recurring_interval_count: price.recurring?.interval_count ?? null,
     metadata: price.metadata ?? {},
