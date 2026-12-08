@@ -194,34 +194,59 @@ const NAV_ITEMS: PaletteItem[] = [
 ];
 
 export function CommandPalette({
-  initialOpen = false,
+  open: controlledOpen,
+  onOpenChange,
 }: {
-  /** Open on mount, e.g. when Cmd/Ctrl+K was pressed before it had loaded. */
-  initialOpen?: boolean;
+  /**
+   * Controlled open state. When provided, the owner keeps the Cmd/Ctrl+K
+   * listener, so the shortcut survives while this lazily loaded chunk is still
+   * being fetched.
+   */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 } = {}) {
-  const [open, setOpen] = useState(initialOpen);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const controlled = controlledOpen !== undefined;
+  const open = controlled ? controlledOpen : internalOpen;
   const router = useRouter();
 
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (controlled) onOpenChange?.(next);
+      else setInternalOpen(next);
+    },
+    [controlled, onOpenChange],
+  );
+
   useEffect(() => {
+    if (controlled) return;
     function handleKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
-        setOpen((prev) => !prev);
-      }
-      if (e.key === "Escape") {
-        setOpen(false);
+        setInternalOpen((prev) => !prev);
       }
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [controlled]);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        if (controlled) onOpenChange?.(false);
+        else setInternalOpen(false);
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [controlled, onOpenChange]);
 
   const navigate = useCallback(
     (href: string) => {
       setOpen(false);
       router.push(href);
     },
-    [router],
+    [setOpen, router],
   );
 
   if (!open) return null;
