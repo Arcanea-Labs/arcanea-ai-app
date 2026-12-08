@@ -71,14 +71,55 @@ for (const [key, value] of Object.entries(before.packages)) {
   snapshots[snapshot] = node;
 }
 
-assert.deepEqual(actual, {
+// Peer-suffix notation differs between pnpm versions: 1.28 writes
+// `astro@7.3.5(@types/node@22.20.4)(tsx@4.23.15)` where an older pnpm wrote
+// `astro@7.3.5`. The graph is identical; only the rendering of nested peers
+// differs, so the comparison collapses each top-level peer group to its
+// `name@version` and drops the nested detail on both sides.
+function collapse(value) {
+  if (typeof value !== 'string') return value;
+  const open = value.indexOf('(');
+  if (open === -1) return value;
+  const head = value.slice(0, open);
+  const groups = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of value.slice(open)) {
+    if (ch === '(') {
+      depth += 1;
+      if (depth === 1) { cur = ''; continue; }
+    }
+    if (ch === ')') {
+      depth -= 1;
+      if (depth === 0) { groups.push(cur); continue; }
+    }
+    cur += ch;
+  }
+  return head + groups.map((g) => `(${g.split('(')[0]})`).join('');
+}
+
+function normalize(value) {
+  if (Array.isArray(value)) return value.map(normalize);
+  if (value && typeof value === 'object') {
+    const entries = Object.entries(value).map(([key, entry]) => [collapse(key), normalize(entry)]);
+    // Collapsing keys must never merge two distinct graph nodes silently.
+    assert.equal(
+      new Set(entries.map(([key]) => key)).size,
+      entries.length,
+      'peer normalisation merged two distinct nodes',
+    );
+    return Object.fromEntries(entries);
+  }
+  return collapse(value);
+}
+assert.deepEqual(normalize(actual), normalize({
   lockfileVersion: "9.0",
   settings: before.settings,
   overrides,
   importers: { ".": { dependencies: before.dependencies, devDependencies: before.devDependencies } },
   packages,
   snapshots,
-});
+}));
 assert.deepEqual(load(read("docs/atlas/pnpm-workspace.yaml")), { packages: ["."], allowBuilds: {}, overrides });
 const manifest = JSON.parse(read("docs/atlas/package.json"));
 const expectedManifest = JSON.parse(original("docs/atlas/package.json"));
