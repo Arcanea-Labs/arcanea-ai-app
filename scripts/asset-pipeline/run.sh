@@ -12,8 +12,12 @@ PY=${PY:-python3}
 mkdir -p "$WORK"
 [ -f "$MODEL" ] || curl -fsSL -o "$MODEL" https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth
 "$PY" "$HERE/score.py" "$WORK/scores.json" "$SRC"
-# Only clean images (print-ready or reprocess) are upscaled.
-mapfile -t PICK < <("$PY" -c "import json,sys,os;d=json.load(open('$WORK/scores.json'));base=os.path.dirname(os.path.abspath('$SRC'.rstrip('/')));[print(os.path.join(base,f['path'])) for f in d['files'] if f['tier']=='reprocess']")
+# Only the reprocess tier is upscaled; print-ready images are already large enough.
+mapfile -t PICK < <("$PY" -c 'import json,os,sys
+d=json.load(open(sys.argv[1]))
+base=os.path.dirname(os.path.abspath(sys.argv[2].rstrip("/")))
+for f in d["files"]:
+    if f["tier"]=="reprocess": print(os.path.join(base,f["path"]))' "$WORK/scores.json" "$SRC")
 [ ${#PICK[@]} -gt 0 ] && "$PY" "$HERE/upscale.py" "$MODEL" "$WORK/masters" "${PICK[@]}"
 BRAND=$BRAND "$PY" "$HERE/derive.py" "$WORK/masters" "$WORK/out" "$SRC" "$SLUG"
 if [ "${UPLOAD:-0}" = 1 ]; then
