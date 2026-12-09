@@ -28,6 +28,9 @@ function subject(actor) {
         },
       }),
     },
+    // The route now guards paid calls with BotID; these cases are not bots, so the
+    // check passes and the actor/credit assertions stay the subject under test.
+    "@/lib/security/bot-id": { checkBotId: () => ({ isBot: false }) },
     "@/lib/imagine/generate": {
       OPENROUTER_IMAGE_MODELS: [{ id: "test/model", tier: "fast" }],
       generateImages: async () => {
