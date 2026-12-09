@@ -1,20 +1,54 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-// This is an evidence harness, not a dependency of the app. Run it with the
-// pinned local build already serving, e.g.
+// This is an evidence harness, not a dependency of the app. Run it from the
+// repo root with the pinned local build already serving, e.g.
 //   EVIDENCE_BASE=http://127.0.0.1:3099 node scripts/capture-luminor-request-status-evidence.cjs
-const playwrightCore =
-  process.env.PLAYWRIGHT_CORE ||
-  "C:/Users/frank/starlight/repos/gencreator.ai/node_modules/.pnpm/node_modules/playwright-core";
-const axePath =
-  process.env.AXE_CORE ||
-  "C:/Users/frank/starlight/repos/gencreator.ai/node_modules/.pnpm/axe-core@4.11.3/node_modules/axe-core/axe.min.js";
+//
+// Every path below is resolved from this file's repo, not from the machine it
+// was first captured on. Playwright-core and axe-core are not dependencies of
+// this repo; point the two module env vars at an existing install when the
+// local node_modules does not carry them. See the evidence README.
+const repoRoot = path.resolve(__dirname, "..");
+
+function resolveFirstPath(envVar, candidates, describe) {
+  const fromEnv = process.env[envVar];
+  if (fromEnv) {
+    try {
+      return require.resolve(fromEnv);
+    } catch {
+      return path.resolve(repoRoot, fromEnv);
+    }
+  }
+  for (const candidate of candidates) {
+    try {
+      return require.resolve(candidate);
+    } catch {
+      // try the next candidate
+    }
+  }
+  throw new Error(
+    `${envVar} is not set and no ${describe} install was found in this repo (${candidates.join(", ")}). ` +
+      `Set ${envVar} to a ${describe} path before running this harness.`,
+  );
+}
+
+const playwrightCore = resolveFirstPath(
+  "PLAYWRIGHT_CORE",
+  ["playwright-core", "playwright"],
+  "Playwright",
+);
+const axePath = resolveFirstPath(
+  "AXE_CORE",
+  ["axe-core/axe.min.js"],
+  "axe-core",
+);
 const { chromium } = require(playwrightCore);
 const axeSource = fs.readFileSync(axePath, "utf8");
 
 const base = process.env.EVIDENCE_BASE || "http://127.0.0.1:3099";
 const outDir = path.resolve(
+  repoRoot,
   process.env.EVIDENCE_OUTPUT || "docs/evidence/luminor-request-status",
 );
 const widths = [375, 768, 1440];

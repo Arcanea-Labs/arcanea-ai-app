@@ -282,6 +282,9 @@ export function useConversation(
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
   const initialPromptSentRef = useRef(false);
+  // Set between the click and the request reaching `submitted`, so a second
+  // click in the same tick cannot start a second retry.
+  const retryPendingRef = useRef(false);
   const [branches, setBranches] = useState<Map<string, UIMessage[][]>>(
     new Map(),
   );
@@ -810,7 +813,9 @@ export function useConversation(
   // ---------------------------------------------------------------------------
 
   const handleRetry = useCallback(() => {
-    if (isLoading) return;
+    // isLoading only flips once the request reaches the SDK, so a rapid second
+    // click would otherwise slip through before `submitted`.
+    if (isLoading || retryPendingRef.current) return;
     const lastUser = [...messages]
       .reverse()
       .find((message) => message.role === "user");
@@ -819,8 +824,15 @@ export function useConversation(
     // Always carry the failed turn's id: that is the SDK's replace selector and
     // what discards any partial reply instead of appending a second turn.
     const replacement = buildRetryReplacement(lastUser);
-    if (replacement) sendMessage(replacement);
+    if (!replacement) return;
+    retryPendingRef.current = true;
+    sendMessage(replacement);
   }, [isLoading, messages, sendMessage]);
+
+  // Release the click guard once the retried turn settles (or never started).
+  useEffect(() => {
+    if (!isLoading) retryPendingRef.current = false;
+  }, [isLoading]);
 
   // ---------------------------------------------------------------------------
   // Regenerate: re-send last user message for a fresh response

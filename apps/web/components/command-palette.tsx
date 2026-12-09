@@ -30,6 +30,7 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command";
+import { bindPaletteEscape } from "@/lib/ui/palette-escape";
 
 interface PaletteItem {
   name: string;
@@ -230,16 +231,12 @@ export function CommandPalette({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [controlled]);
 
+  // Escape only acts while the palette is open. The controlled palette relies
+  // on this: a document listener that fires when closed would clear an owner's
+  // state the user never saw open.
   useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        if (controlled) onOpenChange?.(false);
-        else setInternalOpen(false);
-      }
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [controlled, onOpenChange]);
+    return bindPaletteEscape(document, open, () => setOpen(false));
+  }, [open, setOpen]);
 
   const navigate = useCallback(
     (href: string) => {

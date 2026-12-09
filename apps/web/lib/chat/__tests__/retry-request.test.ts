@@ -86,6 +86,46 @@ function testEmptyTurnsAreIgnored() {
   console.log("PASS  retry without a user turn or content stays inert");
 }
 
+async function testRetryDropsStaleTurnMetadata() {
+  // The failed turn can accumulate runtime/assistant annotations (model route,
+  // trace ids, a partial reply pointer). Retrying must not resend them.
+  const user = userMessage({
+    metadata: {
+      arcaneaRuntime: { modelId: "anthropic/claude", traceId: "trace-9" },
+      assistant: { id: "assistant-1", status: "error" },
+    },
+  } as Partial<UIMessage>);
+  const request = buildRetryReplacement(user);
+
+  assert.ok(request);
+  assert.deepEqual(Object.keys(request).sort(), [
+    "id",
+    "messageId",
+    "parts",
+    "role",
+  ]);
+
+  const transport = new FakeTransport();
+  const chat = new Chat<UIMessage>({
+    transport,
+    messages: [user, assistantMessage()],
+  });
+
+  await chat.sendMessage(request);
+
+  const sent = transport.sent[0][0] as UIMessage & Record<string, unknown>;
+  assert.equal(sent.role, "user");
+  assert.equal(sent.id, user.id);
+  assert.deepEqual(sent.parts, user.parts);
+  // The SDK materializes an undefined metadata key; the value must stay empty.
+  assert.equal(sent.metadata, undefined);
+  assert.equal("assistant" in sent, false);
+  assert.equal(JSON.stringify(sent).includes("assistant-1"), false);
+  console.log(
+    "PASS  retry sends only the user turn and drops stale turn metadata",
+  );
+}
+
 async function testRetryReplacesInsteadOfAppending() {
   const user = userMessage();
   const transport = new FakeTransport();
@@ -112,9 +152,10 @@ async function main() {
   testPartsTurnIsReplaced();
   testLegacyTextTurnIsReplaced();
   testEmptyTurnsAreIgnored();
+  await testRetryDropsStaleTurnMetadata();
   await testRetryReplacesInsteadOfAppending();
 
-  console.log("\n4 retry request test(s) passed");
+  console.log("\n5 retry request test(s) passed");
 }
 
 main().catch((error) => {

@@ -35,10 +35,17 @@ export function buildRetryReplacement(
 ): RetryReplacement | null {
   if (!lastUser) return null;
 
-  // Reuse the full message (including attachments/metadata) and target the same
-  // id, so the SDK replaces the failed turn instead of appending a new one.
+  // Rebuild only the user turn's own fields. Spreading the whole message would
+  // resend whatever the failed turn accumulated (runtime metadata, assistant
+  // annotations, legacy `content`) into a fresh request. Parts keep their
+  // attachments; nothing else is carried over.
   if (lastUser.parts?.length) {
-    return { ...lastUser, messageId: lastUser.id };
+    return {
+      id: lastUser.id,
+      role: "user",
+      parts: lastUser.parts,
+      messageId: lastUser.id,
+    };
   }
 
   const text = textOf(lastUser);

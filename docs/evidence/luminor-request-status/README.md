@@ -18,10 +18,17 @@ Changed surfaces: `apps/web/components/chat/chat-area.tsx` (waiting state) and
 | `chat-waiting-375.jpg`, `chat-waiting-768.jpg`, `chat-waiting-1440.jpg` | `/chat` with a held request showing “Waiting for a response” |
 | `palette-375.jpg`, `palette-768.jpg`, `palette-1440.jpg`                | site-wide command palette open (opened with Ctrl+K on `/`)   |
 | `evidence-results.json`                                                 | raw axe violations and navigation timings                    |
-| `lighthouse-chat-desktop.json`, `lighthouse-chat-mobile.json`           | full Lighthouse reports                                      |
+| `lighthouse-chat-desktop.json`, `lighthouse-chat-mobile.json`           | trimmed Lighthouse summaries (see below)                     |
 
 All captures are 900 px tall at the width in the filename. The nine JPEGs total
 about 350 KB, under the 4 MiB budget.
+
+The two Lighthouse files are summaries, not the full reports: category scores,
+the five Core Web Vitals-style metrics (FCP, LCP, TBT, CLS), `fetchTime`,
+`lighthouseVersion`, `formFactor` and the audits that did not score 1. The full
+reports were ~700 KB each, which made them undiffable for review, so the raw
+JSON stays out of the repository. Every number above is reproducible with the
+Lighthouse command below.
 
 ## Commands
 
@@ -34,10 +41,39 @@ pnpm turbo run build --filter=@arcanea/web
 # Serve the built app (port 3001 was already occupied by another tunnel).
 node apps/web/node_modules/next/dist/bin/next start apps/web --hostname 127.0.0.1 -p 3098
 
-# Captures + axe (Playwright-core and axe-core come from other clones; no
-# dependency was added to this repo).
+# Captures + axe. Playwright-core and axe-core are not dependencies of this
+# repo: point the harness at an existing install. Both variables take a module
+# name resolvable from this repo or an absolute path.
+$env:PLAYWRIGHT_CORE="<path-to>/playwright-core"
+$env:AXE_CORE="<path-to>/axe-core/axe.min.js"
 $env:EVIDENCE_BASE="http://127.0.0.1:3098"
 node scripts/capture-luminor-request-status-evidence.cjs
+```
+
+The harness resolves its own paths from the repository root, so it can be run
+from any checkout on any machine. Environment it reads:
+
+| Variable          | Required | Default                                      | Meaning                                 |
+| ----------------- | -------- | -------------------------------------------- | --------------------------------------- |
+| `PLAYWRIGHT_CORE` | no\*     | `playwright-core` resolved from the repo     | Playwright module path                  |
+| `AXE_CORE`        | no\*     | `axe-core/axe.min.js` resolved from the repo | axe-core bundle path                    |
+| `EVIDENCE_BASE`   | no       | `http://127.0.0.1:3099`                      | Origin (and port) of the running build  |
+| `EVIDENCE_OUTPUT` | no       | `docs/evidence/luminor-request-status`       | Output directory, relative to repo root |
+
+\* Required unless the package is installed in the repo's `node_modules`; the
+harness fails with a message naming the missing variable otherwise.
+
+### Full Lighthouse reports
+
+```powershell
+# Same app and port as above. Lighthouse must attach to a browser rather than
+# launch its own (browser-fleet policy), so start the Playwright QA Chromium
+# with --remote-debugging-port=9222 first and pass that port through.
+npx lighthouse@12.8.2 http://127.0.0.1:3098/chat --port=9222 `
+  --preset=desktop --only-categories=performance,accessibility,best-practices,seo `
+  --output=json --output-path=./lighthouse-chat-desktop.json
+
+# Mobile (simulated): the same command without --preset=desktop.
 ```
 
 ### Build environment note
@@ -102,6 +138,13 @@ Ctrl+K, pressed Ctrl+K again with focus inside the palette input, and the
 dialog reached `hidden` (`paletteClosedOnSecondChord` is `true` for 375, 768
 and 1440). The shortcut is owned by `DeferredOverlays`, which stays mounted
 while the lazy palette chunk is open, so the same key toggles it shut.
+
+Follow-up in this revision: the palette's document-level Escape listener used to
+run while the palette was closed, so Escape could clear owner state for a
+palette nobody could see. `bindPaletteEscape`
+(`apps/web/lib/ui/palette-escape.ts`) now attaches only while open, and
+`apps/web/lib/ui/__tests__/palette-escape.test.ts` presses Escape against a
+closed palette and asserts the close callback never runs.
 
 One visual residual, not fixed: at 375 the palette footer (“↑↓ Navigate …”
 and “Starlight Command Grid”) wraps onto two lines. Functional, but the footer
