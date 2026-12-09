@@ -92,7 +92,9 @@ describe("narrative engine build path", () => {
     const before = run(["--check", "--root", root]);
     assert.equal(before.status, 1);
     assert.match(
-      before.stdout,
+      // Windows emits `packages\world-engine\...`; this assertion is about the path,
+      // not the separator, so flatten it before matching.
+      before.stdout.replace(/\\/g, "/"),
       /missing @arcanea\/world-engine: packages\/world-engine\/dist\/continuity\/index\.js/,
     );
     assert.match(
@@ -166,7 +168,7 @@ describe("narrative engine build path", () => {
           err.message,
           /node packages\/arcanea-mcp\/scripts\/build-narrative-engines\.mjs/,
         );
-        assert.match(err.message, /continuity\/index\.js/);
+        assert.match(err.message.replace(/\\/g, "/"), /continuity\/index\.js/);
         assert.match(err.message, /stale build of @arcanea\/world-engine/);
         return true;
       },
