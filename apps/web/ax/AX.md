@@ -8,7 +8,7 @@ estate root for the rules and their evidence.
 - `app\llms.txt` already serves `/llms.txt`; the installer left it alone. It must render the same facts as `ax/site.json`.
 - `app\robots.ts` already exists; check it against AX-F1 (a specific GPTBot group overrides the wildcard).
 - `public/.well-known/ai-catalog.json` lists every agent-facing resource.
-- `public/.well-known/mcp/server-card.json` declares the act surface and its tools.
+- No act surface declared yet: an agent can read this site but cannot complete a task on it (AX-A1).
 - `components/ax/AxAnswerBlock.tsx` exports the visible facts block and the JSON-LD.
 
 ## What a human must still do
