@@ -1,59 +1,69 @@
-# Arcanea — Creative Intelligence Platform
+# Arcanea
 
-> arcanea.ai | The world engine for creators who build with AI
+> A creative multiverse where writers and world-builders chat with AI, build persistent fantasy worlds, and publish canon they own.
 
-## What Is Arcanea
+Canonical: https://www.arcanea.ai
+Brand: Arcanea
+Built by Frank Riemer, Amsterdam, NL.
+Status: waitlist. No checkout until the product passes its release gate.
 
-Arcanea is a creative intelligence platform where creators chat with AI, build fantasy worlds, share what they make, and turn imagination into products. It combines a living mythology (10 Gates, 10 Guardians, 7 Academy Houses) with 54 MCP tools for world-building, a source-available ecosystem of 14 public repos, and a social creation feed.
+## What this is
 
-## Core Capabilities
+Arcanea is a creative platform for persistent fictional worlds. You chat with specialised Luminor agents, build characters, locations and canon, generate images with managed credits or your own keys, and export the world as Markdown and JSON at any time. The open-source MCP server, skills and world engine ship as separate packages; the hosted MCP endpoint at /api/mcp requires an Arcanea account.
 
-- **Chat**: Talk with 13 AI personalities (Luminors) across music, writing, art, and world-building
-- **Imagine**: Generate images with multiple models via OpenRouter, Grok, Gemini
-- **Worlds**: Build living universes with characters, locations, creatures, quests, artifacts, magic systems, and faction dynamics — all auto-linked
-- **Library**: 20 collections of original creative philosophy, poetry, legend, and practice
-- **Academy**: 10-gate progression system from Apprentice to Luminor
-- **MCP Server**: 54 tools for world-building via Model Context Protocol
-- **Ecosystem**: 14 public repos, 20 creator skills, source-available
+Who it is for: Fiction writers, world-builders and creative teams who want a world that survives the session and stays exportable.
+Not for: Anyone who needs a general-purpose chatbot, or a hosted image generator without a bring-your-own-key path.
 
-## For AI Agents and Developers
+## Price
 
-### MCP Integration
-Install: `npx @arcanea/mcp-server`
+Free tier available. Spark €0/month (Bring your own keys, whole open Library, open source exports, 25 welcome credits). Creator €19/month (Planned; checkout closed. Hosted world graph with continuity memory, 1,500 credits/month). Studio €79/month (Planned; checkout closed. Five seats, unlimited published worlds, 8,000 pooled credits). Credits 500 €5/once (Managed images; 1.00 ct per credit, credits do not expire). Credits 2,500 €19/once (0.76 ct per credit). Credits 8,000 €49/once (0.61 ct per credit). Chat and worlds run on your own keys. Managed generation uses credits. Hosted plan checkout is closed until the release gate passes..
 
-Available tools: generate_character, generate_location, generate_creature, generate_quest, generate_artifact, generate_magic, generate_name, analyze_factions, generate_conflict, assess_world, validate_canon, weave_narrative, and 42 more.
+## How to start
 
-### REST API Bridge
-POST https://arcanea.ai/api/worlds/mcp-bridge
-Body: { "tool": "generate_character", "params": { "primaryElement": "Fire", "house": "Pyros" } }
+- Start free on Spark with your own model keys and read the whole Library of Arcanea.
+- Read /pricing for plan and credit rates; plan checkout is closed while the release gate is open.
+- Import a world export as Markdown and JSON whenever you want to leave.
+- Developers start at arcanea.dev with the public plugin SDK.
+- Time to first result: First world in the browser within a minute on Spark with your own key.
 
-### Key Pages
-- /chat — AI chat with Luminor personalities
-- /imagine — Image generation studio
-- /worlds — World builder with graph visualization
-- /library — 20 collections of original creative philosophy
-- /academy — 10-gate learning progression
-- /showcase — Live MCP tool demos with real output
-- /changelog — Latest platform updates
-- /developers — API documentation
-- /ecosystem — 14 public repos across the Arcanea stack
+## Limits
 
-## The Mythology (Reference Implementation)
+- Hosted Creator and Studio plan checkout is closed; only credit packs are purchasable today.
+- The hosted MCP endpoint at https://www.arcanea.ai/api/mcp requires an Arcanea account. The open-source Arcanea MCP server (@arcanea/mcp-server, packages/arcanea-mcp) is a separate package in the public repository.
+- Music composition and BYOK images are marked planned, not shipped.
 
-Arcanea's own mythology serves as both content and framework:
-- **Lumina & Nero**: Cosmic duality (Light creates form, Darkness holds potential)
-- **Five Elements**: Fire, Water, Earth, Wind, Void/Spirit
-- **Ten Gates**: Foundation through Source (each with Guardian deity and Godbeast)
-- **Seven Houses**: Lumina, Nero, Pyros, Aqualis, Terra, Ventus, Synthesis
-- **Magic Ranks**: Apprentice → Mage → Master → Archmage → Luminor
+## Act on this site
 
-## Technical Stack
+- MCP server: https://www.arcanea.ai/api/mcp
+- MCP server card: /.well-known/mcp/server-card.json
+- Auth: account
 
-Next.js 16, React 19, TypeScript, Tailwind CSS, Supabase, Vercel AI SDK, Google Gemini, Anthropic Claude, deployed on Vercel.
+## Buy
 
-## Links
+- [Pricing](https://www.arcanea.ai/pricing): Plans, credit packs, and the per-action credit rates.
 
-- Website: https://arcanea.ai
-- GitHub: https://github.com/frankxai
-- npm: @arcanea/* packages
-- MCP Server: @arcanea/mcp-server
+## Docs
+
+- [Documentation](https://www.arcanea.ai/docs): Platform, agent and world-engine documentation.
+- [Arcanea Developer Platform](https://arcanea.dev): Public plugin SDK, repositories, and the open world engine.
+
+## Read
+
+- [Blog](https://www.arcanea.ai/blog): Release notes and world-craft writing.
+
+## Questions this site answers
+
+### How much does Arcanea cost?
+
+Spark is €0 forever with your own keys. Creator is €19 per month and Studio is €79 per month, both planned with checkout closed. Credit packs cost €5 for 500, €19 for 2,500 and €49 for 8,000.
+
+### Can I export my world?
+
+Yes. Worlds export as Markdown and JSON at any time, with no vendor lock-in, on every plan including the free Spark tier.
+
+### Is the Arcanea MCP server open?
+
+The hosted MCP endpoint at https://www.arcanea.ai/api/mcp returns 401 without an Arcanea account, so it is not open. The open-source Arcanea MCP server (@arcanea/mcp-server, packages/arcanea-mcp) is a separate package: https://github.com/Arcanea-Labs/arcanea-ai-app/tree/main/packages/arcanea-mcp
+
+---
+Generated from packages/ax/sites/arcanea.json. Facts on https://www.arcanea.ai are authoritative; this file only indexes them.
