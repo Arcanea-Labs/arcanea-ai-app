@@ -71,8 +71,23 @@ export function checkPost(raw, { slug = 'unknown' } = {}) {
   const words = fp.split(/\s+/).filter(Boolean).length
   if (words > 90) add('blog.answer-first', `first paragraph is ${words} words; an agent quotes it whole`)
 
-  for (const fence of body.matchAll(/^```(\S*)\s*$/gm)) {
-    if (!fence[1]) add('blog.code-lang', 'a fenced code block has no language tag')
+  // Fence state has to be tracked line by line: a bare ``` is either an untagged
+  // opener or an ordinary closer, and the first version of this rule counted both.
+  // That inflated the finding count to "one per code block" and would have told a
+  // content pass to tag closing fences, which both `marked` and `@mdx-js/mdx` read
+  // as the opener of a new block, swallowing the prose that follows.
+  let fenceRun = 0
+  for (const line of body.split(/\r?\n/)) {
+    const fence = line.match(/^(`{3,})(\S*)\s*$/)
+    if (!fence) continue
+    const run = fence[1].length
+    const info = fence[2]
+    if (!fenceRun) {
+      if (!info) add('blog.code-lang', 'a fenced code block has no language tag')
+      fenceRun = run
+    } else if (run >= fenceRun && !info) {
+      fenceRun = 0
+    }
   }
 
   for (const smell of TEMPLATE_SMELLS) {
