@@ -34,6 +34,7 @@ import {
   CircleNotch,
 } from "@/lib/phosphor-icons";
 import { WorldPlanCalculator } from "@/components/pricing/WorldPlanCalculator";
+import { AxAnswerBlock } from "@/components/ax/AxAnswerBlock";
 import {
   ACTION_COSTS,
   CREDIT_PACKS,
@@ -393,6 +394,10 @@ export function PricingClient({ billing }: { billing: PricingBillingState }) {
             </p>
           </section>
 
+          <div className="max-w-3xl mx-auto mb-16 text-left [&_table]:w-full [&_th]:text-left [&_td]:align-top [&_td]:pr-4 [&_th]:pr-4 [&_th]:pb-2 [&_td]:pb-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:mb-3 [&_h3]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2">
+            <AxAnswerBlock />
+          </div>
+
           <section className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
             {PLANS.map((plan) => (
               <PlanCard
@@ -633,9 +638,11 @@ export function PricingClient({ billing }: { billing: PricingBillingState }) {
                 Open where it matters
               </h2>
               <p className="text-sm text-[var(--arc-text-secondary)] max-w-lg mx-auto font-body">
-                The MCP server, the skills, and the world engine are open
-                source. Your worlds export as Markdown and JSON at any time.
-                Your canon stays yours.
+                The open-source MCP server (@arcanea/mcp-server), the skills,
+                and the world engine ship as separate packages. The hosted MCP
+                endpoint at /api/mcp requires an Arcanea account. Your worlds
+                export as Markdown and JSON at any time, and your canon stays
+                yours.
               </p>
             </div>
 

@@ -1,0 +1,70 @@
+{
+  "schema": "https://agentready.org/spec/ai-catalog/v1",
+  "name": "Arcanea",
+  "canonical": "https://www.arcanea.ai",
+  "description": "A creative multiverse where writers and world-builders chat with AI, build persistent fantasy worlds, and publish canon they own.",
+  "owner": "Starlight Intelligence Systems",
+  "resources": [
+    {
+      "type": "text/html",
+      "rel": "homepage",
+      "href": "https://www.arcanea.ai/",
+      "title": "Arcanea",
+      "description": "A creative multiverse where writers and world-builders chat with AI, build persistent fantasy worlds, and publish canon they own."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://www.arcanea.ai/llms.txt",
+      "title": "Arcanea llms.txt",
+      "description": "Curated index of the pages an agent should read."
+    },
+    {
+      "type": "text/html",
+      "rel": "docs",
+      "href": "https://www.arcanea.ai/docs",
+      "title": "Arcanea documentation",
+      "description": "Arcanea is a creative platform for persistent fictional worlds. You chat with specialised Luminor agents, build characters, locations and canon, generate images with managed credits or your own keys, "
+    },
+    {
+      "type": "text/html",
+      "rel": "pricing",
+      "href": "https://www.arcanea.ai/pricing",
+      "title": "Pricing",
+      "description": "Plans, limits and prices as text."
+    },
+    {
+      "type": "application/json",
+      "rel": "structured-data",
+      "href": "https://www.arcanea.ai/",
+      "title": "schema.org JSON-LD",
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+    },
+    {
+      "type": "application/json",
+      "rel": "mcp-server-card",
+      "href": "https://www.arcanea.ai/.well-known/mcp/server-card.json",
+      "title": "MCP server card",
+      "description": "Tools this site exposes to an agent."
+    },
+    {
+      "type": "application/mcp+json",
+      "rel": "mcp",
+      "href": "https://www.arcanea.ai/api/mcp",
+      "title": "MCP endpoint",
+      "description": "Auth: account"
+    },
+    {
+      "type": "application/xml",
+      "rel": "sitemap",
+      "href": "https://www.arcanea.ai/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Every published page."
+    }
+  ],
+  "policies": {
+    "robots": "https://www.arcanea.ai/robots.txt",
+    "training": "allow",
+    "contact": "frank@frankx.ai"
+  }
+}
