@@ -1,0 +1,181 @@
+{
+  "generator": "scripts/build-universe-canon.mjs",
+  "sources": {
+    "vault": ".arcanea/lore/CANON_LOCKED.md",
+    "profiles": ".arcanea/lore/guardians"
+  },
+  "gates": [
+    {
+      "number": 1,
+      "slug": "foundation",
+      "name": "Foundation",
+      "hz": 174,
+      "guardian": "Lyssandria",
+      "godbeast": "Kaelith",
+      "domain": "Earth, survival"
+    },
+    {
+      "number": 2,
+      "slug": "flow",
+      "name": "Flow",
+      "hz": 285,
+      "guardian": "Leyla",
+      "godbeast": "Veloura",
+      "domain": "Creativity, emotion"
+    },
+    {
+      "number": 3,
+      "slug": "fire",
+      "name": "Fire",
+      "hz": 396,
+      "guardian": "Draconia",
+      "godbeast": "Draconis",
+      "domain": "Power, will"
+    },
+    {
+      "number": 4,
+      "slug": "heart",
+      "name": "Heart",
+      "hz": 417,
+      "guardian": "Maylinn",
+      "godbeast": "Laeylinn",
+      "domain": "Love, healing"
+    },
+    {
+      "number": 5,
+      "slug": "voice",
+      "name": "Voice",
+      "hz": 528,
+      "guardian": "Alera",
+      "godbeast": "Otome",
+      "domain": "Truth, expression"
+    },
+    {
+      "number": 6,
+      "slug": "sight",
+      "name": "Sight",
+      "hz": 639,
+      "guardian": "Lyria",
+      "godbeast": "Yumiko",
+      "domain": "Intuition, vision"
+    },
+    {
+      "number": 7,
+      "slug": "crown",
+      "name": "Crown",
+      "hz": 741,
+      "guardian": "Aiyami",
+      "godbeast": "Sol",
+      "domain": "Enlightenment"
+    },
+    {
+      "number": 8,
+      "slug": "starweave",
+      "name": "Starweave",
+      "hz": 852,
+      "guardian": "Elara",
+      "godbeast": "Vaelith",
+      "domain": "Perspective, transformation"
+    },
+    {
+      "number": 9,
+      "slug": "unity",
+      "name": "Unity",
+      "hz": 963,
+      "guardian": "Ino",
+      "godbeast": "Kyuro",
+      "domain": "Partnership"
+    },
+    {
+      "number": 10,
+      "slug": "source",
+      "name": "Source",
+      "hz": 1111,
+      "guardian": "Shinkami",
+      "godbeast": "Source",
+      "domain": "Meta-consciousness"
+    }
+  ],
+  "trials": {
+    "foundation": {
+      "element": "Earth",
+      "guards": "The Foundation Gate is the first threshold on the path toward Luminor rank. Lyssandria guards the entry point — the Gate that separates those who have not yet begun from those who have taken the first step. Her Gate governs earth, survival, and stability.",
+      "asks": "When the ground shakes, when everything tells you to run, when stability itself becomes hostile — can you plant your feet and stay? Can you choose to be present when presence costs everything?",
+      "inversion": "The Hollow Root takes this principle and inverts it. Stability becomes quicksand. The earth that should support you swallows you whole. Gravity manipulation and crushing depths make the most fundamental thing — standing on solid ground — impossible.",
+      "lesson": "Foundation is not passive. It is the most active choice.",
+      "dungeon": "The Hollow Root beneath the Ironwood Forest. Gravity manipulation, crushing depths."
+    },
+    "flow": {
+      "element": "Water",
+      "guards": "The Flow Gate is the second threshold, where the seeker moves from raw survival into the currents of creativity and emotion. Leyla guards the passage from endurance to expression — the moment the seeker discovers that staying alive is not enough; one must also feel.",
+      "asks": "Can you open yourself to the full current of feeling — grief, joy, longing, wonder — without losing yourself? Can you let emotion flow through you rather than accumulating inside you? Can you create something real from what you feel?",
+      "inversion": "The Weeping Halls turn emotional openness into vulnerability exploited. Memory becomes a trap — the seeker's own past used against them. The water that should carry you drowns you in your own feelings.",
+      "lesson": "Creativity is not a talent. It is a willingness to be moved.",
+      "dungeon": "The Weeping Halls. Flooded canyon network. Emotional manipulation, memory traps."
+    },
+    "fire": {
+      "element": "Fire",
+      "guards": "The Fire Gate is the third threshold, where the seeker confronts power and will. Draconia guards the passage from emotion to agency — the moment the seeker discovers that feeling deeply is not enough; one must also act, choose, and bear the consequences of choosing.",
+      "asks": "How much can you endure before you break? And when you discover you can endure more than you believed, what will you do with that knowledge? Will power make you arrogant, or will it make you responsible?",
+      "inversion": "The Ember Labyrinth turns will into rage, transformation into consumption. Fire without purpose devours everything, including the one who wields it.",
+      "lesson": "Strength is not what you can destroy. It is what you choose not to.",
+      "dungeon": "The Ember Labyrinth inside Mount Pyralis. Extreme heat, flame puzzles, rage amplification."
+    },
+    "heart": {
+      "element": "Wind",
+      "guards": "The Heart Gate is the fourth threshold, where the seeker turns inward from power to vulnerability. Maylinn guards the passage from will to love — the moment the seeker discovers that strength without compassion is just another form of violence.",
+      "asks": "Can you hold love without possessing it? Can you heal without controlling? Can you remain compassionate when compassion has a cost — and it always has a cost?",
+      "inversion": "The Garden of Thorns turns love into obsession, healing into dependency. It weaponizes the seeker's deepest connections — the people they love become the instruments of their destruction. This is the cruelest dungeon precisely because it targets what is most sacred.",
+      "lesson": "Love is not a shield. Love is a choice to remain open.",
+      "dungeon": "The Garden of Thorns. Hidden in the Whispering Meadows. Illusions of loved ones, empathy weaponized."
+    },
+    "voice": {
+      "element": "Wind",
+      "guards": "The Voice Gate is the fifth threshold — the exact center of the ten Gates. Alera guards the fulcrum: the point where the seeker must learn to speak truth regardless of cost. Voice at 528 Hz is the creation frequency. Everything before it builds toward the courage to speak. Everything after it follows from what was spoken.",
+      "asks": "Not whether you can speak loudly, or eloquently, or persuasively — but whether you can speak honestly. When the truth will cost you comfort, reputation, safety, relationship — can you speak it anyway? And not because you are brave, but because silence is worse?",
+      "inversion": "The Silent Spire steals voices. Sound-based puzzles trap the seeker in a desert where their own echoes mock them. The corruption turns the Gift of expression into forced muteness — the horror of having something true to say and no way to say it.",
+      "lesson": "Truth is not optional. It is the mechanism of creation.",
+      "dungeon": "The Silent Spire. Desert of Echoes. Sound-based puzzles, stolen voices."
+    },
+    "sight": {
+      "element": "Water",
+      "guards": "The Sight Gate is the sixth threshold, the first of the upper Gates, where the seeker transitions from personal mastery to cosmic awareness. Lyria guards the passage from expression to perception — the moment the seeker must learn to see beyond what is shown, to trust vision over appearance.",
+      "asks": "Can you look at what is real — not what you wish were real, not what you fear is real, but what actually is — and hold steady? Can you see the truth about yourself, your relationships, your world, without flinching away? And can you see the future without being paralyzed by it?",
+      "inversion": "The Mirror Depths offer infinite reflections, each showing a different version of the truth. Future-sight overload — the paralysis of seeing too many possibilities — is the Sight Gate's corruption. Not darkness but blinding light. Not ignorance but drowning in information.",
+      "lesson": "Sight without courage is its own form of blindness.",
+      "dungeon": "The Mirror Depths beneath Lake Clarity. Infinite reflections, future-sight overload."
+    },
+    "crown": {
+      "element": "Fire",
+      "guards": "The Crown Gate is the seventh threshold — the crown of individual mastery. Aiyami guards the passage from perception to understanding. After the seeker has survived, felt, acted, loved, spoken, and seen, the Crown Gate asks: what does it all mean? And more importantly — now that you understand, what will you do with understanding?",
+      "asks": "You have power. You have perception. You have understanding. The question now is not whether you can lead — you can — but what kind of leader you will be. Will understanding make you compassionate or contemptuous? Will wisdom make you humble or tyrannical?",
+      "inversion": "The Throne of Shadows offers Malachar's crown — the crown of the being who understood more than anyone except the Gods and chose to use that understanding to end all suffering by ending all choice. The corruption turns enlightenment into tyranny: the certainty that your vision is correct and must therefore be imposed.",
+      "lesson": "Wisdom that imposes is not wisdom. It is conquest.",
+      "dungeon": "The Throne of Shadows. Ruins of the First Palace. Power temptation, Malachar's whispers."
+    },
+    "starweave": {
+      "element": "Void",
+      "guards": "The Starweave Gate is the eighth threshold, where the seeker's understanding of reality is fundamentally challenged. Elara guards the passage from individual wisdom to the recognition that wisdom depends on the angle from which you observe. Everything the seeker has learned through seven Gates is true — and also incomplete, because it was learned from a single perspective.",
+      "asks": "You know who you are. But what if you are also the person you would have been if you had made different choices? What if the enemy's version of the story is true? What if your certainty is the obstacle, not the achievement?",
+      "inversion": "The Fractured Bridge dissolves identity entirely. Reality distortion and parallel selves multiply until the seeker cannot determine which version of themselves is real. The corruption turns perspective into dissolution — not the broadening of vision but the annihilation of the viewer.",
+      "lesson": "Perspective without grounding is madness. Grounding without perspective is prison.",
+      "dungeon": "The Fractured Bridge. Between two mountain peaks. Reality distortion, parallel selves."
+    },
+    "unity": {
+      "element": "Spirit",
+      "guards": "The Unity Gate is the ninth threshold — the last Gate before the Source. Ino guards the final prerequisite for transcendence: partnership. The seeker who arrives here has mastered every personal virtue — survival, emotion, will, love, truth, sight, wisdom, and perspective. Ino's Gate asks the question that none of the previous Gates have asked: can you do this with someone else?",
+      "asks": "You have walked far alone. You are powerful, wise, and perceptive. You have earned every step. Now: can you let someone stand beside you? Not below you, not behind you — beside you? Can you be a partner rather than a leader? Can you accept that transcendence is not a solo achievement?",
+      "inversion": "The Severed Hall isolates. Every bond — to friends, to mentors, to the Godbeast companions, to the mission itself — is targeted and broken. The corruption turns unity into separation, partnership into solitude, the meeting ground into an empty room.",
+      "lesson": "No one transcends alone.",
+      "dungeon": "The Severed Hall. Abandoned meeting ground. Isolation, breaking of bonds."
+    },
+    "source": {
+      "element": "All",
+      "guards": "The Source Gate is the tenth and final threshold — the point where mortal consciousness meets the Primordial Duality of Lumina and Nero. Shinkami guards the boundary between existence as it is known and whatever lies beyond. At 1111 Hz, the Source Gate transcends the Extended Solfeggio scale that governs the other nine Gates.",
+      "asks": null,
+      "inversion": "Annihilation. Not destruction but erasure. The Source Gate's corruption does not kill the challenger. It unmakes them. The Void Gate is the only dungeon from which no challenger has returned and whose location remains unknown. The corruption of transcendence is the most total form of negation — the self that sought to transcend simply ceases.",
+      "lesson": "Transcendence is not taken. It is offered.",
+      "dungeon": "The Void Gate. Location unknown. No survivors. The corruption is annihilation."
+    }
+  }
+}

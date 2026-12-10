@@ -46,6 +46,28 @@ const PAGES = [
     internalPath: "/library",
   },
   {
+    title: "Explore",
+    description:
+      "The ten Gates, their Guardians and Godbeasts, and the atlas of worlds",
+    internalPath: "/explore",
+  },
+  {
+    title: "Sanctuaries",
+    description:
+      "Six experimental places of the Weight of Wonders, each with a keeper",
+    internalPath: "/sanctuaries",
+  },
+  {
+    title: "Play",
+    description: "Gate Trials, the Firstlight trial, challenges and story arcs",
+    internalPath: "/play",
+  },
+  {
+    title: "Become",
+    description: "Academy path, ranks by Gates opened, and the seven Houses",
+    internalPath: "/become",
+  },
+  {
     title: "Lore",
     description: "The Arcanea universe, guardians, and living mythology",
     internalPath: "/lore",

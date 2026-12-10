@@ -11,13 +11,13 @@ import { AtlasClient } from "./atlas-client";
 import atlasFixture from "../../../../packages/world-engine/fixtures/atlas-staging.json";
 
 export const metadata: Metadata = {
-  title: "Multiverse Atlas — Realms, Corridors & Dialects — Arcanea",
+  title: "Multiverse Atlas: Realms, Corridors and Dialects | Arcanea",
   description:
-    "Explore the acoustic cartography of the Kingdom of Light. Inspect Solfeggio frequency corridors, Tolkien-grade linguistic matrices, Sandersonian magic tolls, and the 12-stage Monomyth.",
+    "Explore the realms of the Kingdom of Light: the corridors between them, the languages spoken in each, and the stages of the hero's journey.",
   openGraph: {
-    title: "Multiverse Atlas — Realms, Corridors & Dialects — Arcanea",
+    title: "Multiverse Atlas: Realms, Corridors and Dialects | Arcanea",
     description:
-      "Explore the acoustic cartography of the Kingdom of Light. Inspect Solfeggio frequency corridors, Tolkien-grade linguistic matrices, Sandersonian magic tolls, and the 12-stage Monomyth.",
+      "Explore the realms of the Kingdom of Light: the corridors between them, the languages spoken in each, and the stages of the hero's journey.",
   },
   alternates: { canonical: "/atlas" },
 };

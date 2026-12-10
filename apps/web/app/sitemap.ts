@@ -4,6 +4,7 @@ import { COLLECTIONS, getAllTexts } from "@/lib/content";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { SHOP_EDITIONS, SHOP_UPDATED } from "@/lib/shop/catalog";
 import { SHOP_GUIDES } from "@/lib/shop/guides";
+import { GATES, GODBEASTS } from "@/lib/universe/canon";
 import {
   ASCENT_PATH,
   ASCENT_UPDATED,
@@ -146,6 +147,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    // ── Universe journeys, Gate and Godbeast pages ─────────
+    ...["/explore", "/play", "/play/gate-trials", "/become", "/sanctuaries"].map(
+      (path) => ({
+        url: `${baseUrl}${path}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+      }),
+    ),
+    ...GATES.map((gate) => ({
+      url: `${baseUrl}/lore/gates/${gate.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...GODBEASTS.map((godbeast) => ({
+      url: `${baseUrl}/lore/godbeasts/${godbeast.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     {
       url: `${baseUrl}/lore/elements`,
       lastModified: new Date(),

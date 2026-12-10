@@ -73,6 +73,10 @@ const navLinks: NavLink[] = [
     href: "/gallery",
     label: "Explore",
     also: [
+      "/explore",
+      "/play",
+      "/become",
+      "/sanctuaries",
       "/atlas",
       "/discover",
       "/library",
@@ -101,12 +105,23 @@ const navLinks: NavLink[] = [
             desc: "Agent blueprints and visual campaign",
           },
           { href: "/luminors", label: "Luminors", desc: "Meet the AI minds" },
+          { href: "/play", label: "Play", desc: "Gate Trials and challenges" },
           { href: "/models", label: "Model Arena", desc: "AI benchmarks" },
         ],
       },
       {
         title: "Lore",
         items: [
+          {
+            href: "/explore",
+            label: "The Ten Gates",
+            desc: "Gates, Guardians, Godbeasts",
+          },
+          {
+            href: "/sanctuaries",
+            label: "Sanctuaries",
+            desc: "Places that keep what they shelter",
+          },
           {
             href: "/atlas",
             label: "Multiverse Atlas",

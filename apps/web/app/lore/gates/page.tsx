@@ -508,6 +508,12 @@ export default function GatesPage() {
             >
               Meet the Guardians
             </Link>
+            <Link
+              href="/lore/gates/foundation"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/[0.12] text-white font-semibold hover:bg-white/[0.04] transition-all"
+            >
+              Open each Gate, one page at a time
+            </Link>
           </div>
         </div>
       </section>
