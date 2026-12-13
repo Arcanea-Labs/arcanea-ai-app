@@ -142,7 +142,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <meta
           name="business-profile-verification"
-          content="RHrkOTqh3i3ddc8O-mst5Nwp1Ju_s72EXw4jYQCdGZI"
+          content="beLml9IMNwct-RFys6R5acJT7ys2m0CZJR1e9lJkPwk"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
