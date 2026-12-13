@@ -149,12 +149,10 @@ export default function CharacterStudio() {
             word_count: document.split(/\s+/).length,
             content_json: {
               type: "doc",
-              content: document
-                .split("\n\n")
-                .map((text) => ({
-                  type: "paragraph",
-                  content: [{ type: "text", text }],
-                })),
+              content: document.split("\n\n").map((text) => ({
+                type: "paragraph",
+                content: [{ type: "text", text }],
+              })),
             },
           },
         },

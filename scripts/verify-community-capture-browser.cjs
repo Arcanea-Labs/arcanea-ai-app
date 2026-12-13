@@ -413,6 +413,9 @@ async function verifyMode(browser, mode, evidence) {
     browser = await chromium.launch();
     evidence.browser = browser.version();
     for (const mode of modes) await verifyMode(browser, mode, evidence);
+    const { verifyGuildJourney } =
+      await import("../apps/web/tests/world-forge-browser.mjs");
+    await verifyGuildJourney(browser, output);
     evidence.passed =
       evidence.modes.length === modes.length &&
       evidence.modes.every((row) => row.passed);

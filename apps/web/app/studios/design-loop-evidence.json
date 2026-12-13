@@ -3,12 +3,7 @@
   "task": "World Forge • Codex • 2026-12-13 • v1",
   "surface": "Arcanea web, home and studios",
   "audience": "Players building a first character",
-  "standards": [
-    "TASTE.md",
-    "DESIGN.md",
-    "Arcanea brand pack",
-    "WCAG 2.2"
-  ],
+  "standards": ["TASTE.md", "DESIGN.md", "Arcanea brand pack", "WCAG 2.2"],
   "references": [
     "North Kingdom a9df281f-d000-436b-9148-90af45f5070d",
     "Runway fbceff6e-42ce-4d5f-866f-60ac95221532",
