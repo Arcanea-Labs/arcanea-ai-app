@@ -85,6 +85,11 @@ export async function verifyGuildJourney(browser, output) {
         main.getByRole("heading", { name: "Who are they?" }),
       ).toBeVisible();
       await page.evaluate(() => window.scrollTo(0, 0));
+      await main
+        .locator('img[src*="vesrane"]')
+        .first()
+        .evaluate((img) => img.decode());
+      await expect(button("Continue")).toHaveCSS("color", "rgb(8, 9, 13)");
       await capture("studio");
       const input = main.getByLabel("Name", { exact: true });
       await input.fill("Neri");

@@ -29,7 +29,7 @@
   background: linear-gradient(0deg, #08090df7, transparent 70%, #08090d8c);
   z-index: -1;
 }
-.root :is(a, button, .tools label) {
+.root :is(a, button, :where(.tools) label) {
   font: inherit;
   min-height: 44px;
   color: #e3cda0;
@@ -180,7 +180,7 @@
   line-height: 1.6;
 }
 @media (hover: hover) and (pointer: fine) {
-  .root :is(a, button, .tools label):hover {
+  .root :is(a, button, :where(.tools) label):hover {
     color: white;
   }
   .root .primary:hover {
@@ -199,7 +199,7 @@
     padding: 26px;
   }
   .stage img {
-    object-position: 50% 18%;
+    object-position: 50% 4%;
   }
   .stage h1 {
     font-size: 46px;

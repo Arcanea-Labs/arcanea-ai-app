@@ -183,7 +183,7 @@ export default function CharacterStudio() {
           src="/images/weight-of-wonders/vesrane.webp"
           alt="A traveler in a stone colonnade"
           fill
-          sizes="(max-width:760px) 100vw, 40vw"
+          sizes="(max-width:850px) 100vw, 40vw"
           priority
         />
         <Link href="/studios">
