@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "task": "World Forge • Codex • 2026-12-13 • v1",
+  "task": "World Forge • Codex • 2026-12-13 • v2",
   "surface": "Arcanea web, home and studios",
   "audience": "Players building a first character",
   "standards": ["TASTE.md", "DESIGN.md", "Arcanea brand pack", "WCAG 2.2"],
@@ -22,12 +22,17 @@
     "provenance": "source-cited",
     "why_premium": "Existing World of Wonders and Guardian artwork curated from repo. See docs/worldbuilding/weight-of-wonders/art-provenance.json. Experimental artwork, rights review required before commercial reuse.",
     "shortcut_risk": "low",
-    "context_tested": false
+    "context_tested": true
   },
   "artifacts": [
     {
       "path_or_url": "/images/weight-of-wonders/glassroot-hunger.webp",
       "kind": "hero",
+      "inspected": true
+    },
+    {
+      "path_or_url": "https://github.com/Arcanea-Labs/arcanea-ai-app/actions/runs/49148593061",
+      "kind": "browser screenshots",
       "inspected": true
     }
   ],
@@ -38,12 +43,19 @@
     },
     {
       "name": "export-inspection",
-      "status": "blocked"
+      "status": "pass"
     }
   ],
   "score": {
-    "total": 0,
+    "total": 23,
     "max": 30
   },
-  "decision": "iterate"
+  "decision": "iterate",
+  "review": {
+    "source": "1e8ffac035089ef4b3040a4c33549bb2084cfcf2",
+    "viewports": [390, 768, 1440],
+    "author": "Codex",
+    "finding": "The landscape holds its scale and both actions remain legible on phones. The editor portrait loaded after capture on desktop and tablet. Continue had insufficient contrast.",
+    "revision": "148b40424 changes the crop and selector specificity. Recheck the rendered control and portrait before release. Independent verification and art rights review remain open."
+  }
 }
