@@ -594,3 +594,35 @@ ARC (creative currency) | NEA (governance)
 ---
 
 *The canon is sacred. Guard it with care. Every contradiction breaks the spell.*
+
+## Continuity exercise
+
+Locate the exact passage and classify as supported, conflict or unknown. Keep proposals separate. For official work defer to .arcanea/lore/CANON_LOCKED.md.
+
+Ask for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.
+
+Use `validate_canon` only for optional planning with reviewed inputs. Check the result against the source. Fail if an unsupported claim becomes locked.
+
+### Executable contract
+
+Call `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters, with verdict restricted to supported, conflict or unknown. Extra fields fail.
+
+```json
+{
+  "project": "reed-quay",
+  "draft": {
+    "skill": "arcanea-canon",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "claim": "The silent ferry appoints a keeper",
+      "evidence": "Quay notebook page 2 says silence preserves the keeper",
+      "verdict": "conflict",
+      "repair": "Leave the old keeper aboard on the silent branch"
+    }
+  }
+}
+```
+
+Expect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.
+
+Reference the locked Gate table and the source page separately. A creator's rule does not amend official lore. Run the arcanea-canon case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.

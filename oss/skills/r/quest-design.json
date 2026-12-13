@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quest-design",
+  "type": "registry:skill",
+  "title": "quest-design",
+  "description": "Tie the fastest solution to a lasting social cost. Use for quest design in creator-owned worlds.",
+  "categories": [],
+  "meta": {
+    "slug": "quest-design"
+  },
+  "files": [
+    {
+      "path": "skills/creative/quest-design/SKILL.md",
+      "content": "---\nname: quest-design\ndescription: Tie the fastest solution to a lasting social cost. Use for quest design in creator-owned worlds.\n---\n\n## Promise exercise\n\nTie the fastest solution to a lasting social cost. Write who remembers the choice and how the next interaction changes.\n\nAsk for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.\n\nUse `generate_quest` only for optional planning with reviewed inputs. Check the result against the source. Reject two branches with identical consequences.\n\n### Executable contract\n\nCall `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.\n\n```json\n{\n  \"project\": \"reed-quay\",\n  \"draft\": {\n    \"skill\": \"quest-design\",\n    \"source\": \"Reed Quay notebook, p. 2 (original example)\",\n    \"card\": {\n      \"giver\": \"Ila\",\n      \"goal\": \"Bring her brother home\",\n      \"shortcut\": \"Ring at the first tide mark\",\n      \"debt\": \"Her brother inherits the crossing\"\n    }\n  }\n}\n```\n\nExpect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.\n\nReference the Reed Quay example above and the generate_quest contract in packages/arcanea-mcp/src/registrations. Run the quest-design case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.\n",
+      "type": "registry:file",
+      "target": "~/.claude/skills/quest-design/SKILL.md"
+    }
+  ]
+}

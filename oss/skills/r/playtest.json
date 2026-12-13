@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "playtest",
+  "type": "registry:skill",
+  "title": "playtest",
+  "description": "Ask for a prediction before the final choice. Use for playtest in creator-owned worlds.",
+  "categories": [],
+  "meta": {
+    "slug": "playtest"
+  },
+  "files": [
+    {
+      "path": "skills/creative/playtest/SKILL.md",
+      "content": "---\nname: playtest\ndescription: Ask for a prediction before the final choice. Use for playtest in creator-owned worlds.\n---\n\n## Test log exercise\n\nAsk for a prediction before the final choice. Record the input sequence and exact reply. Separate observations from planned tests.\n\nAsk for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.\n\nUse `get_workflow_recipe` only for optional planning with reviewed inputs. Check the result against the source. Never label a simulated trace as human evidence.\n\n### Executable contract\n\nCall `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.\n\n```json\n{\n  \"project\": \"reed-quay\",\n  \"draft\": {\n    \"skill\": \"playtest\",\n    \"source\": \"Reed Quay notebook, p. 2 (original example)\",\n    \"card\": {\n      \"hypothesis\": \"Reading the rope changes the decision\",\n      \"trace\": \"drift then ring\",\n      \"expected\": \"Player predicts who replaces the keeper\",\n      \"falsifier\": \"Player expects a free crossing after reading the stitch\"\n    }\n  }\n}\n```\n\nExpect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.\n\nReference the Reed Quay example above and the get_workflow_recipe contract in packages/arcanea-mcp/src/registrations. Run the playtest case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.\n",
+      "type": "registry:file",
+      "target": "~/.claude/skills/playtest/SKILL.md"
+    }
+  ]
+}

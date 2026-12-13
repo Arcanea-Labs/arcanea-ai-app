@@ -1,0 +1,124 @@
+[
+  {
+    "skill": "character-forge",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "name": "Ila Venn",
+      "want": "get her brother across the salt flats",
+      "fear": "The last ferry will recognize her stolen bell",
+      "voice": "Count the ropes again. One of them used to be a road.",
+      "choice": "Ring the bell now or drift closer to read the rope.",
+      "consequence": "Her brother steps ashore. His name tightens on the rope. He is the next ferryman."
+    }
+  },
+  {
+    "skill": "world-build",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "place": "Reed Quay",
+      "rule": "A bell summons one ferry and appoints its next keeper",
+      "exception": "A silent crossing leaves the keeper unchanged",
+      "evidence": "The last three keepers have their names sewn into the pull rope"
+    }
+  },
+  {
+    "skill": "story-weave",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "promise": "Ila promises to bring her brother home",
+      "turn": "He knows what the stitched names mean",
+      "payoff": "He wraps both hands around the rope before she rings"
+    }
+  },
+  {
+    "skill": "arcanea-canon",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "claim": "The silent ferry appoints a keeper",
+      "evidence": "Quay notebook page 2 says silence preserves the keeper",
+      "verdict": "conflict",
+      "repair": "Leave the old keeper aboard on the silent branch"
+    }
+  },
+  {
+    "skill": "magic-system",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "source": "Braided names",
+      "effect": "Draws the ferry to shore",
+      "limit": "Only one passenger",
+      "cost": "Passenger takes a lifetime shift",
+      "tell": "A fresh stitch blooms on the rope"
+    }
+  },
+  {
+    "skill": "faction-design",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "group": "Rope menders",
+      "resource": "Only supply of saltproof thread",
+      "demand": "Keep one trained ferryman",
+      "concession": "Accept a volunteer after winter"
+    }
+  },
+  {
+    "skill": "scene-design",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "objective": "Get aboard before low tide",
+      "obstacle": "Her brother holds the clapper",
+      "gesture": "Ila oils the hinge to buy him another minute",
+      "exit": "The rope goes taut in his hands"
+    }
+  },
+  {
+    "skill": "game-loop",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "verb": "Signal or drift",
+      "resource": "Two tide marks",
+      "feedback": "Each drift exposes a stitch and costs a mark",
+      "stop": "Ring or exhaust both marks"
+    }
+  },
+  {
+    "skill": "quest-design",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "giver": "Ila",
+      "goal": "Bring her brother home",
+      "shortcut": "Ring at the first tide mark",
+      "debt": "Her brother inherits the crossing"
+    }
+  },
+  {
+    "skill": "encounter-design",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "warning": "The mooring knots whiten",
+      "action": "Drift for a closer look",
+      "counterplay": "Ring while one mark remains",
+      "failure": "Mud strands the boat"
+    }
+  },
+  {
+    "skill": "playtest",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "hypothesis": "Reading the rope changes the decision",
+      "trace": "drift then ring",
+      "expected": "Player predicts who replaces the keeper",
+      "falsifier": "Player expects a free crossing after reading the stitch"
+    }
+  },
+  {
+    "skill": "asset-brief",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "subject": "Rope stitched with names",
+      "function": "Foreshadows the passenger cost",
+      "constraint": "Readable as text without color",
+      "rights": "Original text only, no licensed media supplied"
+    }
+  }
+]

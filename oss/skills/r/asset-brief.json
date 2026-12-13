@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "asset-brief",
+  "type": "registry:skill",
+  "title": "asset-brief",
+  "description": "Derive each detail from a player decision. Use for asset brief in creator-owned worlds.",
+  "categories": [],
+  "meta": {
+    "slug": "asset-brief"
+  },
+  "files": [
+    {
+      "path": "skills/creative/asset-brief/SKILL.md",
+      "content": "---\nname: asset-brief\ndescription: Derive each detail from a player decision. Use for asset brief in creator-owned worlds.\n---\n\n## Rope detail exercise\n\nDerive each detail from a player decision. Include an accessible text substitute and list source, license and allowed use per file.\n\nAsk for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.\n\nUse `generate_asset_brief` only for optional planning with reviewed inputs. Check the result against the source. Block rendering or redistribution if permission is unknown.\n\n### Executable contract\n\nCall `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.\n\n```json\n{\n  \"project\": \"reed-quay\",\n  \"draft\": {\n    \"skill\": \"asset-brief\",\n    \"source\": \"Reed Quay notebook, p. 2 (original example)\",\n    \"card\": {\n      \"subject\": \"Rope stitched with names\",\n      \"function\": \"Foreshadows the passenger cost\",\n      \"constraint\": \"Readable as text without color\",\n      \"rights\": \"Original text only, no licensed media supplied\"\n    }\n  }\n}\n```\n\nExpect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.\n\nReference the Reed Quay example above and the generate_asset_brief contract in packages/arcanea-mcp/src/registrations. Run the asset-brief case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.\n",
+      "type": "registry:file",
+      "target": "~/.claude/skills/asset-brief/SKILL.md"
+    }
+  ]
+}

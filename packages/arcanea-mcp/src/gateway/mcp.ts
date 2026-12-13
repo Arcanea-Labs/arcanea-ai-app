@@ -11,6 +11,7 @@ import type { WorldContextGatewayDependencies } from "./types.js";
 
 export function createWorldContextGatewayServer(
   dependencies: WorldContextGatewayDependencies,
+  projectView = false,
 ): McpServer {
   const server = new McpServer({
     name: "arcanea-world-context-gateway",
@@ -73,11 +74,55 @@ export function createWorldContextGatewayServer(
     },
   );
 
+  if (projectView)
+    server.registerTool(
+      "arcanea_project_index",
+      {
+        description:
+          "Index only the authorized world selection for a project. No payloads or mutations.",
+        inputSchema: worldContextCompatibilityInputSchema,
+        annotations: {
+          readOnlyHint: true,
+          destructiveHint: false,
+          openWorldHint: false,
+          idempotentHint: true,
+        },
+      },
+      async (input) => {
+        try {
+          const result = await executeWorldContextQuery(input, dependencies);
+          const index = {
+            worldId: result.access.worldId,
+            revision: result.revision,
+            truncated: result.coverage.truncated,
+            entries: result.entities.map(
+              ({ entityId, entityType, sourceIds }) => ({
+                entityId,
+                entityType,
+                sourceIds,
+              }),
+            ),
+          };
+          return {
+            structuredContent: index,
+            content: [{ type: "text" as const, text: JSON.stringify(index) }],
+          };
+        } catch (error) {
+          return {
+            isError: true,
+            content: [
+              { type: "text" as const, text: asGatewayError(error).code },
+            ],
+          };
+        }
+      },
+    );
   return server;
 }
 
 export interface StatelessMcpRequestOptions {
   parsedBody?: unknown;
+  projectView?: boolean;
 }
 
 export async function handleStatelessWorldContextMcpRequest(
@@ -103,7 +148,10 @@ export async function handleStatelessWorldContextMcpRequest(
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
   });
-  const server = createWorldContextGatewayServer(dependencies);
+  const server = createWorldContextGatewayServer(
+    dependencies,
+    options.projectView,
+  );
   await server.connect(transport);
   return transport.handleRequest(request, { parsedBody: options.parsedBody });
 }

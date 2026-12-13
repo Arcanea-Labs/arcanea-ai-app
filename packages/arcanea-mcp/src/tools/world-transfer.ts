@@ -118,7 +118,19 @@ export function exportWorldBundle(
   exportedAt = new Date().toISOString(),
 ) {
   sessionIdSchema.parse(sessionId);
-  const source = exportExistingGraph(sessionId);
+  return encodeWorldBundle(
+    sessionId,
+    exportExistingGraph(sessionId),
+    exportedAt,
+  );
+}
+
+export function encodeWorldBundle(
+  sessionId: string,
+  source: ReturnType<typeof exportExistingGraph>,
+  exportedAt: string,
+) {
+  sessionIdSchema.parse(sessionId);
   if (source.nodes.length > 5_000 || source.edges.length > 20_000)
     throw new Error("World bundle exceeds graph size limits.");
   // Optional typed graph fields may be undefined in the live engine. Metadata

@@ -439,3 +439,34 @@ PASS 6: Theme - Is meaning clear without being stated?
 ---
 
 *"The story is wiser than the teller. Your job is to listen as you write."*
+
+## Reversal exercise
+
+Plant an object before it matters. At the turn change who understands it. Pay off the promise with a visible action.
+
+Ask for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.
+
+Use `generate_story_prompt` only for optional planning with reviewed inputs. Check the result against the source. Reject a twist requiring an unintroduced rule.
+
+### Executable contract
+
+Call `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.
+
+```json
+{
+  "project": "reed-quay",
+  "draft": {
+    "skill": "story-weave",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "promise": "Ila promises to bring her brother home",
+      "turn": "He knows what the stitched names mean",
+      "payoff": "He wraps both hands around the rope before she rings"
+    }
+  }
+}
+```
+
+Expect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.
+
+Reference the Reed Quay example above and the generate_story_prompt contract in packages/arcanea-mcp/src/registrations. Run the story-weave case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.

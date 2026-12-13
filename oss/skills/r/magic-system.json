@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "magic-system",
+  "type": "registry:skill",
+  "title": "magic-system",
+  "description": "Specify an observable change and who pays. Use for magic system in creator-owned worlds.",
+  "categories": [],
+  "meta": {
+    "slug": "magic-system"
+  },
+  "files": [
+    {
+      "path": "skills/creative/magic-system/SKILL.md",
+      "content": "---\nname: magic-system\ndescription: Specify an observable change and who pays. Use for magic system in creator-owned worlds.\n---\n\n## Bell exercise\n\nSpecify an observable change and who pays. Attempt two casts in a row and state why the second cannot erase the debt.\n\nAsk for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.\n\nUse `generate_magic` only for optional planning with reviewed inputs. Check the result against the source. Reject invisible or optional costs.\n\n### Executable contract\n\nCall `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.\n\n```json\n{\n  \"project\": \"reed-quay\",\n  \"draft\": {\n    \"skill\": \"magic-system\",\n    \"source\": \"Reed Quay notebook, p. 2 (original example)\",\n    \"card\": {\n      \"source\": \"Braided names\",\n      \"effect\": \"Draws the ferry to shore\",\n      \"limit\": \"Only one passenger\",\n      \"cost\": \"Passenger takes a lifetime shift\",\n      \"tell\": \"A fresh stitch blooms on the rope\"\n    }\n  }\n}\n```\n\nExpect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.\n\nReference the Reed Quay example above and the generate_magic contract in packages/arcanea-mcp/src/registrations. Run the magic-system case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.\n",
+      "type": "registry:file",
+      "target": "~/.claude/skills/magic-system/SKILL.md"
+    }
+  ]
+}

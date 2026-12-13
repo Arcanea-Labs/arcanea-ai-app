@@ -560,3 +560,32 @@ test("server factory never returns the legacy singleton", () => {
   const second = createWorldContextGatewayServer(deps());
   assert.notEqual(first, second);
 });
+
+test("project index is opt-in and shares the world membership boundary", async () => {
+  async function view(dependencies) {
+    const response = await handleStatelessWorldContextMcpRequest(
+      mcpRequest("tools/call", {
+        name: "arcanea_project_index",
+        arguments: makeRequest(),
+      }),
+      dependencies,
+      { projectView: true },
+    );
+    return (await response.json()).result;
+  }
+  const result = await view(deps());
+  assert.equal(result.structuredContent.worldId, WORLD_ID);
+  assert.ok(result.structuredContent.entries.length > 0);
+  for (const entry of result.structuredContent.entries)
+    assert.deepEqual(Object.keys(entry).sort(), [
+      "entityId",
+      "entityType",
+      "sourceIds",
+    ]);
+  const denied = await view({
+    ...deps(),
+    actor: { actorId: OTHER_ACTOR_ID, tenantId: "personal:" + OTHER_ACTOR_ID },
+  });
+  assert.equal(denied.isError, true);
+  assert.equal(denied.structuredContent, undefined);
+});

@@ -441,3 +441,37 @@ The best villains combine these.
 ---
 
 *"Know your characters so well that they surprise you. When they do something unexpected that feels inevitable, you've found them."*
+
+## Character exercise
+
+Make the want achievable through the very act the character fears. Remove the name from the dialogue and check whether the occupation still comes through.
+
+Ask for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.
+
+Use `generate_character` only for optional planning with reviewed inputs. Check the result against the source. Reject a cost that vanishes in the next scene.
+
+### Executable contract
+
+Call `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.
+
+```json
+{
+  "project": "reed-quay",
+  "draft": {
+    "skill": "character-forge",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "name": "Ila Venn",
+      "want": "get her brother across the salt flats",
+      "fear": "The last ferry will recognize her stolen bell",
+      "voice": "Count the ropes again. One of them used to be a road.",
+      "choice": "Ring the bell now or drift closer to read the rope.",
+      "consequence": "Her brother steps ashore. His name tightens on the rope. He is the next ferryman."
+    }
+  }
+}
+```
+
+Expect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.
+
+Reference the Reed Quay example above and the generate_character contract in packages/arcanea-mcp/src/registrations. Run the character-forge case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.

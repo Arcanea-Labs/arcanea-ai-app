@@ -123,8 +123,12 @@ async function walkSkillFiles(skillDir) {
 // Build a single skill entry.
 // ---------------------------------------------------------------------------
 
+// Only reviewed source paths are eligible. Never infer publishable folders from user inputs.
+const creativeSlugs = new Set(["character-forge","world-build","story-weave","magic-system","faction-design","scene-design","game-loop","quest-design","encounter-design","playtest","asset-brief"]);
+
 async function buildSkillItem(slug) {
-  const skillDir = join(ARCANEA_DIR, slug);
+  const family = creativeSlugs.has(slug) ? 'creative' : 'arcanea';
+  const skillDir = join(SKILLS_ROOT, family, slug);
   const files = await walkSkillFiles(skillDir);
 
   // Load metadata — skill.yaml preferred, SKILL.md frontmatter fallback.
@@ -168,9 +172,9 @@ async function buildSkillItem(slug) {
   const fileEntriesShallow = [];
   for (const rel of files) {
     const abs = join(skillDir, rel);
-    const content = await readFile(abs, 'utf8');
+    const content = (await readFile(abs, 'utf8')).replace(/\r\n/g, '\n');
     const entry = {
-      path: `skills/arcanea/${slug}/${rel}`,
+      path: `skills/${family}/${slug}/${rel}`,
       content,
       type: 'registry:file',
       target: `~/.claude/skills/${slug}/${rel}`,
@@ -229,9 +233,23 @@ async function main() {
     .map((e) => e.name)
     .sort();
 
+  for (const slug of creativeSlugs) {
+    if (skillSlugs.includes(slug)) throw new Error('Ambiguous skill: ' + slug);
+    if (!existsSync(join(SKILLS_ROOT, 'creative', slug, 'SKILL.md'))) throw new Error('Missing skill: ' + slug);
+    skillSlugs.push(slug);
+  }
+  skillSlugs.sort();
+
   // Clean stale r/<slug>.json files for skills that no longer exist in source.
   // Idempotency: running the script after a rename or delete should leave r/
   // in sync with arcanea/.
+  // Existing published item has no source directory. Retain its exact install
+  // record until a separate reviewed migration restores the source.
+  const legacy = 'arcanea-lore';
+  if (!skillSlugs.includes(legacy) && existsSync(join(R_DIR, legacy + '.json'))) {
+    skillSlugs.push(legacy);
+    skillSlugs.sort();
+  }
   const skillSet = new Set(skillSlugs);
   const existingItemFiles = existsSync(R_DIR)
     ? (await readdir(R_DIR)).filter((f) => f.endsWith('.json'))
@@ -249,6 +267,12 @@ async function main() {
   let totalBytes = 0;
 
   for (const slug of skillSlugs) {
+    if (slug === legacy && !existsSync(join(ARCANEA_DIR, legacy))) {
+      const item = JSON.parse(await readFile(join(R_DIR, legacy + '.json'), 'utf8'));
+      if (item.name !== legacy) throw new Error('Legacy registry identity mismatch');
+      shallowItems.push({...item, files: item.files.map(({path,type,target}) => ({path,type,target}))});
+      continue;
+    }
     const { fullItem, shallowItem, fileCount } = await buildSkillItem(slug);
     const itemPath = join(R_DIR, `${slug}.json`);
     const serialized = JSON.stringify(fullItem, null, 2) + '\n';

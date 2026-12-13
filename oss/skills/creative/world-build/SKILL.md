@@ -511,3 +511,35 @@ SOLUTION: Reveal through character experience and conflict
 ---
 
 *"Build worlds that feel lived-in. Let characters argue about history, complain about politics, take their magic for granted, and eat food that tastes of their homeland."*
+
+## Crossing exercise
+
+Walk the route as a stranger. Infer the rule from wear, work and trade before explaining it. Give the exception a beneficiary.
+
+Ask for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.
+
+Use `plan_world` only for optional planning with reviewed inputs. Check the result against the source. Reject an exception that lets everyone cross freely.
+
+### Executable contract
+
+Call `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.
+
+```json
+{
+  "project": "reed-quay",
+  "draft": {
+    "skill": "world-build",
+    "source": "Reed Quay notebook, p. 2 (original example)",
+    "card": {
+      "place": "Reed Quay",
+      "rule": "A bell summons one ferry and appoints its next keeper",
+      "exception": "A silent crossing leaves the keeper unchanged",
+      "evidence": "The last three keepers have their names sewn into the pull rope"
+    }
+  }
+}
+```
+
+Expect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.
+
+Reference the Reed Quay example above and the plan_world contract in packages/arcanea-mcp/src/registrations. Run the world-build case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.

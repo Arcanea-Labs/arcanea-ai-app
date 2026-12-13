@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faction-design",
+  "type": "registry:skill",
+  "title": "faction-design",
+  "description": "Name the labor that maintains the scarce resource. Use for faction design in creator-owned worlds.",
+  "categories": [],
+  "meta": {
+    "slug": "faction-design"
+  },
+  "files": [
+    {
+      "path": "skills/creative/faction-design/SKILL.md",
+      "content": "---\nname: faction-design\ndescription: Name the labor that maintains the scarce resource. Use for faction design in creator-owned worlds.\n---\n\n## Keepers exercise\n\nName the labor that maintains the scarce resource. Write an offer the opposition could rationally accept and the line it cannot cross.\n\nAsk for a source passage and permission to adapt it. Mark additions as proposals. Without evidence, record the gap and stop before treating it as fact. Never send source material to a provider without consent.\n\nUse `analyze_factions` only for optional planning with reviewed inputs. Check the result against the source. Reject groups distinguished only by costume.\n\n### Executable contract\n\nCall `compile_creator_card` in the production toolset with this example. Replace the project and source when adapting it. Each card field below is required and accepts trimmed text of 2–500 characters. Extra fields fail.\n\n```json\n{\n  \"project\": \"reed-quay\",\n  \"draft\": {\n    \"skill\": \"faction-design\",\n    \"source\": \"Reed Quay notebook, p. 2 (original example)\",\n    \"card\": {\n      \"group\": \"Rope menders\",\n      \"resource\": \"Only supply of saltproof thread\",\n      \"demand\": \"Keep one trained ferryman\",\n      \"concession\": \"Accept a volunteer after winter\"\n    }\n  }\n}\n```\n\nExpect a proposal ID, hash, review state and portable bundle. Pass the last bundle and hash as `previous.bundleJson` and `previous.expectedHash` to append. Keep the prior file. Inspect before import. Save explicitly only after review.\n\nReference the Reed Quay example above and the analyze_factions contract in packages/arcanea-mcp/src/registrations. Run the faction-design case in `packages/arcanea-mcp/tests/creator-session.test.mjs` after compiling the package.\n",
+      "type": "registry:file",
+      "target": "~/.claude/skills/faction-design/SKILL.md"
+    }
+  ]
+}

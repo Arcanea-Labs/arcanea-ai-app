@@ -56,6 +56,7 @@ export const TOOLSETS = {
     "active_sessions",
   ],
   production: [
+    "compile_creator_card",
     "plan_game",
     "plan_music_project",
     "plan_cinematic_scene",
@@ -200,6 +201,7 @@ export const TOOL_CATALOG: Readonly<Record<string, ToolHints>> = {
   active_sessions: READ,
   plan_world: READ,
   plan_book: READ,
+  compile_creator_card: READ,
   plan_game: READ,
   plan_music_project: READ,
   plan_cinematic_scene: READ,
