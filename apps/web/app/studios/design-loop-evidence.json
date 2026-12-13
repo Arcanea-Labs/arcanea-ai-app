@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "task": "World Forge • Codex • 2026-12-13 • v1",
+  "surface": "Arcanea web, home and studios",
+  "audience": "Players building a first character",
+  "standards": [
+    "TASTE.md",
+    "DESIGN.md",
+    "Arcanea brand pack",
+    "WCAG 2.2"
+  ],
+  "references": [
+    "North Kingdom a9df281f-d000-436b-9148-90af45f5070d",
+    "Runway fbceff6e-42ce-4d5f-866f-60ac95221532",
+    "Apple c4475712-be5d-45e8-bd66-f6064cf2ed54",
+    "Refero 7765, 12301, 11836, Weavy 50edf007-4409-473e-ab15-2bcd6da41282"
+  ],
+  "direction": {
+    "keep": "Full-width stage, regular Geist, unhurried editorial transitions, framed working demonstrations.",
+    "avoid": "No decorative overlays, fake products or scroll capture. A portrait-led opener lost the sense of scale. A launcher grid obscured the first action.",
+    "signature": "Glassroot Hunger. Keep the creature high to the right, the observer near the water, ivory type in shadow. Place the scene selector below the text on phones. Cut from landscape to a choice to an editable character.",
+    "system": "Existing global navigation and footer, local film controls, mobile-first editor. Use the user's preset colors. Sound starts on request."
+  },
+  "asset_quality": {
+    "tier": "B",
+    "source_method": "generated-media",
+    "provenance": "source-cited",
+    "why_premium": "Existing World of Wonders and Guardian artwork curated from repo. See docs/worldbuilding/weight-of-wonders/art-provenance.json. Experimental artwork, rights review required before commercial reuse.",
+    "shortcut_risk": "low",
+    "context_tested": false
+  },
+  "artifacts": [
+    {
+      "path_or_url": "/images/weight-of-wonders/glassroot-hunger.webp",
+      "kind": "hero",
+      "inspected": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "asset-tier",
+      "status": "pass"
+    },
+    {
+      "name": "export-inspection",
+      "status": "blocked"
+    }
+  ],
+  "score": {
+    "total": 0,
+    "max": 30
+  },
+  "decision": "iterate"
+}
