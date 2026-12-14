@@ -12,13 +12,15 @@ interface Props {
   y?: number;
   blur?: boolean;
   as?: 'div' | 'section' | 'article' | 'span';
+  /** Render in the final state on the server and first paint (no opacity:0 SSR trap). Opt-in; the scroll reveal is skipped. */
+  ssrVisible?: boolean;
 }
 
 /**
  * Scroll-triggered reveal with blur-to-focus and upward motion.
  * Fires once when entering viewport with -80px margin.
  */
-export function Reveal({ children, className = '', delay = 0, y = 24, blur = true, as = 'div' }: Props) {
+export function Reveal({ children, className = '', delay = 0, y = 24, blur = true, as = 'div', ssrVisible = false }: Props) {
   // Gate the reduced-motion branch behind a mount flag so SSR and the first
   // client render agree (avoids a hydration mismatch for reduced-motion users).
   const [mounted, setMounted] = useState(false);
@@ -41,7 +43,7 @@ export function Reveal({ children, className = '', delay = 0, y = 24, blur = tru
   const Component = as === 'section' ? m.section : as === 'article' ? m.article : as === 'span' ? m.span : m.div;
 
   // Reduced motion: render in final state, skip the transform/blur reveal entirely.
-  if (prefersReduced) {
+  if (prefersReduced || ssrVisible) {
     return (
       <LazyMotion features={domAnimation}>
         <Component className={className}>{children}</Component>
