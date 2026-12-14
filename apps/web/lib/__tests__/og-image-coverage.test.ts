@@ -5,15 +5,18 @@
  * page sets its own, so a page-level `openGraph` without `images` silently
  * drops the root layout's image. A layout's openGraph does NOT rescue such a
  * page. This test scans every apps/web/app/**\/page.tsx and fails, listing
- * the offenders, when a page sets `openGraph` with no images and its segment
- * has no opengraph-image / twitter-image file.
+ * the offenders, when a page resolves to no image. Layouts matter too: a
+ * layout's `openGraph` replaces the root layout's for every page below it that
+ * has no `openGraph` of its own, so an image-less layout drops the image.
  *
  * A page is COVERED when any of these hold:
- *   1. its source has no `openGraph` key (it inherits the parent's whole object);
- *   2. every `openGraph` block in it declares `images`
+ *   1. its own segment has opengraph-image.(tsx|ts|jpg|jpeg|png|gif) or
+ *      twitter-image.(...);
+ *   2. its source has an `openGraph` key and every block declares `images`
  *      (this includes generateMetadata, which may return several blocks);
- *   3. its own segment has opengraph-image.(tsx|ts|jpg|jpeg|png|gif) or
- *      twitter-image.(...).
+ *   3. its source has no `openGraph` key, so it inherits the nearest ancestor
+ *      layout's `openGraph` (or the root layout's), and that layout is itself
+ *      covered by rule 1 or 2.
  *
  * Excluded: auth-gated routes (PROTECTED_PREFIXES below; apps/web/lib/auth/
  * protected-routes.ts does not exist) and api routes (which have no page.tsx).
@@ -61,13 +64,21 @@ function isProtected(route: string): boolean {
   );
 }
 
-function findPages(dir: string, out: string[] = []): string[] {
+function findFiles(
+  dir: string,
+  names: readonly string[],
+  out: string[] = [],
+): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
-    if (entry.isDirectory()) findPages(full, out);
-    else if (entry.name === "page.tsx") out.push(full);
+    if (entry.isDirectory()) findFiles(full, names, out);
+    else if (names.includes(entry.name)) out.push(full);
   }
   return out;
+}
+
+function findPages(dir: string, out: string[] = []): string[] {
+  return findFiles(dir, ["page.tsx"], out);
 }
 
 /** Brace-matched text of the value following each `openGraph:` key. */
@@ -107,14 +118,41 @@ function segmentHasImageFile(pageFile: string): boolean {
   return readdirSync(dir).some((f) => SEGMENT_IMAGE_FILE.test(f));
 }
 
+/**
+ * Why a page has no image, or null when it resolves to one. A page with no
+ * `openGraph` of its own inherits the nearest ancestor layout's `openGraph`,
+ * so that layout is what must carry the images.
+ */
+export function uncoveredReason(pageFile: string): string | null {
+  if (segmentHasImageFile(pageFile)) return null;
+  const source = readFileSync(pageFile, "utf8");
+  if (openGraphBlocks(source).length > 0) {
+    return sourceIsCovered(source) ? null : "its own openGraph has no images";
+  }
+  let dir = join(pageFile, "..");
+  for (;;) {
+    const layout = join(dir, "layout.tsx");
+    if (existsSync(layout)) {
+      const layoutSource = readFileSync(layout, "utf8");
+      if (openGraphBlocks(layoutSource).length > 0) {
+        if (sourceIsCovered(layoutSource)) return null;
+        if (readdirSync(dir).some((f) => SEGMENT_IMAGE_FILE.test(f)))
+          return null;
+        return `inherits ${relative(APP_DIR, layout).split(sep).join("/")}, whose openGraph has no images`;
+      }
+    }
+    if (dir === APP_DIR) return null;
+    dir = join(dir, "..");
+  }
+}
+
 function uncoveredRoutes(): string[] {
   const uncovered: string[] = [];
   for (const file of findPages(APP_DIR)) {
     const route = routeOf(file);
     if (isProtected(route)) continue;
-    if (sourceIsCovered(readFileSync(file, "utf8"))) continue;
-    if (segmentHasImageFile(file)) continue;
-    uncovered.push(route);
+    const reason = uncoveredReason(file);
+    if (reason) uncovered.push(`${route} (${reason})`);
   }
   return uncovered.sort();
 }
@@ -161,9 +199,10 @@ test("every public page resolves to an og:image", () => {
   assert.deepEqual(
     uncovered,
     [],
-    `${uncovered.length} public page(s) set openGraph without images and have no ` +
-      `opengraph-image/twitter-image file. Add \`images: DEFAULT_OG_IMAGES\` (lib/og-defaults.ts) ` +
-      `or a segment opengraph-image:\n  ${uncovered.join("\n  ")}`,
+    `${uncovered.length} public page(s) resolve to no og:image: the page, or the layout it ` +
+      `inherits openGraph from, sets openGraph without images and has no opengraph-image/` +
+      `twitter-image file. Add \`images: DEFAULT_OG_IMAGES\` (lib/og-defaults.ts) to that ` +
+      `openGraph or add a segment opengraph-image:\n  ${uncovered.join("\n  ")}`,
   );
 });
 
