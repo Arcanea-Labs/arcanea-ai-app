@@ -196,7 +196,7 @@ image:
       ]
 
   openrouter:
-    default_model: "google/gemini-3.1-flash-image-preview"
+    default_model: "google/gemini-3.1-flash-image"
     env_key: "OPENROUTER_API_KEY"
     models:
       # Premium
@@ -214,7 +214,7 @@ image:
         label: "FLUX.2 Pro"
         tier: quality
       # Fast
-      - id: "google/gemini-3.1-flash-image-preview"
+      - id: "google/gemini-3.1-flash-image"
         label: "Nano Banana 2"
         tier: fast
       - id: "black-forest-labs/flux.2-flex"

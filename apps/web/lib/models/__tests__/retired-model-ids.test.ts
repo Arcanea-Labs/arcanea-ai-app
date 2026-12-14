@@ -24,7 +24,8 @@ export const RETIRED_MODEL_IDS: readonly string[] = [
   'gemini-2.5-pro',
   'gemini-2.0-flash',
   'gemini-2.0-flash-001',
-  'gemini-2.5-flash-image-preview',
+  'gemini-2.5-flash-image-preview', // shut down 2026-01-15
+  'gemini-3.1-flash-image-preview', // shut down 2026-06-25; stable code is gemini-3.1-flash-image
   // OpenAI: shut down 2026-12-11
   'gpt-5-mini',
   'gpt-5-nano',
@@ -119,6 +120,8 @@ test('pattern matches whole tokens and gateway slugs only', () => {
   assert.deepEqual(hits('model: gpt-5'), ['gpt-5']);
   assert.deepEqual(hits('gemini-2.5-flash-lite'), []);
   assert.deepEqual(hits('gemini-2.5-flash-image'), []);
+  assert.deepEqual(hits('gemini-3.1-flash-image'), []);
+  assert.deepEqual(hits('google/gemini-3.1-flash-image-preview'), ['gemini-3.1-flash-image-preview']);
   assert.deepEqual(hits('gpt-5.2-pro'), []);
   assert.deepEqual(hits('openai/gpt-5-image'), []);
   assert.deepEqual(hits('claude-sonnet-5-5'), []);

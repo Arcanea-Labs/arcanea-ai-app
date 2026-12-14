@@ -31,7 +31,7 @@ export const IMAGE_MODELS: ImageModel[] = [
   { id: 'openai/gpt-5-image', name: 'GPT-5 Image', shortName: 'GPT-5', provider: 'OpenAI', tier: 'premium', description: 'GPT-5 combined with image generation' },
   // Quality
   { id: 'black-forest-labs/flux.2-pro', name: 'FLUX.2 Pro', shortName: 'Flux Pro', provider: 'BFL', tier: 'quality', description: 'High quality, great text rendering' },
-  { id: 'google/gemini-3.1-flash-image-preview', name: 'Nano Banana 2', shortName: 'Gemini 3.1', provider: 'Google', tier: 'quality', description: 'Pro quality at Flash speed' },
+  { id: 'google/gemini-3.1-flash-image', name: 'Nano Banana 2', shortName: 'Gemini 3.1', provider: 'Google', tier: 'quality', description: 'Pro quality at Flash speed' },
   // Fast
   { id: 'black-forest-labs/flux.2-flex', name: 'FLUX.2 Flex', shortName: 'Flux Flex', provider: 'BFL', tier: 'fast', description: 'Flexible, great at text and details' },
   { id: 'black-forest-labs/flux.2-klein-4b', name: 'FLUX.2 Klein', shortName: 'Flux Klein', provider: 'BFL', tier: 'fast', description: 'Fastest image gen, lowest cost' },
