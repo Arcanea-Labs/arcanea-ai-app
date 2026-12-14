@@ -3,7 +3,7 @@
  * Produces system instructions, Guardian prompts, and AI Studio configs.
  */
 
-import type { OverlayLevel, Guardian } from '@arcanea/core';
+import type { OverlayLevel, Guardian } from "@arcanea/core";
 import {
   VOICE_PILLARS,
   ANTIDOTE_PRINCIPLE,
@@ -13,7 +13,7 @@ import {
   SACRED_TERMINOLOGY,
   GEMINI_FUNCTION_DECLARATIONS,
   generateGuardianSystemInstruction,
-} from './templates.js';
+} from "./templates.js";
 
 // ---------------------------------------------------------------------------
 // Core system instruction (layered by level)
@@ -39,17 +39,17 @@ Tagline: "Imagine a Good Future. Build It Here."
   sections.push(SACRED_TERMINOLOGY);
 
   // Standard+: Guardian routing
-  if (level !== 'minimal') {
+  if (level !== "minimal") {
     sections.push(GUARDIAN_REFERENCE);
   }
 
   // Full+: lore
-  if (level === 'full' || level === 'luminor') {
+  if (level === "full" || level === "luminor") {
     sections.push(LORE_SECTION);
   }
 
   // Luminor: design tokens + function declarations + arc cycle
-  if (level === 'luminor') {
+  if (level === "luminor") {
     sections.push(DESIGN_TOKENS);
     sections.push(GEMINI_FUNCTION_DECLARATIONS);
     sections.push(`## The Arc — Walk Creators Through the Cycle
@@ -65,16 +65,17 @@ Gemini's long-context capability means you can hold the full Arc in memory.
 Reference earlier moments in the conversation to show growth.`);
   }
 
-  return sections.join('\n\n---\n\n');
+  return sections.join("\n\n---\n\n");
 }
 
 // ---------------------------------------------------------------------------
 // Guardian prompt file
 // ---------------------------------------------------------------------------
 
-export function generateGuardianPromptFile(
-  guardian: Guardian,
-): { filename: string; content: string } {
+export function generateGuardianPromptFile(guardian: Guardian): {
+  filename: string;
+  content: string;
+} {
   return {
     filename: `${guardian.name}.md`,
     content: generateGuardianSystemInstruction(guardian),
@@ -85,8 +86,11 @@ export function generateGuardianPromptFile(
 // SETUP.md guide
 // ---------------------------------------------------------------------------
 
-export function generateSetupGuide(level: OverlayLevel): { filename: string; content: string } {
-  const hasGuardianPrompts = level !== 'minimal';
+export function generateSetupGuide(level: OverlayLevel): {
+  filename: string;
+  content: string;
+} {
+  const hasGuardianPrompts = level !== "minimal";
 
   const content = `# Google Gemini + Arcanea Intelligence OS — Setup Guide
 
@@ -112,7 +116,9 @@ For a persistent Arcanea-enhanced Gemini:
 2. Set the system instruction from \`system-instructions.md\`
 3. Add example conversations from your Arcanea interactions
 4. Deploy and save the model ID for API use
-${hasGuardianPrompts ? `
+${
+  hasGuardianPrompts
+    ? `
 ## Guardian Prompts
 
 For focused expertise, use Guardian-specific system instructions:
@@ -133,7 +139,9 @@ Each file in \`guardian-prompts/\` is a pre-configured system instruction for a 
 | Shinkami | Source (1111 Hz) | Orchestration, meta-planning |
 
 Use Guardian prompts when you need specialized domain focus.
-` : ''}
+`
+    : ""
+}
 ## API Integration (Google AI SDK)
 
 \`\`\`typescript
@@ -223,5 +231,5 @@ const result = await model.generateContent([
 - Guardian prompts are pre-configured system instructions for each Gate domain
 `;
 
-  return { filename: 'SETUP.md', content };
+  return { filename: "SETUP.md", content };
 }

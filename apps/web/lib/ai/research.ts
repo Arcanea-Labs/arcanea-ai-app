@@ -19,7 +19,11 @@ import {
   claudeFallbackOptions,
   isRefusal,
 } from "./claude-safeguards";
-import { DEFAULT_CLAUDE_MODEL, DEFAULT_FAST_MODEL, DEFAULT_OPENAI_NANO_MODEL } from "@/lib/gateway/defaults";
+import {
+  DEFAULT_CLAUDE_MODEL,
+  DEFAULT_FAST_MODEL,
+  DEFAULT_OPENAI_NANO_MODEL,
+} from "@/lib/gateway/defaults";
 
 // ---------------------------------------------------------------------------
 // Types

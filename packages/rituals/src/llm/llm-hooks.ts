@@ -11,7 +11,7 @@
  * @module @claude-flow/hooks/llm/llm-hooks
  */
 
-import { reasoningBank } from '../reasoningbank/index.js';
+import { reasoningBank } from "../reasoningbank/index.js";
 
 // ===== TYPES =====
 
@@ -26,7 +26,7 @@ export interface LLMHookContext {
 export interface LLMHookPayload {
   provider: string;
   model: string;
-  operation: 'complete' | 'stream' | 'embed';
+  operation: "complete" | "stream" | "embed";
   request: LLMRequestPayload;
   response?: LLMResponsePayload;
   metrics?: LLMMetrics;
@@ -76,7 +76,7 @@ export interface LLMHookResult {
 }
 
 export interface LLMSideEffect {
-  type: 'memory' | 'metric' | 'log' | 'pattern';
+  type: "memory" | "metric" | "log" | "pattern";
   action: string;
   data: Record<string, unknown>;
 }
@@ -94,7 +94,11 @@ const responseCache = new Map<string, CacheEntry>();
 const DEFAULT_CACHE_TTL = 3600000; // 1 hour
 const MAX_CACHE_SIZE = 1000;
 
-function generateCacheKey(provider: string, model: string, request: LLMRequestPayload): string {
+function generateCacheKey(
+  provider: string,
+  model: string,
+  request: LLMRequestPayload,
+): string {
   const normalized = {
     provider,
     model,
@@ -102,7 +106,9 @@ function generateCacheKey(provider: string, model: string, request: LLMRequestPa
     temperature: request.temperature,
     maxTokens: request.maxTokens,
   };
-  return Buffer.from(JSON.stringify(normalized)).toString('base64').slice(0, 64);
+  return Buffer.from(JSON.stringify(normalized))
+    .toString("base64")
+    .slice(0, 64);
 }
 
 function getCached(key: string): CacheEntry | undefined {
@@ -121,8 +127,9 @@ function getCached(key: string): CacheEntry | undefined {
 function setCache(key: string, response: LLMResponsePayload): void {
   // Enforce max size
   if (responseCache.size >= MAX_CACHE_SIZE) {
-    const oldest = Array.from(responseCache.entries())
-      .sort((a, b) => a[1].timestamp - b[1].timestamp)[0];
+    const oldest = Array.from(responseCache.entries()).sort(
+      (a, b) => a[1].timestamp - b[1].timestamp,
+    )[0];
     if (oldest) responseCache.delete(oldest[0]);
   }
 
@@ -147,35 +154,29 @@ const providerOptimizations: Record<string, ProviderOptimization> = {
   anthropic: {
     preferredTemperature: 0.7,
     systemPromptOptimizations: [
-      'Be concise and direct',
-      'Use structured output when appropriate',
+      "Be concise and direct",
+      "Use structured output when appropriate",
     ],
     costReductionStrategies: [
-      'Use claude-haiku-5-5 for simple tasks',
-      'Batch similar requests',
+      "Use claude-haiku-5-5 for simple tasks",
+      "Batch similar requests",
     ],
   },
   openai: {
     preferredTemperature: 0.8,
-    systemPromptOptimizations: [
-      'Respond in a structured format',
-    ],
+    systemPromptOptimizations: ["Respond in a structured format"],
     costReductionStrategies: [
-      'Use gpt-4o-mini for simple tasks',
-      'Enable response caching',
+      "Use gpt-4o-mini for simple tasks",
+      "Enable response caching",
     ],
   },
   google: {
     preferredTemperature: 0.7,
-    costReductionStrategies: [
-      'Use gemini-1.5-flash for simple tasks',
-    ],
+    costReductionStrategies: ["Use gemini-1.5-flash for simple tasks"],
   },
   ollama: {
     preferredTemperature: 0.7,
-    costReductionStrategies: [
-      'Free - no cost optimization needed',
-    ],
+    costReductionStrategies: ["Free - no cost optimization needed"],
   },
 };
 
@@ -185,12 +186,15 @@ function loadProviderOptimizations(provider: string): ProviderOptimization {
 
 function applyRequestOptimizations(
   request: LLMRequestPayload,
-  optimizations: ProviderOptimization
+  optimizations: ProviderOptimization,
 ): LLMRequestPayload {
   const optimized = { ...request };
 
   // Apply temperature if not set
-  if (optimized.temperature === undefined && optimizations.preferredTemperature) {
+  if (
+    optimized.temperature === undefined &&
+    optimizations.preferredTemperature
+  ) {
     optimized.temperature = optimizations.preferredTemperature;
   }
 
@@ -201,7 +205,7 @@ function applyRequestOptimizations(
 
 export async function preLLMCallHook(
   payload: LLMHookPayload,
-  context: LLMHookContext
+  context: LLMHookContext,
 ): Promise<LLMHookResult> {
   const { provider, model, request } = payload;
   const sideEffects: LLMSideEffect[] = [];
@@ -212,9 +216,9 @@ export async function preLLMCallHook(
 
   if (cached) {
     sideEffects.push({
-      type: 'metric',
-      action: 'increment',
-      data: { name: 'llm.cache.hits', provider, model },
+      type: "metric",
+      action: "increment",
+      data: { name: "llm.cache.hits", provider, model },
     });
 
     return {
@@ -240,13 +244,13 @@ export async function preLLMCallHook(
   // Track request
   sideEffects.push(
     {
-      type: 'metric',
-      action: 'increment',
+      type: "metric",
+      action: "increment",
       data: { name: `llm.calls.${provider}.${model}` },
     },
     {
-      type: 'memory',
-      action: 'store',
+      type: "memory",
+      action: "store",
       data: {
         key: `llm:request:${context.correlationId}`,
         value: {
@@ -257,7 +261,7 @@ export async function preLLMCallHook(
         },
         ttl: 3600,
       },
-    }
+    },
   );
 
   return {
@@ -280,7 +284,7 @@ export async function preLLMCallHook(
 
 export async function postLLMCallHook(
   payload: LLMHookPayload,
-  context: LLMHookContext
+  context: LLMHookContext,
 ): Promise<LLMHookResult> {
   const { provider, model, request, response, metrics } = payload;
   const sideEffects: LLMSideEffect[] = [];
@@ -300,27 +304,27 @@ export async function postLLMCallHook(
   // Track metrics
   sideEffects.push(
     {
-      type: 'metric',
-      action: 'record',
+      type: "metric",
+      action: "record",
       data: {
         name: `llm.latency.${provider}`,
         value: latency,
       },
     },
     {
-      type: 'metric',
-      action: 'record',
+      type: "metric",
+      action: "record",
       data: {
         name: `llm.tokens.${provider}`,
         value: response.usage?.totalTokens,
       },
-    }
+    },
   );
 
   if (response.cost) {
     sideEffects.push({
-      type: 'metric',
-      action: 'record',
+      type: "metric",
+      action: "record",
       data: {
         name: `llm.cost.${provider}`,
         value: response.cost.totalCost,
@@ -333,8 +337,8 @@ export async function postLLMCallHook(
     const pattern = extractPatternFromResponse(request, response);
     if (pattern) {
       sideEffects.push({
-        type: 'pattern',
-        action: 'learn',
+        type: "pattern",
+        action: "learn",
         data: {
           strategy: pattern.strategy,
           domain: pattern.domain,
@@ -353,8 +357,8 @@ export async function postLLMCallHook(
 
   // Store response in memory
   sideEffects.push({
-    type: 'memory',
-    action: 'store',
+    type: "memory",
+    action: "store",
     data: {
       key: `llm:response:${context.correlationId}`,
       value: {
@@ -395,7 +399,7 @@ export async function postLLMCallHook(
 export async function errorLLMCallHook(
   payload: LLMHookPayload,
   error: Error,
-  context: LLMHookContext
+  context: LLMHookContext,
 ): Promise<LLMHookResult> {
   const { provider, model, metrics } = payload;
   const sideEffects: LLMSideEffect[] = [];
@@ -407,16 +411,16 @@ export async function errorLLMCallHook(
   // Track error metrics
   sideEffects.push(
     {
-      type: 'metric',
-      action: 'increment',
+      type: "metric",
+      action: "increment",
       data: {
         name: `llm.errors.${provider}`,
         errorType: error.name,
       },
     },
     {
-      type: 'log',
-      action: 'error',
+      type: "log",
+      action: "error",
       data: {
         message: `LLM call failed: ${error.message}`,
         provider,
@@ -424,13 +428,13 @@ export async function errorLLMCallHook(
         latency,
         errorType: error.name,
       },
-    }
+    },
   );
 
   // Store error for learning
   sideEffects.push({
-    type: 'memory',
-    action: 'store',
+    type: "memory",
+    action: "store",
     data: {
       key: `llm:error:${context.correlationId}`,
       value: {
@@ -463,43 +467,55 @@ interface ExtractedPattern {
 
 function extractPatternFromResponse(
   request: LLMRequestPayload,
-  response: LLMResponsePayload
+  response: LLMResponsePayload,
 ): ExtractedPattern | null {
   // Simple heuristic pattern extraction
   const lastUserMessage = [...request.messages]
     .reverse()
-    .find((m) => m.role === 'user');
+    .find((m) => m.role === "user");
 
   if (!lastUserMessage) return null;
 
   // Detect domain from content
   const content = lastUserMessage.content.toLowerCase();
-  let domain = 'general';
+  let domain = "general";
 
-  if (content.includes('code') || content.includes('function') || content.includes('implement')) {
-    domain = 'code';
-  } else if (content.includes('security') || content.includes('vulnerability')) {
-    domain = 'security';
-  } else if (content.includes('test') || content.includes('spec')) {
-    domain = 'testing';
-  } else if (content.includes('architecture') || content.includes('design')) {
-    domain = 'architecture';
-  } else if (content.includes('performance') || content.includes('optimize')) {
-    domain = 'performance';
+  if (
+    content.includes("code") ||
+    content.includes("function") ||
+    content.includes("implement")
+  ) {
+    domain = "code";
+  } else if (
+    content.includes("security") ||
+    content.includes("vulnerability")
+  ) {
+    domain = "security";
+  } else if (content.includes("test") || content.includes("spec")) {
+    domain = "testing";
+  } else if (content.includes("architecture") || content.includes("design")) {
+    domain = "architecture";
+  } else if (content.includes("performance") || content.includes("optimize")) {
+    domain = "performance";
   }
 
   // Extract strategy from response
   const responseContent = response.content;
-  const strategy = responseContent.length > 500
-    ? responseContent.slice(0, 500)
-    : responseContent;
+  const strategy =
+    responseContent.length > 500
+      ? responseContent.slice(0, 500)
+      : responseContent;
 
   // Quality based on response length and structure
-  const hasCodeBlocks = responseContent.includes('```');
-  const hasLists = responseContent.includes('\n- ') || responseContent.includes('\n1.');
+  const hasCodeBlocks = responseContent.includes("```");
+  const hasLists =
+    responseContent.includes("\n- ") || responseContent.includes("\n1.");
   const quality = Math.min(
     0.9,
-    0.5 + (hasCodeBlocks ? 0.2 : 0) + (hasLists ? 0.1 : 0) + (responseContent.length > 1000 ? 0.1 : 0)
+    0.5 +
+      (hasCodeBlocks ? 0.2 : 0) +
+      (hasLists ? 0.1 : 0) +
+      (responseContent.length > 1000 ? 0.1 : 0),
   );
 
   return {

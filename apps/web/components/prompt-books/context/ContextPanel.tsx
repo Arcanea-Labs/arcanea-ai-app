@@ -1,35 +1,46 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-'use client'
+"use client";
 
-import { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback } from "react";
 import {
-  PhCaretDown, PhCaretRight, PhSidebarSimple, PhSidebarOpen,
-  PhSlidersHorizontal, PhChatText, PhLink, PhEye,
-} from '@/lib/phosphor-icons'
-import { cn } from '@/lib/utils'
-import { DEFAULT_FAST_MODEL } from '@/lib/gateway/defaults'
-import { compilePrompt } from '@/lib/prompt-books/context-engine'
-import type { Prompt, ContextConfig, FewShotExample, ChainStep } from '@/lib/prompt-books/types'
-import type { PromptTypeConfig } from '@/lib/prompt-books/constants'
-import { ModelSelector } from './ModelSelector'
-import { ParameterSliders } from './ParameterSliders'
-import { FewShotEditor } from './FewShotEditor'
-import { ChainBuilder } from './ChainBuilder'
-import { ContextPreview } from './ContextPreview'
+  PhCaretDown,
+  PhCaretRight,
+  PhSidebarSimple,
+  PhSidebarOpen,
+  PhSlidersHorizontal,
+  PhChatText,
+  PhLink,
+  PhEye,
+} from "@/lib/phosphor-icons";
+import { cn } from "@/lib/utils";
+import { DEFAULT_FAST_MODEL } from "@/lib/gateway/defaults";
+import { compilePrompt } from "@/lib/prompt-books/context-engine";
+import type {
+  Prompt,
+  ContextConfig,
+  FewShotExample,
+  ChainStep,
+} from "@/lib/prompt-books/types";
+import type { PromptTypeConfig } from "@/lib/prompt-books/constants";
+import { ModelSelector } from "./ModelSelector";
+import { ParameterSliders } from "./ParameterSliders";
+import { FewShotEditor } from "./FewShotEditor";
+import { ChainBuilder } from "./ChainBuilder";
+import { ContextPreview } from "./ContextPreview";
 
 // =====================================================================
 // Collapsible Section
 // =====================================================================
 
 interface SectionProps {
-  title: string
-  icon: React.ReactNode
-  defaultOpen?: boolean
-  children: React.ReactNode
+  title: string;
+  icon: React.ReactNode;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
 }
 
 function Section({ title, icon, defaultOpen = true, children }: SectionProps) {
-  const [open, setOpen] = useState(defaultOpen)
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <div className="border-b border-white/[0.04] last:border-b-0">
@@ -37,10 +48,10 @@ function Section({ title, icon, defaultOpen = true, children }: SectionProps) {
         type="button"
         onClick={() => setOpen(!open)}
         className={cn(
-          'w-full flex items-center gap-2 px-4 py-2.5',
-          'text-left text-xs font-sans font-semibold text-text-secondary',
-          'hover:text-text-primary hover:bg-white/[0.02]',
-          'transition-all duration-150',
+          "w-full flex items-center gap-2 px-4 py-2.5",
+          "text-left text-xs font-sans font-semibold text-text-secondary",
+          "hover:text-text-primary hover:bg-white/[0.02]",
+          "transition-all duration-150",
         )}
       >
         {open ? (
@@ -53,7 +64,7 @@ function Section({ title, icon, defaultOpen = true, children }: SectionProps) {
       </button>
       {open && <div className="px-4 pb-3">{children}</div>}
     </div>
-  )
+  );
 }
 
 // =====================================================================
@@ -61,15 +72,15 @@ function Section({ title, icon, defaultOpen = true, children }: SectionProps) {
 // =====================================================================
 
 interface ContextPanelProps {
-  prompt: Prompt
-  typeConfig: PromptTypeConfig
-  contextConfig: ContextConfig
-  fewShotExamples: FewShotExample[]
-  chainSteps: ChainStep[]
-  availablePrompts: Prompt[]
-  onContextConfigChange: (config: ContextConfig) => void
-  onFewShotChange: (examples: FewShotExample[]) => void
-  onChainStepsChange: (steps: ChainStep[]) => void
+  prompt: Prompt;
+  typeConfig: PromptTypeConfig;
+  contextConfig: ContextConfig;
+  fewShotExamples: FewShotExample[];
+  chainSteps: ChainStep[];
+  availablePrompts: Prompt[];
+  onContextConfigChange: (config: ContextConfig) => void;
+  onFewShotChange: (examples: FewShotExample[]) => void;
+  onChainStepsChange: (steps: ChainStep[]) => void;
 }
 
 export function ContextPanel({
@@ -83,7 +94,7 @@ export function ContextPanel({
   onFewShotChange,
   onChainStepsChange,
 }: ContextPanelProps) {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(false);
 
   // Compile preview
   const compiledPackage = useMemo(() => {
@@ -93,18 +104,18 @@ export function ContextPanel({
         contextConfig,
         fewShotExamples,
         chainSteps,
-      })
+      });
     } catch {
-      return null
+      return null;
     }
-  }, [prompt, contextConfig, fewShotExamples, chainSteps])
+  }, [prompt, contextConfig, fewShotExamples, chainSteps]);
 
   const handleModelChange = useCallback(
     (model: string) => {
-      onContextConfigChange({ ...contextConfig, model })
+      onContextConfigChange({ ...contextConfig, model });
     },
     [contextConfig, onContextConfigChange],
-  )
+  );
 
   if (collapsed) {
     return (
@@ -113,24 +124,24 @@ export function ContextPanel({
           type="button"
           onClick={() => setCollapsed(false)}
           className={cn(
-            'p-2 text-text-muted hover:text-text-primary',
-            'hover:bg-white/[0.04] transition-colors',
-            'w-full flex items-center justify-center',
+            "p-2 text-text-muted hover:text-text-primary",
+            "hover:bg-white/[0.04] transition-colors",
+            "w-full flex items-center justify-center",
           )}
           title="Open context panel"
         >
           <PhSidebarOpen className="w-4 h-4" />
         </button>
       </div>
-    )
+    );
   }
 
   return (
     <div
       className={cn(
-        'w-80 shrink-0 flex flex-col',
-        'glass-strong border-l border-white/[0.04]',
-        'overflow-hidden',
+        "w-80 shrink-0 flex flex-col",
+        "glass-strong border-l border-white/[0.04]",
+        "overflow-hidden",
       )}
     >
       {/* Panel header */}
@@ -142,8 +153,8 @@ export function ContextPanel({
           type="button"
           onClick={() => setCollapsed(true)}
           className={cn(
-            'p-1 rounded text-text-muted hover:text-text-primary',
-            'hover:bg-white/[0.04] transition-colors',
+            "p-1 rounded text-text-muted hover:text-text-primary",
+            "hover:bg-white/[0.04] transition-colors",
           )}
           title="Close context panel"
         >
@@ -215,5 +226,5 @@ export function ContextPanel({
         </Section>
       </div>
     </div>
-  )
+  );
 }

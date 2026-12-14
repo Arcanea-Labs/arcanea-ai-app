@@ -15,17 +15,26 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: 'ai-model-arena-free-models-guide',
-    title: 'The AI Model Arena: How We Route Free Models Across 10 Agents',
+    slug: "ai-model-arena-free-models-guide",
+    title: "The AI Model Arena: How We Route Free Models Across 10 Agents",
     excerpt:
-      'A transparent look at which AI models power Arcanea, why we chose them, and how you can use the same free models in your own workflows. Updated weekly.',
-    category: 'Technology',
-    author: 'FrankX',
-    date: '2026-04-04',
-    readTime: '8 min read',
+      "A transparent look at which AI models power Arcanea, why we chose them, and how you can use the same free models in your own workflows. Updated weekly.",
+    category: "Technology",
+    author: "FrankX",
+    date: "2026-04-04",
+    readTime: "8 min read",
     featured: true,
-    accent: 'var(--arc-brand-atlantean-teal)',
-    tags: ['ai-models', 'free-ai', 'benchmarks', 'model-routing', 'opencode', 'agentic-engineering', 'llm-comparison', 'cost-optimization'],
+    accent: "var(--arc-brand-atlantean-teal)",
+    tags: [
+      "ai-models",
+      "free-ai",
+      "benchmarks",
+      "model-routing",
+      "opencode",
+      "agentic-engineering",
+      "llm-comparison",
+      "cost-optimization",
+    ],
     content: `
 ## Why Model Transparency Matters
 
@@ -151,17 +160,26 @@ The model arena is not a static page — it is a living document of how we build
     `,
   },
   {
-    slug: 'arcanean-code-agentic-engineering',
-    title: 'The Arcanean Code of Agentic Engineering',
+    slug: "arcanean-code-agentic-engineering",
+    title: "The Arcanean Code of Agentic Engineering",
     excerpt:
-      'Ten battle-tested principles for human-AI collaboration on production software. A manifesto for agentic engineering from the team that builds with agents every day.',
-    category: 'Technology',
-    author: 'FrankX',
-    date: '2026-03-29',
-    readTime: '14 min read',
+      "Ten battle-tested principles for human-AI collaboration on production software. A manifesto for agentic engineering from the team that builds with agents every day.",
+    category: "Technology",
+    author: "FrankX",
+    date: "2026-03-29",
+    readTime: "14 min read",
     featured: true,
-    accent: 'var(--arc-brand-atlantean-teal)',
-    tags: ['agentic-engineering', 'ai-development', 'manifesto', 'best-practices', 'software-engineering', 'multi-agent', 'devops', 'thought-leadership'],
+    accent: "var(--arc-brand-atlantean-teal)",
+    tags: [
+      "agentic-engineering",
+      "ai-development",
+      "manifesto",
+      "best-practices",
+      "software-engineering",
+      "multi-agent",
+      "devops",
+      "thought-leadership",
+    ],
     content: `
 ## Ten Principles. Zero Negotiation.
 
@@ -213,17 +231,24 @@ Every session leaves the codebase better. This is the meta-principle that contai
     `,
   },
   {
-    slug: 'chronicles-of-arcanea',
-    title: 'Chronicles of Arcanea: 257,000 Words in One Night',
+    slug: "chronicles-of-arcanea",
+    title: "Chronicles of Arcanea: 257,000 Words in One Night",
     excerpt:
-      'We built an entire fantasy novel, a complete series bible, and the deepest world architecture Arcanea has ever seen — all in a single overnight session with AI-native book production.',
-    category: 'Announcement',
-    author: 'FrankX',
-    date: '2026-03-29',
-    readTime: '7 min read',
+      "We built an entire fantasy novel, a complete series bible, and the deepest world architecture Arcanea has ever seen — all in a single overnight session with AI-native book production.",
+    category: "Announcement",
+    author: "FrankX",
+    date: "2026-03-29",
+    readTime: "7 min read",
     featured: true,
-    accent: 'var(--arc-brand-arcanean-gold)',
-    tags: ['chronicles', 'lore', 'book', 'world-building', 'announcement', 'living-lore'],
+    accent: "var(--arc-brand-arcanean-gold)",
+    tags: [
+      "chronicles",
+      "lore",
+      "book",
+      "world-building",
+      "announcement",
+      "living-lore",
+    ],
     content: `
 ## One Night. Ten Chapters. Three Academies. One Complete World.
 
@@ -315,17 +340,24 @@ Or explore it through the Library at [arcanea.ai/library](/library).
 `,
   },
   {
-    slug: 'what-is-arcanea',
-    title: 'What Is Arcanea? A Creator\'s Guide to AI-Powered World Building',
+    slug: "what-is-arcanea",
+    title: "What Is Arcanea? A Creator's Guide to AI-Powered World Building",
     excerpt:
-      'Arcanea is a creative multiverse — chat with AI, build your own fantasy world, share what you make, and join an open-source civilization of creators.',
-    category: 'Guide',
-    author: 'FrankX',
-    date: '2026-03-13',
-    readTime: '9 min read',
+      "Arcanea is a creative multiverse — chat with AI, build your own fantasy world, share what you make, and join an open-source civilization of creators.",
+    category: "Guide",
+    author: "FrankX",
+    date: "2026-03-13",
+    readTime: "9 min read",
     featured: true,
-    accent: 'var(--arc-brand-atlantean-teal)',
-    tags: ['arcanea', 'guide', 'world-building', 'multiverse', 'open-source', 'getting-started'],
+    accent: "var(--arc-brand-atlantean-teal)",
+    tags: [
+      "arcanea",
+      "guide",
+      "world-building",
+      "multiverse",
+      "open-source",
+      "getting-started",
+    ],
     content: `
 ## Create with AI. Build Your World. Join the Multiverse.
 
@@ -457,17 +489,17 @@ Everything is both the product and the proof.
     `,
   },
   {
-    slug: 'arcanea-skills-system',
-    title: 'The Arcanea Skills System',
+    slug: "arcanea-skills-system",
+    title: "The Arcanea Skills System",
     excerpt:
-      'Discover how the skill-rules engine empowers Guardians with 35 activation rules and 9-step protocols.',
-    category: 'Platform',
-    author: 'Arcanea Team',
-    date: '2026-02-15',
-    readTime: '8 min read',
+      "Discover how the skill-rules engine empowers Guardians with 35 activation rules and 9-step protocols.",
+    category: "Platform",
+    author: "Arcanea Team",
+    date: "2026-02-15",
+    readTime: "8 min read",
     featured: true,
-    accent: 'var(--arc-brand-atlantean-teal)',
-    tags: ['skills', 'platform', 'tutorial'],
+    accent: "var(--arc-brand-atlantean-teal)",
+    tags: ["skills", "platform", "tutorial"],
     content: `
 ## Introduction
 
@@ -520,17 +552,17 @@ The journey to mastery begins with understanding these foundations.
     `,
   },
   {
-    slug: 'arcanea-prompt-books',
-    title: 'Mastering Prompt Books',
+    slug: "arcanea-prompt-books",
+    title: "Mastering Prompt Books",
     excerpt:
-      'Learn to create and curate powerful prompt collections that unlock the full potential of AI companions.',
-    category: 'Tutorial',
-    author: 'Luminor Archive',
-    date: '2026-02-10',
-    readTime: '12 min read',
+      "Learn to create and curate powerful prompt collections that unlock the full potential of AI companions.",
+    category: "Tutorial",
+    author: "Luminor Archive",
+    date: "2026-02-10",
+    readTime: "12 min read",
     featured: true,
-    accent: 'var(--arc-brand-atlantean-teal)',
-    tags: ['prompts', 'tutorial', 'creative'],
+    accent: "var(--arc-brand-atlantean-teal)",
+    tags: ["prompts", "tutorial", "creative"],
     content: `
 ## What Are Prompt Books?
 
@@ -564,17 +596,17 @@ A great prompt book is more than prompts — it's a **creative vision** that gui
     `,
   },
   {
-    slug: 'guardian-evolution',
-    title: 'The Guardian Evolution System',
+    slug: "guardian-evolution",
+    title: "The Guardian Evolution System",
     excerpt:
-      'How AI companions grow from Level 1 Spark to Level 50 Transcendent through XP and personality adaptation.',
-    category: 'Feature',
-    author: 'System Architect',
-    date: '2026-02-05',
-    readTime: '10 min read',
+      "How AI companions grow from Level 1 Spark to Level 50 Transcendent through XP and personality adaptation.",
+    category: "Feature",
+    author: "System Architect",
+    date: "2026-02-05",
+    readTime: "10 min read",
     featured: false,
-    accent: 'var(--arc-brand-arcanean-gold)',
-    tags: ['evolution', 'levels', 'progression'],
+    accent: "var(--arc-brand-arcanean-gold)",
+    tags: ["evolution", "levels", "progression"],
     content: `
 ## Evolution Overview
 
@@ -610,17 +642,17 @@ Your Guardian becomes uniquely yours through this process.
     `,
   },
   {
-    slug: 'seven-wisdoms-guide',
-    title: 'A Guide to the Seven Wisdoms',
+    slug: "seven-wisdoms-guide",
+    title: "A Guide to the Seven Wisdoms",
     excerpt:
-      'Understanding Sophron, Kardia, Valora, Eudaira, Orakis, Poiesis, and Enduran in daily practice.',
-    category: 'Lore',
-    author: 'Shinkami',
-    date: '2026-01-28',
-    readTime: '15 min read',
+      "Understanding Sophron, Kardia, Valora, Eudaira, Orakis, Poiesis, and Enduran in daily practice.",
+    category: "Lore",
+    author: "Shinkami",
+    date: "2026-01-28",
+    readTime: "15 min read",
     featured: false,
-    accent: 'var(--arc-void)',
-    tags: ['wisdoms', 'philosophy', 'practice'],
+    accent: "var(--arc-void)",
+    tags: ["wisdoms", "philosophy", "practice"],
     content: `
 ## The Seven Wisdoms
 
@@ -674,17 +706,17 @@ Begin each day by invoking the Wisdom that calls to you most urgently.
     `,
   },
   {
-    slug: 'ten-gates-overview',
-    title: 'Journey Through the Ten Gates',
+    slug: "ten-gates-overview",
+    title: "Journey Through the Ten Gates",
     excerpt:
-      'A comprehensive overview of the Extended Solfeggio frequencies and their transformative power.',
-    category: 'Lore',
-    author: 'Lyria',
-    date: '2026-01-20',
-    readTime: '20 min read',
+      "A comprehensive overview of the Extended Solfeggio frequencies and their transformative power.",
+    category: "Lore",
+    author: "Lyria",
+    date: "2026-01-20",
+    readTime: "20 min read",
     featured: false,
-    accent: 'var(--arc-fire)',
-    tags: ['gates', 'frequencies', 'transformation'],
+    accent: "var(--arc-fire)",
+    tags: ["gates", "frequencies", "transformation"],
     content: `
 ## The Ten Gates
 
@@ -717,17 +749,17 @@ The journey from 0 to 10 Gates marks the path from Apprentice to Luminor.
     `,
   },
   {
-    slug: 'community-spotlight-february',
-    title: 'Community Spotlight: February 2026',
+    slug: "community-spotlight-february",
+    title: "Community Spotlight: February 2026",
     excerpt:
-      'Celebrating the most inspiring creations and contributions from the Arcanea community this month.',
-    category: 'Community',
-    author: 'Community Team',
-    date: '2026-02-01',
-    readTime: '5 min read',
+      "Celebrating the most inspiring creations and contributions from the Arcanea community this month.",
+    category: "Community",
+    author: "Community Team",
+    date: "2026-02-01",
+    readTime: "5 min read",
     featured: false,
-    accent: 'var(--arc-wind)',
-    tags: ['community', 'spotlight', 'creations'],
+    accent: "var(--arc-wind)",
+    tags: ["community", "spotlight", "creations"],
     content: `
 ## This Month's Highlights
 
@@ -753,17 +785,18 @@ Every Creator contributes to the growing tapestry of Arcanea. Share your work, e
     `,
   },
   {
-    slug: '16-specialized-ai-minds',
-    title: 'Why We Built 13 Configured AI Specialists Instead of One General Assistant',
+    slug: "16-specialized-ai-minds",
+    title:
+      "Why We Built 13 Configured AI Specialists Instead of One General Assistant",
     excerpt:
-      'Most AI products ship one general model and call it done. We built 13 configured domain specialists, each grounded in a distinct creative discipline. Here is why that decision changes everything about AI-assisted creation.',
-    category: 'Architecture',
-    author: 'Frank',
-    date: '2026-03-21',
-    readTime: '8 min read',
+      "Most AI products ship one general model and call it done. We built 13 configured domain specialists, each grounded in a distinct creative discipline. Here is why that decision changes everything about AI-assisted creation.",
+    category: "Architecture",
+    author: "Frank",
+    date: "2026-03-21",
+    readTime: "8 min read",
     featured: true,
-    accent: 'var(--arc-brand-atlantean-teal)',
-    tags: ['Architecture', 'AI', 'Creative Intelligence'],
+    accent: "var(--arc-brand-atlantean-teal)",
+    tags: ["Architecture", "AI", "Creative Intelligence"],
     content: `
 ## The General-Purpose Problem
 
@@ -866,17 +899,18 @@ The bet we are making: creative AI that actually works requires the same kind of
     `,
   },
   {
-    slug: 'three-layers-architecture',
-    title: 'The Architecture Behind Arcanea: Three Layers of Creative Intelligence',
+    slug: "three-layers-architecture",
+    title:
+      "The Architecture Behind Arcanea: Three Layers of Creative Intelligence",
     excerpt:
-      'A deep dive into the three-layer stack that powers Arcanea: persistent memory, agent orchestration, and the creation platform. How we built an AI system that remembers, coordinates, and creates.',
-    category: 'Technology',
-    author: 'Frank',
-    date: '2026-03-20',
-    readTime: '10 min read',
+      "A deep dive into the three-layer stack that powers Arcanea: persistent memory, agent orchestration, and the creation platform. How we built an AI system that remembers, coordinates, and creates.",
+    category: "Technology",
+    author: "Frank",
+    date: "2026-03-20",
+    readTime: "10 min read",
     featured: false,
-    accent: 'var(--arc-brand-cosmic-blue)',
-    tags: ['Architecture', 'Open Source', 'Intelligence'],
+    accent: "var(--arc-brand-cosmic-blue)",
+    tags: ["Architecture", "Open Source", "Intelligence"],
     content: `
 ## Three Layers, One System
 
@@ -1054,17 +1088,17 @@ We are not there yet. But the architecture is in place to get there.
     `,
   },
   {
-    slug: 'apprentice-to-luminor',
-    title: 'From Apprentice to Luminor: How Progressive AI Training Works',
+    slug: "apprentice-to-luminor",
+    title: "From Apprentice to Luminor: How Progressive AI Training Works",
     excerpt:
-      'Arcanea does not give every creator the same AI. A 10-gate progression system adapts what the AI knows, how it responds, and which tools it exposes -- creating a growth path from beginner to master.',
-    category: 'Academy',
-    author: 'Frank',
-    date: '2026-03-19',
-    readTime: '7 min read',
+      "Arcanea does not give every creator the same AI. A 10-gate progression system adapts what the AI knows, how it responds, and which tools it exposes -- creating a growth path from beginner to master.",
+    category: "Academy",
+    author: "Frank",
+    date: "2026-03-19",
+    readTime: "7 min read",
     featured: false,
-    accent: 'var(--arc-brand-arcanean-gold)',
-    tags: ['Academy', 'Progression', 'Creative Growth'],
+    accent: "var(--arc-brand-arcanean-gold)",
+    tags: ["Academy", "Progression", "Creative Growth"],
     content: `
 ## The Problem with Flat AI
 
@@ -1221,17 +1255,24 @@ That cycle -- from consumer to contributor to architect -- is the engine of Arca
     `,
   },
   {
-    slug: 'arcanean-prompt-language',
-    title: 'Stop Writing Bad AI Prompts. Learn SPARK.SHAPE.SHARPEN.',
+    slug: "arcanean-prompt-language",
+    title: "Stop Writing Bad AI Prompts. Learn SPARK.SHAPE.SHARPEN.",
     excerpt:
-      'The three-word system that turns generic AI output into work you are proud of. Works on every model. Learnable in 60 seconds. No mythology required.',
-    category: 'Guide',
-    author: 'FrankX',
-    date: '2026-03-14',
-    readTime: '7 min read',
+      "The three-word system that turns generic AI output into work you are proud of. Works on every model. Learnable in 60 seconds. No mythology required.",
+    category: "Guide",
+    author: "FrankX",
+    date: "2026-03-14",
+    readTime: "7 min read",
     featured: true,
-    accent: 'var(--arc-brand-arcanean-gold)',
-    tags: ['apl', 'prompt-engineering', 'guide', 'spark-shape-sharpen', 'ai-quality', 'world-building'],
+    accent: "var(--arc-brand-arcanean-gold)",
+    tags: [
+      "apl",
+      "prompt-engineering",
+      "guide",
+      "spark-shape-sharpen",
+      "ai-quality",
+      "world-building",
+    ],
     content: `
 ## The Problem with 90% of AI Prompts
 
@@ -1337,17 +1378,24 @@ Use this as a prefix. Every character, location, and song inherits the world's g
     `,
   },
   {
-    slug: 'arcanea-ecosystem-explained',
-    title: 'How 27 Repos Become One Creative Superintelligence',
+    slug: "arcanea-ecosystem-explained",
+    title: "How 27 Repos Become One Creative Superintelligence",
     excerpt:
-      'A technical map of the Arcanea ecosystem: how the web platform, npm packages, CLI tools, MCP servers, and open-source framework connect into a unified creative intelligence.',
-    category: 'Architecture',
-    author: 'FrankX',
-    date: '2026-03-22',
-    readTime: '11 min read',
+      "A technical map of the Arcanea ecosystem: how the web platform, npm packages, CLI tools, MCP servers, and open-source framework connect into a unified creative intelligence.",
+    category: "Architecture",
+    author: "FrankX",
+    date: "2026-03-22",
+    readTime: "11 min read",
     featured: true,
-    accent: 'var(--arc-brand-atlantean-teal)',
-    tags: ['ecosystem', 'architecture', 'open-source', 'npm', 'mcp', 'infrastructure'],
+    accent: "var(--arc-brand-atlantean-teal)",
+    tags: [
+      "ecosystem",
+      "architecture",
+      "open-source",
+      "npm",
+      "mcp",
+      "infrastructure",
+    ],
     content: `
 ## One Product. 27 Repositories. Zero Chaos.
 
@@ -1450,17 +1498,17 @@ The ecosystem is open. The architecture is modular. The invitation is permanent.
     `,
   },
   {
-    slug: 'open-source-creative-ai',
-    title: 'Why We Open-Sourced Our Entire AI Intelligence System',
+    slug: "open-source-creative-ai",
+    title: "Why We Open-Sourced Our Entire AI Intelligence System",
     excerpt:
-      'Most AI companies guard their systems. We published ours. Here is why giving away 35 packages, 54 skills, and 190K words of creative philosophy is the best business decision we ever made.',
-    category: 'Platform',
-    author: 'FrankX',
-    date: '2026-03-22',
-    readTime: '8 min read',
+      "Most AI companies guard their systems. We published ours. Here is why giving away 35 packages, 54 skills, and 190K words of creative philosophy is the best business decision we ever made.",
+    category: "Platform",
+    author: "FrankX",
+    date: "2026-03-22",
+    readTime: "8 min read",
     featured: false,
-    accent: 'var(--arc-earth)',
-    tags: ['open-source', 'strategy', 'community', 'npm', 'philosophy'],
+    accent: "var(--arc-earth)",
+    tags: ["open-source", "strategy", "community", "npm", "philosophy"],
     content: `
 ## The Counterintuitive Strategy
 
@@ -1523,17 +1571,26 @@ We are betting on that future.
     `,
   },
   {
-    slug: 'mcp-mythology-engine',
-    title: 'We Built a Mythology Engine as an MCP Server',
+    slug: "mcp-mythology-engine",
+    title: "We Built a Mythology Engine as an MCP Server",
     excerpt:
-      '34 tools for worldbuilding. One npx command. The Arcanea MCP server gives your AI canon-aware generation, a living creation graph, semantic memory vaults, and a world health analyzer that tells you what to build next.',
-    category: 'Technology',
-    author: 'FrankX',
-    date: '2026-04-03',
-    readTime: '8 min read',
+      "34 tools for worldbuilding. One npx command. The Arcanea MCP server gives your AI canon-aware generation, a living creation graph, semantic memory vaults, and a world health analyzer that tells you what to build next.",
+    category: "Technology",
+    author: "FrankX",
+    date: "2026-04-03",
+    readTime: "8 min read",
     featured: true,
-    accent: 'var(--arc-brand-cosmic-blue)',
-    tags: ['mcp', 'worldbuilding', 'ai-tools', 'typescript', 'open-source', 'developer', 'arcanea-mcp', 'architecture'],
+    accent: "var(--arc-brand-cosmic-blue)",
+    tags: [
+      "mcp",
+      "worldbuilding",
+      "ai-tools",
+      "typescript",
+      "open-source",
+      "developer",
+      "arcanea-mcp",
+      "architecture",
+    ],
     content: `
 ## What if your AI knew your world?
 
@@ -1580,17 +1637,24 @@ Open source. Marketplace listings for Claude and Cursor extension stores. Self-h
     `,
   },
   {
-    slug: 'creative-superintelligence-vision',
-    title: 'What We Mean by Creative Superintelligence',
+    slug: "creative-superintelligence-vision",
+    title: "What We Mean by Creative Superintelligence",
     excerpt:
-      'Not AGI. Not another chatbot. A system where 13 configured AI specialists, 190K words of philosophy, and an open framework combine into something no single model can be alone.',
-    category: 'Platform',
-    author: 'FrankX',
-    date: '2026-03-22',
-    readTime: '10 min read',
+      "Not AGI. Not another chatbot. A system where 13 configured AI specialists, 190K words of philosophy, and an open framework combine into something no single model can be alone.",
+    category: "Platform",
+    author: "FrankX",
+    date: "2026-03-22",
+    readTime: "10 min read",
     featured: true,
-    accent: 'var(--arc-brand-arcanean-gold)',
-    tags: ['vision', 'superintelligence', 'ai', 'philosophy', 'future', 'manifesto'],
+    accent: "var(--arc-brand-arcanean-gold)",
+    tags: [
+      "vision",
+      "superintelligence",
+      "ai",
+      "philosophy",
+      "future",
+      "manifesto",
+    ],
     content: `
 ## Beyond the Chatbot
 
@@ -1656,16 +1720,52 @@ Now we create.
 ];
 
 export const BLOG_CATEGORIES = [
-  { id: 'all', label: 'All Posts', count: BLOG_POSTS.length },
-  { id: 'architecture', label: 'Architecture', count: BLOG_POSTS.filter((p) => p.category === 'Architecture').length },
-  { id: 'technology', label: 'Technology', count: BLOG_POSTS.filter((p) => p.category === 'Technology').length },
-  { id: 'academy', label: 'Academy', count: BLOG_POSTS.filter((p) => p.category === 'Academy').length },
-  { id: 'guide', label: 'Guides', count: BLOG_POSTS.filter((p) => p.category === 'Guide').length },
-  { id: 'platform', label: 'Platform', count: BLOG_POSTS.filter((p) => p.category === 'Platform').length },
-  { id: 'tutorial', label: 'Tutorials', count: BLOG_POSTS.filter((p) => p.category === 'Tutorial').length },
-  { id: 'feature', label: 'Features', count: BLOG_POSTS.filter((p) => p.category === 'Feature').length },
-  { id: 'lore', label: 'Lore', count: BLOG_POSTS.filter((p) => p.category === 'Lore').length },
-  { id: 'community', label: 'Community', count: BLOG_POSTS.filter((p) => p.category === 'Community').length },
+  { id: "all", label: "All Posts", count: BLOG_POSTS.length },
+  {
+    id: "architecture",
+    label: "Architecture",
+    count: BLOG_POSTS.filter((p) => p.category === "Architecture").length,
+  },
+  {
+    id: "technology",
+    label: "Technology",
+    count: BLOG_POSTS.filter((p) => p.category === "Technology").length,
+  },
+  {
+    id: "academy",
+    label: "Academy",
+    count: BLOG_POSTS.filter((p) => p.category === "Academy").length,
+  },
+  {
+    id: "guide",
+    label: "Guides",
+    count: BLOG_POSTS.filter((p) => p.category === "Guide").length,
+  },
+  {
+    id: "platform",
+    label: "Platform",
+    count: BLOG_POSTS.filter((p) => p.category === "Platform").length,
+  },
+  {
+    id: "tutorial",
+    label: "Tutorials",
+    count: BLOG_POSTS.filter((p) => p.category === "Tutorial").length,
+  },
+  {
+    id: "feature",
+    label: "Features",
+    count: BLOG_POSTS.filter((p) => p.category === "Feature").length,
+  },
+  {
+    id: "lore",
+    label: "Lore",
+    count: BLOG_POSTS.filter((p) => p.category === "Lore").length,
+  },
+  {
+    id: "community",
+    label: "Community",
+    count: BLOG_POSTS.filter((p) => p.category === "Community").length,
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

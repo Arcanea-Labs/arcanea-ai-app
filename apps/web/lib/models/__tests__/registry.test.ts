@@ -183,10 +183,7 @@ test("generateImages and resumeImages support AI Gateway provider with credentia
     assert.ok(capturedHeaders);
     assert.equal(
       capturedHeaders["x-gateway-models"],
-      JSON.stringify([
-        "google/gemini-3.1-flash-image",
-        "bfl/flux-2-pro",
-      ]),
+      JSON.stringify(["google/gemini-3.1-flash-image", "bfl/flux-2-pro"]),
     );
 
     const resumed = await resumeImages(

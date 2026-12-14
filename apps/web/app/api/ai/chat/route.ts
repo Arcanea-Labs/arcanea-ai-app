@@ -43,7 +43,12 @@ import {
   buildProjectProviderRoutingTraceMetadata,
   recordProjectTrace,
 } from "@/lib/projects/trace";
-import { DEFAULT_CLAUDE_MODEL, DEFAULT_FAST_MODEL_SLUG, DEFAULT_GEMINI_FLASH_MODEL, DEFAULT_OPENAI_NANO_MODEL } from "@/lib/gateway/defaults";
+import {
+  DEFAULT_CLAUDE_MODEL,
+  DEFAULT_FAST_MODEL_SLUG,
+  DEFAULT_GEMINI_FLASH_MODEL,
+  DEFAULT_OPENAI_NANO_MODEL,
+} from "@/lib/gateway/defaults";
 
 export const runtime = "edge";
 

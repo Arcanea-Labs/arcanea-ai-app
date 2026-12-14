@@ -16,7 +16,10 @@ import {
   getClientIdentifier,
   checkRateLimit,
 } from "@/lib/rate-limit/rate-limiter";
-import { DEFAULT_FAST_MODEL_SLUG, DEFAULT_GEMINI_FLASH_MODEL } from "@/lib/gateway/defaults";
+import {
+  DEFAULT_FAST_MODEL_SLUG,
+  DEFAULT_GEMINI_FLASH_MODEL,
+} from "@/lib/gateway/defaults";
 
 export const runtime = "edge";
 
