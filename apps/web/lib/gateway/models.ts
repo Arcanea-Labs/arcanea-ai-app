@@ -6,6 +6,7 @@
  * what each model is for. They carry no rankings or benchmark scores.
  */
 
+import { DEFAULT_FAST_MODEL } from "./defaults";
 import type { CuratedModel, ProviderId, ProviderConfig } from "./types";
 
 // ─── Provider Registry ───────────────────────────────────────────────
@@ -335,9 +336,9 @@ export const CURATED_MODELS: CuratedModel[] = [
     id: "arcanea-gemini-flash",
     name: "Arcanea Flash",
     description:
-      "Google Gemini 2.5 Flash. Fast multimodal model with image output. 1M context.",
+      "Google Gemini 3.5 Flash-Lite. Fast, low-cost multimodal model.",
     provider: "google",
-    providerModelId: "gemini-2.5-flash",
+    providerModelId: DEFAULT_FAST_MODEL,
     category: ["fast", "vision", "creative"],
     tier: "performance",
     contextWindow: 1000000,

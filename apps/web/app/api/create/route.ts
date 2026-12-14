@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { generateText } from 'ai'
+import { DEFAULT_GEMINI_FLASH_MODEL } from "@/lib/gateway/defaults";
 
 /**
  * POST /api/create
@@ -126,7 +127,7 @@ export async function POST(request: NextRequest) {
     if (apiKey) {
       try {
         const google = createGoogleGenerativeAI({ apiKey })
-        const model = google('gemini-2.0-flash')
+        const model = google(DEFAULT_GEMINI_FLASH_MODEL)
 
         const aiPromise = generateText({
           model: model as any,

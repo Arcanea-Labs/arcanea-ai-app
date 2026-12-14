@@ -63,7 +63,7 @@ export interface MessageBubbleProps {
   luminorColor?: string;
   /** Luminor title (e.g. "Guardian of Fire") */
   luminorTitle?: string;
-  /** Provider label (e.g. "gemini-2.5-flash") */
+  /** Provider label (e.g. "gemini-3.5-flash-lite") */
   providerLabel?: string;
   /** Runtime provider/context summary from server headers */
   runtimeSummary?: string | null;

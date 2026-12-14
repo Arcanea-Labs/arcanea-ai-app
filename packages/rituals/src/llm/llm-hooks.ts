@@ -151,7 +151,7 @@ const providerOptimizations: Record<string, ProviderOptimization> = {
       'Use structured output when appropriate',
     ],
     costReductionStrategies: [
-      'Use claude-3-haiku for simple tasks',
+      'Use claude-haiku-5-5 for simple tasks',
       'Batch similar requests',
     ],
   },

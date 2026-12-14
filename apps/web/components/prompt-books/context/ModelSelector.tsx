@@ -45,14 +45,14 @@ const MODEL_GROUPS: ModelGroup[] = [
     provider: "Google",
     models: [
       {
-        id: "gemini-2.5-pro",
-        name: "Gemini 2.5 Pro",
-        description: "Advanced reasoning, 1M context",
+        id: "gemini-3.8-flash",
+        name: "Gemini 3.8 Flash",
+        description: "Google Gemini",
       },
       {
-        id: "gemini-2.5-flash",
-        name: "Gemini 2.5 Flash",
-        description: "Fast, multimodal, cost-effective",
+        id: "gemini-3.5-flash-lite",
+        name: "Gemini 3.5 Flash-Lite",
+        description: "Google Gemini, low-cost tier",
       },
     ],
   },

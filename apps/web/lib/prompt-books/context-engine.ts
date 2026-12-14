@@ -5,6 +5,7 @@
 import type {
   Prompt, Tag, ContextPackage, ChainStep, TemplateVariable,
 } from './types'
+import { DEFAULT_FAST_MODEL_SLUG } from '@/lib/gateway/defaults';
 
 /**
  * Compile a prompt into an API-ready ContextPackage.
@@ -68,7 +69,7 @@ export function compilePrompt(
   // Step 6: Build parameters from context config
   const config = prompt.contextConfig
   const parameters = {
-    model: config.model ?? 'google/gemini-2.5-flash',
+    model: config.model ?? DEFAULT_FAST_MODEL_SLUG,
     temperature: config.temperature ?? 0.7,
     maxTokens: config.maxTokens ?? 2048,
     topP: config.topP,

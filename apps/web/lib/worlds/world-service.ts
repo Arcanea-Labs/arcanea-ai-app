@@ -26,6 +26,7 @@ import type {
   ListWorldsOptions,
   PaginatedResult,
 } from "./types";
+import { DEFAULT_GEMINI_FLASH_MODEL } from "@/lib/gateway/defaults";
 
 const slugify = (name: string) =>
   name
@@ -49,7 +50,7 @@ async function getAI() {
     process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error("No AI API key configured");
   const google = createGoogleGenerativeAI({ apiKey });
-  return { generateObject, model: google("gemini-2.0-flash"), z };
+  return { generateObject, model: google(DEFAULT_GEMINI_FLASH_MODEL), z };
 }
 
 // ── Zod schema fragments (reused across generation methods) ──────

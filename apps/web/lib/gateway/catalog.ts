@@ -10,6 +10,8 @@
  * gateway path).
  */
 
+import { DEFAULT_FAST_MODEL } from "./defaults";
+
 export interface GatewayModel {
   provider: string;
   modelId: string;
@@ -71,8 +73,8 @@ export const GATEWAY_MODELS: Record<string, GatewayModel> = {
   },
   "arcanea-gemini-flash": {
     provider: "google",
-    modelId: "gemini-2.5-flash",
-    label: "Gemini 2.5 Flash",
+    modelId: DEFAULT_FAST_MODEL,
+    label: "Gemini 3.5 Flash-Lite",
   },
   "arcanea-grok": { provider: "xai", modelId: "grok-4.20", label: "Grok 4.2" },
   "arcanea-deepseek-r1": {

@@ -21,6 +21,7 @@ import {
   getClientIdentifier,
   checkRateLimit,
 } from "@/lib/rate-limit/rate-limiter";
+import { DEFAULT_GEMINI_FLASH_MODEL } from "@/lib/gateway/defaults";
 
 export const runtime = "edge";
 
@@ -111,7 +112,7 @@ export async function POST(req: NextRequest) {
     let sendTemperature = true;
     if (googleKey) {
       const google = createGoogleGenerativeAI({ apiKey: googleKey });
-      model = google("gemini-2.0-flash");
+      model = google(DEFAULT_GEMINI_FLASH_MODEL);
     } else if (anthropicKey) {
       const anthropic = createAnthropic({ apiKey: anthropicKey });
       modelId = "claude-sonnet-5-5";

@@ -24,7 +24,7 @@
     "test:saga-gate": "tsx --test lib/saga/__tests__/public-release-gate.test.ts",
     "test:safe-fetch": "tsx --test lib/security/__tests__/safe-fetch.test.ts",
     "test:video-admission": "tsx --test lib/imagine/__tests__/video-admission.test.ts",
-    "test:models": "tsx lib/models/__tests__/models-data.test.ts",
+    "test:models": "tsx lib/models/__tests__/models-data.test.ts && tsx --test lib/models/__tests__/retired-model-ids.test.ts",
     "type-check": "node -e \"require('fs').rmSync('.next/types',{recursive:true,force:true});require('fs').rmSync('.next/dev/types',{recursive:true,force:true});require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})\" && next typegen && tsc --noEmit",
     "check:env": "tsx ../../scripts/check-env.ts",
     "db:push": "echo 'Use Supabase CLI for migrations'",

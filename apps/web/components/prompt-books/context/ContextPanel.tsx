@@ -7,6 +7,7 @@ import {
   PhSlidersHorizontal, PhChatText, PhLink, PhEye,
 } from '@/lib/phosphor-icons'
 import { cn } from '@/lib/utils'
+import { DEFAULT_FAST_MODEL } from '@/lib/gateway/defaults'
 import { compilePrompt } from '@/lib/prompt-books/context-engine'
 import type { Prompt, ContextConfig, FewShotExample, ChainStep } from '@/lib/prompt-books/types'
 import type { PromptTypeConfig } from '@/lib/prompt-books/constants'
@@ -164,7 +165,7 @@ export function ContextPanel({
                 Model
               </label>
               <ModelSelector
-                value={contextConfig.model ?? 'gemini-2.5-flash'}
+                value={contextConfig.model ?? DEFAULT_FAST_MODEL}
                 onChange={handleModelChange}
               />
             </div>

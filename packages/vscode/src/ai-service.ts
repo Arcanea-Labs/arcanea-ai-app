@@ -121,8 +121,8 @@ export const GATEWAY_MODELS: GatewayModel[] = [
   {
     id: "arcanea-gemini-flash",
     provider: "google",
-    modelId: "gemini-2.5-flash",
-    label: "Gemini 2.5 Flash",
+    modelId: "gemini-3.5-flash-lite",
+    label: "Gemini 3.5 Flash-Lite",
     tier: "balanced",
     note: "Free tier available",
   },
@@ -512,7 +512,7 @@ export class AiService {
     return this.getSelectedModel()?.provider || "google";
   }
   getModel(): string {
-    return this.getSelectedModel()?.modelId || "gemini-2.5-flash";
+    return this.getSelectedModel()?.modelId || "gemini-3.5-flash-lite";
   }
   getLabel(): string {
     return this.getSelectedModel()?.label || "Gemini 2.5 Flash";

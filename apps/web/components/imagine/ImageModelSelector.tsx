@@ -36,7 +36,6 @@ export const IMAGE_MODELS: ImageModel[] = [
   { id: 'black-forest-labs/flux.2-flex', name: 'FLUX.2 Flex', shortName: 'Flux Flex', provider: 'BFL', tier: 'fast', description: 'Flexible, great at text and details' },
   { id: 'black-forest-labs/flux.2-klein-4b', name: 'FLUX.2 Klein', shortName: 'Flux Klein', provider: 'BFL', tier: 'fast', description: 'Fastest image gen, lowest cost' },
   { id: 'openai/gpt-5-image-mini', name: 'GPT-5 Image Mini', shortName: 'GPT-5 Mini', provider: 'OpenAI', tier: 'fast', description: 'Faster, cheaper GPT image gen' },
-  { id: 'google/gemini-2.5-flash-image-preview', name: 'Nano Banana', shortName: 'Gemini 2.5', provider: 'Google', tier: 'fast', description: 'Budget-friendly image gen' },
 ];
 
 const SELECTABLE_IDS = IMAGE_MODELS.map((m) => m.id);

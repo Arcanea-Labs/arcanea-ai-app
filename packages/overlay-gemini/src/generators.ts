@@ -147,7 +147,7 @@ const systemInstruction = readFileSync(
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
 const model = genAI.getGenerativeModel({
-  model: 'gemini-2.5-flash',
+  model: 'gemini-3.5-flash-lite',
   systemInstruction,
 });
 
@@ -169,7 +169,7 @@ const systemInstruction = readFileSync(
 
 const { text } = await generateText({
   // Arcanea uses AI Gateway pattern: provider/model
-  model: google('gemini-2.5-flash'),
+  model: google('gemini-3.5-flash-lite'),
   system: systemInstruction,
   prompt: 'Help me build something magical.',
 });
@@ -189,7 +189,7 @@ const lyriaInstruction = readFileSync(
 );
 
 const { text } = await generateText({
-  model: google('gemini-2.5-flash'),
+  model: google('gemini-3.5-flash-lite'),
   system: lyriaInstruction,
   prompt: 'Review this UI component design.',
 });
@@ -204,7 +204,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
 const model = genAI.getGenerativeModel({
-  model: 'gemini-2.5-flash',
+  model: 'gemini-3.5-flash-lite',
   systemInstruction: readFileSync('.arcanea/gemini/system-instructions.md', 'utf-8'),
 });
 

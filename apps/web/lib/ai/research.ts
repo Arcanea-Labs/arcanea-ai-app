@@ -19,6 +19,7 @@ import {
   claudeFallbackOptions,
   isRefusal,
 } from "./claude-safeguards";
+import { DEFAULT_CLAUDE_MODEL, DEFAULT_FAST_MODEL, DEFAULT_OPENAI_NANO_MODEL } from "@/lib/gateway/defaults";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -225,13 +226,13 @@ async function getModel(tier: "fast" | "quality") {
     if (googleKey) {
       const { createGoogleGenerativeAI } = await import("@ai-sdk/google");
       return createGoogleGenerativeAI({ apiKey: googleKey })(
-        "gemini-2.5-flash",
+        DEFAULT_FAST_MODEL,
       );
     }
     const openaiKey = process.env.OPENAI_API_KEY;
     if (openaiKey) {
       const { createOpenAI } = await import("@ai-sdk/openai");
-      return createOpenAI({ apiKey: openaiKey })("gpt-4o-mini");
+      return createOpenAI({ apiKey: openaiKey })(DEFAULT_OPENAI_NANO_MODEL);
     }
   }
 
@@ -239,17 +240,17 @@ async function getModel(tier: "fast" | "quality") {
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   if (anthropicKey) {
     const { createAnthropic } = await import("@ai-sdk/anthropic");
-    return createAnthropic({ apiKey: anthropicKey })("claude-sonnet-5-5");
+    return createAnthropic({ apiKey: anthropicKey })(DEFAULT_CLAUDE_MODEL);
   }
   const googleKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (googleKey) {
     const { createGoogleGenerativeAI } = await import("@ai-sdk/google");
-    return createGoogleGenerativeAI({ apiKey: googleKey })("gemini-2.5-flash");
+    return createGoogleGenerativeAI({ apiKey: googleKey })(DEFAULT_FAST_MODEL);
   }
   const openaiKey = process.env.OPENAI_API_KEY;
   if (openaiKey) {
     const { createOpenAI } = await import("@ai-sdk/openai");
-    return createOpenAI({ apiKey: openaiKey })("gpt-4o");
+    return createOpenAI({ apiKey: openaiKey })(DEFAULT_OPENAI_NANO_MODEL);
   }
 
   throw new Error(

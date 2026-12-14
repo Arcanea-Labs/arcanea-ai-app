@@ -125,7 +125,7 @@ models:
     context: 128000
   fast:
     provider: openrouter
-    model: openai/gpt-5-nano
+    model: openai/gpt-6-luna
     context: 32000
 
 routing:
