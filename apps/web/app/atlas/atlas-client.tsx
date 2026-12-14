@@ -31,6 +31,7 @@ import {
   Scroll,
 } from "@/lib/phosphor-icons";
 import { RealmConstellation } from "./realm-constellation";
+const Cosmographia = dynamic(() => import("./cosmographia"), { ssr: false });
 const GeographicMap = dynamic(() => import("./geographic-map"), {
   loading: () => <p role="status">Loading geographic survey…</p>,
 });
@@ -284,7 +285,10 @@ export function AtlasClient({
           </div>
 
           {activeTab === "geography" && (
-            <GeographicMap atlas={geographicAtlas} />
+            <>
+              <Cosmographia />
+              <GeographicMap atlas={geographicAtlas} />
+            </>
           )}
           {/* TAB 1: CARTOGRAPHY & CORRIDORS */}
           {activeTab === "cartography" && (

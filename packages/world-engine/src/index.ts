@@ -118,3 +118,4 @@ export type {
   AtlasPresence,
   GeographicAtlas,
 } from "./geography.js";
+export * as Cosmographia from "./world-genome.js";
