@@ -9,7 +9,8 @@ import { AcademyContent } from "../../app/academy/academy-content";
 // crawlers and readers without JS. Render the page the way the server does and
 // refuse any inline opacity:0 that is not on the allow-list below.
 const html = renderToStaticMarkup(React.createElement(AcademyContent));
-const OPACITY_ZERO = /<([a-z0-9]+)\b[^>]*\bstyle="[^"]*\bopacity:\s*0(?![\d.])[^"]*"[^>]*>/g;
+const OPACITY_ZERO =
+  /<([a-z0-9]+)\b[^>]*\bstyle="[^"]*\bopacity:\s*0(?![\d.])[^"]*"[^>]*>/g;
 
 // Allow-list: elements that legitimately render nothing on the server.
 //  - GlowCard hover glow layers: decorative, `pointer-events-none`, and only
