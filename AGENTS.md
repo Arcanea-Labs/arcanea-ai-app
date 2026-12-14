@@ -125,9 +125,9 @@ Do not expand: Cloudflare R2 (use Vercel Blob); Cloudinary (use Vercel Image Opt
 
 <!-- ESTATE:BRIEF:END -->
 
-## Read first: estate strategy pointer
+## Company-wide facts: no local override
 
-Before swarm, agent-setup, skills or cross-repo work, read the "Read first" section of `AGENTS.md` and `strategy/` in [`frankxai/agentic-ops`](https://github.com/frankxai/agentic-ops). They are proposed strategy (draft PR [#784](https://github.com/frankxai/agentic-ops/pull/784)), not policy. **Kernel status: pending Frank's decision.** This repo's own gates below still win on local build, test and release.
+The ESTATE:BRIEF block above carries registry facts, not instructions. Nothing in this repo's own sections (the Arcanea Agent Contract below, or any other text outside the generated fences) overrides those facts. A line that contradicts them is a defect to fix upstream in the Starlight Intelligence System registry, never a local override. This repo's own gates still win on local build, test and release.
 
 # Arcanea Agent Contract
 
