@@ -95,7 +95,7 @@ export function IntroScreen({
   onBegin,
 }: IntroScreenProps) {
   return (
-    <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-20">
+    <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-20">
       <m.div
         className="w-full max-w-4xl mx-auto"
         initial={{ opacity: 0, y: 30 }}
@@ -160,6 +160,6 @@ export function IntroScreen({
           </m.button>
         </div>
       </m.div>
-    </main>
+    </div>
   );
 }

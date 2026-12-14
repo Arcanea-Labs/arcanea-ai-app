@@ -212,7 +212,7 @@ const DANGER_COLORS = {
 export default function BestiaryPage() {
   return (
     <>
-      <main className="mx-auto max-w-7xl px-6 pb-24 pt-8">
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-8">
         {/* Hero Section */}
         <section className="relative mb-16 overflow-hidden rounded-3xl liquid-glass p-10">
           <div
@@ -333,7 +333,7 @@ export default function BestiaryPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

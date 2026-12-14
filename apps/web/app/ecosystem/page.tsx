@@ -284,7 +284,7 @@ export default function EcosystemHubPage() {
         <GridTexture variant="dots" opacity={0.018} />
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
         {/* ── Hero ─────────────────────────────────────────────────────── */}
         <section className="mb-20">
           <div className="relative rounded-3xl overflow-hidden bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] px-8 py-16 sm:px-14 sm:py-20">
@@ -715,7 +715,7 @@ export default function EcosystemHubPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

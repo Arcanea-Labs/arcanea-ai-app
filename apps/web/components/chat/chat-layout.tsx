@@ -138,7 +138,7 @@ export function ChatLayout({
         {/* Main content                                                      */}
         {/* ----------------------------------------------------------------- */}
 
-        <main
+        <div
           className="flex-1 flex flex-col min-w-0 min-h-0"
           aria-label="Chat"
           onTouchStart={(e) => {
@@ -156,7 +156,7 @@ export function ChatLayout({
           }}
         >
           {children}
-        </main>
+        </div>
       </div>
     </SidebarContext.Provider>
   );

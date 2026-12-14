@@ -105,7 +105,7 @@ export default async function ModelsArenaPage() {
     <div className="relative min-h-screen bg-cosmic-deep text-white selection:bg-[var(--arc-brand-atlantean-teal)]/20 selection:text-[var(--arc-brand-atlantean-teal)]">
       <ArenaJsonLd />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
         {/* Hero Section */}
         <header className="text-center mb-16">
           <span className="inline-block text-xs font-semibold tracking-widest uppercase text-[var(--arc-brand-atlantean-teal)] mb-3 bg-[var(--arc-brand-atlantean-teal)]/10 px-3 py-1 rounded-full border border-[var(--arc-brand-atlantean-teal)]/20">
@@ -259,7 +259,7 @@ export default async function ModelsArenaPage() {
         {/* 10. Image Arena Teaser & Final CTA */}
         <ImageArenaTeaser />
         <ArenaCTA />
-      </main>
+      </div>
     </div>
   );
 }

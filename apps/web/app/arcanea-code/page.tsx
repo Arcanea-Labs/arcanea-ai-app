@@ -127,7 +127,7 @@ export default function ArcaneaCodePage() {
         />
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
         {/* ── Hero ─────────────────────────────────────────────────────────── */}
         <section className="mb-16">
           <div className="relative liquid-glass rounded-3xl overflow-hidden px-8 py-12 sm:px-12 sm:py-16">
@@ -492,7 +492,7 @@ export default function ArcaneaCodePage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -36,7 +36,7 @@ export function CrewDetailView({
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <main className="mx-auto max-w-3xl px-6 pb-24 pt-8">
+      <div className="mx-auto max-w-3xl px-6 pb-24 pt-8">
         {/* Breadcrumb */}
         <nav className="mb-8 text-sm" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-text-muted">
@@ -331,7 +331,7 @@ export function CrewDetailView({
             </m.div>
           </section>
         )}
-      </main>
+      </div>
     </LazyMotion>
   );
 }

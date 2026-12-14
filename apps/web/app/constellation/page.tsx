@@ -232,7 +232,7 @@ export default function ConstellationPage() {
   ).length;
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="constellation-title">
         <div className={styles.heroGrid} aria-hidden="true" />
         <div className={styles.heroInner}>
@@ -813,6 +813,6 @@ export default function ConstellationPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

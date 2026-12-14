@@ -49,7 +49,7 @@ export default function TermsPage() {
       {/* Subtle top gradient */}
       <div className="absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-atlantean-teal-aqua/5 to-transparent pointer-events-none" />
 
-      <main className="relative z-10 max-w-3xl mx-auto px-6 py-24 md:py-32">
+      <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 md:py-32">
         {/* Back link */}
         <Link
           href="/"
@@ -406,7 +406,7 @@ export default function TermsPage() {
             </Link>
           </div>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

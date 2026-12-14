@@ -63,7 +63,7 @@ export default async function GodbeastPage({ params }: GodbeastPageProps) {
     ) + 1;
 
   return (
-    <main className={styles.dossierPage}>
+    <div className={styles.dossierPage}>
       <header className={styles.dossierHero}>
         <nav className={styles.dossierNav} aria-label="Breadcrumb">
           <Link href="/constellation#godbeasts">Godbeast evidence atlas</Link>
@@ -250,6 +250,6 @@ export default async function GodbeastPage({ params }: GodbeastPageProps) {
           <Link href="/constellation#campaign">Campaign ledger</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

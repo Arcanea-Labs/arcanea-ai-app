@@ -53,7 +53,7 @@ export default async function AgentPage({ params }: AgentPageProps) {
   const visualJobs = getAgentVisualJobs(agent);
 
   return (
-    <main className={styles.dossierPage}>
+    <div className={styles.dossierPage}>
       <header className={styles.dossierHero}>
         <nav className={styles.dossierNav} aria-label="Breadcrumb">
           <Link href="/constellation">Living Constellation</Link>
@@ -212,6 +212,6 @@ export default async function AgentPage({ params }: AgentPageProps) {
           <a href={agent.downloads.card}>agent-card.json</a>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

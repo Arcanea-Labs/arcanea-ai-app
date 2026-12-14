@@ -722,7 +722,7 @@ function MountedEditor({
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-6 py-8">
+      <div className="mx-auto max-w-4xl px-6 py-8">
         {exportMessage && (
           <div className="mb-4 text-sm">
             <p role={exportMessage.error ? "alert" : "status"}>
@@ -816,7 +816,7 @@ function MountedEditor({
           <span>{(value.word_count ?? 0).toLocaleString()} words</span>
           <span>{DOC_STATUS_LABELS[doc.status]}</span>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }
