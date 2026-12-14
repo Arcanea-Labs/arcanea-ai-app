@@ -18,6 +18,7 @@ import {
 import InstallTabs from '@/components/skills/InstallTabs';
 import { Badge } from '@/components/ui/badge';
 import { LiquidGlass } from '@/components/ui/liquid-glass';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 // Map skill category to a Liquid Glass tint
 const CATEGORY_TINT: Record<string, 'crystal' | 'gold' | 'fire' | 'void' | 'water' | 'neutral'> = {
@@ -49,6 +50,7 @@ export async function generateMetadata({
     title: `${skill.name} — Arcanea Skills`,
     description: skill.description,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${skill.name} — Arcanea Skills`,
       description: skill.description,
       type: 'article',

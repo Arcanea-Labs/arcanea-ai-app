@@ -6,12 +6,14 @@ import { AgentCard } from '@/components/registry/AgentCard';
 import { SearchBar } from '@/components/registry/SearchBar';
 import { CategoryFilter } from '@/components/registry/CategoryFilter';
 import { RegistryHero } from '@/components/registry/RegistryHero';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const metadata: Metadata = {
   title: 'Agent Registry Beta',
   description:
     'Beta, Supabase-backed agent registry for published Arcanea agents. Empty states are shown honestly when no public agents are available.',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'The Arcanea Agent Registry Beta',
     description: 'Supabase-backed registry for published agents. Beta until public inventory is populated.',
     type: 'website',

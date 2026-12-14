@@ -7,6 +7,7 @@ import { AgentCard } from '@/components/registry/AgentCard';
 import { AgentHeader } from '@/components/registry/AgentHeader';
 import { DeployPanel } from '@/components/registry/DeployPanel';
 import { StatsStrip } from '@/components/registry/StatsStrip';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${agent.name} — Arcanea Registry`,
     description: agent.description,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${agent.name} — ${agent.title}`,
       description: agent.description,
       type: 'website',

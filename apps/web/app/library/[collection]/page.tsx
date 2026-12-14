@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCollection, getTextsInCollection, COLLECTIONS } from '../../../lib/content';
 import { CollectionTexts } from '../collection-texts';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 interface Props {
   params: Promise<{ collection: string }>;
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${collection.name} | Library of Arcanea`,
     description: collection.description,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${collection.name} | Library of Arcanea`,
       description: collection.description,
     },

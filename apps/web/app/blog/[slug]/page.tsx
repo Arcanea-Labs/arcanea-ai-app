@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BLOG_POSTS, getBlogPost } from "@/lib/blog-data";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const dynamic = 'force-dynamic';
 
@@ -186,6 +187,7 @@ export async function generateMetadata({
     title: `${post.title} | Blog`,
     description: post.excerpt,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: post.title,
       description: post.excerpt,
       type: "article",

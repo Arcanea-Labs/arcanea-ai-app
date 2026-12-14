@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { LiquidGlass } from "@/components/motion/liquid-glass";
 import { Magnetic } from "@/components/motion/magnetic";
 import { FACTS } from "@/lib/facts";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 // Static page — all data is hardcoded constants, no async fetch needed
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "See what the Arcanea Creative Intelligence Platform can build. Live demos of the MCP toolchain, world-building engine, quest generation, and more.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Showcase — Arcanea Creative Intelligence",
     description:
       "42 AI tools. One connected world. See what happens when you give creators a universe engine.",

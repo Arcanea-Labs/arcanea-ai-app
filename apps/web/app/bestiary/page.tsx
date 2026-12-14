@@ -8,11 +8,13 @@
 
 import { Metadata } from "next";
 import Link from "next/link";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 export const metadata: Metadata = {
   title: "Bestiary of Creation",
   description:
     "Know your creative obstacles. The Bestiary catalogs the creatures every creator must face.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Bestiary of Creation",
     description: "Know your creative obstacles to overcome them.",
   },

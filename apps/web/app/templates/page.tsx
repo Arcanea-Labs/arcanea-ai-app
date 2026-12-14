@@ -8,12 +8,14 @@ import { Reveal, StaggerReveal } from "@/components/motion/reveal";
 import { GradientMesh } from "@/components/motion/gradient-mesh";
 import { NumberTicker } from "@/components/motion/number-ticker";
 import { FACTS } from "@/lib/facts";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Blueprints — Open Source Production Code",
   description:
     "Production blueprints for AI startups, authors, game studios, and design engineers. Fork the code running arcanea.ai.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Arcanea Blueprints — Fork the code behind arcanea.ai",
     description:
       "Production blueprints: multi-model chat, world engine, publishing house, MCP server. Fork the code running arcanea.ai.",

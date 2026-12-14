@@ -2,12 +2,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FactionGrid } from './faction-grid';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const metadata: Metadata = {
   title: 'The Eight Origins',
   description:
     'Discover the eight origin classes of Arcanea — from Academy-trained Arcans to reality-shaping Architects. Every being has an origin. What made you extraordinary?',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'The Eight Origins',
     description:
       'Discover the eight origin classes of Arcanea — from Academy-trained Arcans to reality-shaping Architects.',

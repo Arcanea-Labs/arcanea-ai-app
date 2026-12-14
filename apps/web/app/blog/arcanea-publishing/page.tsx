@@ -2,6 +2,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 // ─── Metadata ──────────────────────────────────────────────────────────────────
 
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   robots: { index: false, follow: false },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: TITLE,
     description: DESCRIPTION,
     type: "article",

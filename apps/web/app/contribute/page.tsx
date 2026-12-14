@@ -16,12 +16,14 @@ import { StepCard } from '@/components/contribute/StepCard';
 import { TierCard } from '@/components/contribute/TierCard';
 import { FAQAccordion } from '@/components/contribute/FAQAccordion';
 import { BookStarterWizard } from '@/components/contribute/BookStarterWizard';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const metadata: Metadata = {
   title: 'Publish Your Book — Arcanea Open Library',
   description:
     'Write with AI. Keep the rights. Reach readers. Auto-publish to Arcanea in 5 steps.',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'Publish Your Book on Arcanea',
     description: 'Auto-publish via PR. No editors, no queues, no gatekeepers.',
   },

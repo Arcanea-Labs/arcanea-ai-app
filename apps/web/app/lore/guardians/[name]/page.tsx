@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuardianDetailContent, type GuardianData } from "./guardian-detail";
 import { getGalleryImages } from "@/lib/media/image-registry";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const dynamic = 'force-dynamic';
 
@@ -272,6 +273,7 @@ export async function generateMetadata({
     title: `${guardian.name} — ${guardian.gate} Gate | Lore of Arcanea`,
     description: `${guardian.name}, ${guardian.title}. Guardian of the ${guardian.gate} Gate at ${guardian.frequency}. Bonded to ${guardian.godbeast}. Domain: ${guardian.domain}.`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${guardian.name} | ${guardian.gate} Gate`,
       description: `Meet ${guardian.name}, keeper of the ${guardian.gate} Gate. "${guardian.quote}"`,
     },

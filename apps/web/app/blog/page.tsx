@@ -2,12 +2,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blog-data";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Blog — Arcanea Intelligence",
   description:
     "Insights on AI-native creation, world-building frameworks, and the future of creative intelligence.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Blog — Arcanea Intelligence",
     description:
       "Insights on AI-native creation, world-building frameworks, and the future of creative intelligence.",

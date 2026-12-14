@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SHOP_EDITIONS, editionReleased } from "@/lib/shop/catalog";
 import { EditionCard } from "@/components/shop/edition-card";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Shop — worldbuilding kits and original editions",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     "Explore Arcanea's original art editions and worldbuilding production kits. Inspect a free worked example, editable templates and proposed individual or studio editions.",
   alternates: { canonical: "/shop" },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Arcanea Editions",
     description: "Enter a world worth exploring. Create one of your own.",
     url: "https://www.arcanea.ai/shop",

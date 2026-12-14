@@ -2,6 +2,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LuminorDetailContent, LuminorData } from "./luminor-detail";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const dynamic = 'force-dynamic';
 
@@ -587,6 +588,7 @@ export async function generateMetadata({
     title: `${luminor.name} — ${luminor.title}`,
     description: `${luminor.name}, ${luminor.title}. ${luminor.specialty}. Channels the Wisdom of ${luminor.wisdom} (${luminor.wisdomEssence}). ${luminor.description}`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${luminor.name} | ${luminor.title}`,
       description: luminor.description,
     },

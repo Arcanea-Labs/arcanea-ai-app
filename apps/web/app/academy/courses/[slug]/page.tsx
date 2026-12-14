@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { COURSES, getCourse } from '@/lib/courses';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +22,7 @@ export async function generateMetadata({
     title: `${course.title} — Academy Course`,
     description: course.description,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${course.title} | Academy — Arcanea`,
       description: course.description,
     },

@@ -5,6 +5,7 @@ import { GitBranch, Package, Sparkles } from 'lucide-react';
 import { getAllSkills, getCategories } from '@/lib/skills/loader';
 import SkillSearch from '@/components/skills/SkillSearch';
 import { Badge } from '@/components/ui/badge';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,12 +14,14 @@ export const metadata: Metadata = {
   description:
     'Browse and install open-source skills for Claude Code, OpenCode, and Cursor.',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'Arcanea Skills',
     description:
       'Open-source skills for Claude Code, OpenCode, and Cursor.',
     type: 'website',
   },
   twitter: {
+    images: DEFAULT_OG_IMAGES,
     card: 'summary_large_image',
     title: 'Arcanea Skills',
     description:

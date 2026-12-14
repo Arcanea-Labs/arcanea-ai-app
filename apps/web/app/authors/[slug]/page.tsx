@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import matter from 'gray-matter';
 import { getBookRoot } from '@/lib/content/book-path';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const dynamic = 'force-dynamic';
 export const dynamicParams = false;
@@ -178,6 +179,7 @@ export async function generateMetadata({
       author.books.length === 1 ? 'book' : 'books'
     } in the open on Arcanea.`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${author.name} — Arcanea Authors`,
       description: `${author.name} on Arcanea — ${author.roles.join(', ')}.`,
       url: `https://www.arcanea.ai/authors/${slug}`,

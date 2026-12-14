@@ -3,12 +3,14 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { buildContentGraph, getCollections } from "../../../lib/content";
 import { GraphLoader } from "./graph-loader";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "The Web of Wisdom | Library",
   description:
     "Explore the interconnected knowledge graph of the Library of Arcanea. See how texts relate through shared themes, situations, and reading paths.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "The Web of Wisdom | Library",
     description:
       "An interactive force-directed graph of the Library of Arcanea — 20 collections, hundreds of connections.",

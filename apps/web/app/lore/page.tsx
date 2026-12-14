@@ -8,11 +8,13 @@ import { LibraryPreview } from '@/components/lore/library-preview';
 import { LoreExploreGrid } from '@/components/lore/lore-explore-grid';
 import { LoreCTA } from '@/components/lore/lore-cta';
 import { FloatingOrbs, AuroraGradient } from '@/components/premium';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 export const metadata: Metadata = {
   title: 'Lore of Arcanea | The Living Mythology',
   description:
     'Explore the cosmic origins, Ten Guardians, and sacred wisdom of Arcanea. From Lumina and Nero to the Ten Gates of creation.',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'Lore of Arcanea | The Living Mythology',
     description: 'Explore the cosmic origins and sacred wisdom of Arcanea.',
   },

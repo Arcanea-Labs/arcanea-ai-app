@@ -2,12 +2,14 @@
 import { Metadata } from "next";
 import { WorldsClient, type WorldCard } from "./worlds-client";
 import { WorldsHero } from "./worlds-hero";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Worlds — Build Your Universe",
   description:
     "Build your own fantasy universe with the Living Worlds engine. Characters, locations, magic systems, and lore — all interconnected.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Worlds — Build Your Universe",
     description:
       "Build your own fantasy universe with the Living Worlds engine. Characters, locations, magic systems, and lore — all interconnected.",

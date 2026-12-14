@@ -2,11 +2,13 @@
 import { Metadata } from 'next';
 import { SisContent } from './sis-content';
 import { GradientMesh } from '@/components/motion/gradient-mesh';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const metadata: Metadata = {
   title: 'Starlight Intelligence — Persistent memory for AI agents',
   description: 'A 5-layer cognitive architecture with 6 semantic vaults and adapters for every AI tool. Local-first. Portable. Yours.',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'Starlight Intelligence System',
     description: 'Persistent memory for AI agents. Every session builds on the last.',
     type: 'website',

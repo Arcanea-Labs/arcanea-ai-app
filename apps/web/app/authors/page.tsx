@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import matter from 'gray-matter';
 import { getBookRoot } from '@/lib/content/book-path';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description:
     'Writers building books in the open on Arcanea. Browse by author and follow their journey chapter by chapter.',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: 'Authors — Arcanea Open Library',
     description:
       'Writers building books in the open. One profile per creator, every book they touch, every world they shape.',

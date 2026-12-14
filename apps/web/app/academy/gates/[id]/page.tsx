@@ -25,6 +25,7 @@ import {
   type GateData,
 } from '@/lib/gates';
 import { getCourseForGate } from '@/lib/courses';
+import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
 
 // ── Element icon helper ───────────────────────────────────────────────────────
 
@@ -54,6 +55,7 @@ export async function generateMetadata({
     title: `${gate.name} Gate | Academy`,
     description: `The ${gate.name} Gate. Guardian: ${gate.guardian}. Godbeast: ${gate.godbeast}. Element: ${gate.element}. ${gate.description}`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${gate.name} Gate | Academy`,
       description: `"${gate.quote}" — ${gate.guardian}, Guardian of the ${gate.name} Gate.`,
       type: 'website',
