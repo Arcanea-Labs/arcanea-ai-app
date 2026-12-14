@@ -145,11 +145,23 @@ export default async function GraphPage() {
           </h2>
           <div className="grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {[
-              { type: "Related", color: "var(--arc-brand-atlantean-teal)", dash: false },
-              { type: "Prerequisite", color: "var(--arc-brand-arcanean-gold)", dash: false },
+              {
+                type: "Related",
+                color: "var(--arc-brand-atlantean-teal)",
+                dash: false,
+              },
+              {
+                type: "Prerequisite",
+                color: "var(--arc-brand-arcanean-gold)",
+                dash: false,
+              },
               { type: "Next Reading", color: "var(--arc-fire)", dash: false },
               { type: "Shared Tag", color: "var(--arc-void)", dash: true },
-              { type: "Shared Situation", color: "var(--arc-brand-cosmic-blue)", dash: true },
+              {
+                type: "Shared Situation",
+                color: "var(--arc-brand-cosmic-blue)",
+                dash: true,
+              },
             ].map((item) => (
               <div key={item.type} className="flex items-center gap-3">
                 <div className="relative w-10 h-3 flex items-center">
@@ -168,9 +180,7 @@ export default async function GraphPage() {
                     }}
                   />
                 </div>
-                <span className="text-sm text-text-secondary">
-                  {item.type}
-                </span>
+                <span className="text-sm text-text-secondary">{item.type}</span>
               </div>
             ))}
           </div>

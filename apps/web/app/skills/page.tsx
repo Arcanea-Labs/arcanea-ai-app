@@ -1,33 +1,31 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import Link from 'next/link';
-import type { Metadata } from 'next';
-import { GitBranch, Package, Sparkles } from 'lucide-react';
-import { getAllSkills, getCategories } from '@/lib/skills/loader';
-import SkillSearch from '@/components/skills/SkillSearch';
-import { Badge } from '@/components/ui/badge';
-import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
+import Link from "next/link";
+import type { Metadata } from "next";
+import { GitBranch, Package, Sparkles } from "lucide-react";
+import { getAllSkills, getCategories } from "@/lib/skills/loader";
+import SkillSearch from "@/components/skills/SkillSearch";
+import { Badge } from "@/components/ui/badge";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: 'Skills',
+  title: "Skills",
   description:
-    'Browse and install open-source skills for Claude Code, OpenCode, and Cursor.',
+    "Browse and install open-source skills for Claude Code, OpenCode, and Cursor.",
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: 'Arcanea Skills',
-    description:
-      'Open-source skills for Claude Code, OpenCode, and Cursor.',
-    type: 'website',
+    title: "Arcanea Skills",
+    description: "Open-source skills for Claude Code, OpenCode, and Cursor.",
+    type: "website",
   },
   twitter: {
     images: DEFAULT_OG_IMAGES,
-    card: 'summary_large_image',
-    title: 'Arcanea Skills',
-    description:
-      'Open-source skills for Claude Code, OpenCode, and Cursor.',
+    card: "summary_large_image",
+    title: "Arcanea Skills",
+    description: "Open-source skills for Claude Code, OpenCode, and Cursor.",
   },
-  alternates: { canonical: '/skills' },
+  alternates: { canonical: "/skills" },
   robots: { index: true, follow: true },
 };
 
@@ -58,13 +56,21 @@ export default async function SkillsMarketplacePage() {
 
           {/* Stats row */}
           <div className="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
-            <Badge variant="crystal" size="md" icon={<Package className="h-3 w-3" />}>
+            <Badge
+              variant="crystal"
+              size="md"
+              icon={<Package className="h-3 w-3" />}
+            >
               {skills.length} Skills
             </Badge>
             <Badge variant="default" size="md">
-              {categories.length || '—'} Categories
+              {categories.length || "—"} Categories
             </Badge>
-            <Badge variant="gold" size="md" icon={<GitBranch className="h-3 w-3" />}>
+            <Badge
+              variant="gold"
+              size="md"
+              icon={<GitBranch className="h-3 w-3" />}
+            >
               MIT Licensed
             </Badge>
           </div>
@@ -81,8 +87,10 @@ export default async function SkillsMarketplacePage() {
               No skills found in the open library yet.
             </p>
             <p className="text-white/25 text-xs">
-              Skills live in{' '}
-              <code className="text-[var(--arc-brand-atlantean-teal)]/60">oss/skills/arcanea/</code>
+              Skills live in{" "}
+              <code className="text-[var(--arc-brand-atlantean-teal)]/60">
+                oss/skills/arcanea/
+              </code>
             </p>
           </div>
         )}
@@ -90,12 +98,13 @@ export default async function SkillsMarketplacePage() {
 
       {/* Footer CTA */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
-          <div className="rounded-2xl bg-gradient-to-br from-[var(--arc-brand-atlantean-teal)]/[0.08] via-white/[0.02] to-transparent border border-white/[0.06] backdrop-blur-sm p-8 sm:p-12 text-center">
+        <div className="rounded-2xl bg-gradient-to-br from-[var(--arc-brand-atlantean-teal)]/[0.08] via-white/[0.02] to-transparent border border-white/[0.06] backdrop-blur-sm p-8 sm:p-12 text-center">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-white/95 mb-3">
             Build your own skill
           </h2>
           <p className="text-white/50 max-w-xl mx-auto mb-6 text-sm leading-relaxed">
-            Skills are markdown files with frontmatter. Fork the repo, add your skill, open a PR.
+            Skills are markdown files with frontmatter. Fork the repo, add your
+            skill, open a PR.
           </p>
           <div className="flex items-center justify-center gap-3">
             <Link

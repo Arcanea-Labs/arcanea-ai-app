@@ -23,12 +23,12 @@ export const metadata: Metadata = {
 };
 
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: '13 Luminor Creative Agents',
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "13 Luminor Creative Agents",
   description:
-    'Luminors in development, creative design, writing, and research.',
-  url: 'https://arcanea.ai/luminors',
+    "Luminors in development, creative design, writing, and research.",
+  url: "https://arcanea.ai/luminors",
   numberOfItems: 13,
 };
 

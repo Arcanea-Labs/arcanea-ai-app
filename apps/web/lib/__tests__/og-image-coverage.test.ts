@@ -21,15 +21,21 @@
  * Run with: pnpm -C apps/web exec tsx --test lib/__tests__/og-image-coverage.test.ts
  */
 
-import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
-import { test } from 'node:test';
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { test } from "node:test";
 
-const APP_DIR = join(__dirname, '..', '..', 'app');
+const APP_DIR = join(__dirname, "..", "..", "app");
 
 /** Auth-gated routes: crawlers never see these, so no og:image is needed. */
-const PROTECTED_PREFIXES = ['/profile', '/onboarding', '/dashboard', '/settings', '/studio'];
+const PROTECTED_PREFIXES = [
+  "/profile",
+  "/onboarding",
+  "/dashboard",
+  "/settings",
+  "/studio",
+];
 
 /**
  * Pages allowed to lack an og:image. Keep this empty or minimal; every entry
@@ -37,26 +43,29 @@ const PROTECTED_PREFIXES = ['/profile', '/onboarding', '/dashboard', '/settings'
  */
 const ALLOW_LIST: Record<string, string> = {};
 
-const SEGMENT_IMAGE_FILE = /^(opengraph|twitter)-image\.(tsx|ts|jpg|jpeg|png|gif)$/;
+const SEGMENT_IMAGE_FILE =
+  /^(opengraph|twitter)-image\.(tsx|ts|jpg|jpeg|png|gif)$/;
 
 /** Route path for a page.tsx, e.g. app/(x)/blog/[slug]/page.tsx -> /blog/[slug]. */
 function routeOf(pageFile: string): string {
   const segments = relative(APP_DIR, pageFile)
     .split(sep)
     .slice(0, -1)
-    .filter((s) => !(s.startsWith('(') && s.endsWith(')')));
-  return '/' + segments.join('/');
+    .filter((s) => !(s.startsWith("(") && s.endsWith(")")));
+  return "/" + segments.join("/");
 }
 
 function isProtected(route: string): boolean {
-  return PROTECTED_PREFIXES.some((p) => route === p || route.startsWith(p + '/'));
+  return PROTECTED_PREFIXES.some(
+    (p) => route === p || route.startsWith(p + "/"),
+  );
 }
 
 function findPages(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) findPages(full, out);
-    else if (entry.name === 'page.tsx') out.push(full);
+    else if (entry.name === "page.tsx") out.push(full);
   }
   return out;
 }
@@ -68,18 +77,18 @@ export function openGraphBlocks(source: string): string[] {
   let m: RegExpExecArray | null;
   while ((m = key.exec(source))) {
     let i = m.index + m[0].length;
-    while (/\s/.test(source[i] ?? '')) i++;
-    if (source[i] !== '{') {
+    while (/\s/.test(source[i] ?? "")) i++;
+    if (source[i] !== "{") {
       // Not an object literal (e.g. a shared variable): take the rest of the line.
-      const eol = source.indexOf('\n', i);
+      const eol = source.indexOf("\n", i);
       blocks.push(source.slice(i, eol === -1 ? undefined : eol));
       continue;
     }
     let depth = 0;
     let j = i;
     for (; j < source.length; j++) {
-      if (source[j] === '{') depth++;
-      else if (source[j] === '}' && --depth === 0) break;
+      if (source[j] === "{") depth++;
+      else if (source[j] === "}" && --depth === 0) break;
     }
     blocks.push(source.slice(i, j + 1));
   }
@@ -94,7 +103,7 @@ export function sourceIsCovered(source: string): boolean {
 }
 
 function segmentHasImageFile(pageFile: string): boolean {
-  const dir = join(pageFile, '..');
+  const dir = join(pageFile, "..");
   return readdirSync(dir).some((f) => SEGMENT_IMAGE_FILE.test(f));
 }
 
@@ -103,56 +112,67 @@ function uncoveredRoutes(): string[] {
   for (const file of findPages(APP_DIR)) {
     const route = routeOf(file);
     if (isProtected(route)) continue;
-    if (sourceIsCovered(readFileSync(file, 'utf8'))) continue;
+    if (sourceIsCovered(readFileSync(file, "utf8"))) continue;
     if (segmentHasImageFile(file)) continue;
     uncovered.push(route);
   }
   return uncovered.sort();
 }
 
-test('detector: no openGraph key is covered', () => {
-  assert.equal(sourceIsCovered(`export const metadata = { title: 'x' };`), true);
-});
-
-test('detector: openGraph without images is uncovered', () => {
+test("detector: no openGraph key is covered", () => {
   assert.equal(
-    sourceIsCovered(`export const metadata = { openGraph: { title: 'x', url: '/y' } };`),
-    false,
-  );
-});
-
-test('detector: openGraph with images is covered', () => {
-  assert.equal(
-    sourceIsCovered(`export const metadata = { openGraph: { title: 'x', images: DEFAULT_OG_IMAGES } };`),
+    sourceIsCovered(`export const metadata = { title: 'x' };`),
     true,
   );
 });
 
-test('detector: one image-less block among several fails closed', () => {
+test("detector: openGraph without images is uncovered", () => {
+  assert.equal(
+    sourceIsCovered(
+      `export const metadata = { openGraph: { title: 'x', url: '/y' } };`,
+    ),
+    false,
+  );
+});
+
+test("detector: openGraph with images is covered", () => {
+  assert.equal(
+    sourceIsCovered(
+      `export const metadata = { openGraph: { title: 'x', images: DEFAULT_OG_IMAGES } };`,
+    ),
+    true,
+  );
+});
+
+test("detector: one image-less block among several fails closed", () => {
   const src = `
     return { openGraph: { images: [a] } };
     return { openGraph: { title: 'b' } };`;
   assert.equal(sourceIsCovered(src), false);
 });
 
-test('app dir is found and scanned', () => {
+test("app dir is found and scanned", () => {
   assert.ok(existsSync(APP_DIR));
-  assert.ok(findPages(APP_DIR).length > 50, 'expected many pages under app/');
+  assert.ok(findPages(APP_DIR).length > 50, "expected many pages under app/");
 });
 
-test('every public page resolves to an og:image', () => {
+test("every public page resolves to an og:image", () => {
   const uncovered = uncoveredRoutes().filter((r) => !(r in ALLOW_LIST));
   assert.deepEqual(
     uncovered,
     [],
     `${uncovered.length} public page(s) set openGraph without images and have no ` +
       `opengraph-image/twitter-image file. Add \`images: DEFAULT_OG_IMAGES\` (lib/og-defaults.ts) ` +
-      `or a segment opengraph-image:\n  ${uncovered.join('\n  ')}`,
+      `or a segment opengraph-image:\n  ${uncovered.join("\n  ")}`,
   );
 });
 
-test('allow-list has no stale entries', () => {
+test("allow-list has no stale entries", () => {
   const uncovered = new Set(uncoveredRoutes());
   const stale = Object.keys(ALLOW_LIST).filter((r) => !uncovered.has(r));
-  assert.deepEqual(stale, [], `allow-listed but already covered or missing: ${stale.join(', ')}`);
+  assert.deepEqual(
+    stale,
+    [],
+    `allow-listed but already covered or missing: ${stale.join(", ")}`,
+  );
 });

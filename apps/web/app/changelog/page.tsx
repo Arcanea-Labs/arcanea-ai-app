@@ -18,7 +18,14 @@ export const metadata: Metadata = {
 /*  Types & Constants                                                  */
 /* ------------------------------------------------------------------ */
 
-type Category = "feature" | "fix" | "design" | "performance" | "content" | "agents" | "infrastructure";
+type Category =
+  | "feature"
+  | "fix"
+  | "design"
+  | "performance"
+  | "content"
+  | "agents"
+  | "infrastructure";
 
 interface ChangelogEntry {
   date: string;
