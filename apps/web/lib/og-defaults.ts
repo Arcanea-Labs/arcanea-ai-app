@@ -8,18 +8,18 @@
 
 export const DEFAULT_OG_IMAGES = [
   {
-    url: '/brand/arcanea-og.jpg',
+    url: "/brand/arcanea-og.jpg",
     width: 1200,
     height: 630,
-    alt: 'Arcanea — Creative Intelligence Platform',
+    alt: "Arcanea — Creative Intelligence Platform",
   },
 ];
 
 export const ACADEMY_OG_IMAGES = [
   {
-    url: '/guardians/v3/aiyami-hero-v3.webp',
+    url: "/guardians/v3/aiyami-hero-v3.webp",
     width: 1024,
     height: 1024,
-    alt: 'Aiyami — Guardian of the Crown Gate',
+    alt: "Aiyami — Guardian of the Crown Gate",
   },
 ];
