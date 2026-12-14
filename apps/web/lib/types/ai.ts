@@ -33,7 +33,7 @@ export interface AIModelConfig {
 
 // Gemini-specific configuration
 export interface GeminiConfig extends AIModelConfig {
-  model?: "gemini-2.0-flash-exp" | "gemini-3.6-flash" | "gemini-1.5-pro";
+  model?: "gemini-3.6-flash";
   safetySettings?: SafetySettings[];
 }
 

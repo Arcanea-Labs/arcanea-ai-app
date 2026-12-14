@@ -5,7 +5,9 @@ import { test } from "node:test";
 
 /**
  * Fail-closed guard for issue #780: model IDs the vendors have retired (or
- * shut down and now silently reroute) must not appear in production paths.
+ * shut down and now silently reroute) must not appear anywhere in scanned
+ * source or config, with no per-file exceptions. The only place a retired ID
+ * may be written is RETIRED_MODEL_IDS below.
  * Source of truth for the dates: each vendor's deprecation page, checked
  * 2026-12-14. Only RETIRED / shut-down rows belong here; merely deprecated IDs
  * (gpt-4o, gemini-2.5-flash-image, claude-opus-4-5-*) are tracked elsewhere.
@@ -24,6 +26,8 @@ export const RETIRED_MODEL_IDS: readonly string[] = [
   "gemini-2.5-pro",
   "gemini-2.0-flash",
   "gemini-2.0-flash-001",
+  "gemini-2.0-flash-exp",
+  "gemini-1.5-pro",
   "gemini-2.5-flash-image-preview", // shut down 2026-01-15
   "gemini-3.1-flash-image-preview", // shut down 2026-06-25; stable code is gemini-3.1-flash-image
   // OpenAI: shut down 2026-12-11
@@ -37,13 +41,7 @@ export const RETIRED_MODEL_IDS: readonly string[] = [
 const REPO_ROOT = resolve(__dirname, "../../../../..");
 
 /** Roots scanned, relative to the repo root. */
-const SCAN_ROOTS = [
-  "apps/web/app",
-  "apps/web/components",
-  "apps/web/lib",
-  ".arcanea/config",
-  ".github/workflows",
-];
+const SCAN_ROOTS = ["apps/web", ".arcanea/config", ".github/workflows"];
 const PACKAGES_DIR = "packages";
 
 const SCANNED_EXTENSIONS = new Set([
@@ -66,14 +64,6 @@ const SKIPPED_DIRS = new Set([
   "tests",
 ]);
 const SELF = "retired-model-ids.test.ts";
-
-/**
- * Files allowed to keep a retired ID, each with the reason. models-data.ts is a
- * model-comparison catalog whose entries carry benchmark and price figures for
- * the old model; replacing the ID without the owner's new figures would invent
- * data, so it is flagged on #780 for the routing-matrix owner instead.
- */
-const ALLOWED_FILES = new Set(["apps/web/lib/models-data.ts"]);
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -162,7 +152,6 @@ test("no retired model ID appears in production source or config", () => {
       const found = line.match(pattern);
       if (found) {
         const rel = relative(REPO_ROOT, file).split(sep).join("/");
-        if (ALLOWED_FILES.has(rel)) return;
         offenders.push(
           `${rel}:${index + 1}  ${[...new Set(found)].join(", ")}`,
         );

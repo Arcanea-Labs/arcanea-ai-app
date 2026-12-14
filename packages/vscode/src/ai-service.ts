@@ -356,14 +356,6 @@ export const GATEWAY_MODELS: GatewayModel[] = [
     label: "OR: DeepSeek R1",
     tier: "reasoning",
   },
-  {
-    id: "arcanea-or-free",
-    provider: "openrouter",
-    modelId: "google/gemini-2.0-flash-exp:free",
-    label: "OR: Free Flash",
-    tier: "speed",
-    note: "Free",
-  },
 ];
 
 // Group by tier for UI
