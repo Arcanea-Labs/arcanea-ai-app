@@ -39,9 +39,13 @@ Scripts route through Turbo (`turbo run <task>`).
 pnpm build              # full monorepo
 pnpm dev:web            # web only (avoid — see Resource Management)
 pnpm test && pnpm lint && pnpm type-check
+pnpm type-check:web     # apps/web only: builds its workspace deps, then next typegen + tsc --noEmit
+pnpm build:web-deps     # build only the workspace packages apps/web imports (dist/ + .d.ts)
 ```
 
-ALWAYS run build after code changes. ALWAYS verify before committing. Node 22 via `.nvmrc` (engines allow `>=20`). pnpm@8.15.0 only — NEVER npm.
+ALWAYS run build after code changes. ALWAYS verify before committing. Node 24 via `.nvmrc` (engines `>=24`). pnpm as pinned in root `packageManager` (11.x) only — NEVER npm.
+
+`tsc --noEmit` run directly inside `apps/web` on a fresh clone fails with ~140 errors (`Cannot find module '@arcanea/design-system'`, `@arcanea/mcp-server/gateway`, `@starlight/multilingual`, ...). Those packages export types from `dist/`, which only exists after they are built. Use `pnpm type-check:web` (what CI runs), or run `pnpm build:web-deps` once first.
 
 ## Git Discipline
 
