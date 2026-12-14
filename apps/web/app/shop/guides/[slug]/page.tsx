@@ -74,7 +74,11 @@ export default async function GuidePage({
                   <a
                     href={href}
                     target={href?.startsWith("http") ? "_blank" : undefined}
-                    rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                    rel={
+                      href?.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="shop-text-link"
                   >
                     {children}

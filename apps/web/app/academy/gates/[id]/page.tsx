@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 import {
   PhArrowRight,
@@ -17,26 +17,30 @@ import {
   PhLeaf,
   PhEye,
   PhCrown,
-} from '@/lib/phosphor-icons';
-import {
-  GATES,
-  GATE_ORDER,
-  resolveGate,
-  type GateData,
-} from '@/lib/gates';
-import { getCourseForGate } from '@/lib/courses';
-import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
+} from "@/lib/phosphor-icons";
+import { GATES, GATE_ORDER, resolveGate, type GateData } from "@/lib/gates";
+import { getCourseForGate } from "@/lib/courses";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 // ── Element icon helper ───────────────────────────────────────────────────────
 
-function ElementIcon({ element, className }: { element: string; className?: string }) {
-  const cls = className ?? 'w-5 h-5';
-  if (element.includes('Fire') || element.includes('Light')) return <PhFire className={cls} />;
-  if (element.includes('Water')) return <PhWaves className={cls} />;
-  if (element.includes('Wind')) return <PhWind className={cls} />;
-  if (element.includes('Earth')) return <PhLeaf className={cls} />;
-  if (element.includes('Spirit') || element.includes('Void')) return <PhEye className={cls} />;
-  if (element.includes('Crown') || element.includes('All')) return <PhCrown className={cls} />;
+function ElementIcon({
+  element,
+  className,
+}: {
+  element: string;
+  className?: string;
+}) {
+  const cls = className ?? "w-5 h-5";
+  if (element.includes("Fire") || element.includes("Light"))
+    return <PhFire className={cls} />;
+  if (element.includes("Water")) return <PhWaves className={cls} />;
+  if (element.includes("Wind")) return <PhWind className={cls} />;
+  if (element.includes("Earth")) return <PhLeaf className={cls} />;
+  if (element.includes("Spirit") || element.includes("Void"))
+    return <PhEye className={cls} />;
+  if (element.includes("Crown") || element.includes("All"))
+    return <PhCrown className={cls} />;
   return <PhStar className={cls} />;
 }
 
@@ -49,7 +53,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const gate = resolveGate(id);
-  if (!gate) return { title: 'Gate Not Found | Academy' };
+  if (!gate) return { title: "Gate Not Found | Academy" };
 
   return {
     title: `${gate.name} Gate | Academy`,
@@ -58,7 +62,7 @@ export async function generateMetadata({
       images: DEFAULT_OG_IMAGES,
       title: `${gate.name} Gate | Academy`,
       description: `"${gate.quote}" — ${gate.guardian}, Guardian of the ${gate.name} Gate.`,
-      type: 'website',
+      type: "website",
     },
   };
 }
@@ -68,7 +72,10 @@ export async function generateMetadata({
 function GateHero({ gate }: { gate: GateData }) {
   return (
     <section className="relative mb-10 overflow-hidden rounded-3xl liquid-glass-elevated border border-white/[0.08] p-10 md:p-14">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
         <div
           className="absolute -left-16 -top-16 h-64 w-64 rounded-full blur-[120px]"
           style={{ backgroundColor: gate.glowColor }}
@@ -81,8 +88,14 @@ function GateHero({ gate }: { gate: GateData }) {
 
       {/* Gate badge */}
       <div className="mb-6 inline-flex items-center gap-2 rounded-full liquid-glass border border-white/[0.08] px-4 py-1.5">
-        <div className="h-2 w-2 rounded-full animate-pulse" style={{ backgroundColor: gate.color }} />
-        <span className="font-mono text-[11px] tracking-[0.25em] uppercase" style={{ color: gate.color }}>
+        <div
+          className="h-2 w-2 rounded-full animate-pulse"
+          style={{ backgroundColor: gate.color }}
+        />
+        <span
+          className="font-mono text-[11px] tracking-[0.25em] uppercase"
+          style={{ color: gate.color }}
+        >
           Gate {gate.number} of 10
         </span>
       </div>
@@ -90,7 +103,9 @@ function GateHero({ gate }: { gate: GateData }) {
       <h1 className="font-display mb-3 text-5xl font-bold tracking-tight md:text-6xl lg:text-7xl">
         <span
           className="bg-clip-text text-transparent"
-          style={{ backgroundImage: `linear-gradient(135deg, ${gate.color}, white, ${gate.color}80)` }}
+          style={{
+            backgroundImage: `linear-gradient(135deg, ${gate.color}, white, ${gate.color}80)`,
+          }}
         >
           {gate.name}
         </span>
@@ -98,8 +113,12 @@ function GateHero({ gate }: { gate: GateData }) {
 
       <div className="mb-2 flex items-center gap-2">
         <ElementIcon element={gate.element} className="w-4 h-4" />
-        <span className="text-sm text-text-secondary">{gate.element} Element</span>
-        <span className="text-text-muted mx-1" aria-hidden="true">·</span>
+        <span className="text-sm text-text-secondary">
+          {gate.element} Element
+        </span>
+        <span className="text-text-muted mx-1" aria-hidden="true">
+          ·
+        </span>
         <span className="text-sm text-text-secondary">{gate.domain}</span>
       </div>
 
@@ -107,7 +126,10 @@ function GateHero({ gate }: { gate: GateData }) {
         {gate.description}
       </p>
 
-      <blockquote className="mb-8 border-l-2 pl-4 italic text-text-secondary" style={{ borderColor: gate.color }}>
+      <blockquote
+        className="mb-8 border-l-2 pl-4 italic text-text-secondary"
+        style={{ borderColor: gate.color }}
+      >
         <p className="font-body text-lg">&ldquo;{gate.quote}&rdquo;</p>
         <footer className="mt-1 text-xs text-text-muted not-italic">
           — {gate.guardian}, Guardian of the {gate.name} Gate
@@ -137,21 +159,31 @@ function GateHero({ gate }: { gate: GateData }) {
 
 function GuardianAndGodbeast({ gate }: { gate: GateData }) {
   const rankDesc =
-    gate.rank === 'Apprentice' ? 'all journeys begin'
-    : gate.rank === 'Mage' ? 'deeper skill awakens'
-    : gate.rank === 'Master' ? 'true mastery takes form'
-    : gate.rank === 'Archmage' ? 'wisdom approaches its fullness'
-    : 'the journey becomes the teacher itself';
+    gate.rank === "Apprentice"
+      ? "all journeys begin"
+      : gate.rank === "Mage"
+        ? "deeper skill awakens"
+        : gate.rank === "Master"
+          ? "true mastery takes form"
+          : gate.rank === "Archmage"
+            ? "wisdom approaches its fullness"
+            : "the journey becomes the teacher itself";
 
   return (
     <div className="mb-8 grid gap-6 md:grid-cols-2">
       <div className="rounded-2xl liquid-glass border border-white/[0.06] p-7">
-        <p className="mb-1 font-mono text-[10px] tracking-[0.25em] uppercase" style={{ color: gate.color }}>
+        <p
+          className="mb-1 font-mono text-[10px] tracking-[0.25em] uppercase"
+          style={{ color: gate.color }}
+        >
           Guardian
         </p>
-        <h2 className="font-display mb-3 text-2xl font-bold">{gate.guardian}</h2>
+        <h2 className="font-display mb-3 text-2xl font-bold">
+          {gate.guardian}
+        </h2>
         <p className="text-sm text-text-secondary leading-relaxed">
-          {gate.guardian} is the keeper of the {gate.name} Gate. As Guardian, {gate.guardian} guides creators through the domain of{' '}
+          {gate.guardian} is the keeper of the {gate.name} Gate. As Guardian,{" "}
+          {gate.guardian} guides creators through the domain of{" "}
           {gate.domain.toLowerCase()} — the threshold where {rankDesc}.
         </p>
         <div className="mt-4">
@@ -165,11 +197,18 @@ function GuardianAndGodbeast({ gate }: { gate: GateData }) {
       </div>
 
       <div className="rounded-2xl liquid-glass border border-white/[0.06] p-7">
-        <p className="mb-1 font-mono text-[10px] tracking-[0.25em] uppercase" style={{ color: gate.color }}>
+        <p
+          className="mb-1 font-mono text-[10px] tracking-[0.25em] uppercase"
+          style={{ color: gate.color }}
+        >
           Godbeast
         </p>
-        <h2 className="font-display mb-3 text-2xl font-bold">{gate.godbeast}</h2>
-        <p className="text-sm text-text-secondary leading-relaxed">{gate.godBeastDesc}</p>
+        <h2 className="font-display mb-3 text-2xl font-bold">
+          {gate.godbeast}
+        </h2>
+        <p className="text-sm text-text-secondary leading-relaxed">
+          {gate.godBeastDesc}
+        </p>
       </div>
     </div>
   );
@@ -178,7 +217,8 @@ function GuardianAndGodbeast({ gate }: { gate: GateData }) {
 function GateNav({ gate }: { gate: GateData }) {
   const gateIndex = GATE_ORDER.indexOf(gate.id);
   const prevGate = gateIndex > 0 ? GATES[GATE_ORDER[gateIndex - 1]] : null;
-  const nextGate = gateIndex < GATE_ORDER.length - 1 ? GATES[GATE_ORDER[gateIndex + 1]] : null;
+  const nextGate =
+    gateIndex < GATE_ORDER.length - 1 ? GATES[GATE_ORDER[gateIndex + 1]] : null;
 
   return (
     <nav
@@ -192,8 +232,15 @@ function GateNav({ gate }: { gate: GateData }) {
         >
           <PhArrowLeft className="w-4 h-4 text-text-muted group-hover:-translate-x-0.5 transition-transform" />
           <div>
-            <p className="text-[10px] text-text-muted font-mono uppercase tracking-widest">Gate {prevGate.number}</p>
-            <p className="font-display font-semibold text-sm" style={{ color: prevGate.color }}>{prevGate.name}</p>
+            <p className="text-[10px] text-text-muted font-mono uppercase tracking-widest">
+              Gate {prevGate.number}
+            </p>
+            <p
+              className="font-display font-semibold text-sm"
+              style={{ color: prevGate.color }}
+            >
+              {prevGate.name}
+            </p>
           </div>
         </Link>
       ) : (
@@ -213,8 +260,15 @@ function GateNav({ gate }: { gate: GateData }) {
           className="group flex items-center gap-3 rounded-2xl liquid-glass border border-white/[0.06] px-5 py-4 hover:border-white/[0.12] transition-all duration-300 justify-end"
         >
           <div className="text-right">
-            <p className="text-[10px] text-text-muted font-mono uppercase tracking-widest">Gate {nextGate.number}</p>
-            <p className="font-display font-semibold text-sm" style={{ color: nextGate.color }}>{nextGate.name}</p>
+            <p className="text-[10px] text-text-muted font-mono uppercase tracking-widest">
+              Gate {nextGate.number}
+            </p>
+            <p
+              className="font-display font-semibold text-sm"
+              style={{ color: nextGate.color }}
+            >
+              {nextGate.name}
+            </p>
           </div>
           <PhArrowRight className="w-4 h-4 text-text-muted group-hover:translate-x-0.5 transition-transform" />
         </Link>
@@ -237,32 +291,66 @@ export default async function GateDetailPage({
   if (!gate) notFound();
 
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
+    "@context": "https://schema.org",
+    "@type": "Course",
     name: `${gate.name} — Gate ${gate.number}`,
     description: gate.description,
     url: `https://arcanea.ai/academy/gates/${id}`,
-    provider: { '@type': 'Organization', name: 'Arcanean Academy', url: 'https://arcanea.ai/academy' },
+    provider: {
+      "@type": "Organization",
+      name: "Arcanean Academy",
+      url: "https://arcanea.ai/academy",
+    },
     breadcrumb: {
-      '@type': 'BreadcrumbList',
+      "@type": "BreadcrumbList",
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Academy', item: 'https://arcanea.ai/academy' },
-        { '@type': 'ListItem', position: 2, name: 'Gates', item: 'https://arcanea.ai/academy/gates' },
-        { '@type': 'ListItem', position: 3, name: gate.name, item: `https://arcanea.ai/academy/gates/${id}` },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Academy",
+          item: "https://arcanea.ai/academy",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Gates",
+          item: "https://arcanea.ai/academy/gates",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: gate.name,
+          item: `https://arcanea.ai/academy/gates/${id}`,
+        },
       ],
     },
   };
 
   return (
     <div className="relative min-h-screen">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <main className="mx-auto max-w-5xl px-6 pb-24 pt-8">
-
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs text-text-muted">
-          <Link href="/academy" className="hover:text-text-secondary transition-colors">Academy</Link>
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-8 flex items-center gap-2 text-xs text-text-muted"
+        >
+          <Link
+            href="/academy"
+            className="hover:text-text-secondary transition-colors"
+          >
+            Academy
+          </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/academy/gates" className="hover:text-text-secondary transition-colors">Gates</Link>
+          <Link
+            href="/academy/gates"
+            className="hover:text-text-secondary transition-colors"
+          >
+            Gates
+          </Link>
           <span aria-hidden="true">/</span>
           <span className="text-text-secondary">{gate.name}</span>
         </nav>
@@ -280,16 +368,26 @@ export default async function GateDetailPage({
               <ElementIcon element={gate.element} className="w-5 h-5" />
             </div>
             <div>
-              <p className="font-mono text-[10px] tracking-[0.25em] uppercase" style={{ color: gate.color }}>Element</p>
+              <p
+                className="font-mono text-[10px] tracking-[0.25em] uppercase"
+                style={{ color: gate.color }}
+              >
+                Element
+              </p>
               <h2 className="font-display text-xl font-bold">{gate.element}</h2>
             </div>
           </div>
-          <p className="text-sm text-text-secondary leading-relaxed">{gate.elementDesc}</p>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            {gate.elementDesc}
+          </p>
         </div>
 
         {/* Core Teachings */}
         <div className="mb-8 rounded-2xl liquid-glass border border-white/[0.06] p-7">
-          <p className="mb-5 font-mono text-[10px] tracking-[0.25em] uppercase" style={{ color: gate.color }}>
+          <p
+            className="mb-5 font-mono text-[10px] tracking-[0.25em] uppercase"
+            style={{ color: gate.color }}
+          >
             Core Teachings
           </p>
           <ul className="space-y-4">
@@ -297,11 +395,16 @@ export default async function GateDetailPage({
               <li key={i} className="flex items-start gap-3">
                 <div
                   className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
-                  style={{ backgroundColor: `${gate.color}20`, color: gate.color }}
+                  style={{
+                    backgroundColor: `${gate.color}20`,
+                    color: gate.color,
+                  }}
                 >
                   {i + 1}
                 </div>
-                <p className="font-body text-base text-text-secondary leading-relaxed">{teaching}</p>
+                <p className="font-body text-base text-text-secondary leading-relaxed">
+                  {teaching}
+                </p>
               </li>
             ))}
           </ul>
@@ -309,23 +412,37 @@ export default async function GateDetailPage({
 
         {/* Gate Practices */}
         <div className="mb-8 rounded-2xl liquid-glass border border-white/[0.06] p-7">
-          <p className="mb-5 font-mono text-[10px] tracking-[0.25em] uppercase" style={{ color: gate.color }}>
+          <p
+            className="mb-5 font-mono text-[10px] tracking-[0.25em] uppercase"
+            style={{ color: gate.color }}
+          >
             Gate Practices
           </p>
           <ul className="space-y-3">
             {gate.practices.map((practice, i) => (
               <li key={i} className="flex items-start gap-3">
-                <PhSparkle className="mt-0.5 w-4 h-4 shrink-0" style={{ color: gate.color }} />
-                <p className="text-sm text-text-secondary leading-relaxed">{practice}</p>
+                <PhSparkle
+                  className="mt-0.5 w-4 h-4 shrink-0"
+                  style={{ color: gate.color }}
+                />
+                <p className="text-sm text-text-secondary leading-relaxed">
+                  {practice}
+                </p>
               </li>
             ))}
           </ul>
 
           <div
             className="mt-6 rounded-xl p-4 text-sm"
-            style={{ backgroundColor: `${gate.color}10`, borderLeft: `2px solid ${gate.color}40` }}
+            style={{
+              backgroundColor: `${gate.color}10`,
+              borderLeft: `2px solid ${gate.color}40`,
+            }}
           >
-            <p className="font-mono text-[10px] uppercase tracking-widest mb-1" style={{ color: gate.color }}>
+            <p
+              className="font-mono text-[10px] uppercase tracking-widest mb-1"
+              style={{ color: gate.color }}
+            >
               Opens With
             </p>
             <p className="text-text-secondary">{gate.opensWith}</p>
@@ -336,7 +453,9 @@ export default async function GateDetailPage({
         {(() => {
           const course = getCourseForGate(gate.number);
           return (
-            <div className={`mb-12 grid gap-4 ${course ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
+            <div
+              className={`mb-12 grid gap-4 ${course ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+            >
               {course && (
                 <Link
                   href={`/academy/courses/${course.slug}`}
@@ -344,7 +463,10 @@ export default async function GateDetailPage({
                   style={{ borderColor: `${gate.color}15` }}
                 >
                   <div className="flex items-center gap-3">
-                    <PhSparkle className="w-5 h-5" style={{ color: gate.color }} />
+                    <PhSparkle
+                      className="w-5 h-5"
+                      style={{ color: gate.color }}
+                    />
                     <div>
                       <p className="text-xs text-text-muted">Course</p>
                       <p className="font-semibold text-sm">{course.title}</p>
@@ -361,7 +483,9 @@ export default async function GateDetailPage({
                   <PhBookOpen className="w-5 h-5 text-text-muted" />
                   <div>
                     <p className="text-xs text-text-muted">Lore</p>
-                    <p className="font-semibold text-sm">{gate.guardian} — Full Profile</p>
+                    <p className="font-semibold text-sm">
+                      {gate.guardian} — Full Profile
+                    </p>
                   </div>
                 </div>
                 <PhArrowRight className="w-4 h-4 text-text-muted group-hover:translate-x-0.5 transition-transform" />

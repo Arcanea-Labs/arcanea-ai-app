@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { COURSES, getCourse } from '@/lib/courses';
-import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { COURSES, getCourse } from "@/lib/courses";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 // ── Metadata ─────────────────────────────────────────────────────────────────
 
@@ -16,7 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const course = getCourse(slug);
-  if (!course) return { title: 'Course Not Found' };
+  if (!course) return { title: "Course Not Found" };
 
   return {
     title: `${course.title} — Academy Course`,
@@ -32,22 +32,25 @@ export async function generateMetadata({
 // ── Lesson type labels ───────────────────────────────────────────────────────
 
 const LESSON_TYPES: Record<string, { label: string; icon: string }> = {
-  reading: { label: 'Reading', icon: '📖' },
-  exercise: { label: 'Exercise', icon: '✏️' },
-  reflection: { label: 'Reflection', icon: '🪞' },
-  practice: { label: 'Practice', icon: '🎯' },
+  reading: { label: "Reading", icon: "📖" },
+  exercise: { label: "Exercise", icon: "✏️" },
+  reflection: { label: "Reflection", icon: "🪞" },
+  practice: { label: "Practice", icon: "🎯" },
 };
 
 const DIFFICULTY_LABELS: Record<string, { label: string; color: string }> = {
-  beginner: { label: 'Beginner', color: 'var(--arc-wind)' },
-  intermediate: { label: 'Intermediate', color: 'var(--arc-brand-arcanean-gold)' },
-  advanced: { label: 'Advanced', color: 'var(--arc-void)' },
+  beginner: { label: "Beginner", color: "var(--arc-wind)" },
+  intermediate: {
+    label: "Intermediate",
+    color: "var(--arc-brand-arcanean-gold)",
+  },
+  advanced: { label: "Advanced", color: "var(--arc-void)" },
 };
 
 // ── Simple markdown renderer (headings, paragraphs, bold, lists, blockquotes)
 
 function renderMarkdown(md: string) {
-  const lines = md.split('\n');
+  const lines = md.split("\n");
   const elements: React.ReactNode[] = [];
   let listItems: string[] = [];
   let blockquoteLines: string[] = [];
@@ -90,7 +93,7 @@ function renderMarkdown(md: string) {
     // Bold (**text**)
     const parts = text.split(/(\*\*[^*]+\*\*)/g);
     return parts.map((part, i) => {
-      if (part.startsWith('**') && part.endsWith('**')) {
+      if (part.startsWith("**") && part.endsWith("**")) {
         return (
           <strong key={i} className="font-semibold text-white/90">
             {part.slice(2, -2)}
@@ -105,7 +108,7 @@ function renderMarkdown(md: string) {
     const trimmed = line.trim();
 
     // Blockquote
-    if (trimmed.startsWith('> ')) {
+    if (trimmed.startsWith("> ")) {
       flushList();
       blockquoteLines.push(trimmed.slice(2));
       continue;
@@ -113,19 +116,25 @@ function renderMarkdown(md: string) {
     flushBlockquote();
 
     // Heading
-    if (trimmed.startsWith('### ')) {
+    if (trimmed.startsWith("### ")) {
       flushList();
       elements.push(
-        <h4 key={key++} className="mb-3 mt-6 font-display text-base font-semibold text-white/90">
+        <h4
+          key={key++}
+          className="mb-3 mt-6 font-display text-base font-semibold text-white/90"
+        >
           {trimmed.slice(4)}
         </h4>,
       );
       continue;
     }
-    if (trimmed.startsWith('## ')) {
+    if (trimmed.startsWith("## ")) {
       flushList();
       elements.push(
-        <h3 key={key++} className="mb-3 mt-8 font-display text-lg font-bold text-white">
+        <h3
+          key={key++}
+          className="mb-3 mt-8 font-display text-lg font-bold text-white"
+        >
           {trimmed.slice(3)}
         </h3>,
       );
@@ -133,23 +142,21 @@ function renderMarkdown(md: string) {
     }
 
     // Horizontal rule
-    if (trimmed === '---') {
+    if (trimmed === "---") {
       flushList();
-      elements.push(
-        <hr key={key++} className="my-6 border-white/[0.06]" />,
-      );
+      elements.push(<hr key={key++} className="my-6 border-white/[0.06]" />);
       continue;
     }
 
     // List item
-    if (trimmed.startsWith('- ') || /^\d+\.\s/.test(trimmed)) {
-      const content = trimmed.replace(/^[-\d]+[.)]\s*/, '');
+    if (trimmed.startsWith("- ") || /^\d+\.\s/.test(trimmed)) {
+      const content = trimmed.replace(/^[-\d]+[.)]\s*/, "");
       listItems.push(content);
       continue;
     }
 
     // Empty line
-    if (trimmed === '') {
+    if (trimmed === "") {
       flushList();
       continue;
     }
@@ -157,7 +164,10 @@ function renderMarkdown(md: string) {
     // Paragraph
     flushList();
     elements.push(
-      <p key={key++} className="mb-3 text-sm text-text-secondary leading-relaxed">
+      <p
+        key={key++}
+        className="mb-3 text-sm text-text-secondary leading-relaxed"
+      >
         {renderInline(trimmed)}
       </p>,
     );
@@ -183,27 +193,42 @@ export default async function CourseDetailPage({
   const diff = DIFFICULTY_LABELS[course.difficulty];
 
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
+    "@context": "https://schema.org",
+    "@type": "Course",
     name: course.title,
     description: course.description,
     url: `https://arcanea.ai/academy/courses/${slug}`,
     provider: {
-      '@type': 'Organization',
-      name: 'Arcanean Academy',
-      url: 'https://arcanea.ai/academy',
+      "@type": "Organization",
+      name: "Arcanean Academy",
+      url: "https://arcanea.ai/academy",
     },
     hasCourseInstance: {
-      '@type': 'CourseInstance',
-      courseMode: 'online',
+      "@type": "CourseInstance",
+      courseMode: "online",
       duration: course.duration,
     },
     breadcrumb: {
-      '@type': 'BreadcrumbList',
+      "@type": "BreadcrumbList",
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Academy', item: 'https://arcanea.ai/academy' },
-        { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://arcanea.ai/academy/courses' },
-        { '@type': 'ListItem', position: 3, name: course.title, item: `https://arcanea.ai/academy/courses/${slug}` },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Academy",
+          item: "https://arcanea.ai/academy",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Courses",
+          item: "https://arcanea.ai/academy/courses",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: course.title,
+          item: `https://arcanea.ai/academy/courses/${slug}`,
+        },
       ],
     },
   };
@@ -211,7 +236,8 @@ export default async function CourseDetailPage({
   // Find prev/next courses
   const courseIndex = COURSES.findIndex((c) => c.slug === slug);
   const prevCourse = courseIndex > 0 ? COURSES[courseIndex - 1] : null;
-  const nextCourse = courseIndex < COURSES.length - 1 ? COURSES[courseIndex + 1] : null;
+  const nextCourse =
+    courseIndex < COURSES.length - 1 ? COURSES[courseIndex + 1] : null;
 
   return (
     <div className="relative min-h-screen">
@@ -225,11 +251,17 @@ export default async function CourseDetailPage({
           aria-label="Breadcrumb"
           className="mb-8 flex items-center gap-2 text-xs text-text-muted"
         >
-          <Link href="/academy" className="transition-colors hover:text-text-secondary">
+          <Link
+            href="/academy"
+            className="transition-colors hover:text-text-secondary"
+          >
             Academy
           </Link>
           <span aria-hidden="true">/</span>
-          <Link href="/academy/courses" className="transition-colors hover:text-text-secondary">
+          <Link
+            href="/academy/courses"
+            className="transition-colors hover:text-text-secondary"
+          >
             Courses
           </Link>
           <span aria-hidden="true">/</span>
@@ -239,7 +271,10 @@ export default async function CourseDetailPage({
         {/* Course Header */}
         <section className="mb-12 rounded-3xl border border-white/[0.08] bg-white/[0.02] p-8 md:p-12 backdrop-blur-md relative overflow-hidden">
           {/* Glow */}
-          <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+          <div
+            className="pointer-events-none absolute inset-0 -z-10"
+            aria-hidden="true"
+          >
             <div
               className="absolute -left-16 -top-16 h-64 w-64 rounded-full blur-[120px]"
               style={{ backgroundColor: `${course.color}30` }}
@@ -296,7 +331,9 @@ export default async function CourseDetailPage({
 
         {/* Outcomes */}
         <section className="mb-10 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-7">
-          <h2 className="mb-4 font-display text-lg font-bold">What You Will Learn</h2>
+          <h2 className="mb-4 font-display text-lg font-bold">
+            What You Will Learn
+          </h2>
           <ul className="space-y-2">
             {course.outcomes.map((outcome, i) => (
               <li key={i} className="flex items-start gap-3">

@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { BLOG_POSTS, getBlogPost } from "@/lib/blog-data";
 import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -170,7 +170,6 @@ const Icons: Record<string, React.FC<InlineSvgProps>> = {
   ),
 };
 
-
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -223,22 +222,22 @@ export default async function BlogPostPage({ params }: PageProps) {
   const contentSections = post.content.split("\n\n").filter(Boolean);
 
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+    "@context": "https://schema.org",
+    "@type": "Article",
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: { '@type': 'Person', name: post.author },
+    author: { "@type": "Person", name: post.author },
     publisher: {
-      '@type': 'Organization',
-      name: 'Arcanea',
-      url: 'https://arcanea.ai',
+      "@type": "Organization",
+      name: "Arcanea",
+      url: "https://arcanea.ai",
     },
     mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `https://arcanea.ai/blog/${slug}`,
+      "@type": "WebPage",
+      "@id": `https://arcanea.ai/blog/${slug}`,
     },
-    keywords: post.tags.join(', '),
+    keywords: post.tags.join(", "),
   };
 
   return (
@@ -409,7 +408,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                   >
                     {parts.map((part, i) =>
                       i % 2 === 1 ? (
-                        <strong key={i} className="text-white font-semibold">{part}</strong>
+                        <strong key={i} className="text-white font-semibold">
+                          {part}
+                        </strong>
                       ) : (
                         part
                       ),

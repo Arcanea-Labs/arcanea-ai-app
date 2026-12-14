@@ -1,23 +1,29 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { getAgent, getAgentStats, getRelatedAgents } from '@/lib/registry/queries';
-import { AgentCard } from '@/components/registry/AgentCard';
-import { AgentHeader } from '@/components/registry/AgentHeader';
-import { DeployPanel } from '@/components/registry/DeployPanel';
-import { StatsStrip } from '@/components/registry/StatsStrip';
-import { DEFAULT_OG_IMAGES } from '@/lib/og-defaults';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import {
+  getAgent,
+  getAgentStats,
+  getRelatedAgents,
+} from "@/lib/registry/queries";
+import { AgentCard } from "@/components/registry/AgentCard";
+import { AgentHeader } from "@/components/registry/AgentHeader";
+import { DeployPanel } from "@/components/registry/DeployPanel";
+import { StatsStrip } from "@/components/registry/StatsStrip";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { id } = await params;
   const agent = await getAgent(id);
   if (!agent) {
-    return { title: 'Agent not found — Arcanea Registry' };
+    return { title: "Agent not found — Arcanea Registry" };
   }
   return {
     title: `${agent.name} — Arcanea Registry`,
@@ -26,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       images: DEFAULT_OG_IMAGES,
       title: `${agent.name} — ${agent.title}`,
       description: agent.description,
-      type: 'website',
+      type: "website",
     },
   };
 }
@@ -52,8 +58,18 @@ export default async function AgentDetailPage({ params }: PageProps) {
             href="/registry"
             className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-white/40 transition-colors hover:text-white/70"
           >
-            <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M19 12H5M12 19l-7-7 7-7" strokeLinecap="round" strokeLinejoin="round" />
+            <svg
+              className="h-3 w-3"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path
+                d="M19 12H5M12 19l-7-7 7-7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             Registry
           </Link>
@@ -73,9 +89,13 @@ export default async function AgentDetailPage({ params }: PageProps) {
               <h2 className="mb-4 font-mono text-[10px] uppercase tracking-wider text-white/40">
                 About
               </h2>
-              <p className="text-lg leading-relaxed text-white/70">{agent.description}</p>
+              <p className="text-lg leading-relaxed text-white/70">
+                {agent.description}
+              </p>
               {agent.long_description && (
-                <p className="mt-4 leading-relaxed text-white/60">{agent.long_description}</p>
+                <p className="mt-4 leading-relaxed text-white/60">
+                  {agent.long_description}
+                </p>
               )}
             </div>
 
@@ -125,9 +145,17 @@ export default async function AgentDetailPage({ params }: PageProps) {
                 <MetaRow label="Version" value={agent.version} mono />
                 <MetaRow label="License" value={agent.license} />
                 <MetaRow label="Category" value={agent.category} />
-                <MetaRow label="Access" value={agent.is_open ? 'Open · Free' : 'Restricted'} />
+                <MetaRow
+                  label="Access"
+                  value={agent.is_open ? "Open · Free" : "Restricted"}
+                />
                 {agent.source_url && (
-                  <MetaRow label="Source" value={agent.source_url} mono href={agent.source_url} />
+                  <MetaRow
+                    label="Source"
+                    value={agent.source_url}
+                    mono
+                    href={agent.source_url}
+                  />
                 )}
               </dl>
             </div>
@@ -142,7 +170,9 @@ export default async function AgentDetailPage({ params }: PageProps) {
         {/* Related agents */}
         {related.length > 0 && (
           <div className="mt-20 border-t border-white/[0.06] pt-16">
-            <h2 className="mb-8 font-display text-2xl text-white">Related agents</h2>
+            <h2 className="mb-8 font-display text-2xl text-white">
+              Related agents
+            </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
               {related.map((a, i) => (
                 <AgentCard key={a.id} agent={a} index={i} />
@@ -166,13 +196,20 @@ function MetaRow({
   mono?: boolean;
   href?: string;
 }) {
-  const valueClass = `text-sm text-white/80 ${mono ? 'font-mono text-xs' : ''}`;
+  const valueClass = `text-sm text-white/80 ${mono ? "font-mono text-xs" : ""}`;
   return (
     <div className="flex items-center justify-between px-5 py-3.5">
-      <dt className="font-mono text-[10px] uppercase tracking-wider text-white/40">{label}</dt>
+      <dt className="font-mono text-[10px] uppercase tracking-wider text-white/40">
+        {label}
+      </dt>
       <dd className={valueClass}>
         {href ? (
-          <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--arc-brand-atlantean-teal)]">
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--arc-brand-atlantean-teal)]"
+          >
             {value}
           </a>
         ) : (
