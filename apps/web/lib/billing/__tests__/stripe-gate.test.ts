@@ -68,9 +68,13 @@ test("a Stripe key and price id alone do not open credit-pack checkout", () => {
 });
 
 test("credit-pack checkout opens only with switch, key and price id", () => {
-  const env = { ARCANEA_BILLING_ENABLED: "true", STRIPE_SECRET_KEY: "sk_test_x" };
+  const env = {
+    ARCANEA_BILLING_ENABLED: "true",
+    STRIPE_SECRET_KEY: "sk_test_x",
+  };
   assert.equal(
-    (stripeCreditCheckoutGate("price_pack", {}) as { refusal?: string }).refusal,
+    (stripeCreditCheckoutGate("price_pack", {}) as { refusal?: string })
+      .refusal,
     "billing_disabled",
   );
   assert.equal(

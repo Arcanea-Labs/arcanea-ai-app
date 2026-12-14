@@ -50,7 +50,10 @@ export async function POST(req: NextRequest) {
 
     if (!parsed.success) {
       return NextResponse.json(
-        { error: "Invalid request", details: parsed.error.flatten().fieldErrors },
+        {
+          error: "Invalid request",
+          details: parsed.error.flatten().fieldErrors,
+        },
         { status: 400 },
       );
     }
@@ -85,8 +88,7 @@ export async function POST(req: NextRequest) {
     }
     const stripeKey = gate.secretKey;
 
-    const siteUrl =
-      process.env.NEXT_PUBLIC_SITE_URL || "https://arcanea.ai";
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://arcanea.ai";
 
     const Stripe = (await import("stripe")).default;
     const stripe = new Stripe(stripeKey);
@@ -97,8 +99,7 @@ export async function POST(req: NextRequest) {
       line_items: [{ price: gate.priceId, quantity: 1 }],
       success_url:
         successUrl || `${siteUrl}/studio?payment=success&pack=${packId}`,
-      cancel_url:
-        cancelUrl || `${siteUrl}/pricing?payment=cancelled`,
+      cancel_url: cancelUrl || `${siteUrl}/pricing?payment=cancelled`,
       customer_email: user.email,
       metadata: {
         user_id: user.id,
@@ -125,8 +126,7 @@ export async function POST(req: NextRequest) {
       amountUsd: pack.priceUsd,
     });
   } catch (error: unknown) {
-    const message =
-      error instanceof Error ? error.message : "Checkout failed";
+    const message = error instanceof Error ? error.message : "Checkout failed";
     console.error("Credits checkout error:", message);
     return NextResponse.json({ error: message }, { status: 500 });
   }
