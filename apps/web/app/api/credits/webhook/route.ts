@@ -366,7 +366,13 @@ export async function POST(req: Request) {
       const message =
         error instanceof Error ? error.message : "Webhook handler error";
       console.error("Stripe webhook processing error:", message);
-      return NextResponse.json({ received: true, error: message });
+      // A 2xx acknowledges the event and Stripe never redelivers it, so a failed
+      // subscription write would be lost silently. Answer 5xx so Stripe retries,
+      // and keep the internal message out of the response.
+      return NextResponse.json(
+        { error: "Webhook processing failed" },
+        { status: 500 },
+      );
     }
   } catch {
     return NextResponse.json(

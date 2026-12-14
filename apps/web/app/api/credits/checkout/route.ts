@@ -14,6 +14,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { CREDIT_PACKS } from "@/lib/types/credits";
+import { stripeCreditCheckoutGate } from "@/lib/billing/stripe-gate";
 
 /** Derive valid pack IDs from the canonical CREDIT_PACKS array */
 const VALID_PACK_IDS = CREDIT_PACKS.map((p) => p.id) as [string, ...string[]];
@@ -66,33 +67,23 @@ export async function POST(req: NextRequest) {
     }
 
     // ── Stripe checkout (fail-closed) ─────────────────────────────────────
-    const stripeKey = process.env.STRIPE_SECRET_KEY;
-
-    if (!stripeKey) {
+    // Same go-live switch as the Polar rail; see lib/billing/stripe-gate.ts.
+    const gate = stripeCreditCheckoutGate(pack.stripePriceId);
+    if (!gate.ok) {
       return NextResponse.json(
         {
-          error: "Payments are not configured yet.",
-          code: "stripe_not_configured",
+          error: gate.error,
+          code: gate.refusal,
           pack: {
             id: pack.id,
             credits: pack.credits,
             priceUsd: pack.priceUsd,
           },
         },
-        { status: 503 },
+        { status: gate.status },
       );
     }
-
-    if (!pack.stripePriceId) {
-      return NextResponse.json(
-        {
-          error: "This credit pack is not available for purchase yet.",
-          code: "price_not_configured",
-          packId: pack.id,
-        },
-        { status: 503 },
-      );
-    }
+    const stripeKey = gate.secretKey;
 
     const siteUrl =
       process.env.NEXT_PUBLIC_SITE_URL || "https://arcanea.ai";
@@ -103,7 +94,7 @@ export async function POST(req: NextRequest) {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       payment_method_types: ["card"],
-      line_items: [{ price: pack.stripePriceId, quantity: 1 }],
+      line_items: [{ price: gate.priceId, quantity: 1 }],
       success_url:
         successUrl || `${siteUrl}/studio?payment=success&pack=${packId}`,
       cancel_url:
