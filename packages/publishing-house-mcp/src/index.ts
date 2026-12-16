@@ -12,6 +12,7 @@
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { reviewServer } from "./edition.js";
 import { z } from "zod";
 
 const server = new McpServer({
@@ -538,4 +539,7 @@ server.registerTool(
 // Export
 // ---------------------------------------------------------------------------
 
-export { server };
+const root = process.env.ARCANEA_REVIEW_ROOT;
+const packet = process.env.ARCANEA_REVIEW_PACKET;
+const selected = root === undefined && packet === undefined ? server : reviewServer(root ?? "", packet);
+export { selected as server };
