@@ -71,12 +71,13 @@
 .create:not(:disabled):hover { filter: brightness(1.1); }
 .explore a { color: white; }
 @media (max-width: 800px) {
-  .entry { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .scene { height: clamp(7rem, 21svh, 15rem); }
+  .entry { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .scene { height: clamp(6.5rem, 16svh, 12rem); }
   .scene figcaption { padding: 2rem 1rem .75rem; font-size: .8rem; }
   .composer { padding: 0; }
   .composer h1 { margin: .625rem 0; font-size: clamp(2rem, 9.5vw, 3rem); }
   .lead { font-size: 1rem; }
-  .composer textarea { margin-top: .875rem; }
+  .composer textarea { margin-top: .75rem; min-height: 5.25rem; }
+  .create { margin-top: .75rem; }
   .note { margin-top: .45rem; }
 }

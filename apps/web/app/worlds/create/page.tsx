@@ -1066,7 +1066,7 @@ export default function CreateWorldPage() {
           <AuroraBackground />
 
           {/* Back nav */}
-          <div className={`relative z-10 mx-auto px-6 pt-5 ${phase === "input" ? "max-w-6xl" : "max-w-4xl"}`}>
+          <div className={`relative z-10 mx-auto px-6 pt-1 md:pt-5 ${phase === "input" ? "max-w-6xl" : "max-w-4xl"}`}>
             <Link
               href="/worlds"
               aria-label="Back to worlds"
@@ -1077,7 +1077,7 @@ export default function CreateWorldPage() {
                 )
                   event.preventDefault();
               }}
-              className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white/90 transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-white/70 hover:text-white/90 transition-colors"
             >
               <svg
                 className="w-4 h-4"
@@ -1096,7 +1096,7 @@ export default function CreateWorldPage() {
             </Link>
           </div>
 
-          <div className={`relative z-10 mx-auto px-6 pt-4 pb-24 ${phase === "input" ? "max-w-6xl" : "max-w-4xl"}`}>
+          <div className={`relative z-10 mx-auto px-6 pt-1 pb-24 md:pt-4 ${phase === "input" ? "max-w-6xl" : "max-w-4xl"}`}>
             {phase !== "input" && isAuthenticated && (
               <WorldModelSettings
                 apiKey={apiKey}
@@ -1273,7 +1273,11 @@ export default function CreateWorldPage() {
                       sizes="(max-width: 800px) 100vw, 540px"
                     />
                     <figcaption>
-                      <Link href="/gallery/sovereign-depths" target="_blank" rel="noopener noreferrer">
+                      <Link
+                        href="/gallery/sovereign-depths"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         Explore The Sovereign Depths ↗
                       </Link>
                     </figcaption>
@@ -1282,9 +1286,8 @@ export default function CreateWorldPage() {
                     <p className={styles.kicker}>Arcanea / World builder</p>
                     <h1>Create a world in one sentence.</h1>
                     <p className={styles.lead}>
-                      Give your world one strange rule. Discover who lives there
-                      and how they live with it. Edit the draft, then save it
-                      privately or export a copy.
+                      Invent one strange rule. See who lives by it. Edit the
+                      draft, save it privately or export a copy.
                     </p>
                     <textarea
                       ref={conceptInput}
@@ -1309,16 +1312,20 @@ export default function CreateWorldPage() {
                         }
                       }}
                       placeholder={EXAMPLES[0]}
-                      rows={3}
+                      rows={2}
                     />
                     <div className={styles.meter}>
                       {description ? (
                         <span>5 characters minimum</span>
                       ) : (
-                        <button type="button" disabled={isAuthenticated === null} onClick={() => {
-                          setDescription(EXAMPLES[0]);
-                          conceptInput.current?.focus();
-                        }}>
+                        <button
+                          type="button"
+                          disabled={isAuthenticated === null}
+                          onClick={() => {
+                            setDescription(EXAMPLES[0]);
+                            conceptInput.current?.focus();
+                          }}
+                        >
                           Try the cathedral story
                         </button>
                       )}
@@ -1328,8 +1335,10 @@ export default function CreateWorldPage() {
                       <GenrePreview description={description} />
                     </AnimatePresence>
                     <p className={styles.note} id="world-requirements">
-                      {isAuthenticated ? "Use" : "Sign in, restore your idea in this tab and use"} your own Gemini
-                      API key. Google receives your idea and generation uses your quota.
+                      {isAuthenticated
+                        ? "Use your Gemini API key."
+                        : "Sign in to restore your idea and add your Gemini API key."}{" "}
+                      Google receives your idea and uses your quota.
                     </p>
                     {isAuthenticated && (
                       <WorldModelSettings
@@ -1338,11 +1347,17 @@ export default function CreateWorldPage() {
                         disabled={saving || imageLoading || ownerId === undefined}
                       />
                     )}
-                    {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+                    {error && (
+                      <p role="alert" className="text-sm text-red-300">
+                        {error}
+                      </p>
+                    )}
                     <m.button
                       type="button"
                       onClick={() => generate()}
-                      disabled={description.trim().length < 5 || isAuthenticated === null}
+                      disabled={
+                        description.trim().length < 5 || isAuthenticated === null
+                      }
                       className={styles.create}
                     >
                       {isAuthenticated === null
@@ -1352,12 +1367,21 @@ export default function CreateWorldPage() {
                           : "Sign in to create your world"}
                     </m.button>
                     <p className={styles.explore}>
-                      Here to read? <Link href="/books" target="_blank" rel="noopener noreferrer">Open the books ↗</Link>
-                      {" "}or <Link href="/pricing" target="_blank" rel="noopener noreferrer">see Arcanea plans ↗</Link>.
+                      Here to read?{" "}
+                      <Link href="/books" target="_blank" rel="noopener noreferrer">
+                        Open the books ↗
+                      </Link>{" "}
+                      or{" "}
+                      <Link href="/pricing" target="_blank" rel="noopener noreferrer">
+                        see Arcanea plans ↗
+                      </Link>
+                      .
                     </p>
                   </div>
                   <details className="col-span-full">
-                    <summary className="cursor-pointer min-h-11">More story starters</summary>
+                    <summary className="cursor-pointer min-h-11">
+                      More story starters
+                    </summary>
                     {EXAMPLES.slice(1).map((example) => (
                       <button
                         type="button"
@@ -1365,7 +1389,10 @@ export default function CreateWorldPage() {
                         key={example}
                         disabled={isAuthenticated === null}
                         onClick={() => {
-                          if (description && !window.confirm("Replace your current idea?")) return;
+                          if (
+                            description &&
+                            !window.confirm("Replace your current idea?")
+                          ) return;
                           setDescription(example);
                           conceptInput.current?.focus();
                         }}
