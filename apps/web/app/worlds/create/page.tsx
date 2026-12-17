@@ -1288,6 +1288,7 @@ export default function CreateWorldPage() {
                     </p>
                     <textarea
                       ref={conceptInput}
+                      disabled={isAuthenticated === null}
                       aria-describedby="world-requirements world-counter"
                       maxLength={500}
                       aria-label="Describe your world"
@@ -1314,7 +1315,7 @@ export default function CreateWorldPage() {
                       {description ? (
                         <span>5 characters minimum</span>
                       ) : (
-                        <button type="button" onClick={() => {
+                        <button type="button" disabled={isAuthenticated === null} onClick={() => {
                           setDescription(EXAMPLES[0]);
                           conceptInput.current?.focus();
                         }}>
@@ -1327,7 +1328,7 @@ export default function CreateWorldPage() {
                       <GenrePreview description={description} />
                     </AnimatePresence>
                     <p className={styles.note} id="world-requirements">
-                      {isAuthenticated ? "Use" : "Sign in, then use"} your own Gemini
+                      {isAuthenticated ? "Use" : "Sign in, restore your idea in this tab and use"} your own Gemini
                       API key. Google receives your idea and generation uses your quota.
                     </p>
                     {isAuthenticated && (
@@ -1362,6 +1363,7 @@ export default function CreateWorldPage() {
                         type="button"
                         className="block min-h-11 text-left underline underline-offset-4"
                         key={example}
+                        disabled={isAuthenticated === null}
                         onClick={() => {
                           if (description && !window.confirm("Replace your current idea?")) return;
                           setDescription(example);
