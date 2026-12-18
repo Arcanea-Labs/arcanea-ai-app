@@ -1,0 +1,226 @@
+PR Triage — frankxai/arcanea-ai-app — 2026-09-17
+Method: gh pr list (open, live count 25 vs 30 in the 2026-09-14 budget snapshot — some
+already closed/merged between snapshots), gh pr view --json files per PR, git merge-base
+--is-ancestor for stacked branches, gh pr view on stacked-PR base branches to check if the
+branch's originating PR ever merged. Read-only throughout: no merges, closes, comments,
+labels or pushes were performed.
+
+Budget: arcanea-ai-app is over budget (30 vs 10, live 25). No new PR opened for this task;
+this report + a pushed branch (agent/claude/pr-triage-v2) is the deliverable instead.
+
+=====================================================================
+CLUSTER 1 — packages/arcanea-mcp/ (four PRs independently rewriting the same core files)
+=====================================================================
+PRs #380, #388, #393, #421 all touch packages/arcanea-mcp/src/index.ts; #380/#388/#393/#421
+also collide on package.json and/or README.md. Verified NOT stacked (git merge-base
+--is-ancestor returns NO in every direction between 380/388/393/421) — four parallel Codex
+agents rewrote the same package independently, so at most one can land without a manual
+merge.
+
+#380 "fix(mcp): restore saved worlds and isolate local HTTP sessions"
+  Age: opened 2026-09-09, updated 2026-09-15 (8d). Draft: no. Mergeable: CONFLICTING.
+  Checks: 3 success, 2 skipped (net green, but stale — conflicts with main).
+  Overlaps #388 on: cli-options.ts, cli.ts, index.ts, memory/index.ts, runtime-info.ts,
+  runtime-server.ts, storage-paths.ts, tools/creation-graph.ts, tools/graph-validation.ts,
+  tools/world-persistence.ts — i.e. almost its entire file list.
+  RECOMMENDATION: fold into #388 (superseded in scope — #388 touches every file #380
+  touches plus a registrations/ refactor split; #380's world-persistence/session-isolation
+  fix needs to be re-verified as present in #388 or reapplied on top of it before #388 lands).
+
+#388 "refactor(mcp): isolate core world tool registrations"
+  Age: opened 2026-09-09, updated 2026-09-15 (8d). Draft: no. Mergeable: MERGEABLE.
+  Checks: 1 FAILURE, rest success/skipped — the one red check must be root-caused before land.
+  RECOMMENDATION: rebase-then-land, but only after confirming #380's HTTP-session-isolation
+  fix is folded in (see #380) and the FAILURE check is fixed. This is the most complete of
+  the four MCP-package rewrites (largest file set, includes agents/orchestrator.ts).
+
+#393 "Expose bounded local library search through the MCP server"
+  Age: opened 2026-09-09, updated 2026-09-10 (short-lived, 1d). Draft: yes. Mergeable: MERGEABLE.
+  Base branch is codex/arcanea-mcp-canon-data-20260909, which is NOT an open PR — its
+  originating PR **#392 was CLOSED unmerged** (mergedAt: null). #393 is stacked on abandoned,
+  never-landed work; landing it as-is would pull in content main never received review for.
+  RECOMMENDATION: close as superseded / orphaned — pending Frank confirming whether the
+  library-search feature itself (tools/library-search.ts) is still wanted; if so, it needs a
+  fresh PR rebased directly onto main, not onto the dead #392 branch.
+
+#421 "feat(mcp): WorldPack canon audit tools, @arcanea/mcp-server 1.1.0"
+  Age: opened 2026-09-15, updated same day. Draft: yes. Mergeable: MERGEABLE (clean vs main).
+  Checks: 2 skipped, rest success. Bumps package.json to 1.1.0 and adds
+  publish-mcp-server.yml — **this publishes a public npm package** (@arcanea/mcp-server).
+  Overlaps #380/#388/#393 on index.ts/package.json/README.md but is NOT their ancestor —
+  it was built independently, later, against a clean main.
+  FLAG FOR FRANK: public-surface / release action (npm publish workflow + version bump).
+  Never an agent decision.
+  RECOMMENDATION: land only after #388 is resolved (whichever of #380/#388 lands first will
+  conflict with #421's index.ts/package.json changes and force a manual re-merge). Do not
+  auto-publish — the publish-mcp-server.yml workflow change needs Frank's explicit review
+  before this is ready-for-review.
+
+=====================================================================
+CLUSTER 2 — apps/web/lib/worlds/ (two PRs on the same draft/save feature)
+=====================================================================
+#403 "Make world drafts inspectable, recoverable and explicitly saved"
+  Age: opened 2026-09-12, updated same day (stale since, 5d no activity). Draft: yes.
+  Mergeable: CONFLICTING. Checks: mostly success, 2 skipped.
+  Files: 20, including apps/web/app/pricing/pricing-client.tsx, api/waitlist/route.ts,
+  api/worlds/generate|save/route.ts, lib/worlds/draft.ts, save-draft.ts — broader scope than
+  #413 (also touches home-experience, newsletter-form, world-workbench).
+  FLAG FOR FRANK: touches pricing-client.tsx and the waitlist API — a public/commerce
+  surface, per the estate's waitlist-first doctrine.
+
+#413 "Preserve complete world drafts through creation, recovery and explicit save"
+  Age: opened 2026-09-12 (12h after #403), updated 2026-09-15 (2d, more recent). Draft: no.
+  Mergeable: CONFLICTING. Checks: mostly success, 1 skipped.
+  Files: 8, a strict subset of #403's world-draft files (draft.ts, save-draft.ts,
+  api/worlds/generate|save/route.ts, worlds/create/page.tsx, draft.test.ts,
+  verify-world-draft-browser.cjs) — no ancestry relationship (git merge-base
+  --is-ancestor NO both directions) — parallel duplicate of the same underlying fix,
+  narrower and newer.
+  RECOMMENDATION: fold #403 into #413 for the world-draft-persistence fix specifically
+  (413 is the tighter, more current version of that fix and is out of draft), then open
+  a fresh, separate PR for #403's remaining scope (pricing/waitlist/newsletter changes) —
+  that remaining scope needs Frank's review as a public/commerce surface regardless of
+  which PR carries it.
+
+=====================================================================
+CLUSTER 3 — auth / provider stack (explicitly stacked, in order)
+=====================================================================
+#409 "Prevent customer API keys from crossing provider boundaries"
+  Age: opened 2026-09-12, updated 2026-09-15 (3d). Draft: yes. Mergeable: CONFLICTING.
+  Checks: success/skipped, none failing.
+  Touches apps/web/app/auth/callback/route.ts, auth/login/page.tsx, lib/auth/redirect.ts,
+  middleware.ts, provider-routing.ts — auth and credential-isolation logic.
+  FLAG FOR FRANK: auth/credential-boundary change. Never an agent decision.
+  RECOMMENDATION: rebase-then-land after Frank review — this is the base of #411 (confirmed:
+  git merge-base --is-ancestor pr409 pr411 = YES), so #411 cannot land until this does.
+
+#411 "Fix provider setup and authenticated mobile navigation"
+  Age: opened 2026-09-12, updated 2026-09-16 (1d, most recently active PR in the batch).
+  Draft: no. Mergeable: MERGEABLE. Checks: all success/skipped, cleanest CI in the whole set.
+  Confirmed stacked directly on #409 (its base branch is #409's head branch).
+  RECOMMENDATION: land, but only immediately after #409 (it depends on #409's changes
+  landing first; base branch is #409, not main, so merging #411 alone would not apply
+  #409's fix). Also touches auth-adjacent surfaces (settings/providers/page.tsx,
+  notification-channel.ts) — bundle into the same Frank review pass as #409.
+
+=====================================================================
+INDIVIDUAL PRs (no significant file overlap with another open PR)
+=====================================================================
+#231 "feat(saga): enter the Meridian" — opened 2026-08-03, stale 45d (no activity since
+  2026-08-30). Draft: yes. Mergeable: MERGEABLE. Checks: all green (3 success, 6 skipped).
+  RECOMMENDATION: land after a fresh look — content PR (new saga chapter), checks green,
+  no conflicts, just old. Confirm still wanted before marking ready.
+
+#281 "[skip ci] lock: own-universe-first product direction" — opened 2026-08-24, stale 24d.
+  Draft: yes. 1 file (planning doc). Mergeable: MERGEABLE. Checks: all green.
+  RECOMMENDATION: land — trivial planning-doc PR, zero risk, just needs ready-for-review.
+
+#291 "feat(board): infinite canvas with owned implementation (MIT)" — opened 2026-08-25,
+  stale 22d. Draft: yes. Mergeable: **CONFLICTING**. Checks: all green.
+  RECOMMENDATION: rebase-then-land — green CI but conflicts with current main; needs a
+  rebase before it can be marked ready.
+
+#320 "feat(web): make World Seed the Arcanea homepage" — opened 2026-08-31, stale 17d.
+  Draft: yes. Mergeable: MERGEABLE. Checks: all green.
+  FLAG FOR FRANK: replaces the site homepage (app/page.tsx, app/layout.tsx) — a public
+  surface change that changes what every visitor sees first. Never an agent decision.
+  RECOMMENDATION: land pending Frank's go-ahead on the homepage swap specifically.
+
+#331 "Define Arcanea Academy living system and visual canon gate" — opened 2026-09-01,
+  updated 2026-09-07 (10d stale). Draft: no. Mergeable: MERGEABLE. Checks: 17 green, 1
+  neutral, 1 skipped — cleanest, most-reviewed-looking PR in the batch.
+  RECOMMENDATION: land — checks green, current, no conflicts, no flagged surface.
+
+#333 "[contract-change] harden the public Luminor Supabase binding" — opened 2026-09-01,
+  updated 2026-09-16 (most recently touched PR besides #411). Draft: no. Mergeable:
+  **CONFLICTING**. Checks: mostly green, 1 neutral, 1 skipped.
+  FLAG FOR FRANK: title says it itself — a Supabase auth-binding contract change on a public
+  route (api/luminors/route.ts). Never an agent decision.
+  RECOMMENDATION: rebase-then-land after Frank review of the binding-hardening change.
+
+#337 "feat(ecology): launch Living Atlas wave 01" — opened 2026-09-02, stale 15d (1 day of
+  activity then abandoned). Draft: yes. Mergeable: **CONFLICTING**. Checks: 2 success, 7
+  skipped. 49 files, 6437 additions — large content drop that conflicts with main.
+  RECOMMENDATION: rebase-then-land if the content is still wanted 15 days later — confirm
+  intent first, then rebase; large diff makes conflict resolution nontrivial.
+
+#372 "feat(books): Selene & Brío — a complete illustrated Arcanea journey" — opened
+  2026-09-09, updated 2026-09-15 (2d). Draft: no. Mergeable: MERGEABLE. Checks: **2 FAILURE**,
+  rest green.
+  RECOMMENDATION: fix the 2 failing checks first, then land — otherwise ready (no
+  conflicts, content-only PR, shares 1 file with #378 (selene-book-feature.tsx) but that
+  file is additive/compatible, not contested).
+
+#378 "feat(books): Selene series bible, Book III treatment, and publishing process" —
+  opened 2026-09-09, updated same day (stale 8d, single-day PR). Draft: yes. Mergeable:
+  MERGEABLE. Checks: **1 FAILURE**, rest green. Base branch is codex/selene-orchard-book-ii-
+  20260909, whose originating PR **#377 was CLOSED unmerged**.
+  RECOMMENDATION: close as superseded / orphaned — stacked on abandoned Book II work that
+  never landed; landing #378 as-is would merge content whose prerequisite was rejected.
+  If the series-bible/Book III content is still wanted, it needs a fresh PR against main.
+
+#379 "fix(author): preserve edits and restore account chapter drafts" — opened 2026-09-09,
+  updated 2026-09-15 (2d). Draft: no. Mergeable: **CONFLICTING**. Checks: all green (12/12).
+  Includes a Supabase migration (supabase/migrations/20260909000001_restore_author_drafts.sql).
+  FLAG FOR FRANK: schema migration — needs review before landing regardless of CI color.
+  RECOMMENDATION: rebase-then-land after Frank reviews the migration.
+
+#382 "Repair profile-art and Ein UI skill delivery" — opened 2026-09-09, stale 8d (single-day
+  PR). Draft: yes. Mergeable: MERGEABLE. Checks: all green.
+  RECOMMENDATION: land — skill-doc-only change (.claude/skills/), zero code risk, green CI.
+
+#383 "Make Arcanea skill installation explicit and preserve existing skills" — opened
+  2026-09-09, stale 8d. Draft: yes. Mergeable: MERGEABLE. Checks: all green.
+  RECOMMENDATION: land — packages/arcanea-skills installer change, has its own test suite
+  (install.test.cjs, package.test.cjs), all green, no conflicts.
+
+#384 "Preserve source packs when installing repository skills in Codex" — opened
+  2026-09-09, stale 8d. Draft: yes. Mergeable: MERGEABLE. Checks: all green.
+  RECOMMENDATION: land — tooling/scripts change with its own test (skill-projection.test.mjs),
+  all green, no conflicts, no overlap with #383 despite similar subject (different files).
+
+#385 "Bring the playable Orthea encounter into the Arcanea app preview" — opened
+  2026-09-09, updated 2026-09-14 (3d). Draft: no. Mergeable: **CONFLICTING**. Checks:
+  **2 FAILURE**, rest green. Touches middleware.ts (shared with #409/#411/#413's CI-config
+  overlap only, not a real file collision — different logic areas).
+  RECOMMENDATION: rebase-then-land after the 2 failing checks are root-caused; not ready
+  as-is on two counts (conflicts + red checks).
+
+#403 / #413 — see Cluster 2 above.
+
+#420 "refactor(web): collapse archive routes with redirects, purge unreceipted claims" —
+  opened 2026-09-15, updated same day (stale 2d). Draft: yes. Mergeable: MERGEABLE. Checks:
+  all green. **165 files changed, +3189/-25058** — the largest diff in the batch by far,
+  deleting far more than it adds across dozens of public routes (chat-demo, activity,
+  arcanea-os, arcanea-vault, and more not shown in the truncated file list).
+  FLAG FOR FRANK: mass deletion/redirect of public routes — blast radius spans most of the
+  public site. Never an agent decision regardless of green CI.
+  RECOMMENDATION: land only after Frank reviews the full route-collapse list; do not treat
+  green CI as sufficient signal for a change this size on public surfaces.
+
+#422 "feat(web): per-product waitlists on /pricing via shared demand-capture" — opened
+  2026-09-15, stale 2d. Draft: yes. Mergeable: **CONFLICTING**. Checks: 1 CANCELLED, 1
+  FAILURE, rest green. Touches api/credits/checkout/route.ts, api/stripe/checkout/route.ts,
+  pricing/page.tsx, pricing-client.tsx — **Stripe checkout and pricing**.
+  FLAG FOR FRANK: money-touching (Stripe checkout routes) and public surface (pricing page).
+  Never an agent decision.
+  RECOMMENDATION: rebase-then-land after Frank review of the checkout/pricing changes and
+  after the FAILURE check is fixed; also overlaps #403's pricing-client.tsx — coordinate
+  which PR owns that file before either lands.
+
+#429 "chore(deps): bump the production-minors group across 1 directory with 9 updates" —
+  Dependabot, opened 2026-09-15, updated same day. Draft: no. Mergeable: MERGEABLE. Checks:
+  mixed — several CANCELLED (likely superseded re-runs) plus **1 FAILURE** among the greens.
+  RECOMMENDATION: rebase-then-land after confirming the FAILURE is a real regression from
+  one of the 9 dependency bumps, not flake — dependency bumps are routine but the one red
+  check needs a look before merging blind.
+
+=====================================================================
+SUMMARY COUNTS
+=====================================================================
+land: 231, 281, 331, 382, 383, 384, 411 (7) — #411 conditional on #409 landing first.
+rebase-then-land: 291, 337, 372, 378(disputed, see close), 379, 385, 388, 409, 420, 421, 422, 429 (12, several also flagged for Frank)
+fold: 380→388, 403→413 (partial; remainder of #403 needs its own PR) (2)
+close as superseded/orphaned: 393 (base PR #392 closed unmerged), 378 (base PR #377 closed unmerged — listed once above, counted here not in rebase bucket)
+Money/auth/public-surface — Frank required, never an agent decision: #333, #379 (migration),
+#403, #409, #411, #420, #421 (npm publish), #422 (Stripe), #320 (homepage swap).
