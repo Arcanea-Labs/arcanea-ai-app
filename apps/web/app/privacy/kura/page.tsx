@@ -1,12 +1,14 @@
 /* eslint-disable react/no-unescaped-entities */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Privacy policy — Arcanea Kura",
   description:
     'Privacy policy for the Arcanea Kura Chrome extension. Local-first by design: nothing leaves your machine unless you explicitly click "Send to Arcanea".',
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Privacy policy — Arcanea Kura",
     description:
       "Local-first by design. Nothing leaves your machine unless you opt in.",

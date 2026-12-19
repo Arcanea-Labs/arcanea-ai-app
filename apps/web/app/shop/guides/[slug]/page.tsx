@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import { SHOP_GUIDES, findGuide } from "@/lib/shop/guides";
 import { SHOP_ORIGIN, SHOP_UPDATED } from "@/lib/shop/catalog";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const dynamicParams = false;
 
@@ -24,6 +25,7 @@ export async function generateMetadata({
         description: guide.description,
         alternates: { canonical: `/shop/guides/${guide.slug}` },
         openGraph: {
+          images: DEFAULT_OG_IMAGES,
           type: "article",
           title: guide.searchTitle,
           description: guide.description,
@@ -72,7 +74,11 @@ export default async function GuidePage({
                   <a
                     href={href}
                     target={href?.startsWith("http") ? "_blank" : undefined}
-                    rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                    rel={
+                      href?.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="shop-text-link"
                   >
                     {children}
