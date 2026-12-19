@@ -54,22 +54,22 @@ export function DeferredGlowTracker() {
 
 export function DeferredOverlays() {
   const idle = useIdleReady();
-  const [openedByKey, setOpenedByKey] = useState(false);
-  const mounted = idle || openedByKey;
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  // Mounting the lazy chunks can outlast the idle callback. Keep one owner for
+  // the shortcut for the life of the layout so a press during that fetch is
+  // never dropped.
+  const mounted = idle || paletteOpen;
 
-  // Until the palette has loaded, a tiny listener keeps Cmd/Ctrl+K working:
-  // the first press loads the palette and opens it straight away.
   useEffect(() => {
-    if (mounted) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpenedByKey(true);
+        setPaletteOpen((prev) => !prev);
       }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mounted]);
+  }, []);
 
   if (!mounted) return null;
   return (
@@ -77,7 +77,7 @@ export function DeferredOverlays() {
       {/* Fixed bottom-right, out of the layout flow: mounting it later
           cannot shift any content. */}
       <LuminaBubble />
-      <CommandPalette initialOpen={openedByKey} />
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
     </>
   );
 }
