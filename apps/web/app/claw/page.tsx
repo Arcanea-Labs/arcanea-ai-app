@@ -370,7 +370,7 @@ export default function ClawPage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(127,255,212,0.04),transparent_50%)]" />
         </div>
 
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* ── Hero ──────────────────────────────────────────────────────── */}
           <section className="mb-20 pt-8">
             <div className="relative liquid-glass rounded-3xl overflow-hidden px-8 py-16 sm:px-14 sm:py-20">
@@ -717,7 +717,7 @@ export default function ClawPage() {
               </div>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </>
   );

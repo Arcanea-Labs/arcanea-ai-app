@@ -330,7 +330,7 @@ export default function BookOfArcaneaPage() {
 
       {/* Skip link */}
       <a
-        href="#main-content"
+        href="#book-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--arc-brand-atlantean-teal)] focus:px-4 focus:py-2 focus:text-black"
       >
         Skip to content
@@ -370,7 +370,7 @@ export default function BookOfArcaneaPage() {
             <span>5 parts</span>
           </div>
           <a
-            href="#main-content"
+            href="#book-content"
             className="mt-10 inline-block rounded-xl border border-[var(--arc-brand-atlantean-teal)]/40 bg-[var(--arc-brand-atlantean-teal)]/10 px-8 py-3 text-sm font-medium text-[var(--arc-brand-atlantean-teal)] backdrop-blur transition-all hover:bg-[var(--arc-brand-atlantean-teal)]/20 hover:border-[var(--arc-brand-atlantean-teal)]/60"
           >
             Begin Reading
@@ -379,7 +379,10 @@ export default function BookOfArcaneaPage() {
       </header>
 
       {/* Table of Contents */}
-      <nav className="border-y border-white/[0.06] bg-white/[0.02]">
+      <nav
+        aria-label="Table of contents"
+        className="border-y border-white/[0.06] bg-white/[0.02]"
+      >
         <div className="mx-auto max-w-4xl px-6 py-12">
           <h2 className="mb-8 text-center text-xs uppercase tracking-[0.3em] text-white/40">
             Table of Contents
@@ -412,7 +415,11 @@ export default function BookOfArcaneaPage() {
       </nav>
 
       {/* Main Content — chapters interleaved with pull quotes */}
-      <main id="main-content" className="mx-auto max-w-3xl px-6 py-16">
+      <div
+        id="book-content"
+        tabIndex={-1}
+        className="mx-auto max-w-3xl px-6 py-16 focus:outline-none"
+      >
         <article className="book-prose">
           {chapters.length > 1 ? (
             chapters.map((part, i) => (
@@ -464,7 +471,7 @@ export default function BookOfArcaneaPage() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* Structured Data */}
       <script

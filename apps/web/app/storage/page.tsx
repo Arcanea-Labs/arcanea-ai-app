@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function StoragePage() {
   return (
     <div className="relative min-h-screen bg-[var(--arc-cosmic-void)] text-white">
-      <main>
+      <div>
         <StorageHero />
         <StorageStack />
         <StorageBackends />
@@ -35,7 +35,7 @@ export default function StoragePage() {
         <StoragePerformance />
         <StorageSovereignty />
         <StorageCTA />
-      </main>
+      </div>
     </div>
   );
 }

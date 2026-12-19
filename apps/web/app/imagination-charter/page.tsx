@@ -104,10 +104,7 @@ export default function ImaginationCharterPage() {
   };
 
   return (
-    <main
-      id="main-content"
-      className="overflow-hidden bg-cosmic-deep text-white"
-    >
+    <div className="overflow-hidden bg-cosmic-deep text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -319,6 +316,6 @@ export default function ImaginationCharterPage() {
           </a>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

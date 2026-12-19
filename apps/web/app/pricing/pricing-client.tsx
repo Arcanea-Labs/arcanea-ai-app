@@ -354,7 +354,7 @@ export function PricingClient({ billing }: { billing: PricingBillingState }) {
   return (
     <LazyMotion features={domAnimation}>
       <div className="relative bg-[var(--arc-cosmic-void)] min-h-screen text-[var(--arc-text-primary)] pb-24">
-        <main className="max-w-7xl mx-auto px-6 pt-20">
+        <div className="max-w-7xl mx-auto px-6 pt-20">
           <section className="text-center mb-16">
             <div className="flex justify-center mb-6">
               <Image
@@ -671,7 +671,7 @@ export function PricingClient({ billing }: { billing: PricingBillingState }) {
               </Link>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </LazyMotion>
   );

@@ -92,7 +92,7 @@ export function ProfileShowcase() {
           }}
         />
 
-        <main className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
           {/* ── Example-profile notice ─────────────────────────────── */}
           <m.div
             initial={{ opacity: 0, y: 12 }}
@@ -177,7 +177,7 @@ export function ProfileShowcase() {
               </div>
             </div>
           </m.div>
-        </main>
+        </div>
       </div>
     </LazyMotion>
   );

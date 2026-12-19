@@ -124,7 +124,7 @@ export function VisualEncyclopedia({
   );
 
   return (
-    <main className="min-h-screen bg-[var(--arc-cosmic-void)] text-[var(--arc-text-primary)]">
+    <div className="min-h-screen bg-[var(--arc-cosmic-void)] text-[var(--arc-text-primary)]">
       <section className="relative overflow-hidden border-b border-white/[0.07]">
         <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full border border-[var(--arc-brand-atlantean-teal)]/[0.08]" />
         <div className="pointer-events-none absolute right-8 top-44 h-52 w-52 rounded-full border border-white/[0.04]" />
@@ -276,7 +276,7 @@ export function VisualEncyclopedia({
           />
         )}
       </section>
-    </main>
+    </div>
   );
 }
 

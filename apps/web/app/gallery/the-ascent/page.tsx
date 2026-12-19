@@ -48,7 +48,7 @@ const jsonLd = {
 
 export default function TheAscentPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -157,6 +157,6 @@ export default function TheAscentPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

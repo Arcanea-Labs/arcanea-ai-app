@@ -125,7 +125,7 @@ export default function FAQPage() {
         <div className="absolute inset-0 opacity-30 bg-[radial-gradient(ellipse_at_top_left,rgba(0,188,212,0.15),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(13,71,161,0.15),transparent_50%)]" />
       </div>
 
-      <main className="max-w-4xl mx-auto px-6">
+      <div className="max-w-4xl mx-auto px-6">
         {/* Hero */}
         <section className="pt-20 pb-16 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-atlantean-teal/30 bg-atlantean-teal/10 mb-8">
@@ -286,7 +286,7 @@ export default function FAQPage() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

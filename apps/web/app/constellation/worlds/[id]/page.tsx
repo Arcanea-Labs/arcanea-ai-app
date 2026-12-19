@@ -73,7 +73,7 @@ export default async function WorldPage({ params }: WorldPageProps) {
     ) + 1;
 
   return (
-    <main className={styles.dossierPage}>
+    <div className={styles.dossierPage}>
       <header className={styles.dossierHero}>
         <nav className={styles.dossierNav} aria-label="Breadcrumb">
           <Link href="/constellation#worlds">World evidence atlas</Link>
@@ -236,6 +236,6 @@ export default async function WorldPage({ params }: WorldPageProps) {
           <Link href="/constellation#campaign">Campaign ledger</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

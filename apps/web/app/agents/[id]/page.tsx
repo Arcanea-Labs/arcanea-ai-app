@@ -148,7 +148,7 @@ export default function AgentDetailPage({
           </div>
         </header>
 
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid lg:grid-cols-[1fr_420px] gap-8 items-start">
             {/* ── Left column: Agent info + runner ─────────────────── */}
             <div className="space-y-6">
@@ -188,7 +188,7 @@ export default function AgentDetailPage({
               onPromptClick={handlePromptClick}
             />
           </div>
-        </main>
+        </div>
       </div>
     </LazyMotion>
   );
