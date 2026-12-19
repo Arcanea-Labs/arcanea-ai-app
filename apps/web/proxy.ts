@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { getOAuthRecoveryPath } from "@/lib/auth/redirect";
+import { wantsMarkdown } from "@/lib/agent-ready";
 
 export async function proxy(request: NextRequest) {
   // Redirect non-www to www (permanent 308) so all client-side fetches
@@ -54,7 +55,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ request: { headers: request.headers } });
   }
 
-  return updateSession(request, {
+  const response = await updateSession(request, {
     protectedPrefixes: [
       "/profile",
       "/onboarding",
@@ -113,6 +114,31 @@ export async function proxy(request: NextRequest) {
     loginPath: "/auth/login",
     authenticatedRedirectPath: "/chat",
   });
+
+  // Agent content negotiation runs after the auth decision, never before it: a
+  // protected page answers with its redirect first, so asking for markdown cannot
+  // reach a page the session gate just refused. The rewritten page is the same
+  // HTML distiller the pack ships, at /agent-md.
+  const redirected = response.status >= 300 && response.status < 400;
+  const { pathname } = request.nextUrl;
+  if (
+    !redirected &&
+    (request.method === "GET" || request.method === "HEAD") &&
+    wantsMarkdown(request.headers.get("accept")) &&
+    !pathname.startsWith("/agent-md") &&
+    !pathname.startsWith("/.well-known")
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/agent-md${pathname === "/" ? "" : pathname}`;
+    const rewritten = NextResponse.rewrite(url);
+    // updateSession may have refreshed the Supabase session on this request; the
+    // rewrite must carry those cookies or the next request re-refreshes.
+    const cookies = response.headers.getSetCookie?.() ?? [];
+    for (const cookie of cookies) rewritten.headers.append("set-cookie", cookie);
+    return rewritten;
+  }
+
+  return response;
 }
 
 export const config = {
