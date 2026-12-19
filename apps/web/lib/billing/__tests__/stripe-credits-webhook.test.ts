@@ -160,3 +160,30 @@ test("a pending checkout grants only after payment settles", async () => {
     ["stripe:pi_delayed"],
   );
 });
+
+test("a failed subscription write answers 5xx so Stripe redelivers it", async () => {
+  const { POST } = loadWebhook(async () => ({ applied: true }));
+  // The test admin client throws on any legacy table write.
+  const res = await POST(
+    new Request("https://arcanea.ai/api/credits/webhook", {
+      method: "POST",
+      body: JSON.stringify({
+        id: "evt_sub",
+        type: "customer.subscription.updated",
+        data: {
+          object: {
+            id: "sub_1",
+            customer: "cus_1",
+            status: "active",
+            metadata: { user_id: "00000000-0000-0000-0000-000000000001" },
+            current_period_start: 1,
+            current_period_end: 2,
+            cancel_at_period_end: false,
+          },
+        },
+      }),
+    }),
+  );
+  assert.equal(res.status, 500);
+  assert.doesNotMatch(await res.text(), /legacy table/);
+});

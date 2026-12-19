@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { stripeCheckoutGate, STRIPE_TIER_STATUS } from "../stripe-gate";
+import {
+  stripeCheckoutGate,
+  stripeCreditCheckoutGate,
+  STRIPE_TIER_STATUS,
+} from "../stripe-gate";
 
 const configured = {
   STRIPE_SECRET_KEY: "sk_test_x",
@@ -53,5 +57,41 @@ test("all gates pass only with switch, for-sale status, key and price", () => {
     ok: true,
     secretKey: "sk_test_x",
     priceId: "price_creator",
+  });
+});
+
+test("a Stripe key and price id alone do not open credit-pack checkout", () => {
+  const result = stripeCreditCheckoutGate("price_pack", {
+    STRIPE_SECRET_KEY: "sk_test_x",
+  });
+  assert.equal(!result.ok && result.refusal, "billing_disabled");
+});
+
+test("credit-pack checkout opens only with switch, key and price id", () => {
+  const env = {
+    ARCANEA_BILLING_ENABLED: "true",
+    STRIPE_SECRET_KEY: "sk_test_x",
+  };
+  assert.equal(
+    (stripeCreditCheckoutGate("price_pack", {}) as { refusal?: string })
+      .refusal,
+    "billing_disabled",
+  );
+  assert.equal(
+    (stripeCreditCheckoutGate("", env) as { refusal?: string }).refusal,
+    "price_not_configured",
+  );
+  assert.equal(
+    (
+      stripeCreditCheckoutGate("price_pack", {
+        ARCANEA_BILLING_ENABLED: "true",
+      }) as { refusal?: string }
+    ).refusal,
+    "stripe_not_configured",
+  );
+  assert.deepEqual(stripeCreditCheckoutGate("price_pack", env), {
+    ok: true,
+    secretKey: "sk_test_x",
+    priceId: "price_pack",
   });
 });

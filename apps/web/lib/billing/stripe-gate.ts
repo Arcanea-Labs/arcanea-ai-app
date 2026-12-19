@@ -27,6 +27,47 @@ export function isStripeTier(tier: unknown): tier is StripeTier {
   return tier === "creator" || tier === "studio";
 }
 
+export type CreditCheckoutGateResult =
+  | { ok: true; secretKey: string; priceId: string }
+  | { ok: false; status: 503; refusal: string; error: string };
+
+/**
+ * Same go-live switch for the legacy Stripe credit-pack route. Without it, a
+ * STRIPE_SECRET_KEY plus a price id would open a second, unreviewed way to
+ * charge customers beside the Polar ledger.
+ */
+export function stripeCreditCheckoutGate(
+  priceId: string | undefined,
+  env: Record<string, string | undefined> = process.env,
+): CreditCheckoutGateResult {
+  if (env.ARCANEA_BILLING_ENABLED !== "true") {
+    return {
+      ok: false,
+      status: 503,
+      refusal: "billing_disabled",
+      error: "Payments are not open yet.",
+    };
+  }
+  const secretKey = env.STRIPE_SECRET_KEY?.trim();
+  if (!secretKey) {
+    return {
+      ok: false,
+      status: 503,
+      refusal: "stripe_not_configured",
+      error: "Payments are not configured yet.",
+    };
+  }
+  if (!priceId?.trim()) {
+    return {
+      ok: false,
+      status: 503,
+      refusal: "price_not_configured",
+      error: "This credit pack is not available for purchase yet.",
+    };
+  }
+  return { ok: true, secretKey, priceId: priceId.trim() };
+}
+
 export type StripeGateResult =
   | { ok: true; secretKey: string; priceId: string }
   | { ok: false; status: 400 | 503; refusal: string; error: string };
