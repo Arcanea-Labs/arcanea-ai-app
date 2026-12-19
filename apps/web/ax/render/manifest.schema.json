@@ -4,7 +4,16 @@
   "title": "AX site manifest",
   "description": "One file per public estate surface. Every agent-facing artifact (robots.txt, llms.txt, ai-catalog.json, JSON-LD, answer block, MCP card) is rendered from this, so a fact is written once and cannot drift between surfaces.",
   "type": "object",
-  "required": ["id", "canonical", "name", "oneLiner", "audience", "status", "pricing", "answer"],
+  "required": [
+    "id",
+    "canonical",
+    "name",
+    "oneLiner",
+    "audience",
+    "status",
+    "pricing",
+    "answer"
+  ],
   "additionalProperties": false,
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -30,7 +39,10 @@
         "founder": { "type": "string" },
         "location": { "type": "string" },
         "email": { "type": "string" },
-        "sameAs": { "type": "array", "items": { "type": "string", "format": "uri" } }
+        "sameAs": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        }
       }
     },
     "pricing": {
@@ -72,7 +84,11 @@
         "what": { "type": "string", "minLength": 40 },
         "who": { "type": "string", "minLength": 20 },
         "notFor": { "type": "string" },
-        "start": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "start": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
         "limits": { "type": "array", "items": { "type": "string" } },
         "setupTime": { "type": "string" },
         "requirements": { "type": "array", "items": { "type": "string" } }

@@ -28,16 +28,26 @@ non_claims:
   - "This packet introduces no new primordial, Gate, Godbeast, Guardian, origin class, faction, Realm, material, rank, or institutional law."
   - "Archive terminology and the unnamed reader are scene-local staging devices, not canon taxonomy."
   - "This is a draft for continuity review; it is not public copy, a canon proposal, or a production brief."
-tags: [staging, daily-expansion, scene-packet, emilia, mera, arion, consent, archive]
+tags:
+  [
+    staging,
+    daily-expansion,
+    scene-packet,
+    emilia,
+    mera,
+    arion,
+    consent,
+    archive,
+  ]
 ---
 
 # The Third Frame
 
 > **STAGING fiction. Not LOCKED.**
 >
-> **Story question:** When a tool says *stop* too late, who is responsible for the harm—the hand that built it, the system that kept listening, or the people who decide what a person is allowed to keep private?
+> **Story question:** When a tool says _stop_ too late, who is responsible for the harm—the hand that built it, the system that kept listening, or the people who decide what a person is allowed to keep private?
 >
-> **Continuity bridge:** This packet follows the three-frame leak in *The Instrument That Spoke Too Soon*. It does not resolve the leak or establish a new institutional protocol. It gives Emilia, Mera, and Arion a pressure test before the consequences travel farther.
+> **Continuity bridge:** This packet follows the three-frame leak in _The Instrument That Spoke Too Soon_. It does not resolve the leak or establish a new institutional protocol. It gives Emilia, Mera, and Arion a pressure test before the consequences travel farther.
 
 ## What this expands—without changing foundations
 
@@ -70,7 +80,7 @@ Emilia puts her good palm on the kit. “The subject withdrew consent mid-read.�
 
 “The subject stopped the instrument,” the reader says.
 
-“The subject said *shut it down.*”
+“The subject said _shut it down._”
 
 “Those may be the same event.”
 
@@ -226,7 +236,7 @@ Arion looks at Emilia’s scratched lens, then at Mera’s hand on the wall.
 
 Emilia waits.
 
-“The Third Frame,” he says. “And put this in the first line: *the subject said stop.*”
+“The Third Frame,” he says. “And put this in the first line: _the subject said stop._”
 
 The reader’s fingers hover over the slate.
 
@@ -244,13 +254,13 @@ Mera closes her eyes. Not to listen harder. To let the room keep one thing it ha
 
 ### Locked-canon fidelity
 
-| Anchor | How the draft preserves it |
-|---|---|
-| Lumina and Nero | No light/dark binary is introduced. The scene distinguishes hiddenness from harm; Nero is not called corrupt or evil. |
-| Ten Gates | Foundation and Flow are used only at their locked frequencies/domains: Foundation/Earth (174 Hz) and Flow/creativity-emotion-water memory context (285 Hz). No Gate is renamed, added, or conflated. |
-| Guardians and Godbeasts | No new divine entity, Guardian, or Godbeast bond is created. The draft does not claim a character is Godbeast-linked. |
-| Malachar | He does not appear, act, or gain new powers. The scene’s pressure mirrors the locked tragic warning that care without consent can become domination, without altering his sealed state. |
-| Rank and origins | Arion remains a Gate-Touched candidate with a Foundation-first path; no rank advancement, new origin, or Luminor claim appears. |
+| Anchor                  | How the draft preserves it                                                                                                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lumina and Nero         | No light/dark binary is introduced. The scene distinguishes hiddenness from harm; Nero is not called corrupt or evil.                                                                                |
+| Ten Gates               | Foundation and Flow are used only at their locked frequencies/domains: Foundation/Earth (174 Hz) and Flow/creativity-emotion-water memory context (285 Hz). No Gate is renamed, added, or conflated. |
+| Guardians and Godbeasts | No new divine entity, Guardian, or Godbeast bond is created. The draft does not claim a character is Godbeast-linked.                                                                                |
+| Malachar                | He does not appear, act, or gain new powers. The scene’s pressure mirrors the locked tragic warning that care without consent can become domination, without altering his sealed state.              |
+| Rank and origins        | Arion remains a Gate-Touched candidate with a Foundation-first path; no rank advancement, new origin, or Luminor claim appears.                                                                      |
 
 ### Human-bar check
 
@@ -262,6 +272,6 @@ Mera closes her eyes. Not to listen harder. To let the room keep one thing it ha
 
 ### Hold for later review
 
-1. Does the order of *MF-PROOF-001* → *MF-PROOF-002* → this scene → *MF-PROOF-004* remain the intended Confluence continuity?
+1. Does the order of _MF-PROOF-001_ → _MF-PROOF-002_ → this scene → _MF-PROOF-004_ remain the intended Confluence continuity?
 2. Should the unnamed archive reader remain unnamed to keep the packet on the trio, or become a developed institutional counterpoint under the Character Diamond template?
 3. If expanded, test the archive’s proposed deletion behavior against existing House Synthesis and White Ledger staging before promoting any operational detail beyond scene-local fiction.

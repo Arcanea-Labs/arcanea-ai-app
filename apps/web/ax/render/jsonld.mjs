@@ -6,49 +6,57 @@
  * renders the same facts as visible HTML, and the two must agree.
  */
 
-const ORG = '#organization'
-const SITE = '#website'
-const PRODUCT = '#product'
+const ORG = "#organization";
+const SITE = "#website";
+const PRODUCT = "#product";
 
 function clean(obj) {
-  if (Array.isArray(obj)) return obj.map(clean).filter((v) => v !== undefined)
-  if (obj && typeof obj === 'object') {
-    const out = {}
+  if (Array.isArray(obj)) return obj.map(clean).filter((v) => v !== undefined);
+  if (obj && typeof obj === "object") {
+    const out = {};
     for (const [k, v] of Object.entries(obj)) {
-      const c = clean(v)
-      if (c !== undefined && c !== null && !(Array.isArray(c) && c.length === 0) && c !== '') out[k] = c
+      const c = clean(v);
+      if (
+        c !== undefined &&
+        c !== null &&
+        !(Array.isArray(c) && c.length === 0) &&
+        c !== ""
+      )
+        out[k] = c;
     }
-    return Object.keys(out).length ? out : undefined
+    return Object.keys(out).length ? out : undefined;
   }
-  return obj
+  return obj;
 }
 
 export function organizationNode(m) {
-  const e = m.entity || {}
+  const e = m.entity || {};
   return {
-    '@type': 'Organization',
-    '@id': `${m.canonical}/${ORG}`,
+    "@type": "Organization",
+    "@id": `${m.canonical}/${ORG}`,
     name: e.legalName || m.brand || m.name,
     alternateName: m.name,
     url: m.canonical,
     description: m.oneLiner,
-    founder: e.founder ? { '@type': 'Person', name: e.founder } : undefined,
-    address: e.location ? { '@type': 'PostalAddress', addressLocality: e.location } : undefined,
+    founder: e.founder ? { "@type": "Person", name: e.founder } : undefined,
+    address: e.location
+      ? { "@type": "PostalAddress", addressLocality: e.location }
+      : undefined,
     email: e.email,
     sameAs: e.sameAs,
-  }
+  };
 }
 
 export function websiteNode(m) {
   return {
-    '@type': 'WebSite',
-    '@id': `${m.canonical}/${SITE}`,
+    "@type": "WebSite",
+    "@id": `${m.canonical}/${SITE}`,
     url: m.canonical,
     name: m.name,
     description: m.oneLiner,
-    inLanguage: 'en',
-    publisher: { '@id': `${m.canonical}/${ORG}` },
-  }
+    inLanguage: "en",
+    publisher: { "@id": `${m.canonical}/${ORG}` },
+  };
 }
 
 /**
@@ -58,81 +66,90 @@ export function websiteNode(m) {
  */
 function availability(m) {
   switch (m.status) {
-    case 'live':
-      return 'https://schema.org/InStock'
-    case 'parked':
-    case 'retired':
-      return 'https://schema.org/Discontinued'
+    case "live":
+      return "https://schema.org/InStock";
+    case "parked":
+    case "retired":
+      return "https://schema.org/Discontinued";
     default:
-      return 'https://schema.org/PreOrder'
+      return "https://schema.org/PreOrder";
   }
 }
 
 export function productNode(m) {
-  const p = m.pricing || {}
-  const isSellable = p.model === 'paid' || p.model === 'freemium'
-  const isApp = Boolean(m.category && /software|app|platform|saas|tool/i.test(m.category))
-  const avail = availability(m)
-  const offers = []
+  const p = m.pricing || {};
+  const isSellable = p.model === "paid" || p.model === "freemium";
+  const isApp = Boolean(
+    m.category && /software|app|platform|saas|tool/i.test(m.category),
+  );
+  const avail = availability(m);
+  const offers = [];
   if (Array.isArray(p.plans)) {
     for (const plan of p.plans) {
-      if (plan.price == null) continue
+      if (plan.price == null) continue;
       offers.push({
-        '@type': 'Offer',
+        "@type": "Offer",
         name: plan.name,
         price: plan.price,
-        priceCurrency: plan.currency || p.currency || 'EUR',
+        priceCurrency: plan.currency || p.currency || "EUR",
         availability: avail,
         url: m.surfaces?.pricing ? abs(m, m.surfaces.pricing) : m.canonical,
-        description: plan.limits || plan.includes?.join('; '),
-      })
+        description: plan.limits || plan.includes?.join("; "),
+      });
     }
   } else if (p.fromPrice != null) {
     offers.push({
-      '@type': 'Offer',
+      "@type": "Offer",
       price: p.fromPrice,
-      priceCurrency: p.currency || 'EUR',
+      priceCurrency: p.currency || "EUR",
       availability: avail,
       url: m.surfaces?.pricing ? abs(m, m.surfaces.pricing) : m.canonical,
-    })
+    });
   }
 
   return {
-    '@type': isApp ? 'SoftwareApplication' : 'Product',
-    '@id': `${m.canonical}/${PRODUCT}`,
+    "@type": isApp ? "SoftwareApplication" : "Product",
+    "@id": `${m.canonical}/${PRODUCT}`,
     name: m.name,
     description: m.answer.what,
     applicationCategory: m.category,
-    operatingSystem: isApp ? 'Web' : undefined,
-    audience: { '@type': 'Audience', audienceType: m.answer.who },
-    brand: { '@id': `${m.canonical}/${ORG}` },
+    operatingSystem: isApp ? "Web" : undefined,
+    audience: { "@type": "Audience", audienceType: m.answer.who },
+    brand: { "@id": `${m.canonical}/${ORG}` },
     offers: isSellable && offers.length ? offers : undefined,
-  }
+  };
 }
 
 export function faqNode(m) {
-  if (!m.faq?.length) return undefined
+  if (!m.faq?.length) return undefined;
   return {
-    '@type': 'FAQPage',
-    '@id': `${m.canonical}/#faq`,
+    "@type": "FAQPage",
+    "@id": `${m.canonical}/#faq`,
     mainEntity: m.faq.map((f) => ({
-      '@type': 'Question',
+      "@type": "Question",
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
-  }
+  };
 }
 
 export function jsonLdGraph(m) {
-  const graph = [organizationNode(m), websiteNode(m), productNode(m), faqNode(m)]
-  return { '@context': 'https://schema.org', '@graph': clean(graph) }
+  const graph = [
+    organizationNode(m),
+    websiteNode(m),
+    productNode(m),
+    faqNode(m),
+  ];
+  return { "@context": "https://schema.org", "@graph": clean(graph) };
 }
 
 /** Ready-to-inject script tag. */
 export function jsonLdScript(m) {
-  return `<script type="application/ld+json">${JSON.stringify(jsonLdGraph(m))}</script>`
+  return `<script type="application/ld+json">${JSON.stringify(jsonLdGraph(m))}</script>`;
 }
 
 function abs(m, p) {
-  return /^https?:/.test(p) ? p : `${m.canonical}${p.startsWith('/') ? '' : '/'}${p}`
+  return /^https?:/.test(p)
+    ? p
+    : `${m.canonical}${p.startsWith("/") ? "" : "/"}${p}`;
 }

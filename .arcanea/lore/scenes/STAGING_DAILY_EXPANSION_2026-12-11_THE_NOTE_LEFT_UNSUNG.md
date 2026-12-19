@@ -26,7 +26,18 @@ source_continuity:
   - .arcanea/lore/VISUAL_DOCTRINE.md
   - .arcanea/lore/STORY_ARTICULATION_STANDARD.md
   - .arcanea/lore/DUAL_CAST_BRIDGE.md
-tags: [staging, daily-expansion, scene-packet, mera, emilia, voice-gate, flow-gate, consent, silence]
+tags:
+  [
+    staging,
+    daily-expansion,
+    scene-packet,
+    mera,
+    emilia,
+    voice-gate,
+    flow-gate,
+    consent,
+    silence,
+  ]
 ---
 
 # The Note Left Unsung
@@ -106,7 +117,7 @@ Not with her hands.
 
 The memory came later, when she rinsed a cup in the washroom. A tremor under the surface. Not a picture. The beginning of a sound, caught in water like a thread caught under a nail.
 
-*Please don't—*
+_Please don't—_
 
 Then the hard break of a person deciding that the rest of the sentence would cost too much.
 
@@ -264,14 +275,14 @@ They sit without speaking. The water loses its last circle of motion. In the for
 
 ### Locked-canon fidelity
 
-| Anchor | How the draft preserves it |
-|---|---|
-| Primordial duality | The scene treats secrecy and darkness as privacy and unformed possibility, never as Nero, evil, or corruption. Shadow is not invoked as a substitute for ordinary institutional harm. |
-| Ten Gates | Voice remains the locked Fifth Gate: 528 Hz, Alera, Otome, truth and expression. Flow remains the locked Second Gate: 285 Hz, Leyla, Veloura, creativity and emotion. No pairing, frequency, Gate, identity, Guardian-role relation, or Godbeast is altered. |
-| Mera's established limitation | Her water-memory may hear an unoffered trace, but she refuses to turn it into testimony or an investigation. This follows the Character Core constraint that memory accessed without consent stains the reader. |
-| Emilia's established limitation | She asks for data she wants, accepts a boundary, and names an intention to improve a tool without claiming that a tool can make its users moral. No new instrument behavior is established. |
-| Malachar and Shadow | Malachar remains sealed and absent; no dream, Voice, power, escape, or new fact is attributed to him. The scene's ethical pressure belongs to its characters, not a new antagonist intervention. |
-| Hierarchy and extensibility | No new entity, origin, rank, faction, Realm, material, creature, or canonical Academy system is introduced. All scene-local setting details remain STAGING fiction. |
+| Anchor                          | How the draft preserves it                                                                                                                                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Primordial duality              | The scene treats secrecy and darkness as privacy and unformed possibility, never as Nero, evil, or corruption. Shadow is not invoked as a substitute for ordinary institutional harm.                                                                        |
+| Ten Gates                       | Voice remains the locked Fifth Gate: 528 Hz, Alera, Otome, truth and expression. Flow remains the locked Second Gate: 285 Hz, Leyla, Veloura, creativity and emotion. No pairing, frequency, Gate, identity, Guardian-role relation, or Godbeast is altered. |
+| Mera's established limitation   | Her water-memory may hear an unoffered trace, but she refuses to turn it into testimony or an investigation. This follows the Character Core constraint that memory accessed without consent stains the reader.                                              |
+| Emilia's established limitation | She asks for data she wants, accepts a boundary, and names an intention to improve a tool without claiming that a tool can make its users moral. No new instrument behavior is established.                                                                  |
+| Malachar and Shadow             | Malachar remains sealed and absent; no dream, Voice, power, escape, or new fact is attributed to him. The scene's ethical pressure belongs to its characters, not a new antagonist intervention.                                                             |
+| Hierarchy and extensibility     | No new entity, origin, rank, faction, Realm, material, creature, or canonical Academy system is introduced. All scene-local setting details remain STAGING fiction.                                                                                          |
 
 ### Human-bar check
 

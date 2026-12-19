@@ -27,7 +27,18 @@ source_continuity:
   - .arcanea/lore/DUAL_CAST_BRIDGE.md
   - .arcanea/lore/scenes/STAGING_MF_PROOF_003_STAND_DOWN.md
   - .arcanea/lore/scenes/STAGING_MF_PROOF_004_NAMES_THE_PAIN.md
-tags: [staging, daily-expansion, scene-packet, akamoto, arion, roost, training, agency, care]
+tags:
+  [
+    staging,
+    daily-expansion,
+    scene-packet,
+    akamoto,
+    arion,
+    roost,
+    training,
+    agency,
+    care,
+  ]
 ---
 
 # The Net That Waits
@@ -93,7 +104,7 @@ Arion's hand stops on the rope.
 
 The answer opens a space neither of them rushes to fill.
 
-This morning, the net had been below him. The dragon had been beside him. Akamoto had been behind him with two fingers on a wrist iron, saying *stand down* in the kind of voice that could make weather reconsider itself. Everyone had known where Arion was supposed to put his fear. The ledge. The net. The dragon's offered wing. The stone beneath his boots.
+This morning, the net had been below him. The dragon had been beside him. Akamoto had been behind him with two fingers on a wrist iron, saying _stand down_ in the kind of voice that could make weather reconsider itself. Everyone had known where Arion was supposed to put his fear. The ledge. The net. The dragon's offered wing. The stone beneath his boots.
 
 No one had asked where he wanted it.
 
@@ -213,13 +224,13 @@ Outside, the dragon settles her weight against the far wall of the roost. Not a 
 
 ### Locked-canon fidelity
 
-| Anchor | How the draft preserves it |
-|---|---|
-| Locked cosmology | The scene adds no theology, Gate, divinity, frequency, Realm, or metaphysical rule. Lumina, Nero, and the Shadow distinction are preserved in the packet anchors and never redefined in scene. |
+| Anchor                     | How the draft preserves it                                                                                                                                                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Locked cosmology           | The scene adds no theology, Gate, divinity, frequency, Realm, or metaphysical rule. Lumina, Nero, and the Shadow distinction are preserved in the packet anchors and never redefined in scene.                                     |
 | Akamoto's established role | Akamoto remains the Bonded roost headmaster and protector who refuses to make students into weapons. His weathered repair-marked harness and the dragon's existing staging presence follow `CHARACTER_CORE.md` and `MF-PROOF-003`. |
-| Arion's established path | Arion remains Foundation-first, craft-oriented, and vulnerable to confusing guilt with goodness. He does not gain a power, rank, bond, or new origin. |
-| Bonded ethics | The dragon is neither a tool nor a newly defined character. Akamoto asks her to remain outside; the story does not add a bond mechanic, Godbeast relationship, or creature taxonomy. |
-| Cast continuity | The Confluence public center remains Arion / Mera / Emilia / Akamoto. No Flagship character, new cast center, or Kael alias is introduced. |
+| Arion's established path   | Arion remains Foundation-first, craft-oriented, and vulnerable to confusing guilt with goodness. He does not gain a power, rank, bond, or new origin.                                                                              |
+| Bonded ethics              | The dragon is neither a tool nor a newly defined character. Akamoto asks her to remain outside; the story does not add a bond mechanic, Godbeast relationship, or creature taxonomy.                                               |
+| Cast continuity            | The Confluence public center remains Arion / Mera / Emilia / Akamoto. No Flagship character, new cast center, or Kael alias is introduced.                                                                                         |
 
 ### Human-bar check
 

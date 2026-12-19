@@ -28,7 +28,17 @@ source_continuity:
   - .arcanea/lore/scenes/STAGING_MF_PROOF_002_INSTRUMENT_SPOKE.md
   - .arcanea/lore/scenes/STAGING_MF_PROOF_003_STAND_DOWN.md
   - .arcanea/lore/scenes/STAGING_MF_PROOF_004_NAMES_THE_PAIN.md
-tags: [staging, daily-expansion, scene-packet, arion, mera, emilia, consent, first-light]
+tags:
+  [
+    staging,
+    daily-expansion,
+    scene-packet,
+    arion,
+    mera,
+    emilia,
+    consent,
+    first-light,
+  ]
 ---
 
 # The Unasked Light
@@ -78,7 +88,7 @@ She studies the bowl by his knee rather than his face. The water has a thin skin
 
 “Do you want me to go?” she asks.
 
-The question lands differently from *What happened?* It leaves a door in it.
+The question lands differently from _What happened?_ It leaves a door in it.
 
 Arion watches the lamp tremble in the water. “No.”
 
@@ -188,7 +198,7 @@ Mera’s fingers close around the vial. “Then do not let him make the question
 
 He looks at her.
 
-“Not *are rules cages?*” she says. “Ask who can leave them. Ask who gets to change them. Ask whether the person in the room is allowed to be more important than the record of the room.”
+“Not _are rules cages?_” she says. “Ask who can leave them. Ask who gets to change them. Ask whether the person in the room is allowed to be more important than the record of the room.”
 
 The service bell sounds again below them. This time the note is lower. It travels through the pipework and disappears.
 
@@ -220,13 +230,13 @@ No one asks for the rest.
 
 ### Locked-canon fidelity
 
-| Anchor | How the draft preserves it |
-|---|---|
-| Lumina and Nero | The title’s light is an ordinary corridor lamp, not a new divine manifestation. Darkness is treated as privacy and possibility, never as evil or corruption. |
-| Five Elements and Ten Gates | Arion’s Foundation/Earth response remains subtle and unadvanced; Mera’s water-memory is constrained by consent. No Gate is added, renamed, or conflated. |
-| Malachar | He remains sealed. His prior dream-logic exerts only ideological pressure: care can become control. He receives no new access, action, or power. |
-| Origin, rank, and bonds | Arion remains Gate-Touched; Mera and Emilia retain their established roles. No rank advancement, new origin, or Godbeast claim occurs. |
-| Emilia’s core limitation | Her instrument can reveal, amplify, and stabilize; it cannot do moral work for users or institutions. The scene accepts rather than “solves” that limit. |
+| Anchor                      | How the draft preserves it                                                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lumina and Nero             | The title’s light is an ordinary corridor lamp, not a new divine manifestation. Darkness is treated as privacy and possibility, never as evil or corruption. |
+| Five Elements and Ten Gates | Arion’s Foundation/Earth response remains subtle and unadvanced; Mera’s water-memory is constrained by consent. No Gate is added, renamed, or conflated.     |
+| Malachar                    | He remains sealed. His prior dream-logic exerts only ideological pressure: care can become control. He receives no new access, action, or power.             |
+| Origin, rank, and bonds     | Arion remains Gate-Touched; Mera and Emilia retain their established roles. No rank advancement, new origin, or Godbeast claim occurs.                       |
+| Emilia’s core limitation    | Her instrument can reveal, amplify, and stabilize; it cannot do moral work for users or institutions. The scene accepts rather than “solves” that limit.     |
 
 ### Human-bar check
 
@@ -238,7 +248,7 @@ No one asks for the rest.
 
 ### Hold for creator / continuity review
 
-1. Determine whether this scene belongs directly after *MF-PROOF-004* or as a floating aftermath scene before any archival hearing.
+1. Determine whether this scene belongs directly after _MF-PROOF-004_ or as a floating aftermath scene before any archival hearing.
 2. If retained, decide whether Emilia’s stripped field kit should recur as a visual motif in a later revision of the instrument arc.
 3. Do not promote the language of “stopping,” “records,” or privacy into institutional canon without an explicit creator-approved protocol pass.
 

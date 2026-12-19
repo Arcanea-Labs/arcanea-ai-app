@@ -54,3 +54,10 @@ skills/ambition/SKILL.md
 skills/outside-judge/SKILL.md
 skills/pstack/SKILL.md
 skills/spec-spine/SKILL.md
+
+# AX artifacts are generated from apps/web/ax/site.json by scripts/ax-sync.mjs.
+# Their drift gate is `node scripts/ax-sync.mjs --check`; reformatting them with
+# Prettier would make the generator output disagree with the checked-in files.
+apps/web/ax/answer.html
+apps/web/ax/head.html
+apps/web/components/ax/ax-data.ts
