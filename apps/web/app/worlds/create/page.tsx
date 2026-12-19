@@ -10,6 +10,7 @@ import {
   MotionConfig,
 } from "framer-motion";
 import Link from "next/link";
+import styles from "./world-entry.module.css";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { WorldModelSettings } from "@/components/worlds/world-model-settings";
@@ -60,7 +61,7 @@ type Phase = "input" | "generating" | "result";
 // ---------------------------------------------------------------------------
 
 const EXAMPLES = [
-  "A world where music is magic and silence is death",
+  "At low tide, the drowned cathedral rings once for every sailor about to be born.",
   "A cyberpunk city run by AI gods who dream in code",
   "An underwater civilization where emotions control the weather",
   "A dying star that holds the last library of the universe",
@@ -511,6 +512,7 @@ export default function CreateWorldPage() {
     [holdDraftUnload],
   );
   const [legacyConcept, setLegacyConcept] = useState<string | null>(null);
+  const conceptInput = useRef<HTMLTextAreaElement>(null);
   const [apiKey, setApiKey] = useState("");
   const [legacyRaw, setLegacyRaw] = useState<string | null>(null);
   const [recoveryRaw, setRecoveryRaw] = useState<string | null>(null);
@@ -1064,7 +1066,7 @@ export default function CreateWorldPage() {
           <AuroraBackground />
 
           {/* Back nav */}
-          <div className="relative z-10 max-w-4xl mx-auto px-6 pt-8">
+          <div className={`relative z-10 mx-auto px-6 pt-1 md:pt-5 ${phase === "input" ? "max-w-6xl" : "max-w-4xl"}`}>
             <Link
               href="/worlds"
               aria-label="Back to worlds"
@@ -1075,7 +1077,7 @@ export default function CreateWorldPage() {
                 )
                   event.preventDefault();
               }}
-              className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white/90 transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-white/70 hover:text-white/90 transition-colors"
             >
               <svg
                 className="w-4 h-4"
@@ -1094,17 +1096,19 @@ export default function CreateWorldPage() {
             </Link>
           </div>
 
-          <div className="relative z-10 max-w-4xl mx-auto px-6 pt-8 pb-24">
-            <WorldModelSettings
-              apiKey={apiKey}
-              onChange={setApiKey}
-              disabled={
-                phase === "generating" ||
-                saving ||
-                imageLoading ||
-                ownerId === undefined
-              }
-            />
+          <div className={`relative z-10 mx-auto px-6 pt-1 pb-24 md:pt-4 ${phase === "input" ? "max-w-6xl" : "max-w-4xl"}`}>
+            {phase !== "input" && isAuthenticated && (
+              <WorldModelSettings
+                apiKey={apiKey}
+                onChange={setApiKey}
+                disabled={
+                  phase === "generating" ||
+                  saving ||
+                  imageLoading ||
+                  ownerId === undefined
+                }
+              />
+            )}
             {legacyConcept && phase === "input" && !description && (
               <button
                 className="mb-6 min-h-11 rounded-lg border border-white/20 px-4 py-3"
@@ -1257,116 +1261,146 @@ export default function CreateWorldPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.5 }}
-                  className="flex flex-col items-center text-center"
+                  className={styles.entry}
                 >
-                  <div className="inline-flex items-center gap-2 mb-6">
-                    <div className="h-px w-8 bg-gradient-to-r from-transparent to-[var(--arc-brand-atlantean-teal)]/60" />
-                    <span className="text-[var(--arc-brand-atlantean-teal)] font-mono text-xs tracking-widest">
-                      World draft
-                    </span>
-                    <div className="h-px w-8 bg-gradient-to-l from-transparent to-[var(--arc-brand-atlantean-teal)]/60" />
-                  </div>
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4 leading-tight">
-                    <span className="text-white">Create a </span>
-                    <span
-                      className="bg-clip-text text-transparent"
-                      style={{
-                        backgroundImage:
-                          "linear-gradient(135deg, var(--arc-brand-atlantean-teal), var(--arc-void), var(--arc-brand-arcanean-gold))",
-                      }}
-                    >
-                      world
-                    </span>
-                  </h1>
-
-                  <p className="text-lg text-white/70 max-w-lg mb-8">
-                    Describe your world in one sentence. Preview its characters,
-                    locations and rules before saving.
-                  </p>
-
-                  <p className="text-sm text-white/70 max-w-lg mb-8">
-                    {isAuthenticated ? "Connect" : "Sign in and connect"} your
-                    own Gemini key. Review and edit the draft, then save it
-                    privately or export a copy. Your concept is sent to Google
-                    for generation.
-                  </p>
-                  <div className="w-full max-w-2xl mb-6">
-                    <div className="relative rounded-2xl shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_4px_24px_rgba(0,0,0,0.4)] focus-within:shadow-[0_0_0_1px_rgba(0,188,212,0.3),0_8px_40px_rgba(0,0,0,0.4),0_0_80px_rgba(0,188,212,0.08)] transition-colors duration-300">
-                      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/[0.035] via-white/[0.02] to-white/[0.025] backdrop-blur-2xl" />
-                      <textarea
-                        aria-label="Describe your world"
-                        value={description}
-                        onChange={(e) =>
-                          setDescription(e.target.value.slice(0, 500))
+                  <figure className={styles.scene}>
+                    <Image
+                      src="/images/sovereign-depths/d02.webp"
+                      alt="Divers approach a broken bridge in a submerged cathedral."
+                      fill
+                      priority
+                      unoptimized
+                      sizes="(max-width: 800px) 100vw, 540px"
+                    />
+                    <figcaption>
+                      <Link
+                        href="/gallery/sovereign-depths"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Explore The Sovereign Depths ↗
+                      </Link>
+                    </figcaption>
+                  </figure>
+                  <div className={styles.composer}>
+                    <p className={styles.kicker}>Arcanea / World builder</p>
+                    <h1>Create a world in one sentence.</h1>
+                    <p className={styles.lead}>
+                      Invent one strange rule. See who lives by it. Edit the
+                      draft, save it privately or export a copy.
+                    </p>
+                    <textarea
+                      ref={conceptInput}
+                      disabled={isAuthenticated === null}
+                      aria-describedby="world-requirements world-counter"
+                      maxLength={500}
+                      aria-label="Describe your world"
+                      value={description}
+                      onChange={(e) =>
+                        setDescription(e.target.value.slice(0, 500))
+                      }
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === "Enter" &&
+                          (e.ctrlKey || e.metaKey) &&
+                          !e.shiftKey &&
+                          !e.nativeEvent.isComposing
+                        ) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          generate();
                         }
-                        onKeyDown={(e) => {
-                          if (
-                            e.key === "Enter" &&
-                            (e.ctrlKey || e.metaKey) &&
-                            !e.shiftKey &&
-                            !e.nativeEvent.isComposing
-                          ) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            generate();
-                          }
-                        }}
-                        placeholder="A floating archipelago where gravity is controlled by ancient crystals..."
-                        rows={3}
-                        className="relative w-full px-6 py-5 bg-transparent text-white/90 placeholder-white/60 resize-none focus:outline-none font-body text-base leading-relaxed"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between mt-2 px-1">
-                      <span className="text-xs text-white/70">
-                        {description.length}/500
-                      </span>
-                      {error && (
-                        <span role="alert" className="text-xs text-red-400">
-                          {error}
-                        </span>
+                      }}
+                      placeholder={EXAMPLES[0]}
+                      rows={2}
+                    />
+                    <div className={styles.meter}>
+                      {description ? (
+                        <span>5 characters minimum</span>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={isAuthenticated === null}
+                          onClick={() => {
+                            setDescription(EXAMPLES[0]);
+                            conceptInput.current?.focus();
+                          }}
+                        >
+                          Try the cathedral story
+                        </button>
                       )}
+                      <span id="world-counter">{description.length}/500</span>
                     </div>
                     <AnimatePresence>
                       <GenrePreview description={description} />
                     </AnimatePresence>
-                  </div>
-
-                  <m.button
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => generate()}
-                    disabled={
-                      description.trim().length < 5 || isAuthenticated === null
-                    }
-                    className={`px-10 py-4 rounded-xl font-bold text-base transition-colors duration-200 ${
-                      description.trim().length >= 5
-                        ? "bg-[var(--arc-brand-atlantean-teal)] text-[var(--arc-cosmic-void)] shadow-lg shadow-[var(--arc-brand-atlantean-teal)]/20 hover:shadow-[var(--arc-brand-atlantean-teal)]/40"
-                        : "bg-white/[0.04] text-white/70 cursor-not-allowed"
-                    }`}
-                  >
-                    {isAuthenticated === null
-                      ? "Checking your session…"
-                      : isAuthenticated
-                        ? "Create world"
-                        : "Sign in to create your world"}
-                  </m.button>
-
-                  <div className="mt-10 w-full max-w-2xl">
-                    <p className="text-xs text-white/70 mb-3 tracking-wider">
-                      Try one of these
+                    <p className={styles.note} id="world-requirements">
+                      {isAuthenticated
+                        ? "Use your Gemini API key."
+                        : "Sign in to restore your idea and add your Gemini API key."}{" "}
+                      Google receives your idea and uses your quota.
                     </p>
-                    <div className="flex flex-wrap justify-center gap-2">
-                      {EXAMPLES.map((ex) => (
-                        <button
-                          key={ex}
-                          onClick={() => setDescription(ex)}
-                          className="px-4 py-2 rounded-full text-[13px] text-white/70 hover:text-white/90 bg-white/[0.02] hover:bg-[var(--arc-brand-atlantean-teal)]/[0.06] border border-white/[0.04] hover:border-[var(--arc-brand-atlantean-teal)]/20 transition-colors duration-300"
-                        >
-                          {ex}
-                        </button>
-                      ))}
-                    </div>
+                    {isAuthenticated && (
+                      <WorldModelSettings
+                        apiKey={apiKey}
+                        onChange={setApiKey}
+                        disabled={saving || imageLoading || ownerId === undefined}
+                      />
+                    )}
+                    {error && (
+                      <p role="alert" className="text-sm text-red-300">
+                        {error}
+                      </p>
+                    )}
+                    <m.button
+                      type="button"
+                      onClick={() => generate()}
+                      disabled={
+                        description.trim().length < 5 || isAuthenticated === null
+                      }
+                      className={styles.create}
+                    >
+                      {isAuthenticated === null
+                        ? "Checking your session…"
+                        : isAuthenticated
+                          ? "Create world"
+                          : "Sign in to create your world"}
+                    </m.button>
+                    <p className={styles.explore}>
+                      Here to read?{" "}
+                      <Link href="/books" target="_blank" rel="noopener noreferrer">
+                        Open the books ↗
+                      </Link>{" "}
+                      or{" "}
+                      <Link href="/pricing" target="_blank" rel="noopener noreferrer">
+                        see Arcanea plans ↗
+                      </Link>
+                      .
+                    </p>
                   </div>
+                  <details className="col-span-full">
+                    <summary className="cursor-pointer min-h-11">
+                      More story starters
+                    </summary>
+                    {EXAMPLES.slice(1).map((example) => (
+                      <button
+                        type="button"
+                        className="block min-h-11 text-left underline underline-offset-4"
+                        key={example}
+                        disabled={isAuthenticated === null}
+                        onClick={() => {
+                          if (
+                            description &&
+                            !window.confirm("Replace your current idea?")
+                          ) return;
+                          setDescription(example);
+                          conceptInput.current?.focus();
+                        }}
+                      >
+                        {example}
+                      </button>
+                    ))}
+                  </details>
                 </m.div>
               )}
 
