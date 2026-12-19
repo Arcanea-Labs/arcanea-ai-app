@@ -4,7 +4,8 @@
  * Prices are placeholders FLAGGED FOR FRANK.
  */
 
-export type ModelCapability = "image" | "edit" | "image-to-video" | "text-to-video" | "director";
+export type ModelCapability =
+  "image" | "edit" | "image-to-video" | "text-to-video" | "director";
 
 export interface ModelInputSpec {
   prompt: boolean;
@@ -27,7 +28,16 @@ export interface ModelDefinition {
   provider: string;
 }
 
-const IMAGE_RATIOS = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9"] as const;
+const IMAGE_RATIOS = [
+  "1:1",
+  "16:9",
+  "9:16",
+  "4:3",
+  "3:4",
+  "3:2",
+  "2:3",
+  "21:9",
+] as const;
 const VIDEO_RATIOS = ["16:9", "9:16", "1:1"] as const;
 
 export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
@@ -36,7 +46,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     name: "GPT Image 2",
     capability: "image",
     gatewayId: "openai/gpt-image-2",
-    fallbackGatewayIds: ["google/gemini-3.1-flash-image-preview", "bfl/flux-2-pro"],
+    fallbackGatewayIds: ["google/gemini-3.1-flash-image", "bfl/flux-2-pro"],
     inputs: { prompt: true, aspectRatio: IMAGE_RATIOS, maxCount: 4 },
     unitCostUsd: 0.04,
     creditPrice: 1,
@@ -48,7 +58,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     name: "Imagen 4 Ultra",
     capability: "image",
     gatewayId: "google/imagen-4.0-ultra-generate-001",
-    fallbackGatewayIds: ["google/gemini-3.1-flash-image-preview", "bfl/flux-2-pro"],
+    fallbackGatewayIds: ["google/gemini-3.1-flash-image", "bfl/flux-2-pro"],
     inputs: { prompt: true, aspectRatio: IMAGE_RATIOS, maxCount: 4 },
     unitCostUsd: 0.03,
     creditPrice: 1,
@@ -60,7 +70,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     name: "FLUX.2 Pro",
     capability: "image",
     gatewayId: "bfl/flux-2-pro",
-    fallbackGatewayIds: ["google/gemini-3.1-flash-image-preview"],
+    fallbackGatewayIds: ["google/gemini-3.1-flash-image"],
     inputs: { prompt: true, aspectRatio: IMAGE_RATIOS, maxCount: 4 },
     unitCostUsd: 0.05,
     creditPrice: 1,
@@ -71,7 +81,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     id: "gemini-3.1-flash-image",
     name: "Gemini 3.1 Flash Image",
     capability: "image",
-    gatewayId: "google/gemini-3.1-flash-image-preview",
+    gatewayId: "google/gemini-3.1-flash-image",
     fallbackGatewayIds: ["bfl/flux-2-pro"],
     inputs: { prompt: true, aspectRatio: IMAGE_RATIOS, maxCount: 4 },
     unitCostUsd: 0.01,
@@ -84,7 +94,7 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     name: "Grok Imagine Image",
     capability: "image",
     gatewayId: "xai/grok-imagine-image",
-    fallbackGatewayIds: ["google/gemini-3.1-flash-image-preview"],
+    fallbackGatewayIds: ["google/gemini-3.1-flash-image"],
     inputs: { prompt: true, aspectRatio: IMAGE_RATIOS, maxCount: 4 },
     unitCostUsd: 0.02,
     creditPrice: 1,
@@ -97,7 +107,11 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     capability: "text-to-video",
     gatewayId: "google/veo-3.1-generate-001",
     fallbackGatewayIds: ["klingai/kling-v2.5-turbo-pro"],
-    inputs: { prompt: true, aspectRatio: VIDEO_RATIOS, durationSeconds: [5, 8] },
+    inputs: {
+      prompt: true,
+      aspectRatio: VIDEO_RATIOS,
+      durationSeconds: [5, 8],
+    },
     unitCostUsd: 0.35,
     creditPrice: 10,
     isPlaceholderPrice: true,
@@ -109,7 +123,12 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     capability: "image-to-video",
     gatewayId: "alibaba/wan-2.5-i2v-720p",
     fallbackGatewayIds: ["google/veo-3.1-generate-001"],
-    inputs: { prompt: true, imageUrl: true, aspectRatio: VIDEO_RATIOS, durationSeconds: [5, 8] },
+    inputs: {
+      prompt: true,
+      imageUrl: true,
+      aspectRatio: VIDEO_RATIOS,
+      durationSeconds: [5, 8],
+    },
     unitCostUsd: 0.25,
     creditPrice: 8,
     isPlaceholderPrice: true,
@@ -123,8 +142,12 @@ export function getModel(id: string): ModelDefinition | undefined {
   return MODEL_REGISTRY[id];
 }
 
-export function getModelsByCapability(capability: ModelCapability): ModelDefinition[] {
-  return Object.values(MODEL_REGISTRY).filter((m) => m.capability === capability);
+export function getModelsByCapability(
+  capability: ModelCapability,
+): ModelDefinition[] {
+  return Object.values(MODEL_REGISTRY).filter(
+    (m) => m.capability === capability,
+  );
 }
 
 export function getGatewayFallbackChain(modelId: string): string[] {

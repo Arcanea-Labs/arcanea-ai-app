@@ -26,6 +26,7 @@ import {
   refusalNoticeTransform,
 } from "@/lib/ai/claude-safeguards";
 import type { MarketplaceAgent } from "./types";
+import { DEFAULT_GEMINI_FLASH_MODEL } from "@/lib/gateway/defaults";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -50,7 +51,7 @@ export interface ExecuteAgentParams {
 const PROVIDERS: Record<string, { envKeys: string[]; defaultModel: string }> = {
   google: {
     envKeys: ["GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
-    defaultModel: "gemini-2.0-flash",
+    defaultModel: DEFAULT_GEMINI_FLASH_MODEL,
   },
   anthropic: {
     envKeys: ["ANTHROPIC_API_KEY"],

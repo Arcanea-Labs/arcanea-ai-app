@@ -43,6 +43,12 @@ import {
   buildProjectProviderRoutingTraceMetadata,
   recordProjectTrace,
 } from "@/lib/projects/trace";
+import {
+  DEFAULT_CLAUDE_MODEL,
+  DEFAULT_FAST_MODEL_SLUG,
+  DEFAULT_GEMINI_FLASH_MODEL,
+  DEFAULT_OPENAI_NANO_MODEL,
+} from "@/lib/gateway/defaults";
 
 export const runtime = "edge";
 
@@ -87,23 +93,23 @@ interface ProviderConfig {
 const PROVIDERS: Record<string, ProviderConfig> = {
   openrouter: {
     envKeys: ["OPENROUTER_API_KEY"],
-    defaultModel: "google/gemini-2.5-flash",
-    label: "Gemini 2.5 Flash (OpenRouter)",
+    defaultModel: DEFAULT_FAST_MODEL_SLUG,
+    label: "Gemini 3.5 Flash-Lite (OpenRouter)",
   },
   google: {
     envKeys: ["GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
-    defaultModel: "gemini-2.0-flash",
-    label: "Gemini 2.0 Flash",
+    defaultModel: DEFAULT_GEMINI_FLASH_MODEL,
+    label: "Gemini 3.6 Flash",
   },
   anthropic: {
     envKeys: ["ANTHROPIC_API_KEY"],
-    defaultModel: "claude-sonnet-5-5",
+    defaultModel: DEFAULT_CLAUDE_MODEL,
     label: "Claude Sonnet 5.5",
   },
   openai: {
     envKeys: ["OPENAI_API_KEY"],
-    defaultModel: "gpt-4o",
-    label: "GPT-4o",
+    defaultModel: DEFAULT_OPENAI_NANO_MODEL,
+    label: "GPT-6 Luna",
   },
 };
 
@@ -128,7 +134,7 @@ interface ChatRequest {
   maxTokens?: number;
   /** Provider ID: 'openrouter' | 'google' | 'anthropic' | 'openai' */
   provider?: string;
-  /** OpenRouter model ID override (e.g. 'anthropic/claude-sonnet-4') */
+  /** OpenRouter model ID override (e.g. 'anthropic/claude-sonnet-5.5') */
   model?: string;
   /** Gateway model ID (e.g. 'arcanea-opus', 'arcanea-auto') */
   gatewayModel?: string;

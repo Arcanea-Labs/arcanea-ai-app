@@ -16,6 +16,10 @@ import {
   getClientIdentifier,
   checkRateLimit,
 } from "@/lib/rate-limit/rate-limiter";
+import {
+  DEFAULT_FAST_MODEL_SLUG,
+  DEFAULT_GEMINI_FLASH_MODEL,
+} from "@/lib/gateway/defaults";
 
 export const runtime = "edge";
 
@@ -107,13 +111,13 @@ export async function POST(req: NextRequest) {
 
     if (googleKey) {
       const google = createGoogleGenerativeAI({ apiKey: googleKey });
-      model = google("gemini-2.0-flash");
+      model = google(DEFAULT_GEMINI_FLASH_MODEL);
     } else if (openrouterKey) {
       const openrouter = createOpenAI({
         apiKey: openrouterKey,
         baseURL: "https://openrouter.ai/api/v1",
       });
-      model = openrouter("google/gemini-2.5-flash");
+      model = openrouter(DEFAULT_FAST_MODEL_SLUG);
     } else {
       return NextResponse.json(
         {

@@ -232,8 +232,7 @@
             "arcanea-or-gpt5",
             "arcanea-or-gemini",
             "arcanea-or-grok",
-            "arcanea-or-deepseek",
-            "arcanea-or-free"
+            "arcanea-or-deepseek"
           ],
           "enumDescriptions": [
             "Opus 5.5 — Deep reasoning, 1M context (Anthropic)",
@@ -271,8 +270,7 @@
             "OR: GPT-5.2 via OpenRouter",
             "OR: Gemini Pro via OpenRouter",
             "OR: Grok 4 via OpenRouter",
-            "OR: DeepSeek R1 via OpenRouter",
-            "OR: Free Flash — Free tier (OpenRouter)"
+            "OR: DeepSeek R1 via OpenRouter"
           ],
           "description": "Intelligence Gateway — 40+ frontier models across 14 providers. Use OpenRouter for 200+ additional models."
         },

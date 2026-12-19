@@ -6,7 +6,7 @@ export type AgentModel =
   | "claude-sonnet-5-5"
   | "gemini-3-pro"
   | "gemini-3-flash"
-  | "gpt-5"
+  | "gpt-6.2-sol"
   | "grok-code";
 
 export type AgentRole =

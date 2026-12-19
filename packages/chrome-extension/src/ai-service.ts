@@ -227,7 +227,7 @@ async function streamGoogle(
         ]
       : contents;
 
-  const model = "gemini-2.0-flash-exp";
+  const model = "gemini-3.6-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?key=${apiKey}&alt=sse`;
 
   const response = await fetch(url, {
@@ -463,7 +463,7 @@ export function getProviderName(provider: Provider): string {
 export function getProviderModel(provider: Provider): string {
   const models: Record<Provider, string> = {
     anthropic: ANTHROPIC_MODEL,
-    google: "gemini-2.0-flash-exp",
+    google: "gemini-3.6-flash",
     openai: "gpt-4o",
   };
   return models[provider];

@@ -10,16 +10,16 @@ export type StreamTextResult = any;
 
 // Emotional tone for Luminor responses
 export type EmotionalTone =
-  | 'warm'
-  | 'enthusiastic'
-  | 'contemplative'
-  | 'encouraging'
-  | 'curious'
-  | 'playful'
-  | 'wise'
-  | 'empathetic'
-  | 'challenging'
-  | 'celebratory';
+  | "warm"
+  | "enthusiastic"
+  | "contemplative"
+  | "encouraging"
+  | "curious"
+  | "playful"
+  | "wise"
+  | "empathetic"
+  | "challenging"
+  | "celebratory";
 
 // AI Model Configuration
 export interface AIModelConfig {
@@ -33,7 +33,7 @@ export interface AIModelConfig {
 
 // Gemini-specific configuration
 export interface GeminiConfig extends AIModelConfig {
-  model?: 'gemini-2.0-flash-exp' | 'gemini-2.0-flash' | 'gemini-1.5-pro';
+  model?: "gemini-3.6-flash";
   safetySettings?: SafetySettings[];
 }
 
@@ -44,7 +44,7 @@ export interface SafetySettings {
 
 // Chat message types
 export interface ChatMessage {
-  role: 'user' | 'assistant' | 'system' | 'model';
+  role: "user" | "assistant" | "system" | "model";
   content: string;
   images?: string[];
   timestamp?: Date;
@@ -77,7 +77,13 @@ export interface ChatResponse {
 
 // Streaming response
 export interface StreamingChunk {
-  type: 'token' | 'emotional_tone' | 'bond_update' | 'thinking' | 'complete' | 'error';
+  type:
+    | "token"
+    | "emotional_tone"
+    | "bond_update"
+    | "thinking"
+    | "complete"
+    | "error";
   content?: string;
   tone?: EmotionalTone;
   bondState?: BondState;
@@ -86,7 +92,8 @@ export interface StreamingChunk {
   error?: string;
 }
 
-export type ThinkingState = 'idle' | 'thinking' | 'generating' | 'analyzing' | 'creating';
+export type ThinkingState =
+  "idle" | "thinking" | "generating" | "analyzing" | "creating";
 
 // Bond state
 export interface BondState {
@@ -98,10 +105,10 @@ export interface BondState {
 
 // Image generation types
 export interface ImageGenerationOptions {
-  aspectRatio?: '1:1' | '16:9' | '9:16' | '4:3' | '3:4';
+  aspectRatio?: "1:1" | "16:9" | "9:16" | "4:3" | "3:4";
   numberOfImages?: number;
   negativePrompt?: string;
-  quality?: 'standard' | 'hd';
+  quality?: "standard" | "hd";
   style?: string;
 }
 
@@ -120,14 +127,14 @@ export interface GeneratedImage {
 // Video generation types
 export interface VideoGenerationOptions {
   duration?: number;
-  aspectRatio?: '16:9' | '9:16' | '1:1';
-  quality?: 'standard' | 'hd';
+  aspectRatio?: "16:9" | "9:16" | "1:1";
+  quality?: "standard" | "hd";
 }
 
 export interface GeneratedVideo {
   id: string;
   url: string;
-  status: 'pending' | 'processing' | 'completed' | 'failed';
+  status: "pending" | "processing" | "completed" | "failed";
   thumbnailUrl?: string;
   metadata?: {
     cost: number;
@@ -153,19 +160,37 @@ export interface ChatOptions {
 }
 
 export interface ImageProvider {
-  generateImage: (prompt: string, options?: ImageGenerationOptions) => Promise<GeneratedImage>;
-  editImage: (imageUrl: string, prompt: string, options?: ImageGenerationOptions) => Promise<GeneratedImage>;
-  generateVariations: (prompt: string, count: number, options?: ImageGenerationOptions) => Promise<GeneratedImage[]>;
+  generateImage: (
+    prompt: string,
+    options?: ImageGenerationOptions,
+  ) => Promise<GeneratedImage>;
+  editImage: (
+    imageUrl: string,
+    prompt: string,
+    options?: ImageGenerationOptions,
+  ) => Promise<GeneratedImage>;
+  generateVariations: (
+    prompt: string,
+    count: number,
+    options?: ImageGenerationOptions,
+  ) => Promise<GeneratedImage[]>;
 }
 
 export interface VideoProvider {
-  generateVideo: (prompt: string, options?: VideoGenerationOptions) => Promise<GeneratedVideo>;
-  generateFromImage: (imageUrl: string, prompt: string, options?: VideoGenerationOptions) => Promise<GeneratedVideo>;
+  generateVideo: (
+    prompt: string,
+    options?: VideoGenerationOptions,
+  ) => Promise<GeneratedVideo>;
+  generateFromImage: (
+    imageUrl: string,
+    prompt: string,
+    options?: VideoGenerationOptions,
+  ) => Promise<GeneratedVideo>;
 }
 
 // Academy context for themed responses
 export interface AcademyContext {
-  type: 'atlantean' | 'draconic' | 'creation-light';
+  type: "atlantean" | "draconic" | "creation-light";
   luminorName?: string;
   house?: string;
 }
@@ -173,7 +198,12 @@ export interface AcademyContext {
 // AI usage tracking
 export interface AIUsageRecord {
   user_id: string;
-  operation: 'chat' | 'image_generate' | 'image_edit' | 'image_variations' | 'video_generate';
+  operation:
+    | "chat"
+    | "image_generate"
+    | "image_edit"
+    | "image_variations"
+    | "video_generate";
   model: string;
   tokens_input?: number;
   tokens_output?: number;

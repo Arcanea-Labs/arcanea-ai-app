@@ -18,6 +18,10 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { claudeFallbackOptions, isRefusal } from "@/lib/ai/claude-safeguards";
 import { claudeRejectsSamplingParams } from "@/lib/gateway/catalog";
 import { isHttpUrl, type PageSection, type PageSource } from "./types";
+import {
+  DEFAULT_GEMINI_FLASH_MODEL,
+  DEFAULT_OPENAI_NANO_MODEL,
+} from "@/lib/gateway/defaults";
 
 // Re-exported for back-compat: callers (and tests) may import isHttpUrl from here.
 export { isHttpUrl };
@@ -60,7 +64,7 @@ function pickModel(): PageModel | null {
   const google =
     process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GEMINI_API_KEY;
   if (google) {
-    const modelId = "gemini-2.0-flash";
+    const modelId = DEFAULT_GEMINI_FLASH_MODEL;
     return {
       model: createGoogleGenerativeAI({ apiKey: google })(modelId),
       modelId,
@@ -73,7 +77,7 @@ function pickModel(): PageModel | null {
   }
   const openai = process.env.OPENAI_API_KEY;
   if (openai) {
-    const modelId = "gpt-4o";
+    const modelId = DEFAULT_OPENAI_NANO_MODEL;
     return { model: createOpenAI({ apiKey: openai })(modelId), modelId };
   }
   return null;
