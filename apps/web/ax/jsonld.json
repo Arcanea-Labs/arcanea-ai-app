@@ -1,0 +1,138 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.arcanea.ai/#organization",
+      "name": "Starlight Intelligence Systems",
+      "alternateName": "Arcanea",
+      "url": "https://www.arcanea.ai",
+      "description": "A creative multiverse where writers and world-builders chat with AI, build persistent fantasy worlds, and publish canon they own.",
+      "founder": {
+        "@type": "Person",
+        "name": "Frank Riemer"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Amsterdam, NL"
+      },
+      "email": "frank@frankx.ai",
+      "sameAs": [
+        "https://github.com/frankxai",
+        "https://www.linkedin.com/in/frankxai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.arcanea.ai/#website",
+      "url": "https://www.arcanea.ai",
+      "name": "Arcanea",
+      "description": "A creative multiverse where writers and world-builders chat with AI, build persistent fantasy worlds, and publish canon they own.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.arcanea.ai/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://www.arcanea.ai/#product",
+      "name": "Arcanea",
+      "description": "Arcanea is a creative platform for persistent fictional worlds. You chat with specialised Luminor agents, build characters, locations and canon, generate images with managed credits or your own keys, and export the world as Markdown and JSON at any time. The open-source MCP server, skills and world engine ship as separate packages; the hosted MCP endpoint at /api/mcp requires an Arcanea account.",
+      "applicationCategory": "Creative software platform and world-building studio",
+      "operatingSystem": "Web",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Fiction writers, world-builders and creative teams who want a world that survives the session and stays exportable."
+      },
+      "brand": {
+        "@id": "https://www.arcanea.ai/#organization"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Spark",
+          "price": 0,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://www.arcanea.ai/pricing",
+          "description": "Bring your own keys, whole open Library, open source exports, 25 welcome credits"
+        },
+        {
+          "@type": "Offer",
+          "name": "Creator",
+          "price": 19,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://www.arcanea.ai/pricing",
+          "description": "Planned; checkout closed. Hosted world graph with continuity memory, 1,500 credits/month"
+        },
+        {
+          "@type": "Offer",
+          "name": "Studio",
+          "price": 79,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://www.arcanea.ai/pricing",
+          "description": "Planned; checkout closed. Five seats, unlimited published worlds, 8,000 pooled credits"
+        },
+        {
+          "@type": "Offer",
+          "name": "Credits 500",
+          "price": 5,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://www.arcanea.ai/pricing",
+          "description": "Managed images; 1.00 ct per credit, credits do not expire"
+        },
+        {
+          "@type": "Offer",
+          "name": "Credits 2,500",
+          "price": 19,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://www.arcanea.ai/pricing",
+          "description": "0.76 ct per credit"
+        },
+        {
+          "@type": "Offer",
+          "name": "Credits 8,000",
+          "price": 49,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://www.arcanea.ai/pricing",
+          "description": "0.61 ct per credit"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.arcanea.ai/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does Arcanea cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Spark is €0 forever with your own keys. Creator is €19 per month and Studio is €79 per month, both planned with checkout closed. Credit packs cost €5 for 500, €19 for 2,500 and €49 for 8,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export my world?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Worlds export as Markdown and JSON at any time, with no vendor lock-in, on every plan including the free Spark tier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Arcanea MCP server open?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The hosted MCP endpoint at https://www.arcanea.ai/api/mcp returns 401 without an Arcanea account, so it is not open. The open-source Arcanea MCP server (@arcanea/mcp-server, packages/arcanea-mcp) is a separate package: https://github.com/Arcanea-Labs/arcanea-ai-app/tree/main/packages/arcanea-mcp"
+          }
+        }
+      ]
+    }
+  ]
+}

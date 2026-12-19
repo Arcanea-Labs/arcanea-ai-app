@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "2025-06-18",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "arcanea",
+    "title": "Arcanea",
+    "version": "1.0.0",
+    "description": "A creative multiverse where writers and world-builders chat with AI, build persistent fantasy worlds, and publish canon they own."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.arcanea.ai/api/mcp"
+  },
+  "authentication": {
+    "type": "account"
+  },
+  "tools": [
+    {
+      "name": "world_read",
+      "description": "Read a published world and its canon (account required)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "world_write",
+      "description": "Write canon entries through the hosted MCP write tools (Studio plan, planned)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    }
+  ],
+  "documentation": "https://www.arcanea.ai/llms.txt"
+}
