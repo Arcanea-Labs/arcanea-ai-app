@@ -271,7 +271,7 @@ jobs:
         run: pnpm --dir apps/web test:billing
 
       - name: Verify waitlist signups are saved or honestly refused
-        run: pnpm --dir apps/web exec tsx --test lib/waitlist/__tests__/join.test.ts lib/waitlist/__tests__/submit.test.ts
+        run: pnpm --dir apps/web exec tsx --test --test-force-exit lib/waitlist/__tests__/join.test.ts lib/waitlist/__tests__/submit.test.ts lib/waitlist/__tests__/route.test.ts
 
       - name: Verify reader arguments against observed remote schema
         run: pnpm --dir apps/web exec tsx --test lib/mcp/__tests__/reader-catalog.test.ts
