@@ -5,7 +5,8 @@
  *
  * Reuses the same ledger RPCs as image generation, so a held credit is never
  * lost silently: it is either settled (stream finished) or released (error or
- * abort). A hard crash mid-stream can still leave a hold; see PR notes.
+ * abort). A hard crash mid-stream leaves a hold until the user's next chat
+ * request, which releases holds older than 10 minutes.
  */
 import { createAdminClient } from "@/lib/supabase/server";
 import { WELCOME_CREDITS, getActionCost, type ActionId } from "./catalog";
@@ -44,6 +45,11 @@ export async function holdChatCredits(
     p_user: userId,
     p_welcome: WELCOME_CREDITS,
   });
+  // Return holds from streams that died without a callback (best effort; the
+  // function is added by migration 20261220000001 and absent before it runs).
+  await call("billing_release_stale_chat_holds", { p_user: userId }).catch(
+    () => 0,
+  );
   const receipt = await call<{
     ok: boolean;
     balance: number;

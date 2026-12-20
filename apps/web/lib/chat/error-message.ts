@@ -8,6 +8,20 @@ export function getErrorMessage(error: string | Error): ChatErrorMessage {
   const message = (
     typeof error === "string" ? error : error.message
   ).toLowerCase();
+  if (message.includes("sign in to chat")) {
+    return {
+      title: "Sign in to continue",
+      action:
+        "Sign in to chat with your credits, or add your own provider key in Settings → Providers.",
+    };
+  }
+  if (message.includes("out of credits")) {
+    return {
+      title: "Out of credits",
+      action:
+        "Add credits, or connect your own provider key in Settings → Providers.",
+    };
+  }
   if (message.includes("empty response")) {
     return {
       title: "No text returned",
