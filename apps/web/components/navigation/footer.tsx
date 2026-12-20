@@ -128,6 +128,7 @@ export function Footer() {
             { href: "/contact", label: "Support" },
             { href: "/privacy", label: "Privacy" },
             { href: "/terms", label: "Terms" },
+            { href: "/refund", label: "Refunds" },
           ].map((link) => (
             <Link
               key={link.href}
@@ -275,6 +276,13 @@ export function Footer() {
               className="hover:text-[var(--arc-brand-atlantean-teal)] transition-colors"
             >
               Privacy
+            </Link>
+            <span className="text-white/[0.1]">|</span>
+            <Link
+              href="/refund"
+              className="hover:text-[var(--arc-brand-atlantean-teal)] transition-colors"
+            >
+              Refunds
             </Link>
             <span className="text-white/[0.1]">|</span>
             <Link
