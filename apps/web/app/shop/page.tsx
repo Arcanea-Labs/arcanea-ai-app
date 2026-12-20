@@ -77,6 +77,8 @@ export default function ShopPage() {
             <h2 id="hope-editions">A Place at the Table</h2>
             <p>Read twelve illustrated stories. Try the writing kit and compare the proposed €29 folio with numbered collector editions. Sales are closed.</p>
             <a className="shop-button" href="/gallery/galleries-of-hope/a-place-at-the-table#editions">Preview the editions</a>
+            <p>What the Bridge Held · Four collections, twelve new works.</p>
+            <a className="shop-button" href="/gallery/galleries-of-hope/what-the-bridge-held#edition-01">Inspect a proposed edition</a>
           </div>
         </section>
       )}

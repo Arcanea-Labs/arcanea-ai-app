@@ -1,0 +1,110 @@
+[
+  {
+    "width": 375,
+    "height": 812,
+    "reducedMotion": true,
+    "initial": 676263,
+    "plates": 12,
+    "errors": [],
+    "support": [
+      "probably",
+      "probably"
+    ],
+    "film": [
+      4,
+      48,
+      1.011007,
+      null
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "reducedMotion": true,
+    "initial": 622597,
+    "plates": 12,
+    "errors": [],
+    "support": [
+      "probably",
+      "probably"
+    ],
+    "film": [
+      4,
+      48,
+      0.999783,
+      null
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "reducedMotion": false,
+    "initial": 860747,
+    "plates": 12,
+    "errors": [],
+    "support": [
+      "probably",
+      "probably"
+    ],
+    "film": [
+      4,
+      48,
+      0.986046,
+      null
+    ]
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "reducedMotion": true,
+    "initial": 676263,
+    "plates": 12,
+    "errors": [],
+    "support": [
+      "probably",
+      "probably"
+    ],
+    "film": [
+      4,
+      48,
+      1.047249,
+      null
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "reducedMotion": false,
+    "initial": 860747,
+    "plates": 12,
+    "errors": [],
+    "support": [
+      "probably",
+      "probably"
+    ],
+    "film": [
+      4,
+      48,
+      1.013152,
+      null
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "reducedMotion": true,
+    "initial": 676263,
+    "plates": 12,
+    "errors": [],
+    "support": [
+      "probably",
+      "probably"
+    ],
+    "film": [
+      4,
+      48,
+      1.021847,
+      null
+    ]
+  }
+]

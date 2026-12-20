@@ -25,7 +25,8 @@ export default function GalleriesOfHopePage() {
       {preview && (
         <p className={styles.banner} role="note">
           Character studies · Artwork pending. {process.env.VERCEL_ENV === "preview" && (
-            <a href="/gallery/galleries-of-hope/a-place-at-the-table">Open the illustrated exhibition, A Place at the Table ↗</a>
+            <><a href="/gallery/galleries-of-hope/what-the-bridge-held">What the Bridge Held ↗</a>{" · "}
+            <a href="/gallery/galleries-of-hope/a-place-at-the-table">A Place at the Table ↗</a></>
           )}
         </p>
       )}

@@ -1,0 +1,188 @@
+{
+  "name": "What the Bridge Held",
+  "intro": "The city took down a span of its bridge so the sky-whales could come home. The crossing now takes seventeen minutes longer.",
+  "rooms": [
+    {
+      "name": "Civilizations of Tomorrow",
+      "wall": "The city voted to give back a piece of sky. The vote took six minutes. Moving a neighbourhood took four years.",
+      "sound": "Salt and bronze",
+      "description": "A split bell sounds twice above a low wash of water."
+    },
+    {
+      "name": "The Eternal Companions",
+      "wall": "On the day the road disappeared, three machines found work that nobody had thought to ask of them.",
+      "sound": "The slow wing",
+      "description": "A soft mechanical pulse falls behind the rain, then catches up."
+    },
+    {
+      "name": "Legends of Arcanea",
+      "wall": "When the masons turned the old stones over, they found traces of blue paint. These are three possible readings of the fragments.",
+      "sound": "Under stone",
+      "description": "A struck glass note hangs in the air as a lower bowed tone joins it."
+    },
+    {
+      "name": "The Gardens of Lumina",
+      "wall": "A pear tree takes the place of a road. For the first time in living memory, the city sends blossom across the sky.",
+      "sound": "The upper orchard",
+      "description": "A bright plucked figure rises above leaves and a long, low call."
+    }
+  ],
+  "works": [
+    {
+      "id": "01",
+      "room": 0,
+      "title": "The Last Fare",
+      "alt": "An orange ferry carries a flowering pear tree beneath a gap in a cliffside viaduct. A pale sky-whale glides overhead.",
+      "story": "The last passenger to pay the old fare was a pear tree. The ferryman put the ticket between two folds of canvas at its roots.\n\nHis sister had dug it out of the courtyard where they grew up. Everything else in the street was already across the water. As the boat turned, the white petals blew back towards the house.",
+      "look": "The first time you see this boat, look at its wake. The second time, look at what it carries.",
+      "branches": [
+        "The ticket is still dry when the gardener finds it. Who has written on the back?",
+        "The ferryman turns back for something his sister meant to leave behind."
+      ],
+      "tier": "folio"
+    },
+    {
+      "id": "02",
+      "room": 0,
+      "title": "The Second Note",
+      "alt": "A silver-haired bell founder rests her face against the cracked green bronze of a harbour bell.",
+      "story": "They offered to cast her a new bell. She asked them to wait until the fog came in.\n\nOnce for the eastern quay, twice for the west. A crack put a thin second note under every stroke. Out on the water, her brother could pick that sound out of a whole coast ringing.",
+      "look": "The red cord under the bell will turn up in a palm, under an arch and beside a knife.",
+      "branches": [
+        "Let the bell founder describe one sound she would never agree to improve.",
+        "The fog arrives and a third note answers from the wrong shore."
+      ],
+      "tier": "folio"
+    },
+    {
+      "id": "03",
+      "room": 0,
+      "title": "Room to Rise",
+      "alt": "From overhead, a sky-whale calf rises between the cut ends of the bridge. Its mother is visible in the green water.",
+      "story": "The calf made three attempts. Twice it turned beneath the crane and went down beside its mother.\n\nOn the third, the crane driver climbed out of his cab and lay flat on the paving. One by one the people along the parapet lay down too. The painter caught them getting to their feet, just in time to see the calf clear the stone.",
+      "look": "Two dark forms lie below the calf. One is a shadow. The other has an eye.",
+      "branches": [
+        "Tell the crossing from the crane driver’s point of view, a second before he lies down.",
+        "Follow the mother on the morning she first brings her calf to the gap."
+      ],
+      "tier": "archive"
+    },
+    {
+      "id": "04",
+      "room": 1,
+      "title": "The Night Service",
+      "alt": "A mechanical heron shelters a nurse and an older man on a rain-soaked pier. A lit ferry approaches.",
+      "story": "The nurse had voted to keep the bridge. Seventeen minutes at the end of a night shift was a great deal of her life.\n\nThe heron moved its wing. The man on the bench moved his bag. She sat down between them and began a letter to the council on the back of a duty roster. By the time the boat came in, the man had signed it.",
+      "look": "The heron can shelter a bench. It cannot change a timetable.",
+      "branches": [
+        "Write the letter in the nurse’s own words. Give her one concrete demand.",
+        "A reply is pinned beneath the wing. Who has to work a different shift now?"
+      ],
+      "tier": "archive"
+    },
+    {
+      "id": "05",
+      "room": 1,
+      "title": "A Borrowed Minute",
+      "alt": "A small brass pollinator rests on a weathered palm. Red thread closes a tear in one translucent wing.",
+      "story": "The little moth had a minute left on its spring. Plenty of time to cross the nursery. Too little to reach the tree on the western quay.\n\nThe bell founder teased a thread out of the old pull cord and stitched a piece of the ferry ticket over the tear. She held out her hand. The moth stayed there until the wind changed.",
+      "look": "Follow the overlapping fibres in the injured wing. Part of the ticket will reach the blossoms after all.",
+      "branches": [
+        "The moth spends its last minute somewhere unexpected. What grows there?",
+        "Describe the first thing the bell founder hears when the moth finally leaves."
+      ],
+      "tier": "folio"
+    },
+    {
+      "id": "06",
+      "room": 1,
+      "title": "The Weight of One Breath",
+      "alt": "A round copper maintenance machine braces a submerged stone beam while a diver swims free. A bolt drops into blue water.",
+      "story": "The diver had one breath left in the hose when the stone slipped. The old lifting machine let go of its own mooring to put both arms under the beam.\n\nThey found the diver at the foot of the steps. To bring the machine back they had to take the beam apart, piece by piece. On the underside of the first block was a streak of blue.",
+      "look": "The machine gives up its way back to the surface. Its rescue becomes the reason the next room exists.",
+      "branches": [
+        "On the third day of salvage the crew receives one knock from below. Answer it.",
+        "A mason recognizes the blue. What does she ask the crew to leave under water?"
+      ],
+      "tier": "archive"
+    },
+    {
+      "id": "07",
+      "room": 2,
+      "title": "The Way Back",
+      "alt": "Arion and the white wolf Mamoru shelter under broken stone. Each has a violet eye on the viewer’s left and a blue eye on the right.",
+      "story": "In the oldest telling, Arion found Mamoru as a pup. The next part depends on which bank you grew up on.\n\nOn ours, the wolf got out first. Arion could hear his claws going up the wet stones. Then he heard them coming down again. A cold flank pressed against his cheek. There was another way out, low enough for a wolf.",
+      "look": "Restorers disagree about the direction of the tracks. The two pairs of eyes face the same way.",
+      "branches": [
+        "Tell the other bank’s version. Let Mamoru choose his own way back.",
+        "Begin with the person who heard the claws from above and could see neither face."
+      ],
+      "tier": "archive"
+    },
+    {
+      "id": "08",
+      "room": 2,
+      "title": "The Returned Voice",
+      "alt": "Emerald-eyed Mera tips a phial towards her blue river dragon. A single drop hangs between them.",
+      "story": "Mera had promised the council a recording of the oldest river route. Her dragon had given her the sound of the shallows, the deep bend, the fall of water under the ice.\n\nAt the end, very softly, came the call he used to find his young. She tipped the whole memory back. That winter she walked the length of the river with a measuring line.",
+      "look": "A drop suspended above a nostril is the only distance between a promise kept and a promise broken.",
+      "branches": [
+        "Write the first entry in Mera’s winter survey. What cannot go on the map?",
+        "The dragon offers a different sound the next morning. Who may hear it?"
+      ],
+      "tier": "archive"
+    },
+    {
+      "id": "09",
+      "room": 2,
+      "title": "The Last Key",
+      "alt": "Emilia, with two purple eyes behind brass spectacles, leans on a workshop lever. A brass key lies in two pieces.",
+      "story": "“You keep a spare,” said the apprentice.\n\nEmilia put the other half of the key on the bench. She had built a lock that could stop every crossing from one room. It had seemed sensible during the flood.\n\n“Bring your coat,” she said. “We have nine doors to visit.”",
+      "look": "Look beyond Emilia’s bench. Every person in the workshop has just acquired a new responsibility.",
+      "branches": [
+        "At the ninth door someone refuses a key. What does Emilia do with it?",
+        "The apprentice keeps one piece of brass. Give it a second use."
+      ],
+      "tier": "archive"
+    },
+    {
+      "id": "10",
+      "room": 3,
+      "title": "Rootstock",
+      "alt": "A gardener on a ladder ties a red strip around the roots of a huge flowering tree that cradles a flooded arch.",
+      "story": "The western pier was hollow. At low tide you could stand inside it and hear the roots of the old orchard ticking against the stones.\n\nThe gardener grafted a shoot from the ferryman’s tree onto the oldest root. She tied the join with the last length of bell cord. For three springs she came down the ladder to loosen the knot.",
+      "look": "The bridge still carries weight. Follow the line of the root to the pale stones underneath.",
+      "branches": [
+        "In the fourth spring the knot has come undone. Describe the new use for the ladder.",
+        "The root reaches a sealed room under the pier. What is still ticking?"
+      ],
+      "tier": "folio"
+    },
+    {
+      "id": "11",
+      "room": 3,
+      "title": "The Night Orchard",
+      "alt": "A flowering meadow grows on the back of a sky-whale above a blue planet. A second whale swims beyond a stream of winged seeds.",
+      "story": "At the upper edge of the air, gardens travel on the backs of whales. A seed has one passage in which to catch in the shell beds. After that the wind takes it on alone.\n\nThe year the calf returned, the gardeners saw a branch of white blossom through the observatory glass. The ferryman’s sister recognized the crooked double spur she had been trying to breed out for years.",
+      "look": "The garden occupies the foreground. The second whale tells you what you have been standing on.",
+      "branches": [
+        "A seed misses the shell beds. Give it a landing place and a cost for taking root.",
+        "Write the gardener’s correction to her notebook after she recognizes the branch."
+      ],
+      "tier": "archive"
+    },
+    {
+      "id": "12",
+      "room": 3,
+      "title": "Half for the Crossing",
+      "alt": "Two halves of a pear rest on a blue plate beside a knife with a red cord. A coat hangs on a chair above the returning ferry.",
+      "story": "The first pear went to the nurse. She cut it in two and sat on the wall to wait for the ferryman.\n\nHer letter had won a night boat for the hospital. After his last crossing he came up the steps in his shirtsleeves. She had been keeping his place with the blue coat.\n\n“Did we get our seventeen minutes back?” he asked.\n\nShe handed him his half. “I spent mine here.”",
+      "look": "The boat in the distance carries another tree. Somewhere across the water, a second garden has begun.",
+      "branches": [
+        "Someone brings a third plate. Who has been missing from the account of the vote?",
+        "Follow the next tree away from the table. Give its new street a name."
+      ],
+      "tier": "folio"
+    }
+  ]
+}

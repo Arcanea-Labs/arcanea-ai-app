@@ -83,8 +83,11 @@ export default async function GalleryPage() {
           <div className={wonderStyles.galleryFeatureCopy}>
             <p className={wonderStyles.eyebrow}>Arcanea 2126 · Exhibition preview</p>
             <h2 id="hope-2126">Galleries of Hope</h2>
-            <p>A pilot gives up her place at supper. Follow one invitation through twelve illustrated stories.</p>
-            <a className={`${wonderStyles.action} ${wonderStyles.primary}`} href="/gallery/galleries-of-hope/a-place-at-the-table">
+            <p>Two exhibitions from a coastal city. Walk through four collections or follow an invitation to supper.</p>
+            <a className={`${wonderStyles.action} ${wonderStyles.primary}`} href="/gallery/galleries-of-hope/what-the-bridge-held">
+              What the Bridge Held
+            </a>{" "}
+            <a className={wonderStyles.action} href="/gallery/galleries-of-hope/a-place-at-the-table">
               A Place at the Table
             </a>
           </div>
