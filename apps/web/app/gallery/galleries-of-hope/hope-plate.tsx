@@ -34,7 +34,11 @@ export function HopePlate({
   } as React.CSSProperties;
   if (asset) {
     return (
-      <div className={styles.plate} style={vars} data-wide={wide ? "" : undefined}>
+      <div
+        className={styles.plate}
+        style={vars}
+        data-wide={wide ? "" : undefined}
+      >
         <Image
           src={asset.url}
           alt={alt}

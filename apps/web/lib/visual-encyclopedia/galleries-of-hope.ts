@@ -10,7 +10,8 @@ export type HopeKind =
   | "Cyborg";
 
 export type HopeRarityId = "keystone" | "archive" | "folio";
-export type HopeElement = "Fire" | "Water" | "Earth" | "Wind" | "Void" | "Spirit";
+export type HopeElement =
+  "Fire" | "Water" | "Earth" | "Wind" | "Void" | "Spirit";
 
 /** Provenance record for one generated and human-approved image. */
 export interface HopeAsset {
@@ -133,7 +134,10 @@ export const HOPE_BIOTOPE_BY_ID = new Map(
   GALLERIES_OF_HOPE.biotopes.map((b) => [b.id, b]),
 );
 
-export function hopeRarity(c: HopeCollection, id: HopeRarityId): HopeRarityTier {
+export function hopeRarity(
+  c: HopeCollection,
+  id: HopeRarityId,
+): HopeRarityTier {
   const tier = c.rarityTiers.find((t) => t.id === id);
   if (!tier) throw new Error(`Unknown rarity tier ${id}`);
   return tier;
@@ -163,7 +167,10 @@ export function hopeOffer(c: HopeCollection, ch: HopeCharacter): HopeOffer {
 
 const HASH = /^[a-f0-9]{64}$/;
 
-function validAsset(asset: HopeAsset | null | undefined, seen: Set<string>): boolean {
+function validAsset(
+  asset: HopeAsset | null | undefined,
+  seen: Set<string>,
+): boolean {
   if (!asset) return false;
   if (
     asset.deliveryState !== "verified" ||
@@ -218,7 +225,9 @@ export function isHopeStructureValid(c: HopeCollection): boolean {
     if (!ch.prompt.trim() || !ch.alt.trim() || !ch.story.trim()) return false;
     perBiotope.set(ch.biotopeId, (perBiotope.get(ch.biotopeId) ?? 0) + 1);
   }
-  return [...perBiotope.values()].every((n) => n === 2) && perBiotope.size === 6;
+  return (
+    [...perBiotope.values()].every((n) => n === 2) && perBiotope.size === 6
+  );
 }
 
 /**
@@ -232,7 +241,10 @@ export function isGalleriesOfHopeVisible(
 ): boolean {
   if (!isHopeStructureValid(c)) return false;
   const seen = new Set<string>();
-  const assets: Array<{ state?: HopeGenerationState; asset?: HopeAsset | null }> = [
+  const assets: Array<{
+    state?: HopeGenerationState;
+    asset?: HopeAsset | null;
+  }> = [
     ...c.characters.map((x) => ({ state: x.generationState, asset: x.asset })),
     ...c.biotopes.map((b) => ({
       state: b.keystone.generationState,
@@ -241,7 +253,8 @@ export function isGalleriesOfHopeVisible(
   ];
   for (const item of assets) {
     if (item.state === "generated" || item.asset) {
-      if (item.state !== "generated" || !validAsset(item.asset, seen)) return false;
+      if (item.state !== "generated" || !validAsset(item.asset, seen))
+        return false;
     }
   }
   if (c.releaseState === "published") return c.visibility === "public";

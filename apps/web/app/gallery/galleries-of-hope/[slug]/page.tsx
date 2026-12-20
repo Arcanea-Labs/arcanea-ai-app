@@ -43,7 +43,8 @@ export default async function HopeCharacterPage({
   const index = c.characters.findIndex((x) => x.slug === slug);
   if (index < 0) notFound();
   const ch = c.characters[index];
-  const prev = c.characters[(index + c.characters.length - 1) % c.characters.length];
+  const prev =
+    c.characters[(index + c.characters.length - 1) % c.characters.length];
   const next = c.characters[(index + 1) % c.characters.length];
   const biotope = HOPE_BIOTOPE_BY_ID.get(ch.biotopeId)!;
   const offer = hopeOffer(c, ch);
@@ -85,7 +86,9 @@ export default async function HopeCharacterPage({
             <dd>{editionLabel(c, ch.rarity)}</dd>
             <dt>Availability</dt>
             <dd>
-              {offer.status === "not-for-sale" ? "Not yet available" : "Available"}
+              {offer.status === "not-for-sale"
+                ? "Not yet available"
+                : "Available"}
             </dd>
             <dt>Provenance</dt>
             <dd>
@@ -99,8 +102,12 @@ export default async function HopeCharacterPage({
           <CopyPrompt prompt={fullHopePrompt(c, ch.prompt)} label={ch.name} />
         </div>
         <nav className={styles.pager} aria-label="Other characters">
-          <Link href={`/gallery/galleries-of-hope/${prev.slug}`}>Previous: {prev.name}</Link>
-          <Link href={`/gallery/galleries-of-hope/${next.slug}`}>Next: {next.name}</Link>
+          <Link href={`/gallery/galleries-of-hope/${prev.slug}`}>
+            Previous: {prev.name}
+          </Link>
+          <Link href={`/gallery/galleries-of-hope/${next.slug}`}>
+            Next: {next.name}
+          </Link>
         </nav>
       </article>
     </div>

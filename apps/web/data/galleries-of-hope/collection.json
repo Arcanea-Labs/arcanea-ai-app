@@ -12,11 +12,36 @@
   "collectionNote": "Original fictional proposals set a century ahead of the present. None of these characters is a Guardian, God, Godbeast or Luminor, and none adds to the locked Ten Gates. Element tags are visual palette cues, not lore claims. No new origin class, faction or magic rule is introduced.",
   "styleLock": "Original Arcanea key art, one extraordinary frame, no text, letters, logos or watermarks in the image. Arcanean Prism Realism: roughly three parts cinematic physical realism to one part theatrical anime clarity, painterly depth, sculptural form, honest material behaviour. Adults or non-human subjects only, hands and eyes anatomically correct, one clear light story, one unexplained wonder at most. Hope shown as a specific gesture between two beings, never as generic glow.",
   "rarityTiers": [
-    { "id": "keystone", "label": "Keystone", "editionSize": 1, "note": "One per biotope. The panorama that anchors the gallery." },
-    { "id": "archive", "label": "Archive", "editionSize": 10, "note": "Ten numbered editions. Story-extension rights are a planned add-on." },
-    { "id": "folio", "label": "Folio", "editionSize": 100, "note": "One hundred numbered editions. Open entry to the gallery." }
+    {
+      "id": "keystone",
+      "label": "Keystone",
+      "editionSize": 1,
+      "note": "One per biotope. The panorama that anchors the gallery."
+    },
+    {
+      "id": "archive",
+      "label": "Archive",
+      "editionSize": 10,
+      "note": "Ten numbered editions. Story-extension rights are a planned add-on."
+    },
+    {
+      "id": "folio",
+      "label": "Folio",
+      "editionSize": 100,
+      "note": "One hundred numbered editions. Open entry to the gallery."
+    }
   ],
-  "provenanceFields": ["generator", "generatorVersion", "promptSha256", "reviewer", "reviewState", "masterSha256", "renditionSha256", "generatedOn", "editionSize"],
+  "provenanceFields": [
+    "generator",
+    "generatorVersion",
+    "promptSha256",
+    "reviewer",
+    "reviewState",
+    "masterSha256",
+    "renditionSha256",
+    "generatedOn",
+    "editionSize"
+  ],
   "biotopes": [
     {
       "id": "tidemarket",

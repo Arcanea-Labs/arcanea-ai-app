@@ -90,7 +90,11 @@
   --room-glow: color-mix(in srgb, var(--hope-b) 28%, transparent);
   padding-block: 3rem 4rem;
   border-top: 1px solid var(--arc-cosmic-border-bright);
-  background: radial-gradient(60rem 30rem at 50% 0, var(--room-glow), transparent 70%);
+  background: radial-gradient(
+    60rem 30rem at 50% 0,
+    var(--room-glow),
+    transparent 70%
+  );
 }
 .roomHead {
   max-width: 44rem;
@@ -129,8 +133,16 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(70% 90% at 25% 15%, color-mix(in srgb, var(--hope-b) 70%, transparent), transparent 70%),
-    radial-gradient(60% 80% at 85% 95%, color-mix(in srgb, var(--hope-c) 45%, transparent), transparent 70%),
+    radial-gradient(
+      70% 90% at 25% 15%,
+      color-mix(in srgb, var(--hope-b) 70%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 80% at 85% 95%,
+      color-mix(in srgb, var(--hope-c) 45%, transparent),
+      transparent 70%
+    ),
     var(--hope-a);
 }
 .plateNumeral {

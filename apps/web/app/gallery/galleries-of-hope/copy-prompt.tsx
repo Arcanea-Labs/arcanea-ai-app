@@ -3,7 +3,13 @@
 import { useState } from "react";
 import styles from "./galleries-of-hope.module.css";
 
-export function CopyPrompt({ prompt, label }: { prompt: string; label: string }) {
+export function CopyPrompt({
+  prompt,
+  label,
+}: {
+  prompt: string;
+  label: string;
+}) {
   const [message, setMessage] = useState("");
   async function copy() {
     try {

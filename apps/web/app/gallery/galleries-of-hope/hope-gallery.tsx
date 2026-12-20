@@ -38,30 +38,39 @@ function useHopeMotion(root: React.RefObject<HTMLElement | null>) {
       gsap.registerPlugin(ScrollTrigger);
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-hope-reveal]", el).forEach((node) => {
-          gsap.fromTo(
-            node,
-            { autoAlpha: 0, y: 28 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.9,
-              ease: "power3.out",
-              scrollTrigger: { trigger: node, start: "top 88%", once: true },
-            },
-          );
-        });
-        gsap.utils.toArray<HTMLElement>("[data-hope-parallax]", el).forEach((node) => {
-          gsap.fromTo(
-            node,
-            { yPercent: -4 },
-            {
-              yPercent: 4,
-              ease: "none",
-              scrollTrigger: { trigger: node, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
-        });
+        gsap.utils
+          .toArray<HTMLElement>("[data-hope-reveal]", el)
+          .forEach((node) => {
+            gsap.fromTo(
+              node,
+              { autoAlpha: 0, y: 28 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.9,
+                ease: "power3.out",
+                scrollTrigger: { trigger: node, start: "top 88%", once: true },
+              },
+            );
+          });
+        gsap.utils
+          .toArray<HTMLElement>("[data-hope-parallax]", el)
+          .forEach((node) => {
+            gsap.fromTo(
+              node,
+              { yPercent: -4 },
+              {
+                yPercent: 4,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: node,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              },
+            );
+          });
       });
       revert = () => mm.revert();
     })();
@@ -80,7 +89,8 @@ export function HopeGallery() {
   useHopeMotion(root);
 
   const visible = useMemo(
-    () => new Set(filterHopeCharacters(c.characters, query, kind).map((x) => x.id)),
+    () =>
+      new Set(filterHopeCharacters(c.characters, query, kind).map((x) => x.id)),
     [c.characters, query, kind],
   );
 
@@ -98,7 +108,10 @@ export function HopeGallery() {
         </label>
         <label>
           Kind
-          <select value={kind} onChange={(e) => setKind(e.target.value as HopeKind | "all")}>
+          <select
+            value={kind}
+            onChange={(e) => setKind(e.target.value as HopeKind | "all")}
+          >
             {KINDS.map((k) => (
               <option key={k} value={k}>
                 {k === "all" ? "Everyone" : k}
@@ -130,7 +143,8 @@ export function HopeGallery() {
           >
             <header className={styles.roomHead} data-hope-reveal>
               <p className={styles.eyebrow}>
-                Room {String(bi + 1).padStart(2, "0")} / {b.element} / Hope: {b.hope}
+                Room {String(bi + 1).padStart(2, "0")} / {b.element} / Hope:{" "}
+                {b.hope}
               </p>
               <h2 id={`room-${b.id}`}>{b.name}</h2>
               <p>{b.description}</p>
@@ -152,7 +166,10 @@ export function HopeGallery() {
             <ul className={styles.cards}>
               {shown.map((ch) => (
                 <li key={ch.id} className={styles.card} data-hope-reveal>
-                  <Link href={`/gallery/galleries-of-hope/${ch.slug}`} className={styles.cardLink}>
+                  <Link
+                    href={`/gallery/galleries-of-hope/${ch.slug}`}
+                    className={styles.cardLink}
+                  >
                     <HopePlate
                       asset={ch.asset}
                       alt={ch.alt}

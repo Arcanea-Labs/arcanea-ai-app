@@ -30,7 +30,9 @@ export default function GalleriesOfHopePage() {
       )}
       <header className={styles.header}>
         <Link href="/gallery">Visual encyclopedia</Link>
-        <p className={styles.eyebrow}>Arcanea / Year {c.year} / Original proposals</p>
+        <p className={styles.eyebrow}>
+          Arcanea / Year {c.year} / Original proposals
+        </p>
         <h1>{c.title}</h1>
         <p className={styles.lede}>
           Twelve lives a century from now, each holding one hope and one fear
@@ -52,7 +54,8 @@ export default function GalleriesOfHopePage() {
         <ul>
           {c.rarityTiers.map((t) => (
             <li key={t.id}>
-              <strong>{t.label}</strong> ({t.editionSize === 1 ? "1 of 1" : `1 of ${t.editionSize}`}
+              <strong>{t.label}</strong> (
+              {t.editionSize === 1 ? "1 of 1" : `1 of ${t.editionSize}`}
               ): {t.note}
             </li>
           ))}
