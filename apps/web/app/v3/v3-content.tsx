@@ -10,6 +10,7 @@ import { HeroChatBox } from "./hero-chat-box";
 import { SovereigntyBadge } from "@/components/premium/sovereignty-pillars";
 import { NumberTicker } from "@/components/motion/number-ticker";
 import { FACTS } from "@/lib/facts";
+import { trackCtaClick } from "@/lib/analytics/track";
 import { Sparkle, Diamond, Code, ShieldStar } from "@/lib/phosphor-icons";
 import { PUBLIC_REPO_SUMMARY } from "@/lib/public-repo-registry";
 
@@ -166,59 +167,34 @@ function HeroPortal() {
             <HeroChatBox />
           </div>
 
-          {/* Trust signals */}
-          <div className="flex w-full max-w-full flex-nowrap items-center justify-start gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible md:gap-3 [&::-webkit-scrollbar]:hidden">
-            {[
-              {
-                Icon: ShieldStar,
-                num: 0,
-                suffix: "MIT",
-                label: "MCP & skills",
-                href: "https://www.npmjs.com/package/@arcanea/mcp-server",
-                color: "var(--arc-void)",
-                fixed: true,
-              },
-            ].map(({ Icon, num, suffix, label, href, color, fixed }, i) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1.5 backdrop-blur-sm transition-colors hover:border-white/[0.15]"
-              >
-                <Icon
-                  size={11}
-                  weight="duotone"
-                  color={color}
-                  className="opacity-70"
-                />
-                <span className="text-[11px] font-display font-semibold text-white/55">
-                  {fixed ? (
-                    num > 0 ? (
-                      `${num}${suffix}`
-                    ) : (
-                      suffix || num
-                    )
-                  ) : (
-                    <NumberTicker
-                      value={num}
-                      suffix={suffix}
-                      delay={0.36 + i * 0.08}
-                    />
-                  )}
-                </span>
-                <span className="text-[10px] text-white/34 font-body">
-                  {label}
-                </span>
-              </a>
-            ))}
+          {/* Secondary CTA — the MIT skill pack / MCP server */}
+          <div className="flex w-full flex-wrap items-center justify-center gap-2 md:gap-3">
+            <a
+              href="/skills"
+              onClick={() =>
+                trackCtaClick({ cta: "hero_skill_pack", location: "home_hero" })
+              }
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.05] px-4 py-2 text-[13px] font-medium text-white/80 backdrop-blur-sm transition-colors hover:border-white/[0.25] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
+            >
+              <ShieldStar size={14} weight="duotone" color="var(--arc-void)" />
+              Get the skill pack
+              <span className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] text-white/60">
+                MIT
+              </span>
+            </a>
+            <a
+              href="/mcp"
+              className="inline-flex min-h-[44px] items-center rounded-full px-3 py-2 text-[13px] text-white/55 transition-colors hover:text-white/85"
+            >
+              Install the MCP server →
+            </a>
           </div>
 
           <div className="mt-4 flex flex-col items-center justify-center gap-2 text-[11px] text-white/35 sm:flex-row md:mt-5 md:gap-3">
             <SovereigntyBadge />
             <span className="hidden h-1 w-1 rounded-full bg-white/20 sm:block" />
             <span className="font-body">
-              Your own model keys · exports in Markdown
+              Bring your own model key · exports in Markdown
             </span>
           </div>
 
