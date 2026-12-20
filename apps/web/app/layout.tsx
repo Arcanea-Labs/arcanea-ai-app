@@ -186,6 +186,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="/llms.txt"
           title="llms.txt"
         />
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "ef898feccda84bc6a17efd0d6a18d377"}'
+        />
       </head>
       <body>
         {/*
