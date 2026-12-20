@@ -11,6 +11,10 @@ import { SOVEREIGN_DEPTHS } from "@/lib/visual-encyclopedia/sovereign-depths";
 import { WONDER_BY_SLUG } from "@/lib/visual-encyclopedia/weight-of-wonders";
 import styles from "./sovereign-depths/sovereign-depths.module.css";
 import wonderStyles from "./weight-of-wonders/weight-of-wonders.module.css";
+import {
+  GALLERIES_OF_HOPE,
+  isGalleriesOfHopeVisible,
+} from "@/lib/visual-encyclopedia/galleries-of-hope";
 import { FirstlightFeature } from "./firstlight-02/feature";
 import {
   GENTLE_POWERS,
@@ -18,6 +22,11 @@ import {
 } from "@/lib/visual-encyclopedia/gentle-powers";
 
 export const revalidate = 300;
+
+const hopeVisible = isGalleriesOfHopeVisible(
+  GALLERIES_OF_HOPE,
+  process.env.VERCEL_ENV,
+);
 
 export default async function GalleryPage() {
   const entries = await getVisualEncyclopediaEntries();
@@ -73,6 +82,16 @@ export default async function GalleryPage() {
           New: The Ascent, ten Guardians in liquid glass
         </Link>
       </div>
+      {hopeVisible && (
+        <div className={styles.wrap}>
+          <Link
+            className={`${styles.action} ${styles.primary}`}
+            href="/gallery/galleries-of-hope"
+          >
+            Galleries of Hope: twelve lives in Arcanea, 2126
+          </Link>
+        </div>
+      )}
       <FirstlightFeature />
       {isGentlePowersPublished(GENTLE_POWERS) && (
         <div className={styles.wrap}>
