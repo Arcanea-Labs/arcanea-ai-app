@@ -451,7 +451,8 @@ export async function POST(req: NextRequest) {
 
     const normalizedMessages = messages.map((msg) => ({
       role: (msg.role === "model" ? "assistant" : msg.role) as
-        "user" | "assistant",
+        | "user"
+        | "assistant",
       content: extractMessageText(msg),
     }));
 
@@ -1091,7 +1092,9 @@ export async function GET() {
   }
   return NextResponse.json({
     status: accountChatEnabled() ? "account-or-key" : "customer-key-required",
-    credentialMode: accountChatEnabled() ? "account-credits+byok" : "customer-byok",
+    credentialMode: accountChatEnabled()
+      ? "account-credits+byok"
+      : "customer-byok",
     managedInference: accountChatEnabled() ? "credit-metered" : "disabled",
     service: "arcanea-intelligence-gateway",
     providers: configured,
