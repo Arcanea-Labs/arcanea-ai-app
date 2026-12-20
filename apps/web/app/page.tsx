@@ -11,7 +11,8 @@ import {
 export const metadata: Metadata = {
   verification: {
     other: {
-      "business-profile-verification": "KEZSIm4SL7U8qsvL85EKZYhKBDEsccBS56BNpOwzOzo",
+      "business-profile-verification":
+        "KEZSIm4SL7U8qsvL85EKZYhKBDEsccBS56BNpOwzOzo",
     },
   },
 };
