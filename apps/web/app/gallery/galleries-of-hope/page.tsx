@@ -11,7 +11,7 @@ import styles from "./galleries-of-hope.module.css";
 export const metadata: Metadata = {
   title: "Galleries of Hope | Arcanea",
   description:
-    "Twelve original characters across six biotopes of Arcanea in 2126, each with a story, a fear overcome and a numbered edition.",
+    "Twelve original characters across six biotopes of Arcanea in 2126, each with a story, a fear overcome and a proposed edition.",
   alternates: { canonical: "/gallery/galleries-of-hope" },
 };
 
@@ -24,8 +24,9 @@ export default function GalleriesOfHopePage() {
     <div className={styles.page}>
       {preview && (
         <p className={styles.banner} role="note">
-          Draft preview. Artwork is pending approval; placeholders mark each
-          slot. This page does not appear on arcanea.ai.
+          Character studies · Artwork pending. {process.env.VERCEL_ENV === "preview" && (
+            <a href="/gallery/galleries-of-hope/a-place-at-the-table">Open the illustrated exhibition, A Place at the Table ↗</a>
+          )}
         </p>
       )}
       <header className={styles.header}>
@@ -38,8 +39,7 @@ export default function GalleriesOfHopePage() {
         </p>
         <p>
           Walk six rooms. Meet a ferrywoman, a gardener who forgets, a fox that
-          restarts fires, a machine that becomes a shelter. Every work is a
-          numbered edition, and every story ends with a door left open for you
+          restarts fires, a machine that becomes a shelter. Numbered editions are proposed, and every story ends with a door left open for you
           to continue.
         </p>
       </header>

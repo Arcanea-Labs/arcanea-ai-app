@@ -73,6 +73,23 @@ export default async function GalleryPage() {
           </div>
         </div>
       </section>
+      {process.env.VERCEL_ENV === "preview" && (
+        <section className={wonderStyles.galleryFeature} aria-labelledby="hope-2126">
+          <div className={wonderStyles.galleryFeatureArt}>
+            <Image className={wonderStyles.cardImage} src="/exhibitions/hope-2126/01.webp"
+              alt="A flying ray carries a city over the sea while Ivara watches."
+              fill unoptimized sizes="(max-width: 640px) 100vw, 50vw" />
+          </div>
+          <div className={wonderStyles.galleryFeatureCopy}>
+            <p className={wonderStyles.eyebrow}>Arcanea 2126 · Exhibition preview</p>
+            <h2 id="hope-2126">Galleries of Hope</h2>
+            <p>A pilot gives up her place at supper. Follow one invitation through twelve illustrated stories.</p>
+            <a className={`${wonderStyles.action} ${wonderStyles.primary}`} href="/gallery/galleries-of-hope/a-place-at-the-table">
+              A Place at the Table
+            </a>
+          </div>
+        </section>
+      )}
       <CollectionRibbon />
       <div className={styles.wrap}>
         <Link
@@ -88,7 +105,7 @@ export default async function GalleryPage() {
             className={`${styles.action} ${styles.primary}`}
             href="/gallery/galleries-of-hope"
           >
-            Galleries of Hope: twelve lives in Arcanea, 2126
+            Galleries of Hope · Six biotopes
           </Link>
         </div>
       )}

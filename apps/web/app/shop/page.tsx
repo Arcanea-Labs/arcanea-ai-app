@@ -69,6 +69,17 @@ export default function ShopPage() {
           </figcaption>
         </figure>
       </section>
+      {process.env.VERCEL_ENV === "preview" && (
+        <section className="shop-proof" aria-labelledby="hope-editions">
+          <div className="shop-proof-number">Galleries<br /><em>of Hope</em></div>
+          <div>
+            <p className="shop-eyebrow">Exhibition preview · 2126</p>
+            <h2 id="hope-editions">A Place at the Table</h2>
+            <p>Read twelve illustrated stories. Try the writing kit and compare the proposed €29 folio with numbered collector editions. Sales are closed.</p>
+            <a className="shop-button" href="/gallery/galleries-of-hope/a-place-at-the-table#editions">Preview the editions</a>
+          </div>
+        </section>
+      )}
       <section id="editions" className="shop-section">
         <div className="shop-section-heading">
           <div>
