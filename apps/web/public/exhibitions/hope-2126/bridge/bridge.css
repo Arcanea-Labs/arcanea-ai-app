@@ -1042,6 +1042,17 @@ button {
   }
 }
 
-#reading-room article{max-width:900px;margin:4rem auto}
-#reading-room img{width:100%;height:auto;margin:1.5rem 0}
-#reading-room p{white-space:pre-line;line-height:1.65;max-width:62ch}
+#reading-room article {
+  max-width: 900px;
+  margin: 4rem auto;
+}
+#reading-room img {
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+}
+#reading-room p {
+  white-space: pre-line;
+  line-height: 1.65;
+  max-width: 62ch;
+}

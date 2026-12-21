@@ -62,3 +62,28 @@ test("Public reading room includes all twelve stories without checkout or draft 
   assert.match(html, /rel="canonical"/);
   assert.doesNotMatch(html, /noindex|a-place-at-the-table|href="\/shop|<form/);
 });
+test("River trials preserve six distinct outcomes and artwork order", () => {
+  const trials = bridge.works.filter((w) => w.trial);
+  assert.deepEqual(
+    trials.map((w) => w.id),
+    ["07", "08", "09"],
+  );
+  assert.equal(new Set(trials.map((w) => w.trial?.arena)).size, 3);
+  assert.equal(
+    new Set(trials.flatMap((w) => w.trial?.choices.map((c) => c[1]) || []))
+      .size,
+    6,
+  );
+  bridge.works.forEach((w, i) => {
+    const id = String(i + 1).padStart(2, "0");
+    assert.equal(w.id, id);
+    assert.equal(
+      w.asset.preview.src,
+      "/exhibitions/hope-2126/bridge/" + id + ".webp",
+    );
+    assert.equal(
+      w.asset.thumbnail.src,
+      "/exhibitions/hope-2126/bridge/small/" + id + ".webp",
+    );
+  });
+});

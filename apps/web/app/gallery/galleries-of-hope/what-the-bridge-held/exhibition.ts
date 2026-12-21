@@ -1,6 +1,11 @@
 import { bridge } from "../../../../lib/shop/bridge";
 
-const escapeHtml = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const escapeHtml = (s: string) =>
+  s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 export const exhibition = `<!doctype html>
 <html lang="en">
 <head>
@@ -53,9 +58,15 @@ export const exhibition = `<!doctype html>
    <div id="room-links" aria-label="Jump to a collection"></div>
    <div id="wall-list"></div>
    <div id="reading-room">
-   ${bridge.works.map(work => `<article id="read-${work.id}"><h3>${escapeHtml(work.title)}</h3>
+   ${bridge.works
+     .map(
+       (
+         work,
+       ) => `<article id="read-${work.id}"><h3>${escapeHtml(work.title)}</h3>
    <a href="${escapeHtml(work.asset.preview.src)}"><img loading="lazy" src="${escapeHtml(work.asset.thumbnail.src)}" width="480" height="320" alt="${escapeHtml(work.alt)}"></a>
-   <p>${escapeHtml(work.story)}</p></article>`).join("")}
+   <p>${escapeHtml(work.story)}</p></article>`,
+     )
+     .join("")}
    </div>
  </section>
  <div class="b-end"><span class="b-kicker">After the crossing</span><h2>Who else was<br><em>on the ferry?</em></h2><button class="b-cta" data-action="write" data-n="11">Write the next scene <i data-icon="arrow"></i></button></div>

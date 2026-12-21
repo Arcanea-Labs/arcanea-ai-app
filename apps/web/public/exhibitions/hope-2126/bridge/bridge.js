@@ -32,17 +32,15 @@
     (node) => (node.innerHTML = icon(node.dataset.icon)),
   );
   const esc = (value) =>
-    String(value).replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        })[c],
-    );
+    String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  const plate = (w) => String(works.indexOf(w) + 1).padStart(2, "0");
+  const imageURL = (w, small = false) =>
+    root + (small ? "small/" : "") + plate(w) + ".webp";
   const mm = window.gsap?.matchMedia();
   mm?.add("(prefers-reduced-motion: no-preference)", () => {
     window.gsap.from(".b-title > *", {
@@ -149,7 +147,7 @@
     "</button>";
   const thumb = (w) =>
     '<img loading="lazy" decoding="async" width="480" height="320" alt="" src="' +
-    w.asset.thumbnail.src +
+    imageURL(w, true) +
     '">';
   const title = (w) => '<h2 id="sheet-title">' + esc(w.title) + "</h2>";
   const roomIds = ["I", "II", "III", "IV"];
@@ -182,11 +180,11 @@
           .map(
             (w) =>
               '<a class="b-tile" href="#work-' +
-              w.id +
+              plate(w) +
               '"><div>' +
-              thumb(w) +
+              thumb(w).replace(' src="', ' data-src="') +
               "</div><span>" +
-              w.id +
+              plate(w) +
               "</span><strong>" +
               esc(w.trial ? w.trial.name : w.title) +
               "</strong>" +
@@ -197,8 +195,26 @@
         "</div></section>",
     )
     .join("");
+  const tiles = $$("#wall-list img[data-src]");
+  const loadTile = (img) => {
+    img.src = imageURL(works[tiles.indexOf(img)], true);
+    img.removeAttribute("data-src");
+  };
+  if ("IntersectionObserver" in window) {
+    const near = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            near.unobserve(entry.target);
+            loadTile(entry.target);
+          }
+      },
+      { rootMargin: "440px" },
+    );
+    tiles.forEach((img) => near.observe(img));
+  } else tiles.forEach(loadTile);
+  const audio = new Audio();
   let sound = false,
-    audio = new Audio(),
     playingRoom = -1;
   audio.loop = true;
   audio.preload = "none";
@@ -249,12 +265,14 @@
     $("#verse").textContent =
       w.story.split("\n")[0].match(/^[^.!?]+[.!?]”?/)?.[0] || w.title;
     $("#name").textContent = w.title;
-    view.querySelector('[data-action="story"]').textContent = w.trial ? "Story & trial" : "Read story";
+    view.querySelector('[data-action="story"]').textContent = w.trial
+      ? "Story & trial"
+      : "Read story";
     $("#room-name").textContent = w.collection;
     art.alt = w.alt;
     $("#surface").setAttribute("aria-description", w.alt);
-    if (art.getAttribute("src") !== w.asset.preview.src) {
-      art.src = w.asset.preview.src;
+    if (art.getAttribute("src") !== imageURL(w)) {
+      art.src = imageURL(w);
       art
         .decode()
         .then(() => {
@@ -300,14 +318,36 @@
     const t = works[index].trial;
     if (!t) return;
     const outcome = t.choices[choice];
-    openSheet("trial", "River trials   /   " + t.role,
-      '<h2 id="sheet-title">' + esc(t.name) + '</h2><p class="b-muted">' + esc(t.arena) +
-      '</p><h3>' + esc(t.skill) + '</h3><p>' + esc(t.rule) + '</p><p class="b-look">' +
-      esc(t.question) + '</p>' + (outcome
-        ? '<h3>' + esc(outcome[0]) + '</h3><p>' + esc(outcome[1]) + '</p><div class="b-buttons">' +
-          button("trial", "Try the other choice") + button("story", "Back to the story") + '</div>'
-        : '<div class="b-buttons">' + t.choices.map(([label], i) => button("choose", esc(label), i)).join("") + '</div>') +
-      '<p class="b-muted">A game the children of the harbour play. Each choice tells a different version.</p>');
+    openSheet(
+      "trial",
+      "River trials   /   " + t.role,
+      '<h2 id="sheet-title">' +
+        esc(t.name) +
+        '</h2><p class="b-muted">' +
+        esc(t.arena) +
+        "</p><h3>" +
+        esc(t.skill) +
+        "</h3><p>" +
+        esc(t.rule) +
+        '</p><p class="b-look">' +
+        esc(t.question) +
+        "</p>" +
+        (outcome
+          ? "<h3>" +
+            esc(outcome[0]) +
+            "</h3><p>" +
+            esc(outcome[1]) +
+            '</p><div class="b-buttons">' +
+            button("trial", "Try the other choice") +
+            button("story", "Back to the story") +
+            "</div>"
+          : '<div class="b-buttons">' +
+            t.choices
+              .map(([label], i) => button("choose", esc(label), i))
+              .join("") +
+            "</div>") +
+        '<p class="b-muted">A game the children of the harbour play. Each choice tells a different version.</p>',
+    );
   }
   function story() {
     const w = works[index],
@@ -326,7 +366,9 @@
         '</div><p class="b-look">' +
         esc(w.look) +
         '</p><div class="b-buttons">' +
-        (w.trial ? button("trial", "Enter " + w.trial.arena, index, "b-cta") : "") +
+        (w.trial
+          ? button("trial", "Enter " + esc(w.trial.arena), index, "b-cta")
+          : "") +
         button("write", "Continue the story", index, w.trial ? "" : "b-cta") +
         button("edition", "View edition") +
         "</div><details><summary>Image and sound description</summary>" +
@@ -350,9 +392,9 @@
         '</p><div class="b-sample">' +
         thumb(w) +
         "</div><h3>" +
-        w.tier +
+        esc(w.tier) +
         " · " +
-        w.offer.editionSize +
+        esc(w.offer.editionSize) +
         " copies</h3><p>Proposed edition. No numbers have been issued. Sales are closed.</p><p>" +
         esc(w.rights) +
         "</p><details open><summary>What the edition would include</summary><ul>" +
@@ -364,17 +406,17 @@
         "</p><p>" +
         esc(a.generator) +
         " · " +
-        a.generatedOn +
+        esc(a.generatedOn) +
         " · " +
-        a.width +
+        esc(a.width) +
         " × " +
-        a.height +
+        esc(a.height) +
         " PNG</p><p>Source file · SHA-256<br>" +
-        a.masterSha256 +
+        esc(a.masterSha256) +
         "</p><p>Web preview · SHA-256<br>" +
-        a.preview.sha256 +
+        esc(a.preview.sha256) +
         "</p><p>Prompt · SHA-256<br>" +
-        a.promptSha256 +
+        esc(a.promptSha256) +
         '</p><p>Exhibition copy. The exact model version was unavailable. No reproduction rights are granted.</p></details><div class="b-buttons">' +
         button("record", "Save record", index, "b-cta") +
         button("review", "About this edition") +
@@ -389,9 +431,9 @@
       "Collector preview",
       title(w) +
         "<h3>" +
-        w.tier +
+        esc(w.tier) +
         " · " +
-        w.offer.editionSize +
+        esc(w.offer.editionSize) +
         ' copies</h3><p>One numbered digital file package for personal use. A future sale would use a single Stripe payment. No wallet is needed.</p><p class="b-muted">' +
         esc(w.offer.sku) +
         ' · Unissued</p><p>Editions are under consideration. You can save the painting in your notebook for free.</p><div class="b-buttons">' +
@@ -426,7 +468,7 @@
           "<span>" +
           esc(w.title) +
           "<small>" +
-          small +
+          esc(small) +
           "</small></span>" +
           icon("arrow") +
           "</button>" +
@@ -534,7 +576,7 @@
       "film",
       "Exhibition film   /   0:48",
       '<h2 id="sheet-title">What the Bridge Held</h2><video controls playsinline preload="metadata" aria-label="What the Bridge Held, 48 seconds, instrumental" poster="' +
-        works[0].asset.preview.src +
+        imageURL(works[0]) +
         '" src="' +
         root +
         'crossing.mp4"></video><details><summary>Transcript and sound description</summary>' +

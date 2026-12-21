@@ -1,110 +1,62 @@
 [
   {
-    "width": 375,
-    "height": 812,
+    "width": 390,
+    "height": 844,
     "reducedMotion": true,
-    "initial": 712937,
+    "initial": 542626,
     "plates": 12,
     "errors": [],
-    "support": [
-      "probably",
-      "probably"
-    ],
-    "film": [
-      4,
-      48,
-      1.003239,
-      null
-    ]
-  },
-  {
-    "width": 768,
-    "height": 1024,
-    "reducedMotion": true,
-    "initial": 634191,
-    "plates": 12,
-    "errors": [],
-    "support": [
-      "probably",
-      "probably"
-    ],
-    "film": [
-      4,
-      48,
-      1.000557,
-      null
-    ]
-  },
-  {
-    "width": 1440,
-    "height": 900,
-    "reducedMotion": false,
-    "initial": 872341,
-    "plates": 12,
-    "errors": [],
-    "support": [
-      "probably",
-      "probably"
-    ],
-    "film": [
-      4,
-      48,
-      0.993613,
-      null
-    ]
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.005254, null]
   },
   {
     "width": 320,
     "height": 640,
     "reducedMotion": true,
-    "initial": 687857,
+    "initial": 688938,
     "plates": 12,
     "errors": [],
-    "support": [
-      "probably",
-      "probably"
-    ],
-    "film": [
-      4,
-      48,
-      1.058576,
-      null
-    ]
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.02112, null]
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "reducedMotion": true,
+    "initial": 714018,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.009772, null]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "reducedMotion": true,
+    "initial": 744474,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.010173, null]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "reducedMotion": false,
+    "initial": 744474,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.01405, null]
   },
   {
     "width": 844,
     "height": 390,
     "reducedMotion": false,
-    "initial": 872341,
+    "initial": 744474,
     "plates": 12,
     "errors": [],
-    "support": [
-      "probably",
-      "probably"
-    ],
-    "film": [
-      4,
-      48,
-      1.003718,
-      null
-    ]
-  },
-  {
-    "width": 390,
-    "height": 844,
-    "reducedMotion": true,
-    "initial": 687857,
-    "plates": 12,
-    "errors": [],
-    "support": [
-      "probably",
-      "probably"
-    ],
-    "film": [
-      4,
-      48,
-      1.01983,
-      null
-    ]
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.016099, null]
   }
 ]
