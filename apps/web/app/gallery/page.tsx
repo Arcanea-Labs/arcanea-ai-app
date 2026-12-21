@@ -86,12 +86,13 @@ export default async function GalleryPage() {
             seventeen minutes of sleep. Follow both sides of the vote through
             twelve paintings.
           </p>
-          <a
+          <Link
+            prefetch={false}
             className={`${wonderStyles.action} ${wonderStyles.primary}`}
             href="/gallery/galleries-of-hope/what-the-bridge-held"
           >
             Enter the exhibition
-          </a>
+          </Link>
         </div>
       </section>
       <CollectionRibbon />
