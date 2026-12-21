@@ -186,7 +186,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           href="/llms.txt"
           title="llms.txt"
         />
-        {process.env.VERCEL_ENV === 'production' && (
+        {process.env.VERCEL_ENV === "production" && (
           <script
             defer
             src="https://static.cloudflareinsights.com/beacon.min.js"
