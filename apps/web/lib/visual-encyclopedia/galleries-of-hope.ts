@@ -11,12 +11,7 @@ export type HopeKind =
 
 export type HopeRarityId = "keystone" | "archive" | "folio";
 export type HopeElement =
-  | "Fire"
-  | "Water"
-  | "Earth"
-  | "Wind"
-  | "Void"
-  | "Spirit";
+  "Fire" | "Water" | "Earth" | "Wind" | "Void" | "Spirit";
 
 /** Provenance record for one generated and human-approved image. */
 export interface HopeAsset {
