@@ -10,6 +10,10 @@ Governing source: `TASTE.md` Gate 5. Above the fold: brand mark, one line, chat 
 2. Lead with "A universe waiting to be created." Rejected: the Signature Language record marks the line as not approved for publication.
 3. Name the concrete promise on the quiet dark canvas: "Build a world that remembers." Chosen.
 
+## Hero and header come from #866
+
+#866 put the crystal emblem at the centre of the hero and redrew the header and the footer brand block. This change keeps those as they are, including the chat box and its wording, and owns only the sections below the hero.
+
 ## Copy and claims
 
 - The six draft parts mirror `worldDraftSchema` in `apps/web/lib/worlds/draft.ts`.
