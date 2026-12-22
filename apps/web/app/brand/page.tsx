@@ -48,7 +48,7 @@ const FINISHES: {
     name: "Ivory",
     use: "One colour on dark or on artwork",
     color: "ivory",
-    plate: "sapphire",
+    plate: "amethyst",
   },
   {
     name: "Obsidian",
