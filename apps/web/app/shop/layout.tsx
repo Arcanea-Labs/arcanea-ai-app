@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import "./product.css";
 import "./shop.css";
+import "./shop-gallery.css";
 
 export default function ShopLayout({ children }: { children: ReactNode }) {
   return (
@@ -13,6 +14,7 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
         <nav aria-label="Shop navigation">
           <Link href="/shop/collections/creators">Creator kits</Link>
           <Link href="/shop/collections/collectors">Art editions</Link>
+          <Link href="/shop/collection">Your collection</Link>
           <Link href="/shop/guides/worldbuilding-bible">Field notes</Link>
         </nav>
       </div>

@@ -52,3 +52,9 @@ jobs:
         run: |
           psql -h 127.0.0.1 -U postgres -d postgres --set ON_ERROR_STOP=1 -f supabase/tests/billing-kernel.sql
           bash supabase/tests/billing-concurrency.sh
+      - name: Verify shop entitlements, edition caps and certificate register
+        env:
+          PGPASSWORD: local-test-only
+        run: |
+          psql -h 127.0.0.1 -U postgres -d postgres --set ON_ERROR_STOP=1 -c "create database shop_entitlements_test"
+          psql -h 127.0.0.1 -U postgres -d shop_entitlements_test --set ON_ERROR_STOP=1 -f supabase/tests/shop-entitlements.sql

@@ -39,7 +39,7 @@ const previewRelease: EditionRelease = {
 };
 
 export const SHOP_ORIGIN = "https://www.arcanea.ai";
-export const SHOP_UPDATED = "2026-10-07";
+export const SHOP_UPDATED = "2026-12-22";
 
 // Offer authority stays in source. Environment configuration cannot approve an edition.
 export const SHOP_EDITIONS: readonly ShopEdition[] = [
@@ -50,7 +50,7 @@ export const SHOP_EDITIONS: readonly ShopEdition[] = [
     subtitle: "Production Edition",
     audience: "creators",
     format: "Editable production kit",
-    priceEur: 99,
+    priceEur: 149,
     priceState: "proposed",
     license: "Individual creator license",
     outcome:
@@ -81,7 +81,7 @@ export const SHOP_EDITIONS: readonly ShopEdition[] = [
     subtitle: "Studio License",
     audience: "creators",
     format: "Production kit · five named creators",
-    priceEur: 299,
+    priceEur: 449,
     priceState: "proposed",
     license: "Five named users in one studio",
     outcome:
@@ -111,7 +111,7 @@ export const SHOP_EDITIONS: readonly ShopEdition[] = [
     subtitle: "First Edition",
     audience: "collectors",
     format: "Digital art collection",
-    priceEur: 29,
+    priceEur: 49,
     priceState: "proposed",
     license: "Personal display and reading",
     outcome:
@@ -141,7 +141,7 @@ export const SHOP_EDITIONS: readonly ShopEdition[] = [
     subtitle: "Creator + Collector",
     audience: "creators",
     format: "Two editions · one collection",
-    priceEur: 119,
+    priceEur: 179,
     priceState: "proposed",
     license: "Each included edition keeps its own license",
     outcome:
@@ -170,7 +170,7 @@ export const SHOP_EDITIONS: readonly ShopEdition[] = [
     subtitle: "Master Collection",
     audience: "collectors",
     format: "Eight artworks · 4096 × 6144 master files",
-    priceEur: 149,
+    priceEur: 249,
     priceState: "proposed",
     license: "Personal display and private printing",
     outcome:
@@ -200,7 +200,7 @@ export const SHOP_EDITIONS: readonly ShopEdition[] = [
     subtitle: "Collector Print",
     audience: "collectors",
     format: "Giclée print · 40 × 60 cm · edition of 25",
-    priceEur: 340,
+    priceEur: 590,
     priceState: "proposed",
     license: "Physical artwork, personal display",
     outcome: "Own one Sovereign Depths artwork as a numbered fine-art print.",
@@ -229,7 +229,7 @@ export const SHOP_EDITIONS: readonly ShopEdition[] = [
     subtitle: "Commercial License",
     audience: "collectors",
     format: "One artwork · one commercial project",
-    priceEur: 490,
+    priceEur: 790,
     priceState: "proposed",
     license: "Non-exclusive commercial use, one project",
     outcome:

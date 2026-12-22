@@ -11,77 +11,30 @@ import {
   isArtEdition,
   isCatalogSlug,
   productStructuredData,
+  type ShopEdition,
 } from "../catalog";
 import {
-  approvedCheckoutUrl,
-  checkoutUrlForEdition,
   prepareCheckout,
+  resolveTarget,
   handleCheckoutRequest,
+  type CheckoutDeps,
 } from "../checkout";
+import { shopOfferForSku } from "../offers";
 
-test("preview offers cannot be activated by environment configuration", () => {
-  for (const edition of SHOP_EDITIONS) {
-    const env = { [edition.checkoutEnv]: "https://buy.polar.sh/approved-link" };
-    assert.equal(editionReleased(edition), false);
-    assert.equal(checkoutUrlForEdition(edition, env), null);
-    assert.equal(prepareCheckout({ slug: edition.slug }, env).status, 503);
-    assert.equal("offers" in productStructuredData(edition), false);
-    assert.match(editionDescription(edition), /^Proposed edition: /);
-    assert.equal(
-      productStructuredData(edition).description,
-      editionDescription(edition),
-    );
-  }
-});
+const LIVE = {
+  ARCANEA_BILLING_ENABLED: "true",
+  POLAR_ACCESS_TOKEN: "polar_oat_test",
+  POLAR_WEBHOOK_SECRET: "whsec_test",
+  POLAR_PRODUCT_ARC_WORLD_001: "prod_world",
+  POLAR_PRODUCT_ARC_SOV_PRINT_001: "prod_print",
+};
 
-test("checkout rejects caller-controlled pricing, product IDs and redirects", () => {
-  for (const input of [
-    null,
-    [],
-    "worldbuilder",
-    {},
-    { slug: 12 },
-    { slug: "worldbuilder-production-edition", amount: 1 },
-    { slug: "worldbuilder-production-edition", currency: "USD" },
-    { slug: "worldbuilder-production-edition", productId: "forged" },
-    {
-      slug: "worldbuilder-production-edition",
-      successUrl: "https://evil.example",
-    },
-  ]) {
-    assert.equal(prepareCheckout(input, {}).status, 400);
-  }
-  assert.equal(prepareCheckout({ slug: "unknown" }, {}).status, 404);
-});
-
-test("hosted checkout URLs have an exact HTTPS origin and no override parameters", () => {
-  for (const value of [
-    undefined,
-    "",
-    "https://evil.example/checkout",
-    "http://buy.polar.sh/x",
-    "https://buy.polar.sh.evil.example/x",
-    "https://user:pass@buy.polar.sh/x",
-    "https://buy.polar.sh:8443/x",
-    "https://buy.polar.sh/x?price=1",
-    "https://buy.polar.sh/x#redirect",
-    "javascript:alert(1)",
-    "https://buy.polar.sh/",
-  ]) {
-    assert.equal(approvedCheckoutUrl(value), null);
-  }
-  assert.equal(
-    approvedCheckoutUrl("https://buy.polar.sh/c/approved-link"),
-    "https://buy.polar.sh/c/approved-link",
-  );
-});
-
-test("a complete release needs every approval and verified fulfillment", () => {
-  const approved = {
-    ...SHOP_EDITIONS[0],
-    priceState: "approved" as const,
+function released(edition: ShopEdition): ShopEdition {
+  return {
+    ...edition,
+    priceState: "approved",
     release: {
-      state: "released" as const,
+      state: "released",
       merchantApproved: true,
       priceApproved: true,
       rightsApproved: true,
@@ -90,37 +43,144 @@ test("a complete release needs every approval and verified fulfillment", () => {
       approvedCheckoutPath: "/c/verified",
     },
   };
+}
+
+function deps(over: Partial<CheckoutDeps> = {}) {
+  const calls: Array<Record<string, unknown>> = [];
+  const d: CheckoutDeps = {
+    getUser: async () => ({ id: "user-1", email: "a@example.com" }),
+    reserve: async (i) => {
+      calls.push({ reserve: i });
+      return {
+        ok: true,
+        reservationId: "11111111-2222-3333-4444-555555555555",
+        editionNo: 3,
+        expiresAt: "2026-12-22T00:00:00Z",
+        resumed: false,
+      };
+    },
+    createCheckout: async (i) => {
+      calls.push({ checkout: i });
+      return { url: "https://polar.sh/checkout/abc", id: "co_1" };
+    },
+    ...over,
+  };
+  return { d, calls };
+}
+
+test("preview offers cannot be activated by environment configuration", async () => {
+  for (const edition of SHOP_EDITIONS) {
+    const env = { ...LIVE, [shopOfferForSku(edition.sku)!.polarProductEnv]: "prod_x" };
+    assert.equal(editionReleased(edition), false);
+    const result = await prepareCheckout({ slug: edition.slug }, env, deps().d, "https://www.arcanea.ai");
+    assert.equal(result.status, 503);
+    assert.equal(result.body.code, "edition_unavailable");
+    assert.equal("offers" in productStructuredData(edition), false);
+    assert.match(editionDescription(edition), /^Proposed edition: /);
+  }
+});
+
+test("every catalog edition has a server-side offer, and Hope sales are closed", async () => {
+  for (const edition of SHOP_EDITIONS) assert.ok(shopOfferForSku(edition.sku), edition.sku);
+  const r = await prepareCheckout({ sku: "ARC-HOPE-FOLIO", workId: "goh-02" }, LIVE, deps().d, "https://www.arcanea.ai");
+  assert.equal(r.status, 503);
+  assert.equal(
+    resolveTarget({ sku: "ARC-HOPE-FOLIO", workId: "goh-01" }, LIVE) &&
+      (await prepareCheckout({ sku: "ARC-HOPE-FOLIO", workId: "goh-01" }, LIVE, deps().d, "https://x")).status,
+    404,
+  );
+});
+
+test("checkout rejects caller-controlled pricing, product IDs and redirects", async () => {
+  for (const input of [
+    null,
+    [],
+    "worldbuilder",
+    {},
+    { slug: 12 },
+    { slug: "worldbuilder-production-edition", amount: 1 },
+    { slug: "worldbuilder-production-edition", productId: "forged" },
+    { slug: "worldbuilder-production-edition", successUrl: "https://evil.example" },
+    { sku: "ARC-HOPE-FOLIO" },
+    { sku: "ARC-HOPE-FOLIO", workId: "goh-02", priceMinor: 1 },
+  ]) {
+    const { d, calls } = deps();
+    assert.equal((await prepareCheckout(input, LIVE, d, "https://www.arcanea.ai")).status, 400);
+    assert.equal(calls.length, 0);
+  }
+  assert.equal((await prepareCheckout({ slug: "unknown" }, LIVE, deps().d, "https://x")).status, 404);
+});
+
+test("a released kit needs live payments, a product id and a signed-in buyer", async () => {
+  const edition = released(SHOP_EDITIONS.find((e) => e.sku === "ARC-WORLD-001")!);
+  // The catalog is the authority: a copy marked released is not the catalog's edition.
+  const slug = edition.slug;
+  assert.equal((await prepareCheckout({ slug }, LIVE, deps().d, "https://x")).status, 503);
+  // Exercise the post-release branches directly with a released target.
+  const { SHOP_EDITIONS: list } = await import("../catalog");
+  const original = list.find((e) => e.sku === "ARC-WORLD-001")!;
+  Object.assign(original, edition);
+  try {
+    const anon = await prepareCheckout({ slug }, LIVE, deps({ getUser: async () => null }).d, "https://www.arcanea.ai");
+    assert.equal(anon.status, 401);
+    const off = await prepareCheckout({ slug }, { ...LIVE, ARCANEA_BILLING_ENABLED: "false" }, deps().d, "https://www.arcanea.ai");
+    assert.equal(off.body.code, "payments_not_live");
+    const noProduct = await prepareCheckout({ slug }, { ...LIVE, POLAR_PRODUCT_ARC_WORLD_001: "" }, deps().d, "https://www.arcanea.ai");
+    assert.equal(noProduct.status, 503);
+    const { d, calls } = deps();
+    const ok = await prepareCheckout({ slug }, LIVE, d, "https://www.arcanea.ai");
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body.url, "https://polar.sh/checkout/abc");
+    // A kit is not numbered: no reservation, and the buyer id comes from the session.
+    assert.deepEqual(calls.map((c) => Object.keys(c)[0]), ["checkout"]);
+    const sent = calls[0].checkout as Record<string, unknown>;
+    assert.equal(sent.userId, "user-1");
+    assert.equal(sent.successUrl, "https://www.arcanea.ai/shop/collection?welcome=1");
+    assert.deepEqual(sent.metadata, { workId: "" });
+  } finally {
+    Object.assign(original, SHOP_EDITIONS_SNAPSHOT.get(original.sku));
+  }
+});
+
+const SHOP_EDITIONS_SNAPSHOT = new Map(
+  SHOP_EDITIONS.map((e) => [e.sku, structuredClone(e)]),
+);
+
+test("a numbered edition reserves a number before opening checkout and reports sell-out", async () => {
+  const original = SHOP_EDITIONS.find((e) => e.sku === "ARC-SOV-PRINT-001")!;
+  const before = structuredClone(original);
+  Object.assign(original, released(original));
+  try {
+    const { d, calls } = deps();
+    const ok = await prepareCheckout({ slug: original.slug }, LIVE, d, "https://www.arcanea.ai");
+    assert.equal(ok.status, 200);
+    assert.deepEqual(calls.map((c) => Object.keys(c)[0]), ["reserve", "checkout"]);
+    assert.equal((calls[0].reserve as { cap: number }).cap, 25);
+    assert.deepEqual((calls[1].checkout as { metadata: unknown }).metadata, {
+      workId: "",
+      reservationId: "11111111-2222-3333-4444-555555555555",
+    });
+    const sold = await prepareCheckout(
+      { slug: original.slug },
+      LIVE,
+      deps({ reserve: async () => ({ ok: false, reason: "sold_out" }) }).d,
+      "https://www.arcanea.ai",
+    );
+    assert.equal(sold.status, 409);
+    assert.equal(sold.body.code, "sold_out");
+  } finally {
+    Object.assign(original, before);
+  }
+});
+
+test("a complete release needs every approval and verified fulfillment", () => {
+  const approved = released(SHOP_EDITIONS[0]);
   assert.equal(editionReleased(approved), true);
   assert.equal(editionDescription(approved), approved.description);
-  assert.equal(
-    checkoutUrlForEdition(approved, {
-      [approved.checkoutEnv]: "https://buy.polar.sh/c/verified",
-    }),
-    "https://buy.polar.sh/c/verified",
-  );
-  assert.equal(
-    checkoutUrlForEdition(approved, {
-      [approved.checkoutEnv]: "https://buy.polar.sh/c/another-edition",
-    }),
-    null,
-  );
-  for (const path of [
-    null,
-    "",
-    "/",
-    "/c/../different",
-    "https://evil.example/c",
-  ]) {
-    const unpinned = {
-      ...approved,
-      release: { ...approved.release, approvedCheckoutPath: path },
-    };
-    assert.equal(editionReleased(unpinned), false);
+  for (const path of [null, "", "/", "/c/../different", "https://evil.example/c"]) {
     assert.equal(
-      checkoutUrlForEdition(unpinned, {
-        [approved.checkoutEnv]: "https://buy.polar.sh/c/verified",
-      }),
-      null,
+      editionReleased({ ...approved, release: { ...approved.release, approvedCheckoutPath: path } }),
+      false,
     );
   }
   for (const key of [
@@ -131,10 +191,7 @@ test("a complete release needs every approval and verified fulfillment", () => {
     "fulfillmentVerified",
   ] as const) {
     assert.equal(
-      editionReleased({
-        ...approved,
-        release: { ...approved.release, [key]: false },
-      }),
+      editionReleased({ ...approved, release: { ...approved.release, [key]: false } }),
       false,
     );
   }
@@ -142,52 +199,25 @@ test("a complete release needs every approval and verified fulfillment", () => {
 
 test("HTTP checkout enforces origin, byte limits and non-cacheable unavailability", async () => {
   const endpoint = "https://www.arcanea.ai/api/shop/checkout";
+  const { d } = deps();
   const response = await handleCheckoutRequest(
-    new Request(endpoint, {
-      method: "POST",
-      body: JSON.stringify({ slug: SHOP_EDITIONS[0].slug }),
-    }),
-    {},
+    new Request(endpoint, { method: "POST", body: JSON.stringify({ slug: SHOP_EDITIONS[0].slug }) }),
+    LIVE,
+    d,
   );
   assert.equal(response.status, 503);
   assert.equal(response.headers.get("cache-control"), "private, no-store");
   assert.equal((await response.json()).code, "edition_unavailable");
   assert.equal(
-    (
-      await handleCheckoutRequest(
-        new Request(endpoint, {
-          method: "POST",
-          headers: { origin: "https://evil.example" },
-          body: "{}",
-        }),
-        {},
-      )
-    ).status,
+    (await handleCheckoutRequest(new Request(endpoint, { method: "POST", headers: { origin: "https://evil.example" }, body: "{}" }), LIVE, d)).status,
     403,
   );
   assert.equal(
-    (
-      await handleCheckoutRequest(
-        new Request(endpoint, {
-          method: "POST",
-          body: "not JSON",
-        }),
-        {},
-      )
-    ).status,
+    (await handleCheckoutRequest(new Request(endpoint, { method: "POST", body: "not JSON" }), LIVE, d)).status,
     400,
   );
-  // Multibyte data with no Content-Length is limited by bytes, not string length.
   assert.equal(
-    (
-      await handleCheckoutRequest(
-        new Request(endpoint, {
-          method: "POST",
-          body: "€".repeat(700),
-        }),
-        {},
-      )
-    ).status,
+    (await handleCheckoutRequest(new Request(endpoint, { method: "POST", body: "€".repeat(700) }), LIVE, d)).status,
     413,
   );
 });
