@@ -18,6 +18,12 @@ import {
   skuForPolarProduct,
   type PlanId,
 } from "./catalog";
+import {
+  resolveShopOffer,
+  shopProductForSku,
+  shopSkuForPolarProduct,
+} from "@/lib/shop/offers";
+import type { BillingProvider } from "./provider";
 
 export type PolarServer = "production" | "sandbox";
 
@@ -52,13 +58,16 @@ export interface CheckoutInput {
   userId: string;
   email?: string | null;
   successUrl: string;
+  /** Extra order metadata such as workId and reservationId. */
+  metadata?: Record<string, string>;
 }
 
 /** Create a hosted checkout. Throws PolarNotConfiguredError when the SKU has no product id. */
 export async function createCheckout(
   input: CheckoutInput,
 ): Promise<{ url: string; id: string }> {
-  const productId = polarProductForSku(input.sku);
+  const productId =
+    polarProductForSku(input.sku) ?? shopProductForSku(input.sku);
   if (!productId) {
     throw new PolarNotConfiguredError(
       `No Polar product configured for sku ${input.sku}`,
@@ -69,7 +78,7 @@ export async function createCheckout(
     successUrl: input.successUrl,
     externalCustomerId: input.userId,
     customerEmail: input.email ?? undefined,
-    metadata: { sku: input.sku, userId: input.userId },
+    metadata: { ...input.metadata, sku: input.sku, userId: input.userId },
   });
   return { url: checkout.url, id: checkout.id };
 }
@@ -91,6 +100,18 @@ export async function createPortalSession(input: {
 // ---------------------------------------------------------------------------
 
 export type LedgerIntent =
+  | {
+      kind: "entitlement";
+      userId: string;
+      sku: string;
+      workId: string;
+      tier: string;
+      reference: string;
+      reservationId: string | null;
+      cap: number | null;
+      licenseRefs: string[];
+      metadata: Record<string, unknown>;
+    }
   | {
       kind: "grant";
       userId: string;
@@ -191,6 +212,46 @@ function mapSubscriptionStatus(status: string | undefined): PlanStatus {
 }
 
 /**
+ * A paid shop order becomes one entitlement intent. Cap, tier and licences come
+ * from the server-side offer; only the work id and reservation come from the
+ * checkout metadata, and the work id is validated against the catalog.
+ */
+function mapShopOrder(
+  order: PolarOrderLike,
+  userId: string,
+  sku: string,
+): LedgerIntent {
+  const rawWork = order.metadata?.workId;
+  const resolved = resolveShopOffer(
+    sku,
+    typeof rawWork === "string" ? rawWork : "",
+  );
+  if (!resolved) throw new Error("Shop order work cannot be resolved yet");
+  const rawReservation = order.metadata?.reservationId;
+  const reservationId =
+    typeof rawReservation === "string" &&
+    /^[0-9a-f-]{36}$/i.test(rawReservation)
+      ? rawReservation
+      : null;
+  return {
+    kind: "entitlement",
+    userId,
+    sku,
+    workId: resolved.workId,
+    tier: resolved.offer.tier,
+    reference: `polar:order:${order.id}`,
+    reservationId,
+    cap: resolved.offer.cap,
+    licenseRefs: [...resolved.offer.licenseRefs],
+    metadata: {
+      productId: order.productId,
+      billingReason: order.billingReason,
+      provider: "polar",
+    },
+  };
+}
+
+/**
  * Turn one verified Polar event into zero or more ledger intents.
  *
  *  - order.paid / purchase            → grant pack credits (idempotent on order id)
@@ -217,6 +278,10 @@ export function mapPolarEvent(
     if (order.paid === false) throw new Error("Paid event is inconsistent");
     const userId = resolveUserId(order);
     const sku = skuForPolarProduct(order.productId, env);
+    if (!sku && userId && order.id) {
+      const shopSku = shopSkuForPolarProduct(order.productId, env);
+      if (shopSku) return [mapShopOrder(order, userId, shopSku)];
+    }
     if (!userId || !sku || !order.id)
       throw new Error("Paid order cannot be fulfilled yet");
 
@@ -309,3 +374,9 @@ export function configuredSkus(
     packs: CREDIT_PACKS.filter((p) => env[p.polarProductEnv]).map((p) => p.id),
   };
 }
+
+export const polarProvider: BillingProvider = {
+  id: "polar",
+  createCheckout,
+  mapEvent: mapPolarEvent,
+};
