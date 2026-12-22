@@ -6,6 +6,24 @@ import { BODY, DISPLAY, FOCUS_RING, QUIET_LINK } from "./story-data";
 const COVER = "/images/books/heart-of-pyrathis-cover-v2.png";
 const BOOK = "/books/heart-of-pyrathis";
 
+const MORE = [
+  {
+    href: "/gallery/firstlight-02",
+    title: "The Kindred Realms",
+    line: "Ten characters with their stories, painted scenes and reference sheets.",
+  },
+  {
+    href: "/shop/sample",
+    title: "The free World Starter",
+    line: "One worked example with its finished scene. No account needed.",
+  },
+  {
+    href: "https://suno.com/playlist/898c6c67-1b25-495f-82ce-53d9139d9a25",
+    title: "Arcanean Choir",
+    line: "Music from the world, on Suno.",
+  },
+] as const;
+
 export function FinishedWorld() {
   return (
     <section
@@ -50,6 +68,19 @@ export function FinishedWorld() {
           </div>
         </div>
       </div>
+      <ul className="mx-auto mt-14 grid max-w-6xl gap-x-12 border-t border-white/10 md:mt-20 md:grid-cols-3">
+        {MORE.map((item) => (
+          <li
+            key={item.href}
+            className="border-b border-white/10 py-5 md:border-b-0 md:py-7"
+          >
+            <Link href={item.href} className={QUIET_LINK}>
+              {item.title}
+            </Link>
+            <p className={BODY}>{item.line}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
