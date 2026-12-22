@@ -54,7 +54,7 @@
         "title": "Lamp Hour at the Tidemarket",
         "camera": "Wide 24mm, 21:9 panorama, dusk",
         "alt": "A vast stilted sea market at dusk, thousands of warm lamps reflected in calm water, ferries arriving between tall woven spires.",
-        "prompt": "A vast stilted sea market at blue dusk in the year 2126: tall woven-kelp-fibre and reclaimed-steel spires, rope bridges, floating stalls, hundreds of hand-lit paper-and-glass lamps reflected in perfectly calm water. Small solar ferries arrive between the spires carrying families. Foreground: a stall keeper hanging one more lamp for a boat not yet in sight. Warm apricot lamp light against deep teal shadows, a single pale moon, clean readable silhouettes, enormous scale with tiny human gestures. Wide 24mm panorama, 21:9, deep focus."
+        "prompt": "A vast stilted sea market at blue dusk in the year 2126: tall woven-kelp-fibre and reclaimed-steel spires, rope bridges, floating stalls, hundreds of hand-lit paper-and-glass lamps reflected in perfectly calm water. Small solar ferries arrive between the spires carrying passengers. Foreground: a stall keeper hanging one more lamp for a boat not yet in sight. Warm apricot lamp light against deep teal shadows, a single pale moon, clean readable silhouettes, enormous scale with tiny human gestures. Wide 24mm panorama, 21:9, deep focus."
       }
     },
     {
@@ -124,7 +124,7 @@
         "title": "The Evening Chorus",
         "camera": "Wide 24mm, 21:9 panorama, golden hour",
         "alt": "A vast glass atrium at golden hour where people of all ages sing together under hanging rings of warm light.",
-        "prompt": "A vast glass-and-pale-stone atrium at golden hour in the year 2126, tiers of balconies filled with people of all ages and bodies singing together, hanging rings of warm light that pulse gently with the sound. Shafts of low sun through coloured glass, motes of dust like slow stars. Foreground: an elder and a child sharing one songbook. Warm gold and violet, human faces readable and calm, enormous but intimate. Wide 24mm, 21:9 panorama, soft glow."
+        "prompt": "A vast glass-and-pale-stone atrium at golden hour in the year 2126, tiers of balconies filled with people of all ages and bodies singing together, hanging rings of warm light that pulse gently with the sound. Shafts of low sun through coloured glass, motes of dust like slow stars. Foreground: an elder and a young adult sharing one songbook. Warm gold and violet, human faces readable and calm, enormous but intimate. Wide 24mm, 21:9 panorama, soft glow."
       }
     }
   ],
@@ -159,7 +159,7 @@
       "palette": ["#0b2a3a", "#c45a6a", "#f2d49b"],
       "rarity": "folio",
       "alt": "A large coral-red octopus on a lamp rail, one arm joined with gold lacquer, gently trimming a lantern wick.",
-      "prompt": "A large coral-red giant octopus with deep amber eyes perched on a market lamp rail at dusk, trimming a paper lantern wick with the delicate tip of one arm. A single arm bears a visible gold kintsugi-lacquer join, catching the lamp light. Soft apricot lamp light, teal shadows, a child's small hand reaching up from below to offer a spool of thread. Anatomically correct octopus, eyes with horizontal pupils, wet realistic skin with gentle iridescence. Eye-level 50mm, 3:2, warm and tender."
+      "prompt": "A large coral-red giant octopus with deep amber eyes perched on a market lamp rail at dusk, trimming a paper lantern wick with the delicate tip of one arm. A single arm bears a visible gold kintsugi-lacquer join, catching the lamp light. Soft apricot lamp light, teal shadows, a young adult's hand reaching up from below to offer a spool of thread. Anatomically correct octopus, eyes with horizontal pupils, wet realistic skin with gentle iridescence. Eye-level 50mm, 3:2, warm and tender."
     },
     {
       "id": "goh-03",
@@ -175,7 +175,7 @@
       "palette": ["#13291c", "#5d9b4f", "#e8e0b0"],
       "rarity": "archive",
       "alt": "A slim bronze gardener robot with moss on its shoulders kneels in a glasshouse reading a small seed ledger.",
-      "prompt": "A slim bronze-and-ceramic gardener robot, humanoid but unmistakably machine, moss growing on its shoulders and small ferns in its joints, kneeling in a green glasshouse bed and reading a small hand-stitched seed ledger by soft overcast light through curved glass. Its two round glass eyes are warm amber and reading attentively. A child stands behind it holding a watering can. Layered gardens in the background, dew on leaves, honest metal patina. Low 35mm, 3:2, soft filmic light, painterly detail."
+      "prompt": "A slim bronze-and-ceramic gardener robot, humanoid but unmistakably machine, moss growing on its shoulders and small ferns in its joints, kneeling in a green glasshouse bed and reading a small hand-stitched seed ledger by soft overcast light through curved glass. Its two round glass eyes are warm amber and reading attentively. A young adult apprentice stands behind it holding a watering can. Layered gardens in the background, dew on leaves, honest metal patina. Low 35mm, 3:2, soft filmic light, painterly detail."
     },
     {
       "id": "goh-04",
@@ -223,7 +223,7 @@
       "palette": ["#2a0f0a", "#d2542b", "#ffcf7a"],
       "rarity": "folio",
       "alt": "A small fox kit with a softly glowing tail curled beside a cold hearth at the foot of a fruit tree.",
-      "prompt": "A small red-grey fox kit with big ears and a softly glowing ember-orange tail tip, curled beside a cold clay hearth at the foot of a fruit tree at night, nose tucked into her tail, faint warm glow beginning to wake inside the hearth. Natural fox anatomy, fine fur detail, dust of ash on her paws, a child's hand resting gently near her. Amber light on fur, deep indigo night with orchard lanterns blurred behind. Eye-level 85mm, 3:2, shallow depth of field, tender."
+      "prompt": "A small red-grey fox kit with big ears and a softly glowing ember-orange tail tip, curled beside a cold clay hearth at the foot of a fruit tree at night, nose tucked into her tail, faint warm glow beginning to wake inside the hearth. Natural fox anatomy, fine fur detail, dust of ash on her paws, an adult's hand resting gently near her. Amber light on fur, deep indigo night with orchard lanterns blurred behind. Eye-level 85mm, 3:2, shallow depth of field, tender."
     },
     {
       "id": "goh-07",
@@ -239,7 +239,7 @@
       "palette": ["#1a2433", "#7fb2d6", "#f4f1e8"],
       "rarity": "archive",
       "alt": "A lean runner in a wind-whipped scarf stands on the rail platform at dawn, boots planted, kites rising behind her.",
-      "prompt": "A lean adult woman runner with a wind-whipped long scarf and a satchel of letters, standing planted on a high maglev platform at dawn, boots set wide, one hand shielding her eyes toward an arriving carriage. Wind visible only in her scarf, kites, and swirling dust. Warm sunrise on her face, long blue shadows on pale stone. A small child at the edge of the platform holds out a hand-drawn envelope. Low 24mm, 3:2, crisp air, cinematic, human."
+      "prompt": "A lean adult woman runner with a wind-whipped long scarf and a satchel of letters, standing planted on a high maglev platform at dawn, boots set wide, one hand shielding her eyes toward an arriving carriage. Wind visible only in her scarf, kites, and swirling dust. Warm sunrise on her face, long blue shadows on pale stone. An adult postmaster at the edge of the platform holds out a hand-drawn envelope. Low 24mm, 3:2, crisp air, cinematic, human."
     },
     {
       "id": "goh-08",
@@ -302,8 +302,8 @@
       "camera": "Low 50mm, 3:2, golden hour",
       "palette": ["#1a1330", "#c9a0dc", "#fff4d6"],
       "rarity": "archive",
-      "alt": "An elderly woman with a glass collar at her throat sings softly under hanging rings of warm light as a child watches.",
-      "prompt": "An elderly woman with silver hair in a loose bun, deep laugh lines and a thin collar of glass and silver at her throat softly glowing from within as she sings, eyes half-closed, in a vast golden-hour atrium. A small child beside her looks up, copying the shape of her mouth. Hanging rings of warm light pulse gently with her voice. Warm gold and violet, faces readable and calm, no spectacle. Low 50mm, 3:2, shallow depth of field, intimate and dignified."
+      "alt": "An elderly woman with a glass collar at her throat sings softly under hanging rings of warm light as a younger singer watches.",
+      "prompt": "An elderly woman with silver hair in a loose bun, deep laugh lines and a thin collar of glass and silver at her throat softly glowing from within as she sings, eyes half-closed, in a vast golden-hour atrium. A young adult beside her looks up, copying the shape of her mouth. Hanging rings of warm light pulse gently with her voice. Warm gold and violet, faces readable and calm, no spectacle. Low 50mm, 3:2, shallow depth of field, intimate and dignified."
     },
     {
       "id": "goh-12",
