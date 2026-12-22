@@ -92,7 +92,7 @@ The design rules are owned by [`TASTE.md`](./TASTE.md) and [`DESIGN.md`](./DESIG
 | 2.1.3 | Glass-card recipe uses canonical opacity values only | `WARN` | Manual + grep `bg-white/\[0\.\d+\]` outside the canonical pair. |
 | 2.1.4 | Framer Motion uses `domAnimation`, never `domMax` | `BLOCKING` | Lint scan: import-from `framer-motion` named-import `domMax`. |
 | 2.1.5 | No emoji or Unicode glyphs as UI icons | `WARN` | Manual + regex hint for `✦◈⌥✶⎈` in JSX text. Phosphor SVG only. |
-| 2.1.6 | Logo uses `arcanea-mark.jpg`, never `ArcaneanMark.svg` | `BLOCKING` | Lint scan for the SVG path. Per memory `feedback_logo_never_svg.md`. |
+| 2.1.6 | Logo is the crescent emblem via `<ArcaneanMark>` or `public/brand/emblem/`; the old `ArcaneanMark.svg` stays banned | `BLOCKING` | Lint scan for the SVG path. Per memory `feedback_logo_never_svg.md`. |
 | 2.1.7 | Hz frequencies do not appear in user-facing copy | `WARN` | Manual scan for `\d+\s?Hz` in `.tsx` text nodes. Per memory `feedback_hz_identity.md`. |
 
 ### §2.2 — Voice (TASTE Gate 2)

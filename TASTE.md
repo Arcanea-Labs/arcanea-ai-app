@@ -42,7 +42,7 @@ Restraint is the look. Density is earned. Animation is rare and intentional.
 - **Color discipline:** Atlantean Teal (#00bcd4) primary, Cosmic Blue (#0d47a1) secondary, Arcanean Gold (#ffd700) accent. Background #09090b. The aquamarine-on-cosmic-dark formula is the brand. Purple gradients on white = AI slop, banned.
 - **Glass cards:** `bg-white/[0.03] border border-white/[0.06] backdrop-blur-sm`. One canonical recipe; do not re-roll opacity values per surface.
 - **Icons:** Phosphor duotone for product UI, brand SVGs (Simple Icons) for third-party tools. **No emojis as icons. No Unicode glyphs (✦ ◈ ⌥ ✶ ⎈) as icons** — they fall back per-OS and look generic. Per `frontend-design` rule: SVG only.
-- **Logo:** Always `arcanea-mark.jpg` (crystalline angular A). Never SVG ArcaneanMark — confirmed 2026-04-09.
+- **Logo:** The crescent emblem from the founder's boards of 2026-12-22. Crystal render at 40px and up, flat champagne, ivory or obsidian cut below that and for single-colour use. Use `<ArcaneanMark>` or the files in `apps/web/public/brand/emblem/`; never redraw it. The old SVG ArcaneanMark (gradient A with a crossbar) stays banned.
 - **Asymmetry over centered grids** when it serves a moment; centered when it doesn't. Avoid the default Bootstrap-ish three-column-features pattern.
 
 ## Gate 4 — Performance

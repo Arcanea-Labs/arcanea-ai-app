@@ -57,7 +57,7 @@ export const arcanea: BrandKit = {
   },
   motion: { speed: 'standard', intensity: 'balanced' },
   logo: {
-    primary: '/brand/arcanea-mark.jpg',
+    primary: '/brand/emblem/arcanea-emblem-crystal.webp',
     wordmark: '/brand/arcanea-wordmark.svg',
   },
 };
