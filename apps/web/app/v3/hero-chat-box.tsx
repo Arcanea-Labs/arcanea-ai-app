@@ -134,14 +134,14 @@ export function HeroChatBox() {
         >
           Add your key
         </a>
-        {" or "}
+        {". "}
         <a
           href="/auth/signup"
           className="rounded text-white/85 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
         >
-          create a free account
+          Create a free account
         </a>{" "}
-        to keep your worlds.
+        to save your worlds.
       </p>
 
       {/* Starter cards — 4 creation modes */}

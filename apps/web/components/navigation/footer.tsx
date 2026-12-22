@@ -162,7 +162,7 @@ export function Footer() {
               <ArcaneanMark size={56} />
               <ArcaneaWordmark className="h-[17px] w-auto" />
             </Link>
-            <p className="mt-1.5 font-editorial text-sm italic leading-none text-white/36">
+            <p className="mt-1.5 font-editorial text-sm italic leading-none text-white/60">
               Creative Intelligence
             </p>
             <p className="text-sm text-white/50 mt-4 leading-relaxed">
@@ -260,11 +260,11 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 pt-8 border-t border-white/[0.06]">
-          <span className="text-xs text-white/36">
+          <span className="text-xs text-white/60">
             &copy; {new Date().getFullYear()} Arcanea. All rights reserved.
           </span>
 
-          <div className="flex items-center gap-4 text-xs text-white/36">
+          <div className="flex items-center gap-4 text-xs text-white/60">
             <Link
               href="/terms"
               className="hover:text-[var(--arc-brand-atlantean-teal)] transition-colors"

@@ -1,7 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type MouseEvent,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -34,6 +40,8 @@ interface NavLink {
   label: string;
   also: string[];
   mega?: NavSection[];
+  /** Pulls a wide panel left where its item sits near the right edge. */
+  panelClass?: string;
 }
 
 const navLinks: NavLink[] = [
@@ -146,6 +154,7 @@ const navLinks: NavLink[] = [
     href: "/mcp",
     label: "Install",
     also: ["/skills", "/docs/mcp", "/ecosystem", "/protocol"],
+    panelClass: "lg:-ml-40 xl:-ml-4",
     mega: [
       {
         title: "Install",
@@ -185,9 +194,11 @@ const navLinks: NavLink[] = [
 function MegaDropdown({
   sections,
   onClose,
+  className = "-ml-4",
 }: {
   sections: NavSection[];
   onClose: () => void;
+  className?: string;
 }) {
   return (
     <m.div
@@ -195,9 +206,13 @@ function MegaDropdown({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 4 }}
       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-      className={`absolute left-0 top-full -ml-4 pt-3 ${sections.length >= 3 ? "w-[600px]" : "w-[480px]"}`}
+      className={`absolute left-0 top-full pt-3 ${className} ${sections.length >= 3 ? "w-[600px]" : "w-[480px]"}`}
     >
-      <div className="liquid-surface liquid-tier-floating rounded-2xl overflow-hidden">
+      <div
+        className="liquid-surface liquid-tier-floating overflow-hidden rounded-2xl"
+        // Denser than the default glass: this one opens over the crystal.
+        style={{ "--liquid-tint": "95%" } as CSSProperties}
+      >
         <div
           className={`grid gap-0 divide-x divide-white/[0.06] p-1 ${
             sections.length === 1
@@ -251,6 +266,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const megaTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -287,18 +303,48 @@ export function Navbar() {
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key !== "Escape") return;
+      setMobileMenuOpen(false);
+      menuToggleRef.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileMenuOpen]);
+
+  // While the sheet is open the dimmed page behind it cannot take focus.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const behind = document.querySelectorAll<HTMLElement>(
+      "#main-content, footer[role=contentinfo]",
+    );
+    behind.forEach((el) => (el.inert = true));
+    return () => behind.forEach((el) => (el.inert = false));
+  }, [mobileMenuOpen]);
+
+  // Escape closes an open menu however it was opened, and hands focus back to
+  // its item if focus was inside.
+  useEffect(() => {
+    if (!openMega) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      document.activeElement
+        ?.closest("[data-nav-item]")
+        ?.querySelector("a")
+        ?.focus();
+      setOpenMega(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openMega]);
 
   const handleEnter = (label: string) => {
     if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
     setOpenMega(label);
   };
 
-  const handleLeave = () => {
+  const handleLeave = (e: MouseEvent<HTMLElement>) => {
+    // Someone is using the keyboard in this menu; the mouse must not close it.
+    if (e.currentTarget.querySelector(":focus-visible")) return;
     megaTimeoutRef.current = setTimeout(() => setOpenMega(null), 150);
   };
 
@@ -352,11 +398,7 @@ export function Navbar() {
                         if (!e.currentTarget.contains(e.relatedTarget))
                           setOpenMega(null);
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key !== "Escape" || !isOpen) return;
-                        e.currentTarget.querySelector("a")?.focus();
-                        setOpenMega(null);
-                      }}
+                      data-nav-item
                     >
                       <Link
                         href={link.href}
@@ -392,6 +434,7 @@ export function Navbar() {
                         {hasMega && isOpen && (
                           <MegaDropdown
                             sections={link.mega!}
+                            className={link.panelClass}
                             onClose={() => setOpenMega(null)}
                           />
                         )}
@@ -408,6 +451,7 @@ export function Navbar() {
               </div>
 
               <button
+                ref={menuToggleRef}
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="grid h-11 w-11 place-items-center rounded-full text-white transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] lg:hidden"
