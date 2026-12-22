@@ -55,6 +55,26 @@ export function ChatNotices({
                       >
                         Retry
                       </button>
+                      {conversation.chatError
+                        .toLowerCase()
+                        .includes("sign in to chat") && (
+                        <Link
+                          href="/auth/login?next=/chat"
+                          className="px-3 py-1.5 text-xs rounded-lg bg-white/[0.06] text-white/80 hover:bg-white/[0.1] transition-colors"
+                        >
+                          Sign in
+                        </Link>
+                      )}
+                      {conversation.chatError
+                        .toLowerCase()
+                        .includes("out of credits") && (
+                        <Link
+                          href="/pricing"
+                          className="px-3 py-1.5 text-xs rounded-lg bg-white/[0.06] text-white/80 hover:bg-white/[0.1] transition-colors"
+                        >
+                          Add credits
+                        </Link>
+                      )}
                       <Link
                         href="/settings/providers"
                         className="px-3 py-1.5 text-xs rounded-lg text-white/40 hover:text-white/60 hover:bg-white/[0.04] transition-colors"

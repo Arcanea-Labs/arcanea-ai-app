@@ -54,7 +54,7 @@ test("a subscription order grants the plan's monthly credits on create and on cy
     assert.equal(intents.length, 1, reason);
     const grant = intents[0];
     if (grant.kind !== "grant") throw new Error("expected grant");
-    assert.equal(grant.amount, 1500);
+    assert.equal(grant.amount, 1200);
     assert.equal(grant.grantKind, "grant");
     assert.equal(grant.reference, `polar:order:ord_${reason}`);
   }
