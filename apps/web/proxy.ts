@@ -84,7 +84,6 @@ export async function proxy(request: NextRequest) {
       "/api/lore/sovereign-depths",
       "/api/lore/weight-of-wonders",
       "/api/health",
-      "/api/stripe/webhook",
       "/api/search/",
       "/api/trending",
       "/api/leaderboard",

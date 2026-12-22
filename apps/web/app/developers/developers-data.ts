@@ -138,22 +138,6 @@ export const CREDITS_ENDPOINTS = [
     body: '{ "type": "chat" | "image" | "music" | "story" }',
     response: '{ "success": true, "remaining": 104, "source": "purchased" }',
   },
-  {
-    method: "POST",
-    path: "/api/credits/checkout",
-    description:
-      "Creates a Stripe Checkout session for purchasing a credit pack. Returns a checkout URL to redirect the user.",
-    body: '{ "packId": "starter" | "creator" | "studio" }',
-    response: '{ "url": "https://checkout.stripe.com/..." }',
-  },
-  {
-    method: "POST",
-    path: "/api/credits/webhook",
-    description:
-      "Stripe webhook handler. Processes checkout.session.completed and subscription lifecycle events. Requires Stripe signature verification.",
-    body: "Raw Stripe event payload",
-    response: '{ "received": true }',
-  },
 ];
 
 export const MCP_SERVERS = [
