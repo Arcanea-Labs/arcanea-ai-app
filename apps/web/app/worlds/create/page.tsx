@@ -619,7 +619,10 @@ export default function CreateWorldPage() {
         setResult(draftResult(stored.world, stored.draft_id));
         setPhase("result");
         setStorageNote("Draft restored from this browser tab.");
-        if (concept) setPendingConcept(concept.slice(0, 500));
+        // An idea sent from another page waits beside the open draft.
+        const waiting = (concept || params.get("prompt") || "").slice(0, 500);
+        if (waiting && waiting !== stored.description)
+          setPendingConcept(waiting);
       } else if (concept) {
         setDescription(concept.slice(0, 500));
         window.history.replaceState(null, "", "/worlds/create");

@@ -73,7 +73,7 @@ export function V3Loading() {
 const STARTING_POINTS = [
   {
     label: "Start with a sci-fi city",
-    place: "md:left-[16%]",
+    place: "md:left-[14%]",
     prompt:
       "A crowded city of glass towers where flying cars are normal and one engineer finds out who really runs the power grid.",
   },
@@ -85,7 +85,7 @@ const STARTING_POINTS = [
   },
   {
     label: "Start with a forest",
-    place: "md:left-[84%]",
+    place: "md:left-[82%]",
     prompt:
       "A deep forest where crystals grow like flowers, a small village that trades them, and a ranger who hears something new at night.",
   },
@@ -127,7 +127,7 @@ function HeroPortal() {
         />
         <nav
           aria-label="Start from an example"
-          className="relative z-10 -mt-16 flex flex-col items-center gap-2 px-5 pb-12 md:static md:m-0 md:p-0"
+          className="relative z-10 -mt-4 flex flex-col items-center gap-2 px-5 pb-12 md:static md:m-0 md:p-0"
         >
           {STARTING_POINTS.map(({ label, place, prompt }) => (
             <Link
@@ -139,7 +139,7 @@ function HeroPortal() {
                   location: "home_hero",
                 })
               }
-              className={`liquid-surface liquid-tier-control inline-flex min-h-[44px] w-full max-w-xs items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-medium text-white transition-colors hover:text-[var(--arc-emblem-champagne)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] md:absolute md:top-[78%] md:w-auto md:-translate-x-1/2 ${place}`}
+              className={`inline-flex border border-white/30 bg-[var(--arc-emblem-obsidian)]/85 backdrop-blur-md min-h-[44px] w-full max-w-xs items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-medium text-white transition-colors hover:text-[var(--arc-emblem-champagne)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] md:absolute md:top-[61%] md:w-auto md:-translate-x-1/2 ${place}`}
             >
               {label}
             </Link>

@@ -4,8 +4,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { trackCtaClick } from "@/lib/analytics/track";
+
 // ---------------------------------------------------------------------------
-// Component — Direct-to-chat, no preview intermediary
+// Component: one idea in, the world maker opens with it filled in
 // ---------------------------------------------------------------------------
 
 const inlineLink =
@@ -24,12 +25,14 @@ export function HeroChatBox() {
     }
   }, [message]);
 
-  const goToChat = (text: string) => {
+  // The world maker drafts the characters, places and rules the headline
+  // promises. An empty box still opens it: the button is never a dead control.
+  const openWorldMaker = (text: string) => {
     const trimmed = text.trim();
-    // Next.js router for instant SPA navigation (no full page reload).
-    // An empty box still opens chat: the primary CTA is never a dead control.
     router.push(
-      trimmed ? `/chat?prompt=${encodeURIComponent(trimmed)}` : "/chat",
+      trimmed
+        ? `/worlds/create?prompt=${encodeURIComponent(trimmed)}`
+        : "/worlds/create",
     );
   };
 
@@ -37,7 +40,7 @@ export function HeroChatBox() {
   // the creator's and never leaves the page as analytics.
   const submit = () => {
     trackCtaClick({ cta: "hero_submit", location: "home_hero" });
-    goToChat(message);
+    openWorldMaker(message);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -46,8 +49,6 @@ export function HeroChatBox() {
       submit();
     }
   };
-
-  const hasText = message.trim().length > 0;
 
   return (
     <div className="w-full max-w-2xl mx-auto">
@@ -60,6 +61,7 @@ export function HeroChatBox() {
       >
         <div className="relative flex items-end">
           <textarea
+            maxLength={500}
             ref={textareaRef}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
@@ -75,13 +77,11 @@ export function HeroChatBox() {
             style={{ minHeight: "56px", maxHeight: "120px" }}
           />
 
-          {/* Model info & Send action */}
           <div className="flex items-center gap-2 p-2.5 pr-3">
             <button
               type="button"
               onClick={submit}
-              className="inline-flex h-10 items-center justify-center gap-1.5 px-4 rounded-xl font-sans font-semibold text-sm transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white bg-[var(--arc-emblem-champagne)] text-[var(--arc-emblem-obsidian)] hover:bg-[var(--arc-emblem-ivory)] active:scale-[0.97]"
-              aria-label={hasText ? "Start creating in chat" : "Open chat"}
+              className="inline-flex h-11 items-center justify-center gap-1.5 px-4 rounded-xl font-sans font-semibold text-sm transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white bg-[var(--arc-emblem-champagne)] text-[var(--arc-emblem-obsidian)] hover:bg-[var(--arc-emblem-ivory)] active:scale-[0.97]"
             >
               Create
             </button>
@@ -90,15 +90,15 @@ export function HeroChatBox() {
       </div>
 
       <p className="mt-3 px-2 text-center text-sm leading-relaxed text-white/75">
-        You use your own AI key.{" "}
-        <a href="/settings/providers" className={inlineLink}>
-          Add your key
-        </a>
-        {". "}
+        You need{" "}
         <a href="/auth/signup" className={inlineLink}>
-          Create a free account
+          a free account
         </a>{" "}
-        to save your worlds.
+        and your own Gemini API key. Or{" "}
+        <a href="/chat" className={inlineLink}>
+          open chat
+        </a>
+        .
       </p>
     </div>
   );
