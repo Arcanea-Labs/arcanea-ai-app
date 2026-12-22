@@ -134,13 +134,16 @@ function Scene() {
     if (!page) return
     const text = [
       `${page.gate.gate} Gate · ${page.gate.hz} Hz · ${page.gate.guardian}`,
-      page.epigraph ? `"${page.epigraph}"` : '',
-      page.charge,
-      ...page.moves.map((mv, i) => `${i + 1}. ${mv}`),
-      'arcanea.ai/begin',
+      page.epigraph ? `Your original text\n${state.seed}` : '',
+      [
+        'Arcanea starter template',
+        page.charge,
+        ...page.moves.map((mv, i) => `${i + 1}. ${mv}`),
+      ].join('\n'),
+      'Source: https://arcanea.ai/begin · begin-1',
     ]
       .filter(Boolean)
-      .join('\n')
+      .join('\n\n')
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
