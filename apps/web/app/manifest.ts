@@ -32,13 +32,6 @@ export default function manifest(): MetadataRoute.Manifest {
         icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
       },
       {
-        name: "JARVIS Room",
-        short_name: "JARVIS",
-        description: "Open the voice Presence Room in JARVIS mode",
-        url: "/room/jarvis",
-        icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }],
-      },
-      {
         name: "Chat",
         short_name: "Chat",
         description: "Open Arcanea Chat",
