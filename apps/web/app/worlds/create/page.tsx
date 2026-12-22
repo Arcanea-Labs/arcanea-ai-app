@@ -717,20 +717,20 @@ export default function CreateWorldPage() {
       try {
         // Existing drafts already have their own recovery record. A pending
         // concept is only needed before the first generation.
-        if (concept && !result) {
-          // After an expired session this is the account's own idea; an older
-          // signed-out one must not replace it on return.
-          if (ownerId)
-            sessionStorage.removeItem("arcanea.world-concept.anonymous");
-          sessionStorage.setItem(conceptKey, concept);
-        }
+        if (concept && !result) sessionStorage.setItem(conceptKey, concept);
       } catch {
         setError(
           "Copy your concept before signing in; browser storage is unavailable.",
         );
         return;
       }
-      router.push("/auth/login?next=%2Fworlds%2Fcreate%3Fresume%3D1");
+      // After an expired session the idea already sits under the account, so
+      // only a signed-out visitor asks for the signed-out idea on return.
+      router.push(
+        ownerId
+          ? "/auth/login?next=%2Fworlds%2Fcreate"
+          : "/auth/login?next=%2Fworlds%2Fcreate%3Fresume%3D1",
+      );
     },
     [result, router, conceptKey, ownerId],
   );
