@@ -66,9 +66,10 @@ export function HeroChatBox() {
   const goToChat = (text: string) => {
     const trimmed = text.trim();
     // Next.js router for instant SPA navigation (no full page reload).
-    // An empty box still opens chat: the primary CTA is never a dead control.
+    // An empty box opens /begin, which needs no login, key or credits: the
+    // primary CTA is never a dead control. Typed prompts go to chat.
     router.push(
-      trimmed ? `/chat?prompt=${encodeURIComponent(trimmed)}` : "/chat",
+      trimmed ? `/chat?prompt=${encodeURIComponent(trimmed)}` : "/begin",
     );
   };
 
