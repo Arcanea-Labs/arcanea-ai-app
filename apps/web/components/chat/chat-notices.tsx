@@ -1,5 +1,6 @@
 "use client";
 
+// Companion gate probe: comment-only change, delete this PR.
 import Link from "next/link";
 import Image from "next/image";
 import { PhWarningCircle, PhX } from "@/lib/phosphor-icons";
