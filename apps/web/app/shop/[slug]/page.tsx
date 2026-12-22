@@ -10,7 +10,6 @@ import {
   editionPageCopy,
   productStructuredData,
 } from "@/lib/shop/catalog";
-import { checkoutUrlForEdition } from "@/lib/shop/checkout";
 import { CheckoutAction } from "@/components/shop/checkout-action";
 
 export const dynamicParams = false;
@@ -50,7 +49,7 @@ export default async function EditionPage({
   if (!edition) notFound();
   const released = editionReleased(edition);
   const copy = editionPageCopy(edition);
-  const available = Boolean(checkoutUrlForEdition(edition, process.env));
+  const available = released;
   const schema = productStructuredData(edition);
   return (
     <>

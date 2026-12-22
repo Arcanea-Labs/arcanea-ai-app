@@ -55,9 +55,7 @@ export function CheckoutAction({
         body: JSON.stringify({ slug }),
       });
       if (response.status === 401) {
-        window.location.assign(
-          `/auth/login?next=${encodeURIComponent(`/shop/${slug}`)}`,
-        );
+        window.location.href = `/auth/login?next=${encodeURIComponent(`/shop/${slug}`)}`;
         return;
       }
       const data: unknown = await response.json();
