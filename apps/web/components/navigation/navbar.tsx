@@ -346,8 +346,10 @@ export function Navbar() {
   };
 
   const handleLeave = () => {
-    if (keyboardInMenus()) return;
-    megaTimeoutRef.current = setTimeout(() => setOpenMega(null), 150);
+    if (megaTimeoutRef.current) clearTimeout(megaTimeoutRef.current);
+    megaTimeoutRef.current = setTimeout(() => {
+      if (!keyboardInMenus()) setOpenMega(null);
+    }, 150);
   };
 
   return (
