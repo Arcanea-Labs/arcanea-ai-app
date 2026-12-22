@@ -7,7 +7,12 @@
  */
 
 import Image from "next/image";
-import { emblemPath, emblemViewBox } from "@arcanea/design-system/emblem";
+import {
+  emblemPath,
+  emblemViewBox,
+  wordmarkPath,
+  wordmarkViewBox,
+} from "@arcanea/design-system/emblem";
 import crystalSrc from "@/assets/brand/arcanea-emblem-crystal.webp";
 
 /** Below this size the crystal facets turn to noise. */
@@ -18,6 +23,8 @@ interface ArcaneanMarkProps {
   className?: string;
   glow?: boolean;
   animate?: "none" | "pulse" | "breathe";
+  /** Set where the mark is always in the first screen, such as the header. */
+  eager?: boolean;
 }
 
 export function ArcaneanMark({
@@ -25,6 +32,7 @@ export function ArcaneanMark({
   className = "",
   glow = false,
   animate = "none",
+  eager = false,
 }: ArcaneanMarkProps) {
   const animClass =
     animate === "pulse"
@@ -66,11 +74,27 @@ export function ArcaneanMark({
           alt=""
           width={size}
           height={size}
+          loading={eager ? "eager" : "lazy"}
           className="relative"
           style={{ width: size, height: size }}
         />
       )}
     </div>
+  );
+}
+
+/** The drawn name. Decorative: the parent link or heading carries the label. */
+export function ArcaneaWordmark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox={wordmarkViewBox}
+      className={className}
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path fillRule="evenodd" d={wordmarkPath} />
+    </svg>
   );
 }
 
