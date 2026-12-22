@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Suspense } from "react";
-import { HeroShowcase } from "@/app/v3/hero-showcase";
 import {
   V3Content as HomeContent,
   V3Loading as HomeLoading,
@@ -47,7 +46,7 @@ export default async function LocaleHome({
   return (
     <div>
       <Suspense fallback={<HomeLoading />}>
-        <HomeContent showcase={<HeroShowcase />} />
+        <HomeContent showcase={null} />
       </Suspense>
     </div>
   );
