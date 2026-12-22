@@ -60,47 +60,47 @@
         {
           "@type": "Offer",
           "name": "Creator",
-          "price": 19,
+          "price": 39,
           "priceCurrency": "EUR",
           "availability": "https://schema.org/PreOrder",
           "url": "https://www.arcanea.ai/pricing",
-          "description": "Planned; checkout closed. Hosted world graph with continuity memory, 1,500 credits/month"
+          "description": "Planned; checkout closed. Hosted world graph with continuity memory, 1,200 credits/month"
         },
         {
           "@type": "Offer",
           "name": "Studio",
-          "price": 79,
+          "price": 89,
           "priceCurrency": "EUR",
           "availability": "https://schema.org/PreOrder",
           "url": "https://www.arcanea.ai/pricing",
-          "description": "Planned; checkout closed. Five seats, unlimited published worlds, 8,000 pooled credits"
+          "description": "Planned; checkout closed. Five seats, unlimited published worlds, 3,000 pooled credits"
         },
         {
           "@type": "Offer",
           "name": "Credits 500",
-          "price": 5,
-          "priceCurrency": "EUR",
-          "availability": "https://schema.org/PreOrder",
-          "url": "https://www.arcanea.ai/pricing",
-          "description": "Managed images; 1.00 ct per credit, credits do not expire"
-        },
-        {
-          "@type": "Offer",
-          "name": "Credits 2,500",
           "price": 19,
           "priceCurrency": "EUR",
           "availability": "https://schema.org/PreOrder",
           "url": "https://www.arcanea.ai/pricing",
-          "description": "0.76 ct per credit"
+          "description": "Managed images; 3.80 ct per credit, credits do not expire"
+        },
+        {
+          "@type": "Offer",
+          "name": "Credits 2,500",
+          "price": 89,
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://www.arcanea.ai/pricing",
+          "description": "3.56 ct per credit"
         },
         {
           "@type": "Offer",
           "name": "Credits 8,000",
-          "price": 49,
+          "price": 269,
           "priceCurrency": "EUR",
           "availability": "https://schema.org/PreOrder",
           "url": "https://www.arcanea.ai/pricing",
-          "description": "0.61 ct per credit"
+          "description": "3.36 ct per credit"
         }
       ]
     },
@@ -113,7 +113,7 @@
           "name": "How much does Arcanea cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Spark is €0 forever with your own keys. Creator is €19 per month and Studio is €79 per month, both planned with checkout closed. Credit packs cost €5 for 500, €19 for 2,500 and €49 for 8,000."
+            "text": "Spark is €0 forever with your own keys. Creator is €39 per month and Studio is €89 per month, both planned with checkout closed. Credit packs cost €19 for 500, €89 for 2,500 and €269 for 8,000."
           }
         },
         {

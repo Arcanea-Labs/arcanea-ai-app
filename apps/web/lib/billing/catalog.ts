@@ -6,12 +6,16 @@
  * enforces it, the webhook maps Polar products back to it, and the MCP server
  * will read the same numbers. Nothing else in the repo may hard-code a price.
  *
+ * Prices re-set 2026-12-22 for a premium position: Creator and Studio match the
+ * live Polar subscription prices, and every pack costs more per credit than either
+ * plan, so a plan is always the better deal and a pack is a top-up.
+ *
  * Model (decided 2026-10-05, see docs/strategy/ARCANEA_REVENUE_ARCHITECTURE_2026-10-05.md):
  *
  *   1. BYOK is free, forever. Reading the Library and the canon is free, forever.
  *   2. A plan buys continuity: hosted world graph, memory, publishing, seats, API.
  *   3. Credits buy compute on Arcanea-managed keys. 1 credit ≈ €0.01 of provider
- *      cost at list price. Credits never expire. Nothing paid is "unlimited".
+ *      cost at list price, sold at roughly 3x that. Credits never expire. Nothing paid is "unlimited".
  *
  * Currency is EUR because Polar (merchant of record) settles EU VAT for us and the
  * seller is Netherlands-based. Prices are tax-inclusive consumer prices.
@@ -82,14 +86,14 @@ export const PLANS: readonly Plan[] = [
   {
     id: "creator",
     name: "Creator",
-    priceCents: 1900,
-    monthlyCredits: 1500,
+    priceCents: 3900,
+    monthlyCredits: 1200,
     tagline: "Your world keeps its memory. Publish it under your name.",
     features: [
       "Everything in Spark",
       "Hosted world graph with continuity memory across sessions",
       "One published world site with your canon, characters and chapters",
-      "1,500 credits every month for managed image, voice and model runs",
+      "1,200 credits every month for managed image, voice and model runs",
       "Priority generation queue",
     ],
     polarProductEnv: "POLAR_PRODUCT_CREATOR",
@@ -98,14 +102,14 @@ export const PLANS: readonly Plan[] = [
   {
     id: "studio",
     name: "Studio",
-    priceCents: 7900,
-    monthlyCredits: 8000,
+    priceCents: 8900,
+    monthlyCredits: 3000,
     tagline: "A team, an API key, and room for a franchise.",
     features: [
       "Everything in Creator",
       "Five seats with shared worlds and roles",
       "Unlimited published world sites",
-      "8,000 credits every month, pooled across the team",
+      "3,000 credits every month, pooled across the team",
       "Arcanea API key and hosted MCP write tools",
     ],
     polarProductEnv: "POLAR_PRODUCT_STUDIO",
@@ -116,20 +120,20 @@ export const CREDIT_PACKS: readonly CreditPack[] = [
   {
     id: "pack-500",
     credits: 500,
-    priceCents: 500,
+    priceCents: 1900,
     polarProductEnv: "POLAR_PRODUCT_PACK_500",
   },
   {
     id: "pack-2500",
     credits: 2500,
-    priceCents: 1900,
+    priceCents: 8900,
     polarProductEnv: "POLAR_PRODUCT_PACK_2500",
     popular: true,
   },
   {
     id: "pack-8000",
     credits: 8000,
-    priceCents: 4900,
+    priceCents: 26900,
     polarProductEnv: "POLAR_PRODUCT_PACK_8000",
   },
 ] as const;

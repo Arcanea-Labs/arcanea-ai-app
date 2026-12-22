@@ -31,8 +31,19 @@ test("credit packs get cheaper per credit as they grow", () => {
       `pack ${CREDIT_PACKS[i].id} should be cheaper per credit`,
     );
   }
-  // 1 credit ≈ €0.01 at the entry pack.
-  assert.equal(CREDIT_PACKS[0].priceCents / CREDIT_PACKS[0].credits, 1);
+});
+
+test("a plan is always the better deal per credit than any pack", () => {
+  const paid = PLANS.filter((p) => p.priceCents > 0);
+  const cheapestPack = Math.min(
+    ...CREDIT_PACKS.map((p) => p.priceCents / p.credits),
+  );
+  for (const plan of paid) {
+    assert.ok(
+      plan.priceCents / plan.monthlyCredits < cheapestPack,
+      `${plan.id} should cost less per credit than every pack`,
+    );
+  }
 });
 
 test("every action cost is a non-negative integer and exports are free", () => {
