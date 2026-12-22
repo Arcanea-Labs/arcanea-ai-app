@@ -88,6 +88,7 @@
 }
 
 .section h2 {
+  scroll-margin-top: calc(var(--nav-h, 0px) + 2rem);
   max-width: 18ch;
   font-size: clamp(2rem, 4.2vw, 3.25rem);
   font-weight: 500;
@@ -229,14 +230,19 @@
 
 .guides {
   fill: none;
-  stroke: color-mix(in srgb, var(--arc-emblem-aether) 45%, transparent);
-  stroke-width: 1.5;
+  stroke: color-mix(in srgb, var(--arc-emblem-aether) 65%, transparent);
+  stroke-width: 1;
+}
+
+.guides > *,
+.lines > * {
+  vector-effect: non-scaling-stroke;
 }
 
 .lines {
   fill: color-mix(in srgb, var(--arc-emblem-champagne) 7%, transparent);
   stroke: var(--arc-emblem-champagne);
-  stroke-width: 3.5;
+  stroke-width: 1.75;
   stroke-linejoin: miter;
 }
 
