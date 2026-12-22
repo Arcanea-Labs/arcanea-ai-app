@@ -1,0 +1,28 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "image": "arcanea-three-gates.webp",
+  "sha256": "670df24876dd5f19fd3267a362cd92b5485680a5d6016d0e24a205d46b16ea69",
+  "brand": "arcanea",
+  "prompt": "Edit step only: Remove the black sports car completely and continue what is behind it: the dark stone terrace paving with thin inlaid gold lines, the low terrace edge, the misty water behind it, and soft reflections. Keep everything else exactly where it is: same framing, same crop, same perspective, same lighting, same colours, the white robot's legs, the edge of the cape and the gate pillars unchanged. Add no new object, text or logo.",
+  "prompt_status": "base image prompt not supplied: founder provided the finished image, generated in the Gemini app",
+  "model": "base: unknown (Gemini app); edit: Codex native image tool, model not exposed",
+  "provider": "google; openai",
+  "seed": null,
+  "derived_from": [
+    {
+      "file": "Gemini_Generated_Image_7b1cbb6ce682ac85 (3).jpeg",
+      "sha256": "daf1cdee4bd88429a7b54d2b75a38ba1d344411a52f8cb299547251ca04a9732"
+    },
+    {
+      "file": "codex edit output",
+      "sha256": "55d01692fef70c73f7e80453fabb1a393a8aaf07e9e160af178d2dd023abbe54"
+    }
+  ],
+  "operation": "Painted-in logo removed from the sky by inpainting. Sports car region (0,971,836x558) replaced with the Codex edit and feathered in. Otherwise the original pixels at 2720x1530, saved as WebP.",
+  "agent": {
+    "coding_agent": "claude-code",
+    "session_ref": "emblem-v2"
+  },
+  "rights_status": "generated-owned",
+  "created": "2026-12-22"
+}
