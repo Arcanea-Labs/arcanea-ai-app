@@ -3,15 +3,12 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
-import navLogo from "@/assets/brand/arcanea-mark.jpg";
 import { trackCtaClick } from "@/lib/analytics/track";
 import {
-  PhPaperPlane,
   PhPencil,
   PhFeather,
-  PhCode,
   PhPaintBrush,
+  PhMusicNotes as MusicNote,
 } from "@/lib/phosphor-icons";
 
 // ---------------------------------------------------------------------------
@@ -21,28 +18,28 @@ import {
 const STARTER_CARDS = [
   {
     icon: PhPencil,
-    label: "Map world graph",
+    label: "Draft a world",
     prompt:
-      "Synthesize a persistent world graph: core premise, faction hierarchy, relational physics, and sovereign constraints.",
+      "A city that burns its own memories for warmth, and the archivist who refuses to give hers up.",
     href: "/worlds/create",
   },
   {
     icon: PhFeather,
-    label: "Draft scene sequence",
+    label: "Write a scene",
     prompt:
-      "Draft an opening scene sequence with strict character tension, physical blocking, and calibrated dialogue.",
+      "Write an opening scene where two people want the same thing for opposite reasons. Keep it in one room and end on a choice.",
   },
   {
     icon: PhPaintBrush,
-    label: "Design visual direction",
+    label: "Set the look",
     prompt:
-      "Define architectural visual tokens, camera focal lengths, lighting models, and negative prompts for generative asset pipelines.",
+      "Help me set the visual direction for my world: palette, light, materials, camera distance, and what never appears in frame.",
   },
   {
-    icon: PhCode,
-    label: "Orchestrate agent team",
+    icon: MusicNote,
+    label: "Score a scene",
     prompt:
-      "Configure an autonomous 4-agent swarm: world scout, continuity auditor, narrative architect, and asset compiler.",
+      "Write a music brief for one scene in my world: tempo, instruments, mood, and the moment it turns.",
   },
 ];
 
@@ -90,12 +87,11 @@ export function HeroChatBox() {
 
   return (
     <div className="w-full max-w-2xl mx-auto">
-      {/* Input container — Clinical AI Lab Standard */}
       <div
-        className={`relative rounded-2xl border transition-all duration-200 bg-[#0d0e12]/95 backdrop-blur-xl ${
+        className={`relative rounded-2xl border transition-[border-color,box-shadow] duration-200 bg-white/[0.05] backdrop-blur-xl ${
           isFocused
-            ? "border-emerald-500/40 shadow-[0_0_24px_rgba(16,185,129,0.12),0_8px_32px_rgba(0,0,0,0.5)]"
-            : "border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:border-white/[0.14]"
+            ? "border-[var(--arc-brand-atlantean-teal)]/60 shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
+            : "border-white/[0.14] shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:border-white/[0.24]"
         }`}
       >
         <div className="relative flex items-end">
@@ -106,12 +102,12 @@ export function HeroChatBox() {
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder="Initialize world graph, character architecture, or agent workflow…"
+            placeholder="A city that sells its memories to stay warm…"
             aria-label="Describe what you want to create"
             name="prompt"
             autoComplete="off"
             rows={1}
-            className="flex-1 px-5 py-4 bg-transparent text-white/95 placeholder-white/40 resize-none focus:outline-none font-sans text-[15px] leading-relaxed"
+            className="flex-1 px-5 py-4 bg-transparent text-white/95 placeholder-white/50 resize-none focus:outline-none font-sans text-base leading-relaxed"
             style={{ minHeight: "56px", maxHeight: "120px" }}
           />
 
@@ -120,33 +116,30 @@ export function HeroChatBox() {
             <button
               type="button"
               onClick={submit}
-              className="inline-flex h-10 items-center justify-center gap-1.5 px-3.5 rounded-xl font-sans font-medium text-xs transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 bg-emerald-400 text-[#090a0c] hover:bg-emerald-300 hover:shadow-[0_0_16px_rgba(52,211,153,0.4)] active:scale-95"
+              className="inline-flex h-10 items-center justify-center gap-1.5 px-4 rounded-xl font-sans font-semibold text-sm transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white bg-[var(--arc-brand-atlantean-teal)] text-[var(--arc-cosmic-void)] hover:bg-white active:scale-[0.97]"
               aria-label={hasText ? "Start creating in chat" : "Open chat"}
             >
               <span>{hasText ? "Create" : "Start"}</span>
-              <span className="hidden sm:inline font-mono text-[10px] opacity-60">
-                ⌘↵
-              </span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Honest access line — no simulated metrics */}
-      <p className="mt-2.5 px-2 text-center text-[11px] text-white/45">
+      <p className="mt-2.5 px-2 text-center text-[13px] leading-relaxed text-white/60">
         Chat runs on your own provider key.{" "}
         <a
           href="/settings/providers"
-          className="text-emerald-300/90 underline-offset-2 hover:underline"
+          className="rounded text-white/85 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
         >
-          Add a key
+          Add your key
         </a>
-        {" · "}
+        {" or "}
         <a
           href="/auth/signup"
-          className="text-emerald-300/90 underline-offset-2 hover:underline"
+          className="rounded text-white/85 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
         >
-          Create a free account
+          create a free account
         </a>{" "}
         to keep your worlds.
       </p>
@@ -174,7 +167,7 @@ export function HeroChatBox() {
               key={card.label}
               type="button"
               onClick={handleClick}
-              className="group flex min-h-[44px] items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-[12px] sm:text-[13px] text-white/70 hover:text-white/90 bg-white/[0.04] hover:bg-gradient-to-r hover:from-[var(--arc-brand-atlantean-teal)]/[0.06] hover:to-transparent border border-white/[0.08] hover:border-[var(--arc-brand-atlantean-teal)]/20 hover:shadow-[0_0_16px_color-mix(in_srgb,var(--arc-brand-atlantean-teal)_6%,transparent)] active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
+              className="group flex min-h-[44px] items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-[13px] text-white/75 hover:text-white/90 bg-white/[0.04] hover:bg-gradient-to-r hover:from-[var(--arc-brand-atlantean-teal)]/[0.06] hover:to-transparent border border-white/[0.08] hover:border-[var(--arc-brand-atlantean-teal)]/20 hover:shadow-[0_0_16px_color-mix(in_srgb,var(--arc-brand-atlantean-teal)_6%,transparent)] active:scale-[0.98] transition-[color,background-color,border-color,box-shadow,transform] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
               aria-label={`${card.label}: ${card.prompt}`}
             >
               <Icon

@@ -16,14 +16,14 @@ import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 import styles from "./brand.module.css";
 
 const description =
-  "The Arcanea emblem, wordmark and palette, with files to download and the few rules that keep them recognisable.";
+  "Arcanea logo files, colors and usage rules for press, partners and anyone linking to Arcanea.";
 
 export const metadata: Metadata = {
   title: "Brand",
   description,
   alternates: { canonical: "/brand" },
   openGraph: {
-    title: "The Arcanea brand",
+    title: "Arcanea brand resources",
     description,
     url: "/brand",
     images: DEFAULT_OG_IMAGES,
@@ -40,31 +40,31 @@ const FINISHES: {
 }[] = [
   {
     name: "Champagne",
-    use: "Navigation, icons, foil and engraving",
+    use: "For dark backgrounds and small sizes",
     color: "champagne",
     plate: "obsidian",
   },
   {
     name: "Ivory",
-    use: "One colour on dark or on artwork",
+    use: "For photos and colored backgrounds",
     color: "ivory",
     plate: "amethyst",
   },
   {
     name: "Obsidian",
-    use: "One colour on paper and light pages",
+    use: "For light backgrounds and print",
     color: "obsidian",
     plate: "ivory",
   },
 ];
 
 const PALETTE: { name: string; color: EmblemColor; role: string }[] = [
-  { name: "Obsidian", color: "obsidian", role: "The ground" },
-  { name: "Champagne", color: "champagne", role: "Metal and line" },
-  { name: "Ivory", color: "ivory", role: "Paper and type" },
-  { name: "Sapphire", color: "sapphire", role: "Light in the crystal" },
-  { name: "Amethyst", color: "amethyst", role: "Shadow in the crystal" },
-  { name: "Aether", color: "aether", role: "Living things" },
+  { name: "Obsidian", color: "obsidian", role: "Backgrounds" },
+  { name: "Champagne", color: "champagne", role: "Flat logo and fine lines" },
+  { name: "Ivory", color: "ivory", role: "Text and light backgrounds" },
+  { name: "Sapphire", color: "sapphire", role: "Crystal highlights" },
+  { name: "Amethyst", color: "amethyst", role: "Crystal shadows" },
+  { name: "Aether", color: "aether", role: "Accents" },
 ];
 
 const FLAT_SIZES = [16, 24, 32];
@@ -81,22 +81,22 @@ const LOCKUPS = [
   { name: "Wordmark", file: "arcanea-wordmark", width: 1000, height: 119 },
 ];
 
-const RULES = [
+const USAGE = [
   {
-    title: "Give it room",
-    body: "Keep a margin as tall as the centre gem on every side.",
+    title: "Do",
+    items: [
+      "Use the logo to refer to Arcanea or link to it.",
+      "Pick the version that stands out most from its background.",
+      "Keep your own name and logo more prominent than ours.",
+    ],
   },
   {
-    title: "Pick the finish by size",
-    body: "Crystal from 40 pixels up. Below that, use a flat colour.",
-  },
-  {
-    title: "Leave the shape alone",
-    body: "No stretching, tilting, outlines, or swapping the gem for something else.",
-  },
-  {
-    title: "Say what is yours",
-    body: "Use the logo to credit or link to Arcanea. Do not use it as your own mark or to imply we made your work.",
+    title: "Don't",
+    items: [
+      "Redraw, stretch, rotate or recolor the logo.",
+      "Use it as your own logo, app icon or profile picture.",
+      "Suggest that Arcanea made, sponsors or approves your work.",
+    ],
   },
 ];
 
@@ -136,7 +136,7 @@ export default function BrandPage() {
             className={styles.heroEmblem}
           />
           <h1>
-            <span className="sr-only">The Arcanea brand</span>
+            <span className="sr-only">Arcanea brand resources</span>
             <svg
               viewBox={wordmarkViewBox}
               className={styles.wordmark}
@@ -146,31 +146,39 @@ export default function BrandPage() {
               <path fillRule="evenodd" d={wordmarkPath} />
             </svg>
           </h1>
-          <p>One emblem, one wordmark, six colours. Take the files you need.</p>
+          <p>
+            Logo files, colors and usage rules for press, partners and anyone
+            linking to Arcanea.
+          </p>
           <a
             className={styles.primary}
             href={`${FILES}/arcanea-logo-pack.zip`}
             download
           >
-            Download the logo pack
+            Download brand assets
           </a>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="finishes">
-        <h2 id="finishes">Four finishes of the same shape</h2>
+        <h2 id="finishes">Logo</h2>
+        <p className={styles.intro}>
+          A letter A between two crescents, with a gem at its center. Blue
+          crystal is the primary version. The flat versions are for small sizes
+          and single-color use.
+        </p>
         <div className={styles.finishes}>
           <figure className={styles.crystal}>
             <Image
               src={crystal}
-              alt="The emblem cut from blue crystal: a tall letter A between two crescents, with a gem at its centre"
+              alt="The Arcanea logo in blue crystal"
               sizes="(max-width: 900px) 80vw, 480px"
             />
             <figcaption>
               <strong>Crystal</strong>
-              <span>The signature. Covers, heroes, app icons</span>
+              <span>Primary logo, 40 pixels and larger</span>
               <a href={`${FILES}/arcanea-emblem-crystal.png`} download>
-                Download crystal PNG
+                Download PNG<span className="sr-only">, crystal logo</span>
               </a>
             </figcaption>
           </figure>
@@ -188,7 +196,8 @@ export default function BrandPage() {
                 <strong>{name}</strong>
                 <span>{use}</span>
                 <a href={`${FILES}/arcanea-emblem-${color}.svg`} download>
-                  Download {name.toLowerCase()} SVG
+                  Download SVG
+                  <span className="sr-only">, {name.toLowerCase()} logo</span>
                 </a>
               </figcaption>
             </figure>
@@ -217,13 +226,13 @@ export default function BrandPage() {
           </g>
         </svg>
         <div>
-          <h2 id="geometry">Drawn once, clear down to 16 pixels</h2>
+          <h2 id="geometry">Construction and size</h2>
           <p>
-            Two crescents share one circle. The letter breaks through it, and
-            the gem sits level with their notches. Use the flat cut from 16
-            pixels and the crystal from 40.
+            Both crescents follow one circle, and the gem sits level with their
+            notches. Use a flat version from 16 to 39 pixels and the crystal
+            from 40 pixels up.
           </p>
-          <ul className={styles.sizes} aria-label="The emblem at small sizes">
+          <ul className={styles.sizes} aria-label="Logo sizes in pixels">
             {FLAT_SIZES.map((size) => (
               <li key={size}>
                 <Emblem color="champagne" size={size} />
@@ -241,7 +250,12 @@ export default function BrandPage() {
       </section>
 
       <section className={styles.section} aria-labelledby="lockups">
-        <h2 id="lockups">With the name</h2>
+        <h2 id="lockups">Logo with name</h2>
+        <p className={styles.intro}>
+          Use one of these where people may not know Arcanea yet. The files are
+          ivory, for dark backgrounds. The download also has them in champagne
+          and obsidian.
+        </p>
         <div className={styles.lockups}>
           {LOCKUPS.map(({ name, file, width, height }) => (
             <figure key={file}>
@@ -255,7 +269,8 @@ export default function BrandPage() {
               <figcaption>
                 <strong>{name}</strong>
                 <a href={`${FILES}/${file}-ivory.svg`} download>
-                  Download {name.toLowerCase()} SVG
+                  Download SVG
+                  <span className="sr-only">, {name.toLowerCase()}</span>
                 </a>
               </figcaption>
             </figure>
@@ -286,14 +301,14 @@ export default function BrandPage() {
             </svg>
             <figcaption>
               <strong>Clear space</strong>
-              <span>One gem tall on every side</span>
+              <span>Leave a margin as tall as the gem on every side</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="palette">
-        <h2 id="palette">Six colours</h2>
+        <h2 id="palette">Colors</h2>
         <ul className={styles.palette}>
           {PALETTE.map(({ name, color, role }) => (
             <li key={name}>
@@ -309,21 +324,36 @@ export default function BrandPage() {
         </ul>
       </section>
 
-      <section
-        className={`${styles.section} ${styles.rules}`}
-        aria-labelledby="rules"
-      >
-        <h2 id="rules">Four rules</h2>
-        <dl>
-          {RULES.map(({ title, body }) => (
+      <section className={styles.section} aria-labelledby="usage">
+        <h2 id="usage">Usage</h2>
+        <div className={styles.usage}>
+          {USAGE.map(({ title, items }) => (
             <div key={title}>
-              <dt>{title}</dt>
-              <dd>{body}</dd>
+              <h3>{title}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
+          <div>
+            <h3>Name</h3>
+            <p>
+              Write Arcanea as one word with a capital A. It needs no trademark
+              symbol.
+            </p>
+          </div>
+          <div>
+            <h3>Ownership</h3>
+            <p>
+              The name and logo belong to Arcanea. The{" "}
+              <Link href="/terms">terms</Link> cover any use not listed here.
+            </p>
+          </div>
+        </div>
         <p className={styles.exit}>
-          Want to see it in use? <Link href="/gallery">Visit the gallery</Link>
+          <Link href="/gallery">Browse the gallery</Link>
         </p>
       </section>
     </div>

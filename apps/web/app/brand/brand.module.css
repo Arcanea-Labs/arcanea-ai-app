@@ -89,7 +89,7 @@
 
 .section h2 {
   scroll-margin-top: calc(var(--nav-h, 0px) + 2rem);
-  max-width: 18ch;
+  max-width: 20ch;
   font-size: clamp(2rem, 4.2vw, 3.25rem);
   font-weight: 500;
   line-height: 1.08;
@@ -307,22 +307,40 @@
   border-radius: 0 var(--arc-radius-2xl) var(--arc-radius-2xl) 0;
 }
 
-.rules dl {
+.intro {
+  max-width: 52ch;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: var(--arc-line-height-reading);
+}
+
+.usage {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  gap: 3rem clamp(2rem, 6vw, 5rem);
   margin-top: clamp(2rem, 5vw, 3.5rem);
 }
 
-.rules dt {
+.usage h3 {
   font-size: 1.25rem;
   font-weight: 500;
 }
 
-.rules dd {
-  max-width: 44ch;
-  margin-top: 0.5rem;
+.usage ul,
+.usage p {
+  max-width: 46ch;
+  margin-top: 0.75rem;
   line-height: var(--arc-line-height-reading);
+}
+
+.usage li + li {
+  margin-top: 0.5rem;
+}
+
+.usage a {
+  color: var(--arc-emblem-champagne);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .exit {
@@ -395,7 +413,7 @@
     );
   }
 
-  .rules dl {
+  .usage {
     grid-template-columns: 1fr;
   }
 
