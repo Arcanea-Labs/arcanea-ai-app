@@ -26,8 +26,8 @@ const V3BelowFold = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full space-y-4 px-6 py-28">
-        <div className="h-96 animate-pulse bg-white/[0.02] rounded-2xl" />
-        <div className="h-80 animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-96 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-80 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
       </div>
     ),
   },
@@ -43,14 +43,14 @@ export function V3Loading() {
       {/* Hero skeleton */}
       <div className="min-h-[100svh] flex items-center justify-center">
         <div className="w-full max-w-3xl mx-auto px-6 text-center">
-          <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] animate-pulse mb-5" />
-          <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] animate-pulse mb-14" />
-          <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] animate-pulse" />
+          <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] motion-safe:animate-pulse mb-5" />
+          <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] motion-safe:animate-pulse mb-14" />
+          <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] motion-safe:animate-pulse" />
           <div className="flex justify-center gap-2 mt-5">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="h-10 w-28 rounded-full bg-white/[0.02] animate-pulse"
+                className="h-10 w-28 rounded-full bg-white/[0.02] motion-safe:animate-pulse"
               />
             ))}
           </div>
@@ -58,8 +58,8 @@ export function V3Loading() {
       </div>
       {/* Below-fold skeleton */}
       <div className="w-full space-y-4 px-6 py-28">
-        <div className="h-96 animate-pulse bg-white/[0.02] rounded-2xl" />
-        <div className="h-80 animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-96 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-80 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
       </div>
     </div>
   );
@@ -139,7 +139,7 @@ function HeroPortal() {
                   location: "home_hero",
                 })
               }
-              className={`inline-flex border border-white/30 bg-[var(--arc-emblem-obsidian)]/85 backdrop-blur-md min-h-[44px] w-full max-w-xs items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-medium text-white transition-colors hover:text-[var(--arc-emblem-champagne)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] md:absolute md:top-[61%] md:w-auto md:-translate-x-1/2 ${place}`}
+              className={`inline-flex border border-white/30 bg-[color-mix(in_srgb,var(--arc-emblem-obsidian)_82%,transparent)] backdrop-blur-md min-h-[44px] w-full max-w-xs items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-medium text-white transition-colors hover:text-[var(--arc-emblem-champagne)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] md:absolute md:top-[61%] md:w-auto md:-translate-x-1/2 ${place}`}
             >
               {label}
             </Link>

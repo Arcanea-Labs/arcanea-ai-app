@@ -44,7 +44,7 @@ export function HeroChatBox() {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       submit();
     }
@@ -53,9 +53,9 @@ export function HeroChatBox() {
   return (
     <div className="w-full max-w-2xl mx-auto">
       <div
-        className={`relative rounded-2xl border transition-[border-color,box-shadow] duration-200 bg-[var(--arc-emblem-obsidian)]/80 backdrop-blur-xl ${
+        className={`relative rounded-2xl border transition-[border-color,box-shadow] duration-200 bg-[color-mix(in_srgb,var(--arc-emblem-obsidian)_80%,transparent)] backdrop-blur-xl ${
           isFocused
-            ? "border-[var(--arc-emblem-champagne)]/70 shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
+            ? "border-[var(--arc-emblem-champagne)] shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
             : "border-white/[0.14] shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:border-white/[0.24]"
         }`}
       >
@@ -81,7 +81,7 @@ export function HeroChatBox() {
             <button
               type="button"
               onClick={submit}
-              className="inline-flex h-11 items-center justify-center gap-1.5 px-4 rounded-xl font-sans font-semibold text-sm transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white bg-[var(--arc-emblem-champagne)] text-[var(--arc-emblem-obsidian)] hover:bg-[var(--arc-emblem-ivory)] active:scale-[0.97]"
+              className="inline-flex h-11 items-center justify-center gap-1.5 px-4 rounded-xl font-sans font-semibold text-sm transition-[background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white bg-[var(--arc-emblem-champagne)] text-[var(--arc-emblem-obsidian)] hover:bg-[var(--arc-emblem-ivory)] active:scale-[0.97] motion-reduce:active:scale-100"
             >
               Create
             </button>
@@ -90,11 +90,7 @@ export function HeroChatBox() {
       </div>
 
       <p className="mt-3 px-2 text-center text-sm leading-relaxed text-white/75">
-        You need{" "}
-        <a href="/auth/signup" className={inlineLink}>
-          a free account
-        </a>{" "}
-        and your own Gemini API key. Or{" "}
+        You need a free account and your own Gemini API key. Or{" "}
         <a href="/chat" className={inlineLink}>
           open chat
         </a>

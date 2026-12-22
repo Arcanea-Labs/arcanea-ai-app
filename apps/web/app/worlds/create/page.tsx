@@ -594,7 +594,26 @@ export default function CreateWorldPage() {
   useEffect(() => {
     if (ownerId === undefined) return;
     const params = new URLSearchParams(window.location.search);
+    const sent = (params.get("prompt") || "").trim().slice(0, 500);
     try {
+      // The newest idea wins: one just sent to this page, then the one typed
+      // right before signing in. Both move into tab storage and leave the URL,
+      // so a dismissed idea stays dismissed after a reload.
+      if (sent) {
+        sessionStorage.setItem(conceptKey, sent);
+        window.history.replaceState(
+          null,
+          "",
+          ownerId ? "/worlds/create" : "/worlds/create?resume=1",
+        );
+      } else if (ownerId && params.has("resume")) {
+        const typed = sessionStorage.getItem("arcanea.world-concept.anonymous");
+        if (typed) {
+          sessionStorage.setItem(conceptKey, typed);
+          sessionStorage.removeItem("arcanea.world-concept.anonymous");
+        }
+        window.history.replaceState(null, "", "/worlds/create");
+      }
       const concept = sessionStorage.getItem(conceptKey);
       setLegacyConcept(
         sessionStorage.getItem("arcanea.world-concept") ||
@@ -619,16 +638,13 @@ export default function CreateWorldPage() {
         setResult(draftResult(stored.world, stored.draft_id));
         setPhase("result");
         setStorageNote("Draft restored from this browser tab.");
-        // An idea sent from another page waits beside the open draft.
-        const waiting = (concept || params.get("prompt") || "").slice(0, 500);
-        if (waiting && waiting !== stored.description)
-          setPendingConcept(waiting);
+        if (concept && concept !== stored.description)
+          setPendingConcept(concept.slice(0, 500));
       } else if (concept) {
         setDescription(concept.slice(0, 500));
-        window.history.replaceState(null, "", "/worlds/create");
-      } else if (params.get("prompt"))
-        setDescription(params.get("prompt")!.slice(0, 500));
+      }
     } catch {
+      if (sent) setDescription(sent);
       setStorageNote(
         "Browser storage is unavailable. Export your draft before leaving this page.",
       );
