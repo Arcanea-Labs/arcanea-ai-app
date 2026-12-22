@@ -10,7 +10,8 @@ const RECIPES = [
     input: "World bible",
     nodes: ["Canon graph", "GDD", "Asset kit", "Codex build brief"],
     output: "Browser/Godot prototype sprint",
-    route: "/chat?prompt=Plan%20a%20playable%20game%20prototype%20from%20my%20world%3A%20core%20loop%2C%20first%20level%20and%20asset%20list.",
+    route:
+      "/chat?prompt=Plan%20a%20playable%20game%20prototype%20from%20my%20world%3A%20core%20loop%2C%20first%20level%20and%20asset%20list.",
   },
   {
     id: "book_to_publish",
