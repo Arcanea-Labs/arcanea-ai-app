@@ -10,7 +10,9 @@ export interface TemplateEntry extends TemplateCardProps {
   category: "world" | "character" | "story" | "agent" | "music" | "image";
 }
 
-export const TEMPLATE_DATA: TemplateEntry[] = [
+type TemplateBrief = Omit<TemplateEntry, "href">;
+
+const TEMPLATE_BRIEFS: TemplateBrief[] = [
   // --- Worlds ---
   {
     category: "world",
@@ -22,7 +24,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "chars", value: "42" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
     badge: "Popular",
-    href: "/worlds/templates/shardlands",
     isPremium: false,
     isNew: false,
   },
@@ -35,7 +36,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/40 via-[var(--arc-brand-cosmic-blue)]/30 to-[var(--arc-brand-atlantean-teal)]/20",
     stats: [{ label: "chars", value: "29" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/worlds/templates/tidesong-archipelago",
     isNew: true,
   },
   {
@@ -48,7 +48,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "chars", value: "35" }],
     accentColor: "var(--arc-fire)",
     badge: "Trending",
-    href: "/worlds/templates/ash-ember",
   },
   {
     category: "world",
@@ -59,7 +58,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-cosmic-void)]/40 via-[var(--arc-cosmic-void)]/30 to-[var(--arc-cosmic-void)]/50",
     stats: [{ label: "chars", value: "21" }],
     accentColor: "var(--arc-wind)",
-    href: "/worlds/templates/verdant-dominion",
     isPremium: true,
   },
   // --- Sci-fi worlds ---
@@ -73,7 +71,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "chars", value: "55" }],
     accentColor: "var(--arc-void)",
     badge: "Popular",
-    href: "/worlds/templates/orbital-nine",
   },
   {
     category: "world",
@@ -84,7 +81,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-cosmic-void)]/60 via-[var(--arc-cosmic-void)]/50 to-[var(--arc-brand-arcanean-gold)]/10",
     stats: [{ label: "chars", value: "18" }],
     accentColor: "var(--arc-brand-arcanean-gold)",
-    href: "/worlds/templates/belt-sovereign",
     isNew: true,
   },
   // --- Mystery worlds ---
@@ -97,7 +93,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/40 via-[var(--arc-cosmic-void)]/50 to-[var(--arc-earth)]/30",
     stats: [{ label: "chars", value: "33" }],
     accentColor: "var(--arc-void)",
-    href: "/worlds/templates/velvet-unknown",
     isPremium: true,
   },
   {
@@ -110,7 +105,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "chars", value: "47" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
     badge: "Trending",
-    href: "/worlds/templates/solvent-protocol",
   },
   // --- Characters ---
   {
@@ -123,7 +117,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "scenes", value: "12" }],
     accentColor: "var(--arc-fire)",
     badge: "Popular",
-    href: "/worlds/templates/char-grey-villain",
   },
   {
     category: "character",
@@ -134,7 +127,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/30 via-[var(--arc-brand-cosmic-blue)]/40 to-[var(--arc-brand-atlantean-teal)]/10",
     stats: [{ label: "scenes", value: "10" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/worlds/templates/char-reluctant-hero",
     isNew: false,
   },
   {
@@ -146,7 +138,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-arcanean-gold)]/15 via-[var(--arc-earth)]/30 to-[var(--arc-brand-cosmic-blue)]/40",
     stats: [{ label: "scenes", value: "8" }],
     accentColor: "var(--arc-brand-arcanean-gold)",
-    href: "/worlds/templates/char-cosmic-trickster",
     isPremium: true,
   },
   {
@@ -158,7 +149,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/50 via-[var(--arc-brand-cosmic-blue)]/30 to-[var(--arc-brand-cosmic-blue)]/20",
     stats: [{ label: "scenes", value: "9" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/worlds/templates/char-exiled-scholar",
     isNew: true,
   },
   // --- Stories ---
@@ -172,7 +162,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-cosmic-void)]/60 via-[var(--arc-cosmic-void)]/50 to-[var(--arc-brand-atlantean-teal)]/10",
     stats: [{ label: "acts", value: "3" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/worlds/templates/story-hollow-oath",
     isNew: true,
   },
   {
@@ -185,7 +174,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "acts", value: "5" }],
     accentColor: "var(--arc-fire)",
     badge: "Popular",
-    href: "/worlds/templates/story-neon-detective",
   },
   {
     category: "story",
@@ -196,7 +184,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-void)]/30 via-[var(--arc-brand-cosmic-blue)]/40 to-[var(--arc-brand-arcanean-gold)]/10",
     stats: [{ label: "acts", value: "3" }],
     accentColor: "var(--arc-void)",
-    href: "/worlds/templates/story-three-act-fantasy",
     isPremium: false,
   },
   {
@@ -208,7 +195,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/50 via-[var(--arc-brand-cosmic-blue)]/30 to-[var(--arc-brand-atlantean-teal)]/10",
     stats: [{ label: "acts", value: "4" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/worlds/templates/story-scifi-thriller",
     isNew: true,
   },
   // --- Agents ---
@@ -221,7 +207,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/40 via-[var(--arc-brand-cosmic-blue)]/50 to-[var(--arc-brand-cosmic-blue)]/20",
     stats: [{ label: "tools", value: "7" }],
     accentColor: "var(--arc-void)",
-    href: "/agents/templates/world-lore-keeper",
     isNew: true,
   },
   {
@@ -233,7 +218,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/50 via-[var(--arc-brand-cosmic-blue)]/30 to-[var(--arc-brand-atlantean-teal)]/10",
     stats: [{ label: "tools", value: "5" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/agents/templates/story-editor",
   },
   // --- Music ---
   {
@@ -246,7 +230,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "mins", value: "4" }],
     accentColor: "var(--arc-brand-arcanean-gold)",
     badge: "Popular",
-    href: "/music/templates/epic-orchestral",
   },
   {
     category: "music",
@@ -257,7 +240,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-brand-cosmic-blue)]/30 via-[var(--arc-brand-cosmic-blue)]/30 to-[var(--arc-brand-atlantean-teal)]/10",
     stats: [{ label: "mins", value: "6" }],
     accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/music/templates/ambient-world-score",
     isNew: true,
   },
   // --- Images ---
@@ -271,7 +253,6 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
     stats: [{ label: "styles", value: "6" }],
     accentColor: "var(--arc-void)",
     badge: "Popular",
-    href: "/imagine/templates/fantasy-portrait",
   },
   {
     category: "image",
@@ -282,10 +263,18 @@ export const TEMPLATE_DATA: TemplateEntry[] = [
       "from-[var(--arc-cosmic-void)]/40 via-[var(--arc-cosmic-void)]/50 to-[var(--arc-brand-arcanean-gold)]/10",
     stats: [{ label: "styles", value: "4" }],
     accentColor: "var(--arc-wind)",
-    href: "/imagine/templates/world-map-art",
     isPremium: true,
   },
 ];
+
+// There are no per-template routes. A card opens chat with its brief filled in,
+// and nothing is sent until the visitor presses send.
+export const TEMPLATE_DATA: TemplateEntry[] = TEMPLATE_BRIEFS.map((brief) => ({
+  ...brief,
+  href: `/chat?prompt=${encodeURIComponent(
+    `Help me start from the "${brief.title}" ${brief.category} template: ${brief.subtitle}.`,
+  )}`,
+}));
 
 export const CATEGORY_FILTERS = [
   { id: "all", label: "All" },
@@ -368,55 +357,3 @@ export const QUICK_START_ITEMS = [
     accentColor: "var(--arc-text-primary)",
   },
 ] as const;
-
-// Recent creations mock — placeholder until auth is wired
-export const RECENT_MOCK = [
-  {
-    title: "The Shattered Meridian",
-    type: "world" as const,
-    subtitle: "Your world · 3 hours ago",
-    previewGradient:
-      "from-[var(--arc-brand-atlantean-teal)]/15 via-[var(--arc-brand-cosmic-blue)]/25 to-[var(--arc-brand-cosmic-blue)]/25",
-    stats: [
-      { label: "chars", value: "7" },
-      { label: "lore", value: "12" },
-    ],
-    accentColor: "var(--arc-brand-atlantean-teal)",
-    href: "/worlds/shattered-meridian",
-    badge: "Draft",
-  },
-  {
-    title: "Veyra Solcroft",
-    type: "character" as const,
-    subtitle: "Your character · Yesterday",
-    previewGradient:
-      "from-[var(--arc-brand-arcanean-gold)]/15 via-[var(--arc-earth)]/20 to-[var(--arc-cosmic-void)]/30",
-    stats: [{ label: "scenes", value: "4" }],
-    accentColor: "var(--arc-brand-arcanean-gold)",
-    href: "/worlds/shattered-meridian/characters/veyra",
-    badge: "Draft",
-  },
-  {
-    title: "The Iron Covenant",
-    type: "story" as const,
-    subtitle: "Your story · 2 days ago",
-    previewGradient:
-      "from-[var(--arc-cosmic-void)]/60 via-[var(--arc-cosmic-void)]/50 to-[var(--arc-fire)]/10",
-    stats: [
-      { label: "acts", value: "2" },
-      { label: "scenes", value: "8" },
-    ],
-    accentColor: "var(--arc-fire)",
-    href: "/chat?context=iron-covenant",
-  },
-  {
-    title: "Obsidian Soundscape",
-    type: "music" as const,
-    subtitle: "Your track · 3 days ago",
-    previewGradient:
-      "from-[var(--arc-cosmic-void)]/60 via-[var(--arc-cosmic-void)]/70 to-[var(--arc-brand-arcanean-gold)]/10",
-    stats: [{ label: "mins", value: "3.2" }],
-    accentColor: "var(--arc-brand-arcanean-gold)",
-    href: "/music",
-  },
-];
