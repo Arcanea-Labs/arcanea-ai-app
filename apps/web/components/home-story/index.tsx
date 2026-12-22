@@ -8,7 +8,8 @@ import { WorldGrows } from "./world-grows";
 /** The homepage below the opening: one story, told once. */
 export function HomeStory() {
   return (
-    <div className="bg-[var(--arc-cosmic-void)]">
+    // The brand gold is a bright yellow. The story uses a quieter antique gold for small details.
+    <div className="bg-[var(--arc-cosmic-void)] [--story-gold:rgb(196_170_118)]">
       <WorldGrows />
       <Guardians />
       <FinishedWorld />

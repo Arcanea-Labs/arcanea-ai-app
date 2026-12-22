@@ -67,4 +67,4 @@ export const BODY = "text-[17px] leading-relaxed text-white/75 text-pretty";
 export const FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--arc-cosmic-void)]";
 export const PRIMARY_ACTION = `inline-flex min-h-14 items-center justify-center rounded-xl bg-[var(--arc-brand-atlantean-teal)] px-7 text-[17px] font-semibold text-[var(--arc-cosmic-void)] transition-colors hover:bg-white ${FOCUS_RING}`;
-export const QUIET_LINK = `inline-flex min-h-11 items-center rounded text-[17px] text-white/80 underline decoration-[var(--arc-brand-arcanean-gold)] underline-offset-4 transition-colors hover:text-white ${FOCUS_RING}`;
+export const QUIET_LINK = `inline-flex min-h-11 items-center rounded text-[17px] text-white/80 underline decoration-[var(--story-gold)] underline-offset-4 transition-colors hover:text-white ${FOCUS_RING}`;

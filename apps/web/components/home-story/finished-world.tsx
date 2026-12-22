@@ -14,7 +14,7 @@ export function FinishedWorld() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_30%_50%,color-mix(in_srgb,var(--arc-brand-arcanean-gold)_16%,transparent),transparent_75%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_70%_at_30%_50%,color-mix(in_srgb,var(--story-gold)_16%,transparent),transparent_75%)]"
       />
       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <Image

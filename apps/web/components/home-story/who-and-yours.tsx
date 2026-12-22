@@ -76,7 +76,7 @@ export function WhatStaysYours() {
               >
                 <span
                   aria-hidden="true"
-                  className="mt-[0.6em] h-px w-5 shrink-0 bg-[var(--arc-brand-arcanean-gold)]"
+                  className="mt-[0.6em] h-px w-5 shrink-0 bg-[var(--story-gold)]"
                 />
                 {line}
               </li>

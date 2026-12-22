@@ -111,7 +111,7 @@ export function WorldGrows() {
               <blockquote className="text-balance font-serif text-3xl leading-tight text-white md:text-4xl">
                 &ldquo;{SEED}&rdquo;
               </blockquote>
-              <figcaption className="mt-3 text-[17px] text-[var(--arc-brand-arcanean-gold)]">
+              <figcaption className="mt-3 text-[17px] text-[var(--story-gold)]">
                 The first idea
               </figcaption>
             </figure>
@@ -140,7 +140,7 @@ export function WorldGrows() {
                             className={cn(
                               "h-px w-10 origin-left transition-transform duration-500",
                               active
-                                ? "bg-[var(--arc-brand-arcanean-gold)]"
+                                ? "bg-[var(--story-gold)]"
                                 : "scale-x-50 bg-white/40",
                             )}
                           />
@@ -167,12 +167,12 @@ export function WorldGrows() {
                   key={step.label}
                   className={cn(
                     "border-l border-white/15 pl-6 transition-[opacity,transform,border-color] duration-700 ease-out md:pl-8",
-                    active && "border-[var(--arc-brand-arcanean-gold)]",
+                    active && "border-[var(--story-gold)]",
                     past && "opacity-60",
                     future && "translate-y-3 opacity-10",
                   )}
                 >
-                  <p className="text-[17px] text-[var(--arc-brand-arcanean-gold)]">
+                  <p className="text-[17px] text-[var(--story-gold)]">
                     {step.label}
                   </p>
                   {step.title ? (
