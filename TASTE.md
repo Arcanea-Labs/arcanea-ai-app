@@ -1,6 +1,6 @@
 # TASTE.md — Arcanea Curatorial Bar
 
-> Companion to [`DESIGN.md`](./DESIGN.md). DESIGN.md is the *machine-readable* schema (Google Labs spec, Apr 2026). TASTE.md is the *human-readable* judgment — the things tokens cannot capture.
+> Companion to [`DESIGN.md`](./DESIGN.md). DESIGN.md is the _machine-readable_ schema (Google Labs spec, Apr 2026). TASTE.md is the _human-readable_ judgment — the things tokens cannot capture.
 >
 > When tokens and taste disagree, taste wins. Tokens make a thing buildable. Taste makes it worth shipping.
 
@@ -10,7 +10,7 @@
 
 **AI-lab premium. Never fantasy-game.**
 
-The bar is Anthropic, Linear, Vercel, Apple — companies whose interfaces feel inevitable, restrained, expensive. Arcanea is *about* a creative multiverse; the chrome around it must feel like a research lab where mythology is computed, not LARPed. Cosmic mythology stays in the *content*, not the *chrome*.
+The bar is Anthropic, Linear, Vercel, Apple — companies whose interfaces feel inevitable, restrained, expensive. Arcanea is _about_ a creative multiverse; the chrome around it must feel like a research lab where mythology is computed, not LARPed. Cosmic mythology stays in the _content_, not the _chrome_.
 
 The seven gates that follow are non-negotiable. A page passes all seven before it ships.
 
@@ -18,7 +18,7 @@ The seven gates that follow are non-negotiable. A page passes all seven before i
 
 ## Gate 1 — First Principles
 
-Every interface element exists because removing it would make the experience worse. If you cannot answer *why is this here* in one sentence, delete it. Arcanea has too many surfaces and too little time for chrome that signals capability instead of demonstrating it.
+Every interface element exists because removing it would make the experience worse. If you cannot answer _why is this here_ in one sentence, delete it. Arcanea has too many surfaces and too little time for chrome that signals capability instead of demonstrating it.
 
 - **Every label justifies its pixels.** Decorative copy ("Welcome to the future of...") is banned.
 - **Every CTA points somewhere live.** Dead links and "coming soon" badges are credibility leaks. Honest "Roadmap" badges with linked Linear issues are fine; vague "Soon" is not.
@@ -29,7 +29,7 @@ Every interface element exists because removing it would make the experience wor
 Arcanea writes the way a senior engineer talks to another senior engineer who happens to also build worlds. Spare. Specific. Confident without performance.
 
 - **Banned phrases:** "elevate," "unlock," "harness," "leverage," "in this digital age," "we believe," "imagine if you could," "powered by AI."
-- **Banned tone moves:** marketing exclamation marks, *italicized hype words*, ALL-CAPS shouting, three-em-dashes for drama.
+- **Banned tone moves:** marketing exclamation marks, _italicized hype words_, ALL-CAPS shouting, three-em-dashes for drama.
 - **Required moves:** verbs over adjectives ("type a sentence" beats "powerful AI generation"), specific numbers over vague claims ("16 specialist Luminors · 27 OSS repos · 190K words" beats "vast ecosystem"), present tense over future ("Arcanea remembers your world" beats "Arcanea will remember").
 - **Hz frequencies are backend-only.** Never user-facing. (See `feedback_hz_identity.md`.)
 - **Names matter.** Luminors are characters with depth (Skyrim-NPC bar), not generic labels. Never rename them to "Agent 7." (See `feedback_luminor_naming_depth.md`.)
@@ -42,7 +42,7 @@ Restraint is the look. Density is earned. Animation is rare and intentional.
 - **Color discipline:** Atlantean Teal (#00bcd4) primary, Cosmic Blue (#0d47a1) secondary, Arcanean Gold (#ffd700) accent. Background #09090b. The aquamarine-on-cosmic-dark formula is the brand. Purple gradients on white = AI slop, banned.
 - **Glass cards:** `bg-white/[0.03] border border-white/[0.06] backdrop-blur-sm`. One canonical recipe; do not re-roll opacity values per surface.
 - **Icons:** Phosphor duotone for product UI, brand SVGs (Simple Icons) for third-party tools. **No emojis as icons. No Unicode glyphs (✦ ◈ ⌥ ✶ ⎈) as icons** — they fall back per-OS and look generic. Per `frontend-design` rule: SVG only.
-- **Logo:** Always `arcanea-mark.jpg` (crystalline angular A). Never SVG ArcaneanMark — confirmed 2026-04-09.
+- **Logo:** The crescent emblem from the founder's boards of 2026-12-22. Crystal render at 40px and up, flat champagne, ivory or obsidian cut below that and for single-colour use. Use `<ArcaneanMark>` or the files in `apps/web/public/brand/emblem/`; never redraw it. The old SVG ArcaneanMark (gradient A with a crossbar) stays banned.
 - **Asymmetry over centered grids** when it serves a moment; centered when it doesn't. Avoid the default Bootstrap-ish three-column-features pattern.
 
 ## Gate 4 — Performance
@@ -88,7 +88,7 @@ The interface must serve the business reality, not aesthetic ambition.
 
 ## Motion Canon
 
-Gate 3 says "animation is rare and intentional." This section names the *specific* patterns that count as intentional, and the easings, timings, and reference sites that hit the April 2026 AI-lab premium bar. Cargo-culted Framer Motion defaults fail Gate 3 — every motion ships with deliberate choices, not library defaults.
+Gate 3 says "animation is rare and intentional." This section names the _specific_ patterns that count as intentional, and the easings, timings, and reference sites that hit the April 2026 AI-lab premium bar. Cargo-culted Framer Motion defaults fail Gate 3 — every motion ships with deliberate choices, not library defaults.
 
 > Promoted to TASTE.md on 2026-05-22 from memory `feedback_design_tier.md`. Reference sites: linear.app, vercel.com, anthropic.com/claude, rauno.me, emilkowal.ski, framer.com, apple.com/airpods-pro.
 
@@ -115,7 +115,7 @@ Gate 3 says "animation is rare and intentional." This section names the *specifi
 
 ### Earned scroll set-piece (Track B — the carve-out)
 
-The patterns above are mostly **Track A** (Framer Motion: mount, hover, `whileInView`, spring). Gate 3's "rare and intentional" also permits **Track B** — one *choreographed scroll set-piece per flagship page* driven by GSAP `ScrollTrigger` + Lenis (a pinned section, parallax depth, or scroll-scrubbed video/3D). This is the move that separates a premium product page from a competent one. It is governed, not free.
+The patterns above are mostly **Track A** (Framer Motion: mount, hover, `whileInView`, spring). Gate 3's "rare and intentional" also permits **Track B** — one _choreographed scroll set-piece per flagship page_ driven by GSAP `ScrollTrigger` + Lenis (a pinned section, parallax depth, or scroll-scrubbed video/3D). This is the move that separates a premium product page from a competent one. It is governed, not free.
 
 A Track-B set-piece ships only when it clears **all four**:
 
@@ -128,33 +128,33 @@ Miss any of the four → it is slop, cut it. Operators: the `motion-system` skil
 
 ### Easing curves — never the default
 
-| Curve | Bezier | Use for |
-|---|---|---|
-| Linear-style premium | `[0.22, 1, 0.36, 1]` | Standard reveals, transitions |
-| Apple expo-out | `[0.16, 1, 0.3, 1]` | Hero reveals with cinematic feel |
-| Material standard | `[0.4, 0, 0.2, 1]` | UI affordances, accordions |
-| Spring | `{ type: "spring", stiffness: 260, damping: 20 }` | Anything that should feel physical |
+| Curve                | Bezier                                            | Use for                            |
+| -------------------- | ------------------------------------------------- | ---------------------------------- |
+| Linear-style premium | `[0.22, 1, 0.36, 1]`                              | Standard reveals, transitions      |
+| Apple expo-out       | `[0.16, 1, 0.3, 1]`                               | Hero reveals with cinematic feel   |
+| Material standard    | `[0.4, 0, 0.2, 1]`                                | UI affordances, accordions         |
+| Spring               | `{ type: "spring", stiffness: 260, damping: 20 }` | Anything that should feel physical |
 
 ### Timing ladder
 
-| Duration | Use for |
-|---|---|
-| 150 ms | Micro — hover, button press |
-| 300 ms | Standard — reveals, transitions |
-| 500 ms | Dramatic — hero reveals, modal entry |
-| 800 ms+ | Cinematic — one key moment per page, no more |
+| Duration | Use for                                      |
+| -------- | -------------------------------------------- |
+| 150 ms   | Micro — hover, button press                  |
+| 300 ms   | Standard — reveals, transitions              |
+| 500 ms   | Dramatic — hero reveals, modal entry         |
+| 800 ms+  | Cinematic — one key moment per page, no more |
 
 ### Motion anti-patterns (fail Gate 3 immediately)
 
-| Anti-pattern | Why it fails |
-|---|---|
-| Flat `opacity: 0 → 1` fade without stagger or spring | 2022-tier default |
-| `height: auto` accordion without layout animation | Jank on every open |
-| Canvas2D for fewer than 200 points | WebGL or SVG-with-motion is the bar |
-| Glass cards stacked without scroll choreography | Static density that looks like Notion |
-| `transition-colors` Tailwind class as the only hover state | Color-only hovers feel un-finished |
-| Default Framer `duration: 0.3` with no spring or custom ease | The library default that screams cargo-cult |
-| "Awaiting first insight" / "the constellation waits" empty-state copy | Skyrim-tier voice, not Anthropic-tier |
+| Anti-pattern                                                          | Why it fails                                |
+| --------------------------------------------------------------------- | ------------------------------------------- |
+| Flat `opacity: 0 → 1` fade without stagger or spring                  | 2022-tier default                           |
+| `height: auto` accordion without layout animation                     | Jank on every open                          |
+| Canvas2D for fewer than 200 points                                    | WebGL or SVG-with-motion is the bar         |
+| Glass cards stacked without scroll choreography                       | Static density that looks like Notion       |
+| `transition-colors` Tailwind class as the only hover state            | Color-only hovers feel un-finished          |
+| Default Framer `duration: 0.3` with no spring or custom ease          | The library default that screams cargo-cult |
+| "Awaiting first insight" / "the constellation waits" empty-state copy | Skyrim-tier voice, not Anthropic-tier       |
 
 ### Reference sites — study these monthly
 
@@ -174,19 +174,19 @@ The motion bar is set by these properties, in 2026. If your page would feel slow
 
 A non-exhaustive list of things that immediately fail Gate 3:
 
-| Banned | Why | Use instead |
-|---|---|---|
-| Inter, Space Grotesk, Cinzel, Arial | Generic AI-slop default; Anthropic anti-pattern list 2026-04-18 | Geist, Instrument Serif, Geist Mono |
-| Purple-to-pink gradients on white backgrounds | The single most overused AI-tool aesthetic | Atlantean teal on cosmic dark, with gold or aquamarine accent |
-| Emoji as UI icons (💬 🌍 ⚒) | Per-OS fallback, looks generic, breaks accessibility | Phosphor duotone SVG icons |
-| Unicode glyphs as icons (✦ ◈ ⌥ ✶ ⎈ ✒) | Same problem; reads as "we did not finish this" | Phosphor SVG or brand monograms |
-| Centered three-column "features" grids | The default; says nothing about who Arcanea is | Asymmetric layout, one hero moment, scroll-revealed depth |
-| Decorative section dividers (`<hr/>` styled with gradients) | Empty calories | Atmospheric divider with brand-tinted radial glow only when it earns it |
-| `whileHover={{ scale: 1.05 }}` on every card | Cargo-culted micro-interaction; causes layout shift | Color/border/shadow transitions; reserve scale for one card per page |
-| Stock photography or generic 3D renders | Fantasy-game aesthetic | Custom WebP guardian portraits, SVG world graphs, or no image |
-| "Coming soon" with no date or Linear ticket | Credibility leak | Roadmap badge with linked issue, or omit until ready |
-| Background videos auto-playing | Bandwidth waste, accessibility hostile | Static hero with CSS gradient + subtle motion |
-| Skeleton loading screens longer than 1s | The site looks broken | Optimize the underlying load; skeletons are bandages, not features |
+| Banned                                                      | Why                                                             | Use instead                                                             |
+| ----------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Inter, Space Grotesk, Cinzel, Arial                         | Generic AI-slop default; Anthropic anti-pattern list 2026-04-18 | Geist, Instrument Serif, Geist Mono                                     |
+| Purple-to-pink gradients on white backgrounds               | The single most overused AI-tool aesthetic                      | Atlantean teal on cosmic dark, with gold or aquamarine accent           |
+| Emoji as UI icons (💬 🌍 ⚒)                                 | Per-OS fallback, looks generic, breaks accessibility            | Phosphor duotone SVG icons                                              |
+| Unicode glyphs as icons (✦ ◈ ⌥ ✶ ⎈ ✒)                       | Same problem; reads as "we did not finish this"                 | Phosphor SVG or brand monograms                                         |
+| Centered three-column "features" grids                      | The default; says nothing about who Arcanea is                  | Asymmetric layout, one hero moment, scroll-revealed depth               |
+| Decorative section dividers (`<hr/>` styled with gradients) | Empty calories                                                  | Atmospheric divider with brand-tinted radial glow only when it earns it |
+| `whileHover={{ scale: 1.05 }}` on every card                | Cargo-culted micro-interaction; causes layout shift             | Color/border/shadow transitions; reserve scale for one card per page    |
+| Stock photography or generic 3D renders                     | Fantasy-game aesthetic                                          | Custom WebP guardian portraits, SVG world graphs, or no image           |
+| "Coming soon" with no date or Linear ticket                 | Credibility leak                                                | Roadmap badge with linked issue, or omit until ready                    |
+| Background videos auto-playing                              | Bandwidth waste, accessibility hostile                          | Static hero with CSS gradient + subtle motion                           |
+| Skeleton loading screens longer than 1s                     | The site looks broken                                           | Optimize the underlying load; skeletons are bandages, not features      |
 
 ---
 
