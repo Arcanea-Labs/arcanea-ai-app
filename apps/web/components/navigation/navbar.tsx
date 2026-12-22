@@ -1,13 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
 "use client";
 
-import {
-  useState,
-  useEffect,
-  useRef,
-  type CSSProperties,
-  type MouseEvent,
-} from "react";
+import { useState, useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -342,9 +336,17 @@ export function Navbar() {
     setOpenMega(label);
   };
 
-  const handleLeave = (e: MouseEvent<HTMLElement>) => {
-    // Someone is using the keyboard in this menu; the mouse must not close it.
-    if (e.currentTarget.querySelector(":focus-visible")) return;
+  // While someone moves through the menus by keyboard, the mouse neither
+  // closes the open panel nor swaps it for another one.
+  const keyboardInMenus = () =>
+    document.querySelector("[data-nav-item] :focus-visible") !== null;
+
+  const handleHover = (label: string) => {
+    if (!keyboardInMenus()) handleEnter(label);
+  };
+
+  const handleLeave = () => {
+    if (keyboardInMenus()) return;
     megaTimeoutRef.current = setTimeout(() => setOpenMega(null), 150);
   };
 
@@ -391,7 +393,7 @@ export function Navbar() {
                     <div
                       key={link.href}
                       className="relative"
-                      onMouseEnter={() => hasMega && handleEnter(link.label)}
+                      onMouseEnter={() => hasMega && handleHover(link.label)}
                       onMouseLeave={handleLeave}
                       onFocus={() => hasMega && handleEnter(link.label)}
                       onBlur={(e) => {
