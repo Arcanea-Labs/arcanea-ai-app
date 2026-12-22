@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { submitWaitlist } from "@/lib/waitlist/submit";
 import { isCatalogSlug } from "@/lib/shop/catalog";
@@ -25,6 +26,7 @@ export function CheckoutAction({
   previewHref: string;
   previewNoun?: "sample" | "gallery";
 }) {
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
@@ -55,7 +57,7 @@ export function CheckoutAction({
         body: JSON.stringify({ slug }),
       });
       if (response.status === 401) {
-        window.location.href = `/auth/login?next=${encodeURIComponent(`/shop/${slug}`)}`;
+        router.push(`/auth/login?next=${encodeURIComponent(`/shop/${slug}`)}`);
         return;
       }
       const data: unknown = await response.json();
