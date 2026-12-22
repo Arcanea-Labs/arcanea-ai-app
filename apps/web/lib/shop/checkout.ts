@@ -1,81 +1,161 @@
-import { editionReleased, findEdition, type ShopEdition } from "./catalog";
-
-export function approvedCheckoutUrl(value: string | undefined): string | null {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    if (
-      url.protocol !== "https:" ||
-      url.hostname !== "buy.polar.sh" ||
-      url.port ||
-      url.username ||
-      url.password ||
-      url.search ||
-      url.hash ||
-      !/^\/[a-zA-Z0-9/_-]+$/.test(url.pathname)
-    )
-      return null;
-    return url.href;
-  } catch {
-    return null;
-  }
-}
-
-export function checkoutUrlForEdition(
-  edition: ShopEdition,
-  environment: Record<string, string | undefined>,
-): string | null {
-  if (!editionReleased(edition)) return null;
-  const url = approvedCheckoutUrl(environment[edition.checkoutEnv]);
-  return url && new URL(url).pathname === edition.release.approvedCheckoutPath
-    ? url
-    : null;
-}
+import { editionReleased, findEdition } from "./catalog";
+import { shopOfferForSku, shopProductForSku } from "./offers";
+import { hopeOfferForWork } from "./hope-offers";
+import type { ReserveResult } from "./entitlements";
 
 export type CheckoutResult = {
   status: number;
   body: { url?: string; error?: string; code?: string };
 };
 
-export function prepareCheckout(
+/** Everything the handler touches outside itself, so tests need no network. */
+export interface CheckoutDeps {
+  getUser(): Promise<{ id: string; email?: string | null } | null>;
+  reserve(input: {
+    sku: string;
+    workId: string;
+    cap: number | null;
+    userId: string;
+  }): Promise<ReserveResult>;
+  createCheckout(input: {
+    sku: string;
+    userId: string;
+    email?: string | null;
+    successUrl: string;
+    metadata: Record<string, string>;
+  }): Promise<{ url: string; id: string }>;
+}
+
+export function shopPaymentsLive(
+  env: Record<string, string | undefined>,
+): boolean {
+  return (
+    env.ARCANEA_BILLING_ENABLED === "true" &&
+    Boolean(env.POLAR_ACCESS_TOKEN?.trim()) &&
+    Boolean(env.POLAR_WEBHOOK_SECRET?.trim())
+  );
+}
+
+type Target = { sku: string; workId: string } | CheckoutResult;
+
+/** Callers choose what to buy, never the price, product, cap or redirect. */
+export function resolveTarget(
   input: unknown,
-  environment: Record<string, string | undefined>,
-): CheckoutResult {
-  if (!input || typeof input !== "object" || Array.isArray(input)) {
-    return {
-      status: 400,
-      body: { error: "Invalid request.", code: "invalid_request" },
-    };
+  env: Record<string, string | undefined>,
+): Target {
+  const bad = (error: string): CheckoutResult => ({
+    status: 400,
+    body: { error, code: "invalid_request" },
+  });
+  if (!input || typeof input !== "object" || Array.isArray(input))
+    return bad("Invalid request.");
+  const v = input as Record<string, unknown>;
+  const keys = Object.keys(v).sort().join(",");
+  const unavailable: CheckoutResult = {
+    status: 503,
+    body: {
+      error: "This edition is not available for purchase yet.",
+      code: "edition_unavailable",
+    },
+  };
+
+  if (keys === "slug" && typeof v.slug === "string") {
+    const edition = findEdition(v.slug);
+    if (!edition)
+      return {
+        status: 404,
+        body: { error: "Edition not found.", code: "not_found" },
+      };
+    if (!editionReleased(edition) || !shopOfferForSku(edition.sku))
+      return unavailable;
+    if (!shopProductForSku(edition.sku, env)) return unavailable;
+    return { sku: edition.sku, workId: "" };
   }
-  const values = input as Record<string, unknown>;
-  if (Object.keys(values).length !== 1 || typeof values.slug !== "string") {
-    return {
-      status: 400,
-      body: { error: "Send only the edition slug.", code: "invalid_request" },
-    };
+
+  if (
+    keys === "sku,workId" &&
+    typeof v.sku === "string" &&
+    typeof v.workId === "string"
+  ) {
+    const hope = hopeOfferForWork(v.workId);
+    if (!hope || hope.sku !== v.sku)
+      return {
+        status: 404,
+        body: { error: "Work not found.", code: "not_found" },
+      };
+    if (hope.saleState === "auction")
+      return {
+        status: 409,
+        body: {
+          error: "One-of-one works are sold by reserve auction.",
+          code: "auction_only",
+        },
+      };
+    if (hope.saleState !== "checkout" || !shopProductForSku(hope.sku, env))
+      return unavailable;
+    return { sku: hope.sku, workId: hope.workId };
   }
-  const edition = findEdition(values.slug);
-  if (!edition)
-    return {
-      status: 404,
-      body: { error: "Edition not found.", code: "not_found" },
-    };
-  const url = checkoutUrlForEdition(edition, environment);
-  if (!url)
+  return bad("Send an edition slug, or a sku and workId.");
+}
+
+export async function prepareCheckout(
+  input: unknown,
+  env: Record<string, string | undefined>,
+  deps: CheckoutDeps,
+  origin: string,
+): Promise<CheckoutResult> {
+  const target = resolveTarget(input, env);
+  if ("status" in target) return target;
+  if (!shopPaymentsLive(env))
     return {
       status: 503,
       body: {
-        error:
-          "This edition is not available for purchase. You can explore the free sample.",
-        code: "edition_unavailable",
+        error: "Checkout is not open yet. Your card has not been charged.",
+        code: "payments_not_live",
       },
     };
-  return { status: 200, body: { url } };
+  const user = await deps.getUser();
+  if (!user)
+    return {
+      status: 401,
+      body: { error: "Sign in to continue.", code: "unauthenticated" },
+    };
+  const offer = shopOfferForSku(target.sku)!;
+  const metadata: Record<string, string> = { workId: target.workId };
+  if (offer.numbered) {
+    const reservation = await deps.reserve({
+      sku: target.sku,
+      workId: target.workId,
+      cap: offer.cap,
+      userId: user.id,
+    });
+    if (!reservation.ok)
+      return {
+        status: 409,
+        body: {
+          error:
+            reservation.reason === "already_owned"
+              ? "You already hold this work."
+              : "This edition is sold out.",
+          code: reservation.reason,
+        },
+      };
+    metadata.reservationId = reservation.reservationId;
+  }
+  const checkout = await deps.createCheckout({
+    sku: target.sku,
+    userId: user.id,
+    email: user.email ?? null,
+    successUrl: `${origin}/shop/collection?welcome=1`,
+    metadata,
+  });
+  return { status: 200, body: { url: checkout.url } };
 }
 
 export async function handleCheckoutRequest(
   request: Request,
   environment: Record<string, string | undefined>,
+  deps: CheckoutDeps,
 ): Promise<Response> {
   const headers = { "Cache-Control": "private, no-store" };
   const reply = (error: string, status: number) =>
@@ -113,6 +193,16 @@ export async function handleCheckoutRequest(
   } catch {
     return reply("Invalid JSON.", 400);
   }
-  const result = prepareCheckout(input, environment);
-  return Response.json(result.body, { status: result.status, headers });
+  try {
+    const result = await prepareCheckout(
+      input,
+      environment,
+      deps,
+      new URL(request.url).origin,
+    );
+    return Response.json(result.body, { status: result.status, headers });
+  } catch (failure) {
+    console.error("[shop/checkout]", failure);
+    return reply("Checkout could not be started. Your card has not been charged.", 502);
+  }
 }

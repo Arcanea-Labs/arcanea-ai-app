@@ -54,7 +54,22 @@ export function CheckoutAction({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ slug }),
       });
+      if (response.status === 401) {
+        window.location.assign(
+          `/auth/login?next=${encodeURIComponent(`/shop/${slug}`)}`,
+        );
+        return;
+      }
       const data: unknown = await response.json();
+      if (
+        response.status === 409 &&
+        data &&
+        typeof data === "object" &&
+        "error" in data &&
+        typeof data.error === "string"
+      ) {
+        throw new Error(data.error);
+      }
       if (
         !response.ok ||
         !data ||
@@ -68,11 +83,13 @@ export function CheckoutAction({
       }
       const url = new URL(data.url);
       if (
-        url.origin !== "https://buy.polar.sh" ||
+        url.protocol !== "https:" ||
+        !["polar.sh", "buy.polar.sh", "sandbox.polar.sh"].includes(
+          url.hostname,
+        ) ||
+        url.port ||
         url.username ||
-        url.password ||
-        url.hash ||
-        url.search
+        url.password
       ) {
         throw new Error(
           "The checkout link could not be verified. Your card has not been charged.",
