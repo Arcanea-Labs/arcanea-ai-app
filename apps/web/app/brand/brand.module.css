@@ -4,7 +4,7 @@
 }
 
 .page a:focus-visible {
-  outline: var(--arc-focus-width) solid var(--arc-emblem-champagne);
+  outline: var(--arc-focus-width) solid currentColor;
   outline-offset: var(--arc-focus-offset);
 }
 
@@ -164,6 +164,58 @@
   grid-column: span 2;
 }
 
+.page .primary:focus-visible {
+  outline-color: var(--arc-emblem-ivory);
+}
+
+.lockups {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.lockups figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 18rem;
+  padding: 1.5rem;
+  border-radius: var(--arc-radius-2xl);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--arc-emblem-champagne) 28%, transparent);
+}
+
+.lockups img {
+  width: min(100%, 32rem);
+  height: auto;
+  margin: auto;
+}
+
+.lockups figure:nth-child(2) img {
+  width: min(70%, 13rem);
+}
+
+.lockups svg {
+  width: min(80%, 15rem);
+  height: auto;
+  margin: auto;
+}
+
+.lockups figcaption {
+  display: grid;
+  line-height: var(--arc-line-height-compact);
+}
+
+.lockups figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--arc-touch-target);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .geometry {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -287,7 +339,8 @@
     grid-column: span 2;
   }
 
-  .geometry {
+  .geometry,
+  .lockups {
     grid-template-columns: 1fr;
   }
 

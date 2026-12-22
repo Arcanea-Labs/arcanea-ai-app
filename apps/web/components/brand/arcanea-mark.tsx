@@ -68,7 +68,6 @@ export function ArcaneanMark({
           height={size}
           className="relative"
           style={{ width: size, height: size }}
-          priority
         />
       )}
     </div>

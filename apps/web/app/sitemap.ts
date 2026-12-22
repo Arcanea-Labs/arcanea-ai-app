@@ -393,7 +393,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/brand`,
-      lastModified: new Date(),
+      lastModified: new Date("2026-12-22"),
       changeFrequency: "monthly",
       priority: 0.5,
     },

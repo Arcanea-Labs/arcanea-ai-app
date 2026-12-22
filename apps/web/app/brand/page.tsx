@@ -67,7 +67,19 @@ const PALETTE: { name: string; color: EmblemColor; role: string }[] = [
   { name: "Aether", color: "aether", role: "Living things" },
 ];
 
-const SIZES = [16, 24, 32, 48, 72];
+const FLAT_SIZES = [16, 24, 32];
+const CRYSTAL_SIZES = [40, 72];
+
+const LOCKUPS = [
+  {
+    name: "Horizontal lockup",
+    file: "arcanea-lockup",
+    width: 1104,
+    height: 200,
+  },
+  { name: "Stacked lockup", file: "arcanea-stacked", width: 1000, height: 899 },
+  { name: "Wordmark", file: "arcanea-wordmark", width: 1000, height: 119 },
+];
 
 const RULES = [
   {
@@ -158,7 +170,7 @@ export default function BrandPage() {
               <strong>Crystal</strong>
               <span>The signature. Covers, heroes, app icons</span>
               <a href={`${FILES}/arcanea-emblem-crystal.png`} download>
-                Download PNG
+                Download crystal PNG
               </a>
             </figcaption>
           </figure>
@@ -176,7 +188,7 @@ export default function BrandPage() {
                 <strong>{name}</strong>
                 <span>{use}</span>
                 <a href={`${FILES}/arcanea-emblem-${color}.svg`} download>
-                  Download SVG
+                  Download {name.toLowerCase()} SVG
                 </a>
               </figcaption>
             </figure>
@@ -205,19 +217,78 @@ export default function BrandPage() {
           </g>
         </svg>
         <div>
-          <h2 id="geometry">Drawn once, sharp at any size</h2>
+          <h2 id="geometry">Drawn once, clear down to 16 pixels</h2>
           <p>
             Two crescents share one circle. The letter breaks through it, and
-            the gem sits level with their notches. It still reads at 16 pixels.
+            the gem sits level with their notches. Use the flat cut from 16
+            pixels and the crystal from 40.
           </p>
           <ul className={styles.sizes} aria-label="The emblem at small sizes">
-            {SIZES.map((size) => (
+            {FLAT_SIZES.map((size) => (
               <li key={size}>
                 <Emblem color="champagne" size={size} />
                 <span>{size}</span>
               </li>
             ))}
+            {CRYSTAL_SIZES.map((size) => (
+              <li key={size}>
+                <Image src={crystal} alt="" width={size} height={size} />
+                <span>{size}</span>
+              </li>
+            ))}
           </ul>
+        </div>
+      </section>
+
+      <section className={styles.section} aria-labelledby="lockups">
+        <h2 id="lockups">With the name</h2>
+        <div className={styles.lockups}>
+          {LOCKUPS.map(({ name, file, width, height }) => (
+            <figure key={file}>
+              <Image
+                src={`${FILES}/${file}-ivory.svg`}
+                alt=""
+                width={width}
+                height={height}
+                unoptimized
+              />
+              <figcaption>
+                <strong>{name}</strong>
+                <a href={`${FILES}/${file}-ivory.svg`} download>
+                  Download {name.toLowerCase()} SVG
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+          <figure>
+            <svg
+              viewBox="-180 -178 1384 1386"
+              role="img"
+              aria-label="Clear space: a margin one gem tall on each side of the emblem"
+            >
+              <g className={styles.guides}>
+                <rect x="113" y="67" width="798" height="897" />
+                <rect
+                  x="-128"
+                  y="-174"
+                  width="1280"
+                  height="1379"
+                  strokeDasharray="14 12"
+                />
+              </g>
+              <path d={emblemPath} fill={emblemPalette.ivory} />
+              <g fill={emblemPalette.champagne}>
+                <path d={emblemPaths.gem} transform="translate(0 -692)" />
+                <path d={emblemPaths.gem} transform="translate(0 445)" />
+                <path d={emblemPaths.gem} transform="translate(-519 -124)" />
+                <path d={emblemPaths.gem} transform="translate(519 -124)" />
+              </g>
+            </svg>
+            <figcaption>
+              <strong>Clear space</strong>
+              <span>One gem tall on every side</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
