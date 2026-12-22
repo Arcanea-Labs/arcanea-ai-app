@@ -33,9 +33,9 @@ Usage example remains; import from new subdirs as needed. All tracked in .arcane
 
 ### Logos
 
-- Use SVG format for scalability
-- Provide PNG fallbacks in multiple sizes
-- Include light/dark variants
+The logo lives in `emblem/`: crystal (WebP, PNG) plus flat champagne, ivory and
+obsidian SVGs of the emblem, wordmark, horizontal lockup and stacked lockup.
+Rules and downloads are at `/brand`. In React, use `<ArcaneanMark>`.
 
 ### Icons
 
@@ -54,11 +54,11 @@ Usage example remains; import from new subdirs as needed. All tracked in .arcane
 Import assets in components:
 
 ```tsx
-import Arcanea from "/brand/logos/arcanea.svg";
+import { ArcaneanMark } from "@/components/brand/arcanea-mark";
 ```
 
 Reference in HTML:
 
 ```html
-<img src="/brand/logos/arcanea-logo.png" alt="Arcanea" />
+<img src="/brand/emblem/arcanea-lockup-ivory.svg" alt="Arcanea" />
 ```

@@ -4,9 +4,15 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import navLogo from "@/assets/brand/arcanea-mark.jpg";
+import crystal from "@/assets/brand/arcanea-emblem-crystal.webp";
 import { HeroChatBox } from "./hero-chat-box";
 import { trackCtaClick } from "@/lib/analytics/track";
+
+// ---------------------------------------------------------------------------
+// The chat box (imported above) is the hero's primary CTA, so it is
+// server-rendered and paints without JS. It used to be client-only behind a
+// skeleton.
+// ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
 // Lazy-load all below-fold sections as a single dynamic chunk.
@@ -35,7 +41,7 @@ export function V3Loading() {
       {/* Hero skeleton */}
       <div className="min-h-[100svh] flex items-center justify-center">
         <div className="w-full max-w-3xl mx-auto px-6 text-center">
-          <div className="w-14 h-14 rounded-xl mx-auto mb-12 bg-white/[0.04] animate-pulse" />
+          <div className="mx-auto mb-6 h-[clamp(7.5rem,25svh,14.5rem)]" />
           <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] animate-pulse mb-5" />
           <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] animate-pulse mb-14" />
           <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] animate-pulse" />
@@ -59,68 +65,66 @@ export function V3Loading() {
 }
 
 // ---------------------------------------------------------------------------
-// HERO — brand mark, one line, the chat box (TASTE.md Gate 5)
+// HERO: the crystal emblem lights the page; the chat box is the action.
 // ---------------------------------------------------------------------------
 
+const quietLink =
+  "inline-flex min-h-[44px] items-center rounded text-white/85 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)]";
+
 function HeroPortal() {
-  // Server-rendered at full opacity: no entrance or scroll motion here, so the
-  // H1 and chat box paint without JS.
+  // Server-rendered at full opacity, so the emblem, H1 and chat box paint
+  // without JS.
   return (
     <section
-      className="relative flex items-center justify-center overflow-hidden bg-[var(--arc-cosmic-void)] py-14 md:py-20"
-      style={{ minHeight: "calc(92svh - var(--nav-h, 64px))" }}
+      className="relative flex items-center justify-center overflow-hidden bg-[var(--arc-cosmic-void)] pb-12 md:pb-16"
+      style={{
+        minHeight: "92svh",
+        // Runs under the transparent header so the light has no edge.
+        marginTop: "calc(var(--nav-h, 4rem) * -1)",
+        paddingTop: "calc(var(--nav-h, 4rem) + 1.5rem)",
+      }}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_30%,color-mix(in_srgb,var(--arc-brand-atlantean-teal)_11%,transparent),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_62%_at_50%_22%,color-mix(in_srgb,var(--arc-emblem-sapphire)_30%,transparent),color-mix(in_srgb,var(--arc-emblem-amethyst)_9%,transparent)_48%,transparent_100%)]"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-5 sm:px-6">
-        <div className="flex flex-col items-center text-center">
-          <Image
-            src={navLogo}
-            alt=""
-            width={56}
-            height={56}
-            sizes="56px"
-            priority
-            className="mb-7 h-14 w-14 rounded-2xl border border-white/[0.1] object-cover md:mb-9"
-          />
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center sm:px-6">
+        <Image
+          src={crystal}
+          alt=""
+          priority
+          sizes="(max-width: 640px) 200px, 232px"
+          className="h-[clamp(7.5rem,25svh,14.5rem)] w-auto"
+        />
 
-          <h1 className="mb-5 text-balance font-display text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white">
-            Build a world that{" "}
-            <span className="font-editorial font-normal italic tracking-[-0.02em] text-[var(--arc-brand-arcanean-gold)]">
-              remembers.
-            </span>
-          </h1>
+        <h1 className="mt-6 text-balance font-display text-[clamp(2.375rem,5vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.035em] text-white">
+          Build a world that remembers.
+        </h1>
 
-          <p className="mx-auto mb-8 max-w-xl text-balance text-base leading-relaxed text-white/70 md:mb-10 md:text-lg">
-            Start with one sentence. Shape the laws, characters and places with
-            AI specialists, save the world, and pick it up where you left it.
-          </p>
+        <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-white/75 md:text-lg">
+          Start with one sentence. Shape its laws, characters and places with AI
+          specialists, save it, and pick it up where you left it.
+        </p>
 
-          <div className="w-full">
-            <HeroChatBox />
-          </div>
-
-          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-5 text-[13px] text-white/60 md:mt-10">
-            <a
-              href="/skills"
-              onClick={() =>
-                trackCtaClick({ cta: "hero_skill_pack", location: "home_hero" })
-              }
-              className="inline-flex min-h-[44px] items-center rounded text-white/85 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
-            >
-              Get the skill pack
-            </a>
-            <a
-              href="/mcp"
-              className="inline-flex min-h-[44px] items-center rounded text-white/85 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
-            >
-              Install the MCP server
-            </a>
-          </p>
+        <div className="mt-8 w-full">
+          <HeroChatBox />
         </div>
+
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-5 text-[13px]">
+          <a
+            href="/skills"
+            onClick={() =>
+              trackCtaClick({ cta: "hero_skill_pack", location: "home_hero" })
+            }
+            className={quietLink}
+          >
+            Get the skill pack
+          </a>
+          <a href="/mcp" className={quietLink}>
+            Install the MCP server
+          </a>
+        </p>
       </div>
     </section>
   );

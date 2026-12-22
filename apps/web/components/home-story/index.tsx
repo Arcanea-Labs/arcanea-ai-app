@@ -8,8 +8,7 @@ import { WorldGrows } from "./world-grows";
 /** The homepage below the opening: one story, told once. */
 export function HomeStory() {
   return (
-    // --arc-emblem-champagne arrives with #866; the literal is the same colour until then.
-    <div className="bg-[var(--arc-cosmic-void)] [--story-gold:var(--arc-emblem-champagne,rgb(217_195_154))]">
+    <div className="bg-[var(--arc-cosmic-void)] [--story-gold:var(--arc-emblem-champagne)]">
       <WorldGrows />
       <Guardians />
       <FinishedWorld />

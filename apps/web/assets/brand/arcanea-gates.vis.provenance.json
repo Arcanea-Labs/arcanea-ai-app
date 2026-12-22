@@ -1,0 +1,24 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "image": "arcanea-gates.webp",
+  "sha256": "f5feb2b2efd0d857c80e99d52ea9d89642d0d39b0ed844f7f2c9896e6459e41a",
+  "brand": "arcanea",
+  "prompt": null,
+  "prompt_status": "not supplied: founder provided the finished image, generated in the Gemini app",
+  "model": "unknown (Gemini app)",
+  "provider": "google",
+  "seed": null,
+  "derived_from": [
+    {
+      "file": "Gemini_Generated_Image_7b1cbb6ce682ac85 (3).jpeg",
+      "sha256": "daf1cdee4bd88429a7b54d2b75a38ba1d344411a52f8cb299547251ca04a9732"
+    }
+  ],
+  "operation": "Cropped to 1540x809, right of the logo and figures; no new generation.",
+  "agent": {
+    "coding_agent": "claude-code",
+    "session_ref": "emblem-v2"
+  },
+  "rights_status": "generated-owned",
+  "created": "2026-12-22"
+}

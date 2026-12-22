@@ -36,6 +36,14 @@
   --arc-brand-cosmic-blue: #0d47a1;
   --arc-brand-arcanean-gold: #ffd700;
 
+  /* Emblem palette — mirror of emblemPalette in emblem.ts */
+  --arc-emblem-obsidian: #0b0d14;
+  --arc-emblem-champagne: #d9c39a;
+  --arc-emblem-ivory: #f4ede3;
+  --arc-emblem-sapphire: #3b7be8;
+  --arc-emblem-amethyst: #7e54c8;
+  --arc-emblem-aether: #57d1c9;
+
   /* Elements */
   --arc-crystal: #00bcd4;
   --arc-fire: #ff6b35;

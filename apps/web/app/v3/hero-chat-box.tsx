@@ -3,8 +3,6 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
-import navLogo from "@/assets/brand/arcanea-mark.jpg";
 import { trackCtaClick } from "@/lib/analytics/track";
 import {
   PhPencil,
@@ -104,7 +102,7 @@ export function HeroChatBox() {
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder="A city that sells its memories to stay warm…"
+            placeholder="A city that sells memories…"
             aria-label="Describe what you want to create"
             name="prompt"
             autoComplete="off"
@@ -136,14 +134,14 @@ export function HeroChatBox() {
         >
           Add your key
         </a>
-        {" or "}
+        {". "}
         <a
           href="/auth/signup"
           className="rounded text-white/85 underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
         >
-          create a free account
+          Create a free account
         </a>{" "}
-        to keep your worlds.
+        to save your worlds.
       </p>
 
       {/* Starter cards — 4 creation modes */}
