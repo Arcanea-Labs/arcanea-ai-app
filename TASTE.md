@@ -59,7 +59,7 @@ Speed is part of the design.
 
 The user's first 30 seconds decide if they ever come back.
 
-- **Above the fold:** brand mark → one-line value prop → chat input → trust pills. That's it. No carousels. No video autoplay.
+- **Above the fold:** brand mark → one-line value prop → chat input → trust pills. That's it. No carousels. No video autoplay. The logo appears once in the first screen, in the header; the hero shows what people make (Frank, 2026-12-22).
 - **Anchor structure:** every page has a clear primary action, a secondary action, and an exit ramp (either "see all X" or a related-page link). No dead-end pages.
 - **Below-fold sequencing:** what it is → why it's different → who it's for → what's shipped → what you keep when you leave.
 - **Mobile is the primary target.** 75% of first visits are mobile. If it doesn't work at 375px wide, it doesn't ship.

@@ -6,8 +6,6 @@ import {
   emblemPath,
   emblemPaths,
   emblemViewBox,
-  wordmarkPath,
-  wordmarkViewBox,
   type EmblemColor,
 } from "@arcanea/design-system/emblem";
 import crystal from "@/assets/brand/arcanea-emblem-crystal.webp";
@@ -128,24 +126,7 @@ export default function BrandPage() {
           className={styles.heroArt}
         />
         <div className={styles.heroCopy}>
-          <Image
-            src={crystal}
-            alt=""
-            priority
-            sizes="(max-width: 640px) 176px, 256px"
-            className={styles.heroEmblem}
-          />
-          <h1>
-            <span className="sr-only">Arcanea brand resources</span>
-            <svg
-              viewBox={wordmarkViewBox}
-              className={styles.wordmark}
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path fillRule="evenodd" d={wordmarkPath} />
-            </svg>
-          </h1>
+          <h1>Brand resources</h1>
           <p>
             Logo files, colors and usage rules for press, partners and anyone
             linking to Arcanea.
