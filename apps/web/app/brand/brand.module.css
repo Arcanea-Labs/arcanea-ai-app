@@ -309,6 +309,7 @@
 
 .intro {
   max-width: 52ch;
+  text-wrap: pretty;
   margin-top: 1.25rem;
   font-size: 1.125rem;
   line-height: var(--arc-line-height-reading);

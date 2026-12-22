@@ -102,7 +102,7 @@ export function HeroChatBox() {
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            placeholder="A city that sells its memories to stay warm…"
+            placeholder="A city that sells memories…"
             aria-label="Describe what you want to create"
             name="prompt"
             autoComplete="off"

@@ -195,7 +195,7 @@ function MegaDropdown({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 4 }}
       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-      className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 w-auto ${sections.length >= 3 ? "min-w-[660px]" : "min-w-[480px]"}`}
+      className={`absolute left-0 top-full -ml-4 pt-3 ${sections.length >= 3 ? "w-[600px]" : "w-[480px]"}`}
     >
       <div className="liquid-surface liquid-tier-floating rounded-2xl overflow-hidden">
         <div
@@ -565,7 +565,9 @@ export function Navbar() {
                                         onClick={() => setMobileMenuOpen(false)}
                                         className="flex items-center justify-between px-4 py-2.5 rounded-xl text-[15px] text-white/80 active:text-white active:bg-white/[0.06] transition-colors min-h-[44px]"
                                       >
-                                        <span>{item.label}</span>
+                                        <span className="shrink-0">
+                                          {item.label}
+                                        </span>
                                         {item.desc && (
                                           <span className="ml-3 text-right text-[13px] text-white/60">
                                             {item.desc}

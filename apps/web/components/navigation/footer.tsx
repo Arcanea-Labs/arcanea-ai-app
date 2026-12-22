@@ -70,6 +70,7 @@ const footerLinks = {
     label: "Company",
     links: [
       { href: "/about", label: "About" },
+      { href: "/brand", label: "Brand" },
       { href: "/pricing", label: "Pricing" },
       { href: "/roadmap", label: "Roadmap" },
       { href: "/contact", label: "Contact" },

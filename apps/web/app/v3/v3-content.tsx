@@ -77,12 +77,17 @@ function HeroPortal() {
   // without JS.
   return (
     <section
-      className="relative flex items-center justify-center overflow-hidden bg-[var(--arc-cosmic-void)] pb-12 pt-6 md:pb-16 md:pt-8"
-      style={{ minHeight: "calc(92svh - var(--nav-h, 64px))" }}
+      className="relative flex items-center justify-center overflow-hidden bg-[var(--arc-cosmic-void)] pb-12 md:pb-16"
+      style={{
+        minHeight: "92svh",
+        // Runs under the transparent header so the light has no edge.
+        marginTop: "calc(var(--nav-h, 4rem) * -1)",
+        paddingTop: "calc(var(--nav-h, 4rem) + 1.5rem)",
+      }}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_62%_at_50%_16%,color-mix(in_srgb,var(--arc-emblem-sapphire)_30%,transparent),color-mix(in_srgb,var(--arc-emblem-amethyst)_9%,transparent)_48%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_62%_at_50%_22%,color-mix(in_srgb,var(--arc-emblem-sapphire)_30%,transparent),color-mix(in_srgb,var(--arc-emblem-amethyst)_9%,transparent)_48%,transparent_100%)]"
       />
 
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center sm:px-6">
