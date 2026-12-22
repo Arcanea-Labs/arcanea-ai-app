@@ -20,7 +20,7 @@
 
 .heroArt {
   object-fit: cover;
-  object-position: 78% 50%;
+  object-position: 58% 50%;
 }
 
 .hero::after {
@@ -40,7 +40,8 @@
 .heroCopy {
   position: relative;
   z-index: 1;
-  width: min(100%, 27rem);
+  width: min(100%, 24rem);
+  text-align: center;
 }
 
 .heroEmblem {

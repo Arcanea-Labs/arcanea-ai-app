@@ -189,14 +189,14 @@ export default function BrandPage() {
         aria-labelledby="geometry"
       >
         <svg
-          viewBox="0 0 1024 1024"
+          viewBox="60 12 904 1004"
           className={styles.drawing}
           role="img"
           aria-label="Construction drawing: the crescents sit on one circle, and the letter, gem and cradle share a centre line"
         >
           <g className={styles.guides}>
-            <circle cx="512" cy="591" r="399" />
-            <path d="M512 20V1004M66 640.9H958M66 66.5H958M66 952.3H958" />
+            <circle cx="512" cy="609.6" r="398.6" />
+            <path d="M512 20V1012M66 641.9H958M66 66.5H958M66 952.3H958" />
           </g>
           <g className={styles.lines}>
             {Object.entries(emblemPaths).map(([name, d]) => (
@@ -208,8 +208,7 @@ export default function BrandPage() {
           <h2 id="geometry">Drawn once, sharp at any size</h2>
           <p>
             Two crescents share one circle. The letter breaks through it, and
-            the gem sits on the line where they meet. It still reads at 16
-            pixels.
+            the gem sits level with their notches. It still reads at 16 pixels.
           </p>
           <ul className={styles.sizes} aria-label="The emblem at small sizes">
             {SIZES.map((size) => (
