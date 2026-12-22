@@ -63,7 +63,7 @@ export const SURFACE_MODES: Record<SurfaceModeId, SurfaceModeSpec> = {
     lightingAndMaterialRules: [
       "Chrome stays neutral (#09090b to #121826); artwork and world cards supply the color.",
       "One subtle radial glow per viewport maximum (opacity <= 0.08).",
-      "Phosphor duotone SVG icons only; mark is arcanea-mark.jpg.",
+      "Phosphor duotone SVG icons only; mark is the crescent emblem from ArcaneanMark.",
       "Sentence case for all navigation, buttons, and section headers.",
     ],
     forbiddenPatterns: [
