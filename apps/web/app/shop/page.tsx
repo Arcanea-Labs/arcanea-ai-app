@@ -37,7 +37,7 @@ const LADDER = [
 
 const GRADE = [
   ["Edition size", "How many copies can exist."],
-  ["Canon significance", "How central the work is to the world it belongs to."],
+  ["Story significance", "How central the work is to the world it is set in."],
   [
     "Provenance",
     "Generator, model, prompt hash and the name of the human who approved it.",
@@ -47,7 +47,7 @@ const GRADE = [
 const CONTINUE_TIERS = [
   ["L1", "Personal continuation", "Write and make for yourself, privately."],
   ["L2", "Derivative", "Publish work built on the character."],
-  ["Steward", "Collaborative", "Shape the character's canon with Arcanea."],
+  ["Steward", "Collaborative", "Continue the story alongside Arcanea. A licence, not a canon seat."],
 ] as const;
 
 export const metadata: Metadata = {
