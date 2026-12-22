@@ -114,6 +114,8 @@ export function Footer() {
     }
   }
 
+  if (pathname === "/begin") return null;
+
   if (pathname === "/projects" || pathname?.startsWith("/projects/")) {
     return (
       <footer

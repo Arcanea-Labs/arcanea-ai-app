@@ -298,6 +298,9 @@ export function Navbar() {
     megaTimeoutRef.current = setTimeout(() => setOpenMega(null), 150);
   };
 
+  // /begin is a full-bleed scene with its own minimal header.
+  if (pathname === "/begin") return null;
+
   return (
     <LazyMotion features={domAnimation}>
       <nav
