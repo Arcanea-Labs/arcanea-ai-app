@@ -37,7 +37,7 @@ export function Questions() {
           id="questions-title"
           className={cn(DISPLAY, "text-5xl md:text-6xl")}
         >
-          Before you start.
+          Before you start
         </h2>
         <div>
           {QUESTIONS.map((item) => (

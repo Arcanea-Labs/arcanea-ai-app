@@ -48,7 +48,7 @@ export function FinishedWorld() {
             id="book-title"
             className={cn(DISPLAY, "text-5xl md:text-6xl lg:text-7xl")}
           >
-            Step into a world someone has already built.
+            Step into a world someone has already built
           </h2>
           <p className={cn(BODY, "mt-6 max-w-xl")}>
             A Cinderfang who cannot shift, a dying dragon, and a descent to the

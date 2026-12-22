@@ -58,7 +58,7 @@ export function Guardians() {
             id="guardians-title"
             className={cn(DISPLAY, "text-5xl md:text-6xl lg:text-7xl")}
           >
-            Meet the Guardians.
+            Meet the Guardians
           </h2>
           <p className={cn(BODY, "mt-5")}>
             Arcanea is a world too. Ten figures of glass and light keep its

@@ -36,7 +36,7 @@ export function WhoItIsFor() {
           id="who-title"
           className={cn(DISPLAY, "text-5xl md:text-6xl lg:text-7xl")}
         >
-          Who it is for.
+          Who it is for
         </h2>
         <ul className="mt-10">
           {PEOPLE.map((person) => (
@@ -65,7 +65,7 @@ export function WhatStaysYours() {
     >
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-12">
         <h2 id="yours-title" className={cn(DISPLAY, "text-5xl md:text-6xl")}>
-          What stays yours.
+          What stays yours
         </h2>
         <div>
           <ul className="flex flex-col gap-6">

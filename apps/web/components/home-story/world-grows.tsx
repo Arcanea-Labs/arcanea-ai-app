@@ -102,7 +102,7 @@ export function WorldGrows() {
               id="grow-title"
               className={cn(DISPLAY, "text-5xl md:text-6xl lg:text-7xl")}
             >
-              Watch a world grow.
+              Watch a world grow
             </h2>
             <p className={cn(BODY, "mt-5 max-w-sm")}>
               Here is an example of what one sentence can become.
