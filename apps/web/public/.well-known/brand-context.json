@@ -37,8 +37,16 @@
       "No hype exclamation marks, all-caps or emoji."
     ],
     "modes": [
-      { "id": "product", "use": "Interface, pricing, documentation and support.", "tone": "Plain and exact." },
-      { "id": "lore", "use": "Stories, library texts and world pages.", "tone": "Mythic and concrete; follows locked canon." }
+      {
+        "id": "product",
+        "use": "Interface, pricing, documentation and support.",
+        "tone": "Plain and exact."
+      },
+      {
+        "id": "lore",
+        "use": "Stories, library texts and world pages.",
+        "tone": "Mythic and concrete; follows locked canon."
+      }
     ],
     "lexicon": {
       "avoid": [
@@ -52,7 +60,13 @@
         "imagine if you could",
         "powered by AI"
       ],
-      "protected": ["Arcanea", "Luminor", "Lumina", "Library of Arcanea", "Ten Gates"]
+      "protected": [
+        "Arcanea",
+        "Luminor",
+        "Lumina",
+        "Library of Arcanea",
+        "Ten Gates"
+      ]
     },
     "examples": [
       {
@@ -89,14 +103,20 @@
         "id": "world-starter-free",
         "statement": "The World Starter is a free download in Markdown and JSON, with no account needed.",
         "state": "verified_live",
-        "evidence": ["https://www.arcanea.ai/shop/sample", "https://www.arcanea.ai/downloads/arcanea-world-starter.json"],
+        "evidence": [
+          "https://www.arcanea.ai/shop/sample",
+          "https://www.arcanea.ai/downloads/arcanea-world-starter.json"
+        ],
         "asOf": "2026-12-23T00:00:00Z"
       },
       {
         "id": "reader-mcp",
         "statement": "The Arcanea reader is a public MCP server that returns rubric prompts and checks drafts for specific canon errors.",
         "state": "verified_live",
-        "evidence": ["https://www.arcanea.ai/mcp", "https://arcanea-reader.frankxai.workers.dev/health"],
+        "evidence": [
+          "https://www.arcanea.ai/mcp",
+          "https://arcanea-reader.frankxai.workers.dev/health"
+        ],
         "asOf": "2026-12-23T00:00:00Z",
         "qualifier": "It checks gate-count and Guardian-element wording only, and it generates nothing."
       },
@@ -104,7 +124,10 @@
         "id": "open-source-packages",
         "statement": "The Arcanea MCP server and skills are published on npm under the MIT license.",
         "state": "verified_live",
-        "evidence": ["https://www.npmjs.com/package/@arcanea/mcp-server", "https://www.npmjs.com/package/@arcanea/skills"],
+        "evidence": [
+          "https://www.npmjs.com/package/@arcanea/mcp-server",
+          "https://www.npmjs.com/package/@arcanea/skills"
+        ],
         "asOf": "2026-12-23T00:00:00Z",
         "qualifier": "The license covers those packages. It does not cover Arcanea lore, artwork or trademarks."
       },
@@ -275,7 +298,12 @@
       "summary": "One-time credits for managed images. Availability is unconfirmed.",
       "tier": "entry",
       "state": "unknown",
-      "price": { "amount": 5, "currency": "EUR", "period": "once", "from": true },
+      "price": {
+        "amount": 5,
+        "currency": "EUR",
+        "period": "once",
+        "from": true
+      },
       "url": "https://www.arcanea.ai/pricing"
     }
   ],
