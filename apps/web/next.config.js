@@ -182,6 +182,11 @@ const nextConfig = {
           },
         ],
       },
+      // A worker takes its policy from its own response, not from the page. This one reads manuscripts.
+      {
+        source: '/author-studio/worker.js',
+        headers: [{ key: 'Content-Security-Policy', value: "default-src 'none'; script-src 'self'; connect-src 'none'" }],
+      },
       // Standalone examples use Google Fonts but no provider or network form.
       // This final route-specific policy leaves the app-wide policy unchanged.
       {
