@@ -232,6 +232,8 @@ agentic/
 !apps/web/app/agents/
 !apps/web/lib/agents/
 core/
+# The author studio engine, copied by apps/web/scripts/sync-author-studio.mjs
+!apps/web/public/author-studio/core/
 desktop/
 games/
 labs/
