@@ -11,7 +11,7 @@
     "build": "node ../../scripts/build-creator-starters.mjs && next build",
     "build:check": "pnpm run check:env && pnpm run type-check && pnpm run build",
     "start": "next start -p 3001",
-    "test": "pnpm run test:agentdb && pnpm run test:projects && pnpm run test:media && pnpm run test:billing && pnpm run test:saga-gate && pnpm run test:video-admission && pnpm run test:models && pnpm run test:webmcp",
+    "test": "pnpm run test:agentdb && pnpm run test:projects && pnpm run test:media && pnpm run test:billing && pnpm run test:saga-gate && pnpm run test:video-admission && pnpm run test:models && pnpm run test:webmcp && pnpm run test:author-studio",
     "test:e2e": "playwright test",
     "test:e2e:list": "playwright test --list",
     "test:e2e:headed": "playwright test --headed",
@@ -30,6 +30,7 @@
     "check:env": "tsx ../../scripts/check-env.ts",
     "db:push": "echo 'Use Supabase CLI for migrations'",
     "db:studio": "echo 'Use Supabase Studio at https://supabase.com/dashboard'",
+    "test:author-studio": "node --test scripts/tests/author-studio.test.mjs",
     "test:webmcp": "node --test scripts/tests/webmcp.test.mjs scripts/tests/public-catalog.test.mjs"
   },
   "dependencies": {

@@ -137,6 +137,13 @@ const nextConfig = {
   async redirects() {
     return routeRedirects;
   },
+  // The author studio is a set of plain files in public/author-studio, copied
+  // from github.com/frankxai/author-os by scripts/sync-author-studio.mjs.
+  async rewrites() {
+    return [
+      { source: '/author-studio', destination: '/author-studio/index.html' },
+    ];
+  },
   async headers() {
     const { scriptHash } = await import('../../packages/arcanea-creator-starters/scripts/build.mjs');
     const starterScriptHash = await scriptHash();

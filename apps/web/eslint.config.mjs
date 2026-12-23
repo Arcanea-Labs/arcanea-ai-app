@@ -48,5 +48,12 @@ export default defineConfig([
       'no-restricted-syntax': ['error', noRawHex],
     },
   },
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
+    // Copied from author-os, where it is tested.
+    'public/author-studio/**',
+  ]),
 ]);
