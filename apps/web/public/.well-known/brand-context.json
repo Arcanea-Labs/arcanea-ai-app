@@ -1,0 +1,300 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/brand-context.v0.1.schema.json",
+  "bcm": "0.1",
+  "updated": "2026-12-23T20:00:00Z",
+  "brand": {
+    "id": "arcanea",
+    "name": "Arcanea",
+    "description": "A creative platform and original fictional universe for writers and world-builders who want persistent worlds they can export.",
+    "promise": "Build a world that remembers.",
+    "audience": ["fiction writers", "world-builders", "creative teams"],
+    "domains": ["www.arcanea.ai", "arcanea.ai", "app.arcanea.ai"],
+    "sameAs": ["https://github.com/Arcanea-Labs"],
+    "related": [
+      {
+        "id": "starlight-intelligence",
+        "relation": "sibling",
+        "boundary": "Starlight Intelligence is the protocol and research project. Keep its institutional voice and roadmap out of Arcanea copy."
+      },
+      {
+        "id": "frankx",
+        "relation": "sibling",
+        "boundary": "FrankX is Frank Riemer's personal brand. Do not use its first-person voice or its offers for Arcanea."
+      }
+    ]
+  },
+  "voice": {
+    "summary": "Spare, specific and assured: a senior engineer who builds worlds. Poetic only when it is also concrete.",
+    "traits": ["spare", "specific", "assured", "imaginative"],
+    "rules": [
+      "Prefer verbs to adjectives and specific numbers to large words.",
+      "Write in the present tense about what works today.",
+      "Label every feature with its real status: live, beta, soon or roadmap.",
+      "Keep mythology in the worlds and lore. Product controls use plain words.",
+      "Keep official canon, community canon and generated variations visibly distinct.",
+      "Never rename Luminors, Guardians or Gates, and never invent new canon.",
+      "Do not mention Hz frequencies in user-facing copy.",
+      "No hype exclamation marks, all-caps or emoji."
+    ],
+    "modes": [
+      { "id": "product", "use": "Interface, pricing, documentation and support.", "tone": "Plain and exact." },
+      { "id": "lore", "use": "Stories, library texts and world pages.", "tone": "Mythic and concrete; follows locked canon." }
+    ],
+    "lexicon": {
+      "avoid": [
+        "elevate your",
+        "unlock the power",
+        "unlock your",
+        "harness the power",
+        "leverage AI",
+        "in this digital age",
+        "we believe",
+        "imagine if you could",
+        "powered by AI"
+      ],
+      "protected": ["Arcanea", "Luminor", "Lumina", "Library of Arcanea", "Ten Gates"]
+    },
+    "examples": [
+      {
+        "context": "Hosted endpoint limits",
+        "good": "The hosted MCP endpoint needs an Arcanea account. The open-source server is a separate package you run yourself.",
+        "bad": "Harness the power of our open endpoint from any agent!"
+      },
+      {
+        "context": "Describing a world",
+        "good": "A damaged memory can be repaired only with an equally specific memory.",
+        "bad": "Unlock your magic in an epic universe of infinite wonder!"
+      }
+    ],
+    "source": "https://github.com/Arcanea-Labs/arcanea-ai-app/blob/main/TASTE.md"
+  },
+  "claims": {
+    "default": "unknown",
+    "prohibitUnqualified": [
+      "unlimited generations",
+      "guaranteed copyright",
+      "fully autonomous",
+      "open MCP endpoint",
+      "earn royalties"
+    ],
+    "registry": [
+      {
+        "id": "library-free",
+        "statement": "The Library of Arcanea is free to read online and holds twenty collections.",
+        "state": "verified_live",
+        "evidence": ["https://www.arcanea.ai/library"],
+        "asOf": "2026-12-23T00:00:00Z"
+      },
+      {
+        "id": "world-starter-free",
+        "statement": "The World Starter is a free download in Markdown and JSON, with no account needed.",
+        "state": "verified_live",
+        "evidence": ["https://www.arcanea.ai/shop/sample", "https://www.arcanea.ai/downloads/arcanea-world-starter.json"],
+        "asOf": "2026-12-23T00:00:00Z"
+      },
+      {
+        "id": "reader-mcp",
+        "statement": "The Arcanea reader is a public MCP server that returns rubric prompts and checks drafts for specific canon errors.",
+        "state": "verified_live",
+        "evidence": ["https://www.arcanea.ai/mcp", "https://arcanea-reader.frankxai.workers.dev/health"],
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "It checks gate-count and Guardian-element wording only, and it generates nothing."
+      },
+      {
+        "id": "open-source-packages",
+        "statement": "The Arcanea MCP server and skills are published on npm under the MIT license.",
+        "state": "verified_live",
+        "evidence": ["https://www.npmjs.com/package/@arcanea/mcp-server", "https://www.npmjs.com/package/@arcanea/skills"],
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "The license covers those packages. It does not cover Arcanea lore, artwork or trademarks."
+      },
+      {
+        "id": "creator-owns-work",
+        "statement": "People keep ownership of the original content they create on Arcanea.",
+        "state": "verified_live",
+        "evidence": ["https://www.arcanea.ai/terms"],
+        "asOf": "2026-12-23T00:00:00Z"
+      },
+      {
+        "id": "byok-worlds",
+        "statement": "People can chat and build worlds on Arcanea with their own model key and export them as Markdown and JSON.",
+        "state": "verified_preview",
+        "evidence": ["https://www.arcanea.ai/pricing"],
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "Needs an Arcanea account and your own model API key."
+      },
+      {
+        "id": "paid-plans",
+        "statement": "Arcanea is preparing hosted Creator and Studio plans.",
+        "state": "in_development",
+        "evidence": ["https://www.arcanea.ai/pricing"],
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "Planned; checkout is closed."
+      },
+      {
+        "id": "credit-packs-on-sale",
+        "statement": "Credit packs can be bought today.",
+        "state": "unknown",
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "Availability is unconfirmed. Check the pricing page before relying on it."
+      },
+      {
+        "id": "royalties-and-storefronts",
+        "statement": "Creators will be able to sell from Arcanea storefronts and receive royalties.",
+        "state": "vision",
+        "asOf": "2026-12-23T00:00:00Z",
+        "qualifier": "On the roadmap; not available."
+      }
+    ]
+  },
+  "agentPolicy": {
+    "actions": {
+      "describe": "allow",
+      "quote": "allow",
+      "draft": "allow",
+      "publish": "allow-with-review",
+      "transact": "deny",
+      "impersonate": "deny"
+    },
+    "disclosure": {
+      "aiGenerated": "required",
+      "label": "Made with AI assistance; reviewed by Arcanea."
+    },
+    "contentSignals": {
+      "search": "yes",
+      "ai-input": "yes"
+    },
+    "escalation": "https://www.arcanea.ai/contact"
+  },
+  "design": {
+    "core": {
+      "colors": {
+        "obsidian": "#0b0d14",
+        "champagne": "#d9c39a",
+        "ivory": "#f4ede3",
+        "sapphire": "#3b7be8",
+        "amethyst": "#7e54c8",
+        "aether": "#57d1c9"
+      },
+      "fonts": {
+        "sans": "Geist",
+        "editorial": "Instrument Serif",
+        "mono": "Geist Mono"
+      }
+    },
+    "rules": [
+      "Use the crystal logo at 40 pixels and larger, and a flat version from 16 to 39 pixels.",
+      "Leave a margin as tall as the gem on every side of the logo.",
+      "Keep your own name and logo more prominent than Arcanea's.",
+      "Keep product controls restrained; save cinematic imagery for worlds and lore."
+    ],
+    "forbidden": [
+      "Redrawing, stretching, rotating or recoloring the logo",
+      "Suggesting that Arcanea made, sponsors or approves your work",
+      "Purple gradients on white",
+      "Emoji or Unicode symbols as icons"
+    ]
+  },
+  "assets": [
+    {
+      "id": "logo-crystal",
+      "kind": "logo",
+      "href": "/brand/emblem/arcanea-emblem-crystal.png",
+      "approval": "approved",
+      "license": "https://www.arcanea.ai/terms",
+      "provenance": "Primary logo published at /brand.",
+      "minPx": 40
+    },
+    {
+      "id": "logo-champagne",
+      "kind": "mark",
+      "href": "/brand/emblem/arcanea-emblem-champagne.svg",
+      "approval": "approved",
+      "license": "https://www.arcanea.ai/terms",
+      "provenance": "Flat version for dark backgrounds, published at /brand.",
+      "minPx": 16
+    },
+    {
+      "id": "logo-obsidian",
+      "kind": "mark",
+      "href": "/brand/emblem/arcanea-emblem-obsidian.svg",
+      "approval": "approved",
+      "license": "https://www.arcanea.ai/terms",
+      "provenance": "Flat version for light backgrounds and print, published at /brand.",
+      "minPx": 16
+    },
+    {
+      "id": "wordmark-ivory",
+      "kind": "wordmark",
+      "href": "/brand/emblem/arcanea-wordmark-ivory.svg",
+      "approval": "approved",
+      "license": "https://www.arcanea.ai/terms",
+      "provenance": "Wordmark for dark backgrounds, published at /brand."
+    }
+  ],
+  "offers": [
+    {
+      "id": "world-starter",
+      "name": "World Starter",
+      "summary": "An editable world brief, character and continuity record.",
+      "tier": "free",
+      "state": "verified_live",
+      "price": { "amount": 0, "currency": "EUR", "period": "once" },
+      "url": "https://www.arcanea.ai/shop/sample"
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "summary": "Chat and worlds with your own model key, plus the open Library.",
+      "tier": "free",
+      "state": "verified_preview",
+      "price": { "amount": 0, "currency": "EUR", "period": "month" },
+      "url": "https://www.arcanea.ai/pricing"
+    },
+    {
+      "id": "creator-plan",
+      "name": "Creator",
+      "summary": "Planned hosted world memory and one published world site. Checkout is closed.",
+      "tier": "core",
+      "state": "in_development",
+      "price": { "amount": 19, "currency": "EUR", "period": "month" },
+      "url": "https://www.arcanea.ai/pricing"
+    },
+    {
+      "id": "studio-plan",
+      "name": "Studio",
+      "summary": "Planned shared worlds for a team of five. Checkout is closed.",
+      "tier": "premium",
+      "state": "in_development",
+      "price": { "amount": 79, "currency": "EUR", "period": "month" },
+      "url": "https://www.arcanea.ai/pricing"
+    },
+    {
+      "id": "credit-packs",
+      "name": "Credit packs",
+      "summary": "One-time credits for managed images. Availability is unconfirmed.",
+      "tier": "entry",
+      "state": "unknown",
+      "price": { "amount": 5, "currency": "EUR", "period": "once", "from": true },
+      "url": "https://www.arcanea.ai/pricing"
+    }
+  ],
+  "capabilities": {
+    "llmsTxt": "/llms.txt",
+    "aiCatalog": "/.well-known/ai-catalog.json",
+    "mcpServers": [
+      {
+        "url": "https://arcanea-reader.frankxai.workers.dev/mcp",
+        "purpose": "Public reader: rubric prompts and limited canon checks. No key."
+      },
+      {
+        "url": "https://www.arcanea.ai/api/mcp",
+        "card": "https://www.arcanea.ai/.well-known/mcp/server-card.json",
+        "purpose": "Hosted tools. Requires an Arcanea account."
+      }
+    ]
+  },
+  "contact": {
+    "humans": "https://www.arcanea.ai/contact"
+  }
+}

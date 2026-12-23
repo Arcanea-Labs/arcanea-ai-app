@@ -181,6 +181,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
         <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
         <link
+          rel="brand-context"
+          type="application/json"
+          href="/.well-known/brand-context.json"
+        />
+        <link
           rel="alternate"
           type="text/plain"
           href="/llms.txt"
