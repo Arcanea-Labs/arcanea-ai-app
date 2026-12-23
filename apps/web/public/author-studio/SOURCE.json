@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/frankxai/author-os",
-  "commit": "057df5826993b6986016e49d76b444275b11575c",
+  "commit": "422d35b254237267133fe677ce1bfab9d09fd375",
   "files": {
     "app.css": "ff5e7bfdd8bbe1c7ca6e4afecdc9587d6a050d67ef5fe2e6bbc82a58db8f3d49",
     "app.html": "5f334f0a5040450aba2146290c746d5fda7c6a101d1124554ced837ada352c93",
@@ -19,7 +19,7 @@
     "core/clean.js": "c655a6e49850f12a6acb5e4e9f8fe3fa864675dd9145dd404076166a837a0fb1",
     "core/continuity.js": "7236092a400ecf97cb8fd08b3b8f3a965cdfe29eae68d56df3e9f742034feae1",
     "core/cover.js": "21c50634fa1d4b102f070ea615bbf4f4b55d45688f145a10fa42ce7c8b77e5b9",
-    "core/emphasis.js": "1846c5761c3d3b6e8ccc73fc112c06d498eebf16b0b62b03cf3501b22eb48cd6",
+    "core/emphasis.js": "28f36e67e3ab87d8f04addc955e4eaa69e9c39bf0dbebc4543c9bdb03ff51d93",
     "core/epub.js": "c2bc291a8e447213caf80290f4f481a8c611bb47de3a5a40301e5174d13b5cd2",
     "core/habits.js": "faa4e54dcf8b41f44fb4b7106580cc703f61682d4d0ee4fc80f8abeabd575b1b",
     "core/import.js": "4bc98d6989c70c787ba6b3eca2611a85d472529f6f193ebcffd233a93abb4e4e",
