@@ -352,6 +352,9 @@ export function Navbar() {
     }, 150);
   };
 
+  // /begin is a full-bleed scene with its own minimal header.
+  if (pathname === "/begin") return null;
+
   return (
     <LazyMotion features={domAnimation}>
       <MotionConfig reducedMotion="user">
