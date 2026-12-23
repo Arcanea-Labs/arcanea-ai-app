@@ -10,8 +10,11 @@ import {
 const EVENT = 'arcanea:begin-state'
 /** Used when localStorage is unavailable (private mode, blocked storage). */
 let memoryRaw = ''
+/** True after a failed write, so a stale stored value cannot shadow the newer in-memory copy. */
+let pendingWrite = false
 
 function readRaw(): string {
+  if (pendingWrite) return memoryRaw
   try {
     return window.localStorage.getItem(BEGIN_STORAGE_KEY) ?? memoryRaw
   } catch {
@@ -42,8 +45,10 @@ export function useBeginState(): [
   const update = useCallback((fn: (prev: BeginState) => BeginState) => {
     const next = JSON.stringify(fn(parseBeginState(readRaw() || null)))
     memoryRaw = next
+    pendingWrite = true
     try {
       window.localStorage.setItem(BEGIN_STORAGE_KEY, next)
+      pendingWrite = false
     } catch {
       /* keep the in-memory copy */
     }
