@@ -8,4 +8,4 @@ permissions:
 
 jobs:
   editorial-contract:
-    uses: frankxai/starlight-design-intelligence/.github/workflows/editorial-contract.yml@384c39b4b87c4d75aa98894471edc97c42470da7
+    uses: Starlight-Intelligence/starlight-design-intelligence/.github/workflows/editorial-contract.yml@384c39b4b87c4d75aa98894471edc97c42470da7
