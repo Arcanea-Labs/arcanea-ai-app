@@ -1,0 +1,11 @@
+name: Starlight editorial contract
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  editorial-contract:
+    uses: Starlight-Intelligence/starlight-design-intelligence/.github/workflows/editorial-contract.yml@384c39b4b87c4d75aa98894471edc97c42470da7
