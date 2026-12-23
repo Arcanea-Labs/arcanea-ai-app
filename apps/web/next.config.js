@@ -183,6 +183,7 @@ const nextConfig = {
         ],
       },
       // A worker takes its policy from its own response, not from the page. This one reads manuscripts.
+      // It stands after the site-wide rule because Next.js lets the last matching rule set the header.
       {
         source: '/author-studio/worker.js',
         headers: [{ key: 'Content-Security-Policy', value: "default-src 'none'; script-src 'self'; connect-src 'none'" }],

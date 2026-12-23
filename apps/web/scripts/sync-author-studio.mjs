@@ -35,6 +35,8 @@ if (!names.includes("studio/index.html") || !names.includes("studio/app.html"))
   throw new Error(
     `Commit ${commit.slice(0, 7)} has no studio. Nothing was changed.`,
   );
+// Read before deleting, so a commit without a licence also changes nothing.
+const licence = git("show", `${commit}:LICENSE`);
 rmSync(out, { recursive: true, force: true });
 const files = {};
 for (const name of names) {
@@ -46,7 +48,6 @@ for (const name of names) {
   writeFileSync(join(out, path), bytes);
   files[path] = createHash("sha256").update(bytes).digest("hex");
 }
-const licence = git("show", `${commit}:LICENSE`);
 writeFileSync(join(out, "LICENSE.txt"), licence);
 files["LICENSE.txt"] = createHash("sha256").update(licence).digest("hex");
 writeFileSync(
