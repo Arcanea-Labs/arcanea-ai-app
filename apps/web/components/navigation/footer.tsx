@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useId } from "react";
 import { submitWaitlist } from "@/lib/waitlist/submit";
 import { trackWaitlistJoin } from "@/lib/analytics/track";
-import { ArcaneanMark } from "@/components/brand/arcanea-mark";
+import { ArcaneanMark, ArcaneaWordmark } from "@/components/brand/arcanea-mark";
 
 const footerLinks = {
   create: {
@@ -70,6 +70,7 @@ const footerLinks = {
     label: "Company",
     links: [
       { href: "/about", label: "About" },
+      { href: "/brand", label: "Brand" },
       { href: "/pricing", label: "Pricing" },
       { href: "/roadmap", label: "Roadmap" },
       { href: "/contact", label: "Contact" },
@@ -157,12 +158,13 @@ export function Footer() {
           <div className="max-w-xs">
             <Link
               href="/"
-              className="flex items-center gap-2.5 font-display font-bold text-lg text-white hover:text-[var(--arc-brand-atlantean-teal)] transition-colors"
+              aria-label="Arcanea home"
+              className="inline-flex items-center gap-3 rounded-lg text-[var(--arc-emblem-ivory)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)]"
             >
-              <ArcaneanMark size={28} glow />
-              Arcanea™
+              <ArcaneanMark size={56} />
+              <ArcaneaWordmark className="h-[17px] w-auto" />
             </Link>
-            <p className="mt-1.5 font-editorial text-sm italic leading-none text-white/36">
+            <p className="mt-1.5 font-editorial text-sm italic leading-none text-white/60">
               Creative Intelligence
             </p>
             <p className="text-sm text-white/50 mt-4 leading-relaxed">
@@ -260,11 +262,11 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-5 pt-8 border-t border-white/[0.06]">
-          <span className="text-xs text-white/36">
-            &copy; {new Date().getFullYear()} Arcanea™. All rights reserved.
+          <span className="text-xs text-white/60">
+            &copy; {new Date().getFullYear()} Arcanea. All rights reserved.
           </span>
 
-          <div className="flex items-center gap-4 text-xs text-white/36">
+          <div className="flex items-center gap-4 text-xs text-white/60">
             <Link
               href="/terms"
               className="hover:text-[var(--arc-brand-atlantean-teal)] transition-colors"

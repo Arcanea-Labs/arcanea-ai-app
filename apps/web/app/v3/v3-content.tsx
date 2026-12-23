@@ -3,16 +3,11 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState, useEffect, type ReactNode } from "react";
-import navLogo from "@/assets/brand/arcanea-mark.jpg";
+import type { ReactNode } from "react";
+import crystal from "@/assets/brand/arcanea-emblem-crystal.webp";
 import type { V3BelowFoldProps } from "./v3-below-fold";
 import { HeroChatBox } from "./hero-chat-box";
-import { SovereigntyBadge } from "@/components/premium/sovereignty-pillars";
-import { NumberTicker } from "@/components/motion/number-ticker";
-import { FACTS } from "@/lib/facts";
 import { trackCtaClick } from "@/lib/analytics/track";
-import { Sparkle, Diamond, Code, ShieldStar } from "@/lib/phosphor-icons";
-import { PUBLIC_REPO_SUMMARY } from "@/lib/public-repo-registry";
 
 // ---------------------------------------------------------------------------
 // The chat box (imported above) is the hero's primary CTA, so it is
@@ -47,7 +42,7 @@ export function V3Loading() {
       {/* Hero skeleton */}
       <div className="min-h-[100svh] flex items-center justify-center">
         <div className="w-full max-w-3xl mx-auto px-6 text-center">
-          <div className="w-14 h-14 rounded-xl mx-auto mb-12 bg-white/[0.04] animate-pulse" />
+          <div className="mx-auto mb-6 h-[clamp(7.5rem,25svh,14.5rem)]" />
           <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] animate-pulse mb-5" />
           <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] animate-pulse mb-14" />
           <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] animate-pulse" />
@@ -71,151 +66,67 @@ export function V3Loading() {
 }
 
 // ---------------------------------------------------------------------------
-// HERO — Minimal, Chat-First, Premium
+// HERO: the crystal emblem lights the page; the chat box is the action.
 // ---------------------------------------------------------------------------
 
+const quietLink =
+  "inline-flex min-h-[44px] items-center rounded text-white/85 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)]";
+
 function HeroPortal() {
-  // No JS entrance or scroll motion here: the image, H1, sub-line and chat
-  // box paint at full opacity from the server HTML. The desktop video loop
-  // below is the only hero motion.
-  const [showVideo, setShowVideo] = useState(false);
-  // The video stays transparent until it is actually playing, then fades in
-  // over the identical still (opacity only), so its first frame never jumps.
-  const [videoPlaying, setVideoPlaying] = useState(false);
-
-  // The motion loop is a ~1.6 MB video. Mount it only after the page has
-  // loaded, on md+ screens, when motion is allowed and Save-Data is off, so the
-  // optimized still image stays the LCP element and phones skip the download.
-  // A matchMedia listener also starts it if the viewport becomes eligible
-  // later (e.g. resized from phone width to desktop). No poster: the
-  // next/image still underneath shows until the first frame, instead of the
-  // 2.3 MB source PNG.
-  useEffect(() => {
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    if (connection?.saveData) return;
-    const query = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-    );
-    let loaded = document.readyState === "complete";
-    const maybeStart = () => {
-      if (loaded && query.matches) setShowVideo(true);
-    };
-    const onLoad = () => {
-      loaded = true;
-      maybeStart();
-    };
-    maybeStart();
-    if (!loaded) window.addEventListener("load", onLoad, { once: true });
-    query.addEventListener("change", maybeStart);
-    return () => {
-      window.removeEventListener("load", onLoad);
-      query.removeEventListener("change", maybeStart);
-    };
-  }, []);
-
+  // Server-rendered at full opacity, so the emblem, H1 and chat box paint
+  // without JS.
   return (
     <section
-      className="relative flex items-center justify-center overflow-hidden py-14 md:py-20"
-      style={{ minHeight: "calc(92svh - var(--nav-h, 64px))" }}
+      className="relative flex items-center justify-center overflow-hidden bg-[var(--arc-cosmic-void)] pb-12 md:pb-16"
+      style={{
+        minHeight: "92svh",
+        // Runs under the transparent header so the light has no edge.
+        marginTop: "calc(var(--nav-h, 4rem) * -1)",
+        paddingTop: "calc(var(--nav-h, 4rem) + 1.5rem)",
+      }}
     >
-      {/* Background: clinical AI-Lab void canvas with precision structural grid */}
-      <div className="absolute inset-0 z-0 bg-[#090a0c]">
-        {/* Subtle radial illumination */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(16,185,129,0.06)_0%,transparent_65%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(59,130,246,0.03)_0%,transparent_70%)]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_62%_at_50%_22%,color-mix(in_srgb,var(--arc-emblem-sapphire)_30%,transparent),color-mix(in_srgb,var(--arc-emblem-amethyst)_9%,transparent)_48%,transparent_100%)]"
+      />
 
-        {/* Clinical fine engineering grid */}
-        <div
-          className="absolute inset-0 opacity-[0.035]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center sm:px-6">
+        <Image
+          src={crystal}
+          alt=""
+          priority
+          sizes="(max-width: 640px) 200px, 232px"
+          className="h-[clamp(7.5rem,25svh,14.5rem)] w-auto"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090a0c]/40 via-transparent to-[#090a0c]" />
-        <div className="absolute left-1/2 top-0 h-px w-[min(800px,90vw)] -translate-x-1/2 bg-gradient-to-r from-transparent via-emerald-400/25 to-transparent" />
-      </div>
+        <h1 className="mt-6 text-balance font-display text-[clamp(2.375rem,5vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.035em] text-white">
+          Build a world that remembers.
+        </h1>
 
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-6">
-        <div className="flex flex-col items-center text-center">
-          {/* Clinical Lab System Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-3.5 py-1 text-xs font-mono text-emerald-400 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>arcanea ai lab · frontier world-graph runtime</span>
-          </div>
+        <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-white/75 md:text-lg">
+          Start with one sentence. Shape its laws, characters and places with AI
+          specialists, save it, and pick it up where you left it.
+        </p>
 
-          {/* Headline — Geist Sans Clinical AI-Lab Standard */}
-          <h1 className="text-[clamp(2.25rem,5.1vw,4.45rem)] font-sans font-semibold tracking-[-0.03em] leading-[1.04] mb-4 md:mb-5 text-white">
-            <span className="block">Build persistent world graphs</span>{" "}
-            <span className="block text-white/60">with autonomous agents.</span>
-          </h1>
-
-          {/* Value prop */}
-          <p className="max-w-2xl mx-auto text-base md:text-lg text-white/60 leading-relaxed mb-6 md:mb-8 font-sans">
-            Turn creative brief into a living intelligence graph. Lore,
-            characters, relational physics, and multi-agent pipelines stay
-            persistent across every run.
-          </p>
-
-          {/* Chat box */}
-          <div className="w-full mb-5 md:mb-9">
-            <HeroChatBox />
-          </div>
-
-          {/* Secondary CTA — the MIT skill pack / MCP server */}
-          <div className="flex w-full flex-wrap items-center justify-center gap-2 md:gap-3">
-            <a
-              href="/skills"
-              onClick={() =>
-                trackCtaClick({ cta: "hero_skill_pack", location: "home_hero" })
-              }
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.05] px-4 py-2 text-[13px] font-medium text-white/80 backdrop-blur-sm transition-colors hover:border-white/[0.25] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-brand-atlantean-teal)]"
-            >
-              <ShieldStar size={14} weight="duotone" color="var(--arc-void)" />
-              Get the skill pack
-              <span className="rounded bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] text-white/60">
-                MIT
-              </span>
-            </a>
-            <a
-              href="/mcp"
-              className="inline-flex min-h-[44px] items-center rounded-full px-3 py-2 text-[13px] text-white/55 transition-colors hover:text-white/85"
-            >
-              Install the MCP server →
-            </a>
-          </div>
-
-          <div className="mt-4 flex flex-col items-center justify-center gap-2 text-[11px] text-white/35 sm:flex-row md:mt-5 md:gap-3">
-            <SovereigntyBadge />
-            <span className="hidden h-1 w-1 rounded-full bg-white/20 sm:block" />
-            <span className="font-body">
-              Bring your own model key · exports in Markdown
-            </span>
-          </div>
-
-          <div className="mt-6 hidden items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.025] px-3 py-2 backdrop-blur-md md:inline-flex">
-            <Image
-              src="/images/mascot/arcanea-welcoming.png"
-              alt=""
-              width={28}
-              height={28}
-              sizes="28px"
-              className="object-contain"
-            />
-            <span className="text-[11px] text-white/35">
-              Lumina routes the first brief to the right creation agents.
-            </span>
-          </div>
+        <div className="mt-8 w-full">
+          <HeroChatBox />
         </div>
-      </div>
 
-      {/* Scroll fade — bottom edge dissolves into below-fold */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--arc-cosmic-void)] to-transparent pointer-events-none" />
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-5 text-[13px]">
+          <a
+            href="/skills"
+            onClick={() =>
+              trackCtaClick({ cta: "hero_skill_pack", location: "home_hero" })
+            }
+            className={quietLink}
+          >
+            Get the skill pack
+          </a>
+          <a href="/mcp" className={quietLink}>
+            Install the MCP server
+          </a>
+        </p>
+      </div>
     </section>
   );
 }

@@ -2,21 +2,29 @@
 "use client";
 
 /**
- * Arcanea Brand Mark — the crystalline angular "A" gate.
- *
- * Uses the actual arcanea-mark.jpg brand asset (the premium crystalline A).
- * Single source of truth for the brand icon throughout the app.
+ * Arcanea brand mark. Two finishes of one emblem: the crystal render where
+ * its facets can be seen, and the flat champagne cut where they would blur.
  */
 
 import Image from "next/image";
-import markSrc from "@/assets/brand/arcanea-mark.jpg";
-import markSmallSrc from "./arcanea-mark-small";
+import {
+  emblemPath,
+  emblemViewBox,
+  wordmarkPath,
+  wordmarkViewBox,
+} from "@arcanea/design-system/emblem";
+import crystalSrc from "@/assets/brand/arcanea-emblem-crystal.webp";
+
+/** Below this size the crystal facets turn to noise. */
+const CRYSTAL_MIN_SIZE = 40;
 
 interface ArcaneanMarkProps {
   size?: number;
   className?: string;
   glow?: boolean;
   animate?: "none" | "pulse" | "breathe";
+  /** Set where the mark is always in the first screen, such as the header. */
+  eager?: boolean;
 }
 
 export function ArcaneanMark({
@@ -24,6 +32,7 @@ export function ArcaneanMark({
   className = "",
   glow = false,
   animate = "none",
+  eager = false,
 }: ArcaneanMarkProps) {
   const animClass =
     animate === "pulse"
@@ -48,17 +57,44 @@ export function ArcaneanMark({
           }}
         />
       )}
-      <Image
-        src={size <= 24 ? markSmallSrc : markSrc}
-        alt=""
-        width={size}
-        height={size}
-        className="relative rounded-[3px] object-cover"
-        style={{ width: size, height: size }}
-        priority={size >= 40}
-        unoptimized={size <= 24}
-      />
+      {size < CRYSTAL_MIN_SIZE ? (
+        <svg
+          viewBox={emblemViewBox}
+          width={size}
+          height={size}
+          className="relative"
+          fill="var(--arc-emblem-champagne)"
+          focusable="false"
+        >
+          <path d={emblemPath} />
+        </svg>
+      ) : (
+        <Image
+          src={crystalSrc}
+          alt=""
+          width={size}
+          height={size}
+          loading={eager ? "eager" : "lazy"}
+          className="relative"
+          style={{ width: size, height: size }}
+        />
+      )}
     </div>
+  );
+}
+
+/** The drawn name. Decorative: the parent link or heading carries the label. */
+export function ArcaneaWordmark({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox={wordmarkViewBox}
+      className={className}
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path fillRule="evenodd" d={wordmarkPath} />
+    </svg>
   );
 }
 

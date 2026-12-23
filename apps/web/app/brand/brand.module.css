@@ -1,0 +1,424 @@
+.page {
+  background: var(--arc-emblem-obsidian);
+  color: var(--arc-emblem-ivory);
+}
+
+.page a:focus-visible {
+  outline: var(--arc-focus-width) solid currentColor;
+  outline-offset: var(--arc-focus-offset);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(calc(100svh - var(--nav-h, 0px)), 54rem);
+  margin-top: calc(var(--nav-h, 0px) * -1);
+  padding: calc(var(--nav-h, 0px) + 2rem) clamp(1.5rem, 7vw, 7rem) 4rem;
+  overflow: hidden;
+}
+
+.heroArt {
+  object-fit: cover;
+  object-position: 58% 50%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--arc-emblem-obsidian), transparent 28%),
+    linear-gradient(
+      90deg,
+      var(--arc-emblem-obsidian) 8%,
+      color-mix(in srgb, var(--arc-emblem-obsidian) 78%, transparent) 34%,
+      transparent 66%
+    );
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 24rem);
+  text-align: center;
+}
+
+.heroEmblem {
+  width: clamp(9rem, 17vw, 14rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.wordmark {
+  width: 100%;
+  margin-top: 2rem;
+  fill: var(--arc-emblem-ivory);
+}
+
+.heroCopy p {
+  margin: 1.75rem 0;
+  font-size: 1.125rem;
+  line-height: var(--arc-line-height-body);
+  text-wrap: balance;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: var(--arc-radius-full);
+  background: var(--arc-emblem-champagne);
+  color: var(--arc-emblem-obsidian);
+  font-weight: var(--arc-font-weight-semibold);
+  transition: background-color var(--arc-duration-fast) var(--arc-ease-smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--arc-emblem-ivory);
+  }
+}
+
+.section {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: clamp(4rem, 9vw, 7.5rem) clamp(1.5rem, 4vw, 3rem);
+}
+
+.section h2 {
+  scroll-margin-top: calc(var(--nav-h, 0px) + 2rem);
+  max-width: 20ch;
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.finishes {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.finishes figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--arc-radius-2xl);
+}
+
+.finishes figcaption {
+  display: grid;
+  gap: 0.25rem;
+  line-height: var(--arc-line-height-compact);
+}
+
+.finishes figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--arc-touch-target);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.crystal {
+  grid-row: span 2;
+  background: radial-gradient(
+    circle at 50% 38%,
+    color-mix(
+      in srgb,
+      var(--arc-emblem-sapphire) 26%,
+      var(--arc-emblem-obsidian)
+    ),
+    color-mix(
+        in srgb,
+        var(--arc-emblem-sapphire) 5%,
+        var(--arc-emblem-obsidian)
+      )
+      70%
+  );
+}
+
+.crystal img {
+  width: min(82%, 26rem);
+  height: auto;
+  margin: auto;
+}
+
+.flat {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--arc-emblem-champagne) 28%, transparent);
+}
+
+.flat svg {
+  width: clamp(5.5rem, 10vw, 8rem);
+  height: auto;
+}
+
+.flat:last-child {
+  grid-column: span 2;
+}
+
+.page .primary:focus-visible {
+  outline-color: var(--arc-emblem-ivory);
+}
+
+.lockups {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.lockups figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 18rem;
+  padding: 1.5rem;
+  border-radius: var(--arc-radius-2xl);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--arc-emblem-champagne) 28%, transparent);
+}
+
+.lockups img {
+  width: min(100%, 32rem);
+  height: auto;
+  margin: auto;
+}
+
+.lockups figure:nth-child(2) img {
+  width: min(70%, 13rem);
+}
+
+.lockups svg {
+  width: min(80%, 15rem);
+  height: auto;
+  margin: auto;
+}
+
+.lockups figcaption {
+  display: grid;
+  line-height: var(--arc-line-height-compact);
+}
+
+.lockups figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--arc-touch-target);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.geometry {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+}
+
+.drawing {
+  width: 100%;
+}
+
+.guides {
+  fill: none;
+  stroke: color-mix(in srgb, var(--arc-emblem-aether) 65%, transparent);
+  stroke-width: 1;
+}
+
+.guides > *,
+.lines > * {
+  vector-effect: non-scaling-stroke;
+}
+
+.lines {
+  fill: color-mix(in srgb, var(--arc-emblem-champagne) 7%, transparent);
+  stroke: var(--arc-emblem-champagne);
+  stroke-width: 1.75;
+  stroke-linejoin: miter;
+}
+
+.geometry p {
+  max-width: 42ch;
+  margin-top: 1.5rem;
+  line-height: var(--arc-line-height-reading);
+}
+
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.sizes li {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  font-size: var(--arc-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: 1.9fr 1.4fr 1.4fr 1fr 1fr 1fr;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.palette li {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding-right: 1rem;
+  font-size: var(--arc-font-size-sm);
+  line-height: var(--arc-line-height-compact);
+}
+
+.palette code {
+  user-select: all;
+}
+
+.swatch {
+  height: clamp(9rem, 20vw, 17rem);
+  margin: 0 -1rem 1rem 0;
+}
+
+.palette li:first-child .swatch {
+  border-radius: var(--arc-radius-2xl) 0 0 var(--arc-radius-2xl);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--arc-emblem-champagne) 40%, transparent);
+}
+
+.palette li:last-child {
+  padding-right: 0;
+}
+
+.palette li:last-child .swatch {
+  margin-right: 0;
+  border-radius: 0 var(--arc-radius-2xl) var(--arc-radius-2xl) 0;
+}
+
+.intro {
+  max-width: 52ch;
+  text-wrap: pretty;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: var(--arc-line-height-reading);
+}
+
+.usage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 5rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.usage h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.usage ul,
+.usage p {
+  max-width: 46ch;
+  margin-top: 0.75rem;
+  line-height: var(--arc-line-height-reading);
+}
+
+.usage li + li {
+  margin-top: 0.5rem;
+}
+
+.usage a {
+  color: var(--arc-emblem-champagne);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.exit {
+  margin-top: 4rem;
+}
+
+.exit a {
+  color: var(--arc-emblem-champagne);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 56rem) {
+  .finishes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .crystal {
+    grid-row: auto;
+    grid-column: span 2;
+  }
+
+  .geometry,
+  .lockups {
+    grid-template-columns: 1fr;
+  }
+
+  .palette {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .palette li {
+    grid-template-columns: 6rem 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+    padding: 0;
+  }
+
+  .palette li > .swatch,
+  .palette li:first-child > .swatch,
+  .palette li:last-child > .swatch {
+    grid-row: span 2;
+    height: 4.5rem;
+    margin: 0;
+    border-radius: var(--arc-radius-lg);
+  }
+
+  .palette li > span:last-child {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    align-items: end;
+    padding-bottom: 3rem;
+  }
+
+  .heroArt {
+    object-position: 72% 50%;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      to top,
+      var(--arc-emblem-obsidian) 22%,
+      color-mix(in srgb, var(--arc-emblem-obsidian) 72%, transparent) 62%,
+      color-mix(in srgb, var(--arc-emblem-obsidian) 30%, transparent)
+    );
+  }
+
+  .usage {
+    grid-template-columns: 1fr;
+  }
+
+  .finishes figure {
+    padding: 1.25rem;
+  }
+}
