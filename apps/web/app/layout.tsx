@@ -13,6 +13,7 @@ import { Navbar, Footer } from "@/components/navigation";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { DatadogRum } from "@/components/analytics/datadog-rum";
+import { CloudflareWebAnalytics } from "@/components/analytics/cloudflare-web-analytics";
 import { CosmicBackground } from "@/lib/arcanea-ui/CosmicBackground";
 import {
   DeferredBackground,
@@ -227,6 +228,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SpeedInsights />
           <Analytics />
           <DatadogRum />
+          {process.env.VERCEL_ENV === "production" && (
+            <CloudflareWebAnalytics />
+          )}
         </AuthProvider>
       </body>
     </html>
