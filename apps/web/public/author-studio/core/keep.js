@@ -15,20 +15,25 @@ const mark = item => item?.book ? { events: item.book.history.length, parts: Obj
 export const hold = item => ({ id: item?.id || newId(), fork: newId(), notes: [], seen: new Set(item ? [stamp(item)] : []), last: mark(item), copy: !!item?.copy, edits: 0, kept: 0, noted: 0, failed: false });
 export const unsaved = held => !!held && held.kept < held.edits;
 
+// What a save holds, listed when it begins. While it waits for the database, the tab may add notes and versions it does not hold.
+export function claim(held, rev) {
+  held.seen.add(rev);
+  return { id: held.id, fork: held.fork, copy: held.copy, notes: [...held.notes], past: [...held.seen], clash: false };
+}
 // Runs inside one transaction, so no other tab can come in between.
-export function place(books, held, item, rev) {
-  const { id, fork, copy, seen } = held, told = { id, fork, notes: [...held.notes], clash: false }, ask = books.get(id);
-  seen.add(rev);
-  // Listed now: while this save waits its turn, the tab may add versions this one does not hold.
-  const past = [...seen];
+export function place(books, held, item, rev, told = claim(held, rev)) {
+  const { id, fork, copy, past } = told, { seen } = held, ask = books.get(id);
   ask.onsuccess = () => {
-    told.clash = !!ask.result && !seen.has(stamp(ask.result));
+    const there = ask.result, known = !there || past.includes(stamp(there));
+    // A later version of this very tab is stored already, from its closing note. This older save has nothing to add.
+    if (!known && seen.has(stamp(there))) { told.last = mark(there); return; }
+    told.clash = !known;
     const { copy: _, ...rest } = item;
     told.last = mark(item);
     books.put({ ...rest, id: told.clash ? fork : id, rev, past, ...(copy || told.clash ? { copy: true } : {}) });
   };
   // This save holds everything the closing notes held. A copy made from one is dropped, unless somebody has worked in it since.
-  for (const note of told.notes) { const old = books.get(note); old.onsuccess = () => { if (old.result && seen.has(stamp(old.result))) books.delete(note); }; }
+  for (const note of told.notes) { const old = books.get(note); old.onsuccess = () => { if (old.result && past.includes(stamp(old.result))) books.delete(note); }; }
   return told;
 }
 export function placed(held, told, rev) {
@@ -103,7 +108,7 @@ function readNotes() {
 }
 
 export async function keep(held, item, rev = newId()) {
-  const told = await store('readwrite', books => place(books, held, item, rev));
+  const mine = claim(held, rev), told = await store('readwrite', books => place(books, held, item, rev, mine));
   placed(held, told, rev); drop(told.notes);
   others?.postMessage(held.id);
   return told.clash;
@@ -111,9 +116,13 @@ export async function keep(held, item, rev = newId()) {
 export async function shelved() {
   const notes = readNotes();
   let out;
-  await store('readwrite', books => { const ask = books.getAll(); ask.onsuccess = () => { out = mend(books, ask.result, notes); }; });
+  try {
+    await store('readwrite', books => { const ask = books.getAll(); ask.onsuccess = () => { out = mend(books, ask.result, notes); }; });
+  } catch { // A full device refuses the writing. The books can still be read, and the notes stay for a later visit.
+    return { list: (await store('readonly', books => books.getAll())).result, waiting: notes.length > 0 };
+  }
   drop(out.done);
-  return out.list;
+  return { list: out.list, waiting: false };
 }
 export const fetchBook = async id => (await store('readonly', books => books.get(id))).result;
 export const removeBook = id => store('readwrite', books => books.delete(id));

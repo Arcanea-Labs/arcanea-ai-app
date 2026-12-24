@@ -169,7 +169,10 @@ setInterval(async () => {
 // ── Opening ─────────────────────────────────────────────────────────
 async function shelf() {
   let list = [];
-  try { list = await shelved(); } catch { /* Private windows may block storage. */ }
+  try {
+    const found = await shelved(); list = found.list;
+    if (found.waiting) say('Some text from your last visit is kept, but could not be put back into your book yet. Your device may be full. Make some room, then reload this page.', true);
+  } catch { say('This browser did not let the studio read its books just now. Reload this page to try again. In a private window, books may not be kept.', true); }
   list.sort((a, b) => b.at - a.at);
   $('shelf').hidden = !list.length;
   $('shelf').querySelector('ul').innerHTML = list.map(b => `<li><button data-open="${h(b.id)}">${h(b.title)}<span>${b.copy ? 'Second copy, ' : ''}${b.path ? 'An idea in progress' : plural(b.words, 'word')}, ${new Date(b.at).toLocaleDateString()}</span></button><button class="icon" data-drop="${h(b.id)}" aria-label="Remove ${h(b.title)} from this device">×</button></li>`).join('');
@@ -262,13 +265,14 @@ if (self.showOpenFilePicker) {
   });
 }
 $('home').onclick = async () => {
-  takeIn(); $('desk').hidden = true;
+  $('note').hidden = true; takeIn(); $('desk').hidden = true;
   if (unsaved(held)) await persist();
   if (unsaved(held) && !$('home').dataset.sure) {
     $('desk').hidden = false; $('home').dataset.sure = 1;
     return say('Your last changes are not saved. Save the book file under Record first. Press back again to leave without them.', true);
   }
-  clearTimeout(saveTimer); saveTimer = null; job++; held = null; linked = null; $('note').hidden = true; backToStart();
+  clearTimeout(saveTimer); saveTimer = null; job++; held = null; linked = null; backToStart();
+  if ($('note').textContent.includes(KEEP_A_COPY)) $('note').hidden = true; // The shelf says the same.
 };
 $('mode').innerHTML = Object.entries(MODES).map(([k, m]) => `<option value="${k}">${{ own: 'only ask questions', edit: 'suggest small edits', draft: 'draft passages' }[k]}</option>`).join('');
 $('mode').onchange = () => { studio().mode = $('mode').value; save(); draw(); say(MODES[studio().mode].label + '. AI suggestions outside this rule are refused.'); };
@@ -296,8 +300,9 @@ function drawPage() {
   $('heading').textContent = studio().titles[at - 1];
   mark();
 }
+let typingSince = 0;
 function commit() {
-  clearTimeout(typeTimer);
+  clearTimeout(typeTimer); typingSince = 0;
   if (!book || $('desk').hidden) return false;
   const text = pageText();
   if (text === view.chapters[at - 1]) return false;
@@ -317,8 +322,9 @@ page.addEventListener('keydown', e => {
 });
 page.addEventListener('input', () => {
   $('saved').textContent = 'Writing';
-  clearTimeout(typeTimer);
-  typeTimer = setTimeout(attempt(() => { if (commit()) { examineSoon(); if (tab === 'record') draw(); } }), 1600);
+  clearTimeout(typeTimer); typingSince ||= Date.now();
+  // A pause is the best moment. Without one, take the text in every few seconds, because a tab can die without a word.
+  typeTimer = setTimeout(attempt(() => { if (commit()) { examineSoon(); if (tab === 'record') draw(); } }), Date.now() - typingSince > 5000 ? 0 : 1600);
 });
 page.addEventListener('blur', attempt(() => { if (commit()) examineSoon(); }));
 addEventListener('pagehide', flush);
