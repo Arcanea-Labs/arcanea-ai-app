@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import crystal from "@/assets/brand/arcanea-emblem-crystal.webp";
-import type { V3BelowFoldProps } from "./v3-below-fold";
 import { HeroChatBox } from "./hero-chat-box";
 import { trackCtaClick } from "@/lib/analytics/track";
 
@@ -135,34 +134,12 @@ function HeroPortal() {
 // Main V3 Content
 // ---------------------------------------------------------------------------
 
-export function V3Content({
-  collectionsCount,
-  textsCount,
-  totalWords,
-  showcase,
-}: V3BelowFoldProps & { showcase: ReactNode }) {
+export function V3Content({ showcase }: { showcase: ReactNode }) {
   return (
     <div className="overflow-x-clip">
       <HeroPortal />
-
-      {/* Gradient line separator — teal center glow */}
-      <div className="relative h-px mx-6 md:mx-auto md:max-w-4xl">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[120px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse, color-mix(in srgb, var(--arc-brand-atlantean-teal) 12%, transparent), transparent 70%)",
-          }}
-        />
-      </div>
-
       {showcase}
-      <V3BelowFold
-        collectionsCount={collectionsCount}
-        textsCount={textsCount}
-        totalWords={totalWords}
-      />
+      <V3BelowFold />
     </div>
   );
 }

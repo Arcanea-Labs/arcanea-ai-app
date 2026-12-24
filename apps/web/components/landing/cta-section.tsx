@@ -9,9 +9,9 @@ import navLogo from "@/assets/brand/arcanea-mark.jpg";
 import { PhArrowRight, PhCheck } from "@/lib/phosphor-icons";
 
 const BENEFITS = [
-  "Creative partners across writing, code, design, music, and research",
-  "Original philosophy, meditations, and practical craft guidance",
-  "Free to start — create music, stories, art, and worlds immediately",
+  "Read the World Starter without an account",
+  "Chat on your own provider key, with no Arcanea markup",
+  "Download drafts as JSON and chats as Markdown",
 ];
 
 const ORBITING_GUARDIANS = [
@@ -52,14 +52,11 @@ export function CTASection() {
             <div className="relative grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               <div>
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold leading-tight mb-6">
-                  <span className="text-gradient-cosmic">
-                    Your world is waiting.
-                  </span>
+                  What happens in your world first?
                 </h2>
 
-                <p className="text-lg text-white/50 mb-8 leading-relaxed">
-                  A complete creation ecosystem — not a thin AI wrapper. Type
-                  one sentence and watch a universe unfold.
+                <p className="text-lg text-white/70 mb-8 leading-relaxed">
+                  Write the first sentence. You can change everything after it.
                 </p>
 
                 <ul className="space-y-3 mb-10">
@@ -72,7 +69,9 @@ export function CTASection() {
                           className="h-3 w-3 text-[var(--arc-brand-atlantean-teal)]"
                         />
                       </div>
-                      <span className="text-white/50 text-sm">{benefit}</span>
+                      <span className="text-white/70 text-[15px]">
+                        {benefit}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -91,7 +90,7 @@ export function CTASection() {
                     <div className="absolute inset-0 bg-gradient-to-r from-[var(--arc-brand-cosmic-blue)] via-[var(--arc-brand-cosmic-blue)] to-[var(--arc-brand-atlantean-teal)] transition-opacity duration-300" />
                     <div className="absolute inset-0 bg-gradient-to-r from-[var(--arc-brand-atlantean-teal)] via-[var(--arc-brand-cosmic-blue)] to-[var(--arc-brand-cosmic-blue)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <span className="relative z-10 text-white flex items-center gap-2">
-                      Start Creating
+                      Start writing
                       <PhArrowRight
                         aria-hidden="true"
                         weight="bold"
@@ -110,7 +109,7 @@ export function CTASection() {
                     }
                     className="px-8 py-4 rounded-2xl border border-white/[0.10] text-white font-semibold text-base hover:bg-white/[0.06] hover:border-white/[0.15] hover:scale-[1.02] active:scale-[0.98] transition-[background-color,border-color,transform] duration-300"
                   >
-                    Explore the Library
+                    Read the library
                   </Link>
                 </div>
               </div>
@@ -147,11 +146,11 @@ export function CTASection() {
 
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 flex items-center justify-center">
                     <Image
-                      src="/images/mascot/arcanea-creating.png"
-                      alt="Arcanea"
+                      src={navLogo}
+                      alt=""
                       width={96}
                       height={96}
-                      className="object-contain drop-shadow-[0_0_20px_rgba(127,255,212,0.25)] animate-[mascot-float_3s_ease-in-out_infinite]"
+                      className="rounded-2xl border border-white/[0.12] object-cover"
                     />
                   </div>
                 </div>

@@ -22,25 +22,25 @@ interface Pillar {
 const PILLARS: Pillar[] = [
   {
     icon: Keyboard,
-    title: "BYOK Compute",
+    title: "Your keys",
     body: "Chat runs on your own provider key, and world drafts run on your Gemini key. You pay the provider directly; Arcanea adds no markup. Image generation in Imagine uses account credits.",
     accent: brand.aquamarine,
   },
   {
     icon: Shield,
-    title: "Sovereign Lore",
+    title: "Your worlds",
     body: "Worlds, characters, and scenes are stored in your Arcanea account. You keep ownership of what you make, and Arcanea takes no royalties. Arcanea does not train models on your work without your consent.",
     accent: brand.atlanteanTeal,
   },
   {
     icon: Code,
-    title: "MIT-Licensed Tools",
-    body: "Clone the Arcanea MCP server and creator skills, run them locally, and change the agent logic. Both are MIT-licensed.",
+    title: "Open tools",
+    body: "Clone the Arcanea MCP server and creator skills, run them locally and change how they work. Both are MIT-licensed.",
     accent: brand.arcaneanGold,
   },
   {
     icon: ArrowSquareOut,
-    title: "Canon in Your Editor",
+    title: "Your editor",
     body: "Point Claude, Codex, or Cursor at the Arcanea MCP reader to check drafts against canon. Signed-in world context over MCP is in preview.",
     accent: ambient.lavender,
   },
@@ -62,17 +62,8 @@ export function SovereigntyPillars() {
               delay: i * 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            whileHover={{ y: -4 }}
-            className="group relative p-6 rounded-2xl bg-white/[0.025] border border-white/[0.06] backdrop-blur-sm hover:border-white/[0.12] transition-colors duration-500"
+            className="relative p-6 rounded-2xl bg-white/[0.025] border border-white/[0.06] backdrop-blur-sm"
           >
-            {/* Hover glow */}
-            <div
-              className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-              style={{
-                background: `radial-gradient(400px circle at 50% 0%, ${pillar.accent}10, transparent 50%)`,
-              }}
-            />
-
             <div className="relative">
               {/* Icon */}
               <div
@@ -98,7 +89,7 @@ export function SovereigntyPillars() {
               </h3>
 
               {/* Body */}
-              <p className="text-[13px] text-white/45 leading-relaxed">
+              <p className="text-[15px] text-white/65 leading-relaxed">
                 {pillar.body}
               </p>
             </div>
