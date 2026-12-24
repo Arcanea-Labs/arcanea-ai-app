@@ -223,7 +223,9 @@ export default function ChallengeDetailPage() {
                     </span>
                   )}
                   <span className="font-mono text-xs font-medium text-white/80">
-                    {effectiveStatus === "completed" ? "Ended" : effectiveStatus}
+                    {effectiveStatus === "completed"
+                      ? "Ended"
+                      : effectiveStatus}
                   </span>
                 </div>
                 {/* Element */}

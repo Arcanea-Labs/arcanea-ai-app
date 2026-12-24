@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/challenges" },
 };
 
-export default function ChallengesLayout({ children }: { children: ReactNode }) {
+export default function ChallengesLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   return <>{children}</>;
 }

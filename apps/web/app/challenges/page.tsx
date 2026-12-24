@@ -69,7 +69,10 @@ export default function ChallengesPage() {
 
   const filteredChallenges = FEATURED_CHALLENGES.filter((c) => {
     if (filterCategory !== "all" && c.category !== filterCategory) return false;
-    if (filterStatus !== "all" && getEffectiveChallengeStatus(c) !== filterStatus)
+    if (
+      filterStatus !== "all" &&
+      getEffectiveChallengeStatus(c) !== filterStatus
+    )
       return false;
     return true;
   });
