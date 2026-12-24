@@ -4,7 +4,8 @@
  * Prices are placeholders FLAGGED FOR FRANK.
  */
 
-export type ModelCapability = "image" | "edit" | "image-to-video" | "text-to-video" | "director";
+export type ModelCapability =
+  "image" | "edit" | "image-to-video" | "text-to-video" | "director";
 
 export interface ModelInputSpec {
   prompt: boolean;
@@ -27,7 +28,16 @@ export interface ModelDefinition {
   provider: string;
 }
 
-const IMAGE_RATIOS = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9"] as const;
+const IMAGE_RATIOS = [
+  "1:1",
+  "16:9",
+  "9:16",
+  "4:3",
+  "3:4",
+  "3:2",
+  "2:3",
+  "21:9",
+] as const;
 const VIDEO_RATIOS = ["16:9", "9:16", "1:1"] as const;
 
 export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
@@ -97,7 +107,11 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     capability: "text-to-video",
     gatewayId: "google/veo-3.1-generate-001",
     fallbackGatewayIds: ["klingai/kling-v2.5-turbo-pro"],
-    inputs: { prompt: true, aspectRatio: VIDEO_RATIOS, durationSeconds: [5, 8] },
+    inputs: {
+      prompt: true,
+      aspectRatio: VIDEO_RATIOS,
+      durationSeconds: [5, 8],
+    },
     unitCostUsd: 0.35,
     creditPrice: 10,
     isPlaceholderPrice: true,
@@ -109,7 +123,12 @@ export const MODEL_REGISTRY: Record<string, ModelDefinition> = {
     capability: "image-to-video",
     gatewayId: "alibaba/wan-2.5-i2v-720p",
     fallbackGatewayIds: ["google/veo-3.1-generate-001"],
-    inputs: { prompt: true, imageUrl: true, aspectRatio: VIDEO_RATIOS, durationSeconds: [5, 8] },
+    inputs: {
+      prompt: true,
+      imageUrl: true,
+      aspectRatio: VIDEO_RATIOS,
+      durationSeconds: [5, 8],
+    },
     unitCostUsd: 0.25,
     creditPrice: 8,
     isPlaceholderPrice: true,
@@ -123,8 +142,12 @@ export function getModel(id: string): ModelDefinition | undefined {
   return MODEL_REGISTRY[id];
 }
 
-export function getModelsByCapability(capability: ModelCapability): ModelDefinition[] {
-  return Object.values(MODEL_REGISTRY).filter((m) => m.capability === capability);
+export function getModelsByCapability(
+  capability: ModelCapability,
+): ModelDefinition[] {
+  return Object.values(MODEL_REGISTRY).filter(
+    (m) => m.capability === capability,
+  );
 }
 
 export function getGatewayFallbackChain(modelId: string): string[] {
