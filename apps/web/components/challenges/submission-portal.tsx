@@ -8,7 +8,7 @@ import {
   Flame, Drop, Leaf, Wind, Eye, Sun, Link as LinkIcon,
 } from '@/lib/phosphor-icons';
 import type { Challenge, SpellCast } from '@/lib/types/challenge';
-import { ALL_SPELLS } from '@/lib/challenges';
+import { ALL_SPELLS, getEffectiveChallengeStatus } from '@/lib/challenges';
 
 /* ----------------------------------------------------------------
  *  Spell Casting Panel (during submission)
@@ -91,51 +91,16 @@ function SpellCastingPanel({
  * ---------------------------------------------------------------- */
 
 function ContractVerification() {
-  const [verified, setVerified] = useState(false);
-
   return (
     <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6">
-      <h4 className="mb-4 flex items-center gap-2 font-display text-sm font-semibold text-white">
+      <h4 className="mb-3 flex items-center gap-2 font-display text-sm font-semibold text-white">
         <Code className="h-4 w-4 text-[var(--arc-brand-atlantean-teal)]" weight="fill" />
-        On-Chain Verification
+        Submission record
       </h4>
-      <p className="mb-4 text-xs text-white/40">
-        Your submission is hashed and recorded on-chain via smart contract. This ensures immutable proof of creation time, authorship, and team composition.
+      <p className="text-sm leading-relaxed text-white/60">
+        On-chain verification is not active for this repository. Submissions are
+        not recorded to a blockchain or smart contract.
       </p>
-      <div className="space-y-3">
-        <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-          <div>
-            <div className="font-mono text-[10px] text-white/30">Transaction Hash</div>
-            <div className="mt-0.5 font-mono text-xs text-white/60">
-              {verified ? '0x7a3f...b2e1' : 'Pending verification...'}
-            </div>
-          </div>
-          {verified && <Check className="h-4 w-4 text-[var(--arc-wind)]" weight="bold" />}
-        </div>
-        <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-          <div>
-            <div className="font-mono text-[10px] text-white/30">Team Composition Hash</div>
-            <div className="mt-0.5 font-mono text-xs text-white/60">
-              {verified ? '0xf1c9...a8d3' : 'Awaiting team lock...'}
-            </div>
-          </div>
-          {verified && <Check className="h-4 w-4 text-[var(--arc-wind)]" weight="bold" />}
-        </div>
-        {!verified && (
-          <button
-            onClick={() => setVerified(true)}
-            className="w-full rounded-xl border border-[var(--arc-brand-atlantean-teal)]/30 bg-[var(--arc-brand-atlantean-teal)]/10 py-2.5 font-mono text-xs font-semibold text-[var(--arc-brand-atlantean-teal)] transition-all hover:bg-[var(--arc-brand-atlantean-teal)]/20"
-          >
-            Verify & Record On-Chain
-          </button>
-        )}
-        {verified && (
-          <div className="flex items-center gap-2 rounded-xl bg-[var(--arc-wind)]/10 p-3">
-            <Check className="h-4 w-4 text-[var(--arc-wind)]" weight="bold" />
-            <span className="font-mono text-[10px] text-[var(--arc-wind)]">Submission verified and recorded immutably</span>
-          </div>
-        )}
-      </div>
     </div>
   );
 }
@@ -156,9 +121,23 @@ export function SubmissionPortal({ challenge }: { challenge: Challenge }) {
     { label: 'Details', icon: Star },
     { label: 'Media', icon: Image },
     { label: 'Spells', icon: Lightning },
-    { label: 'Verify', icon: Code },
+    { label: 'Record', icon: Code },
     { label: 'Submit', icon: Sparkle },
   ];
+
+  if (getEffectiveChallengeStatus(challenge) === 'completed') {
+    return (
+      <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 text-center backdrop-blur-sm">
+        <h2 className="font-display text-2xl font-bold text-white">
+          Submissions closed
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-white/60">
+          {challenge.title} ended on {challenge.endDate}. No entries or prize
+          payouts are currently open.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
@@ -328,8 +307,8 @@ export function SubmissionPortal({ challenge }: { challenge: Challenge }) {
             </div>
             <h3 className="font-display text-2xl font-bold text-white">Ready to Submit</h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-white/50">
-              Your creation will be recorded on-chain and enter the Arena for judging.
-              This action is irreversible — make sure everything is perfect.
+              Review your details before submitting. No blockchain or smart
+              contract transaction is created.
             </p>
             <button className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[var(--arc-brand-arcanean-gold)] to-[var(--arc-brand-arcanean-gold)] px-10 py-4 font-display text-sm font-bold text-[var(--arc-cosmic-void)] shadow-[0_0_40px_rgba(255,215,0,0.3)] transition-all duration-300 hover:shadow-[0_0_60px_rgba(255,215,0,0.5)] hover:scale-[1.02]">
               <Sparkle className="h-5 w-5" weight="fill" />

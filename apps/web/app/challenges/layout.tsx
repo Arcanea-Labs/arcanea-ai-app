@@ -5,11 +5,11 @@ import type { ReactNode } from "react";
 export const metadata: Metadata = {
   title: "Challenges",
   description:
-    "Compete in creative challenges — writing, art, music, and code — with elemental spellbooks and prizes in the Arcanea arena.",
+    "Browse archived creative prompts for world-building, writing, art, music, and code in Arcanea. No live prize contests are currently open.",
   openGraph: {
     title: "Challenges",
     description:
-      "Compete in creative challenges — writing, art, music, and code — with elemental spellbooks and prizes in the Arcanea arena.",
+      "Browse archived creative prompts for world-building, writing, art, music, and code in Arcanea. No live prize contests are currently open.",
   },
   alternates: { canonical: "/challenges" },
 };
