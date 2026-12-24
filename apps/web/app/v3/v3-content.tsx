@@ -3,8 +3,9 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import crystal from "@/assets/brand/arcanea-emblem-crystal.webp";
+import threeGates from "@/assets/brand/arcanea-three-gates.webp";
 import type { V3BelowFoldProps } from "./v3-below-fold";
 import { HeroChatBox } from "./hero-chat-box";
 import { trackCtaClick } from "@/lib/analytics/track";
@@ -25,8 +26,8 @@ const V3BelowFold = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full space-y-4 px-6 py-28">
-        <div className="h-96 animate-pulse bg-white/[0.02] rounded-2xl" />
-        <div className="h-80 animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-96 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-80 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
       </div>
     ),
   },
@@ -42,15 +43,14 @@ export function V3Loading() {
       {/* Hero skeleton */}
       <div className="min-h-[100svh] flex items-center justify-center">
         <div className="w-full max-w-3xl mx-auto px-6 text-center">
-          <div className="mx-auto mb-6 h-[clamp(7.5rem,25svh,14.5rem)]" />
-          <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] animate-pulse mb-5" />
-          <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] animate-pulse mb-14" />
-          <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] animate-pulse" />
+          <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] motion-safe:animate-pulse mb-5" />
+          <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] motion-safe:animate-pulse mb-14" />
+          <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] motion-safe:animate-pulse" />
           <div className="flex justify-center gap-2 mt-5">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="h-10 w-28 rounded-full bg-white/[0.02] animate-pulse"
+                className="h-10 w-28 rounded-full bg-white/[0.02] motion-safe:animate-pulse"
               />
             ))}
           </div>
@@ -58,74 +58,93 @@ export function V3Loading() {
       </div>
       {/* Below-fold skeleton */}
       <div className="w-full space-y-4 px-6 py-28">
-        <div className="h-96 animate-pulse bg-white/[0.02] rounded-2xl" />
-        <div className="h-80 animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-96 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-80 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
       </div>
     </div>
   );
 }
 
 // ---------------------------------------------------------------------------
-// HERO: the crystal emblem lights the page; the chat box is the action.
+// HERO: what you make, the box to start, and three kinds of world to open.
 // ---------------------------------------------------------------------------
 
-const quietLink =
-  "inline-flex min-h-[44px] items-center rounded text-white/85 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)]";
+/** Positions line up with the gates in the artwork from md up. */
+const STARTING_POINTS = [
+  {
+    label: "Start with a sci-fi city",
+    place: "md:left-[14%]",
+    prompt:
+      "A crowded city of glass towers where flying cars are normal and one engineer finds out who really runs the power grid.",
+  },
+  {
+    label: "Start with a castle",
+    place: "md:left-1/2",
+    prompt:
+      "A castle on a cliff above the clouds, a young queen on her first day, and three noble families who each want her throne.",
+  },
+  {
+    label: "Start with a forest",
+    place: "md:left-[82%]",
+    prompt:
+      "A deep forest where crystals grow like flowers, a small village that trades them, and a ranger who hears something new at night.",
+  },
+];
 
 function HeroPortal() {
-  // Server-rendered at full opacity, so the emblem, H1 and chat box paint
-  // without JS.
+  // Server-rendered at full opacity, so the H1, chat box and artwork paint
+  // without JS. The logo appears once, in the header.
   return (
     <section
-      className="relative flex items-center justify-center overflow-hidden bg-[var(--arc-cosmic-void)] pb-12 md:pb-16"
-      style={{
-        minHeight: "92svh",
-        // Runs under the transparent header so the light has no edge.
-        marginTop: "calc(var(--nav-h, 4rem) * -1)",
-        paddingTop: "calc(var(--nav-h, 4rem) + 1.5rem)",
-      }}
+      className="relative overflow-hidden bg-[var(--arc-cosmic-void)]"
+      style={{ marginTop: "calc(var(--nav-h, 4rem) * -1)" }}
     >
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_62%_at_50%_22%,color-mix(in_srgb,var(--arc-emblem-sapphire)_30%,transparent),color-mix(in_srgb,var(--arc-emblem-amethyst)_9%,transparent)_48%,transparent_100%)]"
-      />
-
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center sm:px-6">
-        <Image
-          src={crystal}
-          alt=""
-          priority
-          sizes="(max-width: 640px) 200px, 232px"
-          className="h-[clamp(7.5rem,25svh,14.5rem)] w-auto"
-        />
-
-        <h1 className="mt-6 text-balance font-display text-[clamp(2.375rem,5vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.035em] text-white">
-          Build a world that remembers.
+        className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-5 text-center sm:px-6"
+        style={{
+          paddingTop: "calc(var(--nav-h, 4rem) + clamp(2.5rem, 7svh, 4.5rem))",
+        }}
+      >
+        <h1 className="text-balance font-display text-[clamp(2.5rem,4.4vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.035em] text-white">
+          Create worlds, characters and stories
         </h1>
-
-        <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-white/75 md:text-lg">
-          Start with one sentence. Shape its laws, characters and places with AI
-          specialists, save it, and pick it up where you left it.
+        <p className="mt-5 max-w-[38rem] text-balance text-base leading-relaxed text-white/80 md:text-lg">
+          Describe an idea in one sentence. Arcanea drafts the characters,
+          places and rules, then you edit, save and export.
         </p>
-
         <div className="mt-8 w-full">
           <HeroChatBox />
         </div>
+      </div>
 
-        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-5 text-[13px]">
-          <a
-            href="/skills"
-            onClick={() =>
-              trackCtaClick({ cta: "hero_skill_pack", location: "home_hero" })
-            }
-            className={quietLink}
-          >
-            Get the skill pack
-          </a>
-          <a href="/mcp" className={quietLink}>
-            Install the MCP server
-          </a>
-        </p>
+      <div className="relative -mt-10 md:-mt-16">
+        <Image
+          src={threeGates}
+          alt="Three stone gates over still water, opening onto a sci-fi city, a castle in the clouds and a crystal forest"
+          priority
+          sizes="(max-width: 767px) 860px, 100vw"
+          className="h-[30rem] w-full object-cover object-[48%_50%] [mask-image:linear-gradient(to_bottom,transparent,black_24%,black_86%,transparent)] md:h-auto md:max-h-[70rem]"
+        />
+        <nav
+          aria-label="Start from an example"
+          className="relative z-10 -mt-4 flex flex-col items-center gap-2 px-5 pb-12 md:static md:m-0 md:p-0"
+        >
+          {STARTING_POINTS.map(({ label, place, prompt }) => (
+            <Link
+              key={label}
+              href={`/worlds/create?prompt=${encodeURIComponent(prompt)}`}
+              onClick={() =>
+                trackCtaClick({
+                  cta: label.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
+                  location: "home_hero",
+                })
+              }
+              className={`inline-flex border border-white/30 bg-[color-mix(in_srgb,var(--arc-emblem-obsidian)_82%,transparent)] backdrop-blur-md min-h-[44px] w-full max-w-xs items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-medium text-white transition-colors hover:text-[var(--arc-emblem-champagne)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] md:absolute md:top-[61%] md:w-auto md:-translate-x-1/2 ${place}`}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );

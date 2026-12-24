@@ -40,20 +40,14 @@
 .heroCopy {
   position: relative;
   z-index: 1;
-  width: min(100%, 24rem);
-  text-align: center;
+  width: min(100%, 27rem);
 }
 
-.heroEmblem {
-  width: clamp(9rem, 17vw, 14rem);
-  height: auto;
-  margin-inline: auto;
-}
-
-.wordmark {
-  width: 100%;
-  margin-top: 2rem;
-  fill: var(--arc-emblem-ivory);
+.heroCopy h1 {
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 .heroCopy p {
