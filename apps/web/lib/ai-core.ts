@@ -45,7 +45,7 @@ export function createGeminiChatProvider(config: GeminiConfig) {
     apiKey,
   });
 
-  const modelName = config.model || 'gemini-2.0-flash-exp';
+  const modelName = config.model || 'gemini-3.8-flash';
   const model = google(modelName) as unknown as LanguageModel;
 
   const defaultConfig = {

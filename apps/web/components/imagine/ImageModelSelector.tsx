@@ -51,7 +51,7 @@ export const IMAGE_MODELS: ImageModel[] = [
   },
   // Premium
   {
-    id: "google/gemini-3-pro-image-preview",
+    id: "google/gemini-3-pro-image",
     name: "Nano Banana Pro",
     shortName: "Gemini 3 Pro",
     provider: "Google",
@@ -84,7 +84,7 @@ export const IMAGE_MODELS: ImageModel[] = [
     description: "High quality, great text rendering",
   },
   {
-    id: "google/gemini-3.1-flash-image-preview",
+    id: "google/gemini-3.1-flash-image",
     name: "Nano Banana 2",
     shortName: "Gemini 3.1",
     provider: "Google",

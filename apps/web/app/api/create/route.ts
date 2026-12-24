@@ -126,7 +126,7 @@ export async function POST(request: NextRequest) {
     if (apiKey) {
       try {
         const google = createGoogleGenerativeAI({ apiKey })
-        const model = google('gemini-2.0-flash')
+        const model = google('gemini-3.8-flash')
 
         const aiPromise = generateText({
           model: model as any,

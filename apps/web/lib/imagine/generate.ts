@@ -50,14 +50,14 @@ const items = (value: unknown): unknown[] =>
 
 export const OPENROUTER_IMAGE_MODELS = [
   {
-    id: "google/gemini-3-pro-image-preview",
+    id: "google/gemini-3-pro-image",
     name: "Gemini 3 Pro Image",
     label: "Nano Banana Pro",
     tier: "premium" as const,
     provider: "Google",
   },
   {
-    id: "google/gemini-3.1-flash-image-preview",
+    id: "google/gemini-3.1-flash-image",
     name: "Gemini 3.1 Flash Image",
     label: "Nano Banana 2",
     tier: "fast" as const,
@@ -107,7 +107,7 @@ export const OPENROUTER_IMAGE_MODELS = [
   },
 ] as const;
 
-const DEFAULT_OPENROUTER_MODEL = "google/gemini-3.1-flash-image-preview";
+const DEFAULT_OPENROUTER_MODEL = "google/gemini-3.1-flash-image";
 
 function channel(runtime: ImageRuntime) {
   const now = runtime.now ?? Date.now;

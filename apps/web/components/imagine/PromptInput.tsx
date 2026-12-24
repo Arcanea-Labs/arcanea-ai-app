@@ -15,8 +15,8 @@ const ASPECT_RATIOS = [
 
 // Speed uses fast models, Quality uses premium
 const QUALITY_MODEL_MAP = {
-  speed: 'google/gemini-3.1-flash-image-preview',
-  quality: 'google/gemini-3-pro-image-preview',
+  speed: 'google/gemini-3.1-flash-image',
+  quality: 'google/gemini-3-pro-image',
 } as const;
 
 const HISTORY_KEY = 'arcanea-imagine-history';

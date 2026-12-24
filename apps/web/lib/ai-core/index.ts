@@ -15,7 +15,7 @@ import type {
 } from '@/lib/types/ai';
 
 export const createGeminiChatProvider = (config: GeminiConfig) => {
-  const model = google('gemini-2.0-flash-exp') as unknown as LanguageModel; // Using the latest Flash model
+  const model = google('gemini-3.8-flash') as unknown as LanguageModel; // Using the latest Flash model
 
   return {
     generateResponse: async (messages: ChatMessage[]): Promise<ChatResponse> => {

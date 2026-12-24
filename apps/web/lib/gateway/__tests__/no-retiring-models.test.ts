@@ -10,6 +10,9 @@ import {
 import { CURATED_MODELS } from "../models";
 
 const RETIRED_IDS = [
+  "gemini-2.0-flash",
+  "gemini-3.1-flash-image-preview",
+  "gemini-3-pro-image-preview",
   "claude-sonnet-4-5",
   "gemini-2.5-flash",
   "gemini-2.5-pro",
@@ -17,6 +20,17 @@ const RETIRED_IDS = [
 ];
 
 const RUNTIME_FILES = [
+  "app/api/create/route.ts",
+  "app/api/living-lore/encounter/route.ts",
+  "app/api/worlds/generate-image/route.ts",
+  "lib/agents/marketplace/executor.ts",
+  "lib/ai-core.ts",
+  "lib/ai-core/index.ts",
+  "lib/pages/format.ts",
+  "lib/worlds/world-service.ts",
+  "components/imagine/PromptInput.tsx",
+  "lib/models/registry.ts",
+  "lib/types/ai.ts",
   "app/api/ai/chat/route.ts",
   "app/api/forge/luminor/route.ts",
   "lib/ai/research.ts",

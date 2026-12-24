@@ -346,8 +346,8 @@ export const CURATED_MODELS: CuratedModel[] = [
     supportsVision: true,
     supportsTools: true,
     supportsStreaming: true,
-    supportsImageOutput: true,
-    curatorNote: "Multimodal input and image generation. 1M context.",
+    supportsImageOutput: false,
+    curatorNote: "Multimodal input. 1M context.",
   },
   {
     id: "arcanea-qwen",

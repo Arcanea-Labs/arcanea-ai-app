@@ -72,7 +72,7 @@ export function compilePrompt(
   // Step 6: Build parameters from context config
   const config = prompt.contextConfig;
   const parameters = {
-    model: config.model ?? "google/gemini-3.8-flash",
+    model: config.model ?? "gemini-3.8-flash",
     temperature: config.temperature ?? 0.7,
     maxTokens: config.maxTokens ?? 2048,
     topP: config.topP,
