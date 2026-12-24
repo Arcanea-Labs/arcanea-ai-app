@@ -334,10 +334,9 @@ export const CURATED_MODELS: CuratedModel[] = [
   {
     id: "arcanea-gemini-flash",
     name: "Arcanea Flash",
-    description:
-      "Google Gemini 2.5 Flash. Fast multimodal model with image output. 1M context.",
+    description: "Google Gemini 3.8 Flash. Fast multimodal model. 1M context.",
     provider: "google",
-    providerModelId: "gemini-2.5-flash",
+    providerModelId: "gemini-3.8-flash",
     category: ["fast", "vision", "creative"],
     tier: "performance",
     contextWindow: 1000000,

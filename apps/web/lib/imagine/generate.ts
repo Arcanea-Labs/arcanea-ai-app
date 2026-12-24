@@ -105,13 +105,6 @@ export const OPENROUTER_IMAGE_MODELS = [
     tier: "fast" as const,
     provider: "OpenAI",
   },
-  {
-    id: "google/gemini-2.5-flash-image-preview",
-    name: "Gemini 2.5 Flash Image",
-    label: "Nano Banana",
-    tier: "fast" as const,
-    provider: "Google",
-  },
 ] as const;
 
 const DEFAULT_OPENROUTER_MODEL = "google/gemini-3.1-flash-image-preview";

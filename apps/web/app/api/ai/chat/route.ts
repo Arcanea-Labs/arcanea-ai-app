@@ -87,13 +87,13 @@ interface ProviderConfig {
 const PROVIDERS: Record<string, ProviderConfig> = {
   openrouter: {
     envKeys: ["OPENROUTER_API_KEY"],
-    defaultModel: "google/gemini-2.5-flash",
-    label: "Gemini 2.5 Flash (OpenRouter)",
+    defaultModel: "google/gemini-3.8-flash",
+    label: "Gemini 3.8 Flash (OpenRouter)",
   },
   google: {
     envKeys: ["GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
-    defaultModel: "gemini-2.0-flash",
-    label: "Gemini 2.0 Flash",
+    defaultModel: "gemini-3.8-flash",
+    label: "Gemini 3.8 Flash",
   },
   anthropic: {
     envKeys: ["ANTHROPIC_API_KEY"],
