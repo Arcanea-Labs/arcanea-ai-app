@@ -82,16 +82,18 @@
     active = "",
     branch = 0,
     lastFocus = null,
-    toastTimer,
-    stored = true;
+    toastTimer;
   const prefix = "arcanea.bridge.1.",
-    memory = new Map();
+    memory = new Map(),
+    storageFailures = new Set();
   function read(k) {
     if (memory.has(k)) return memory.get(k);
     try {
-      return localStorage.getItem(prefix + k) || "";
+      const value = localStorage.getItem(prefix + k) || "";
+      storageFailures.delete(k);
+      return value;
     } catch {
-      stored = false;
+      storageFailures.add(k);
       return "";
     }
   }
@@ -100,11 +102,12 @@
     try {
       if (value) localStorage.setItem(prefix + k, value);
       else localStorage.removeItem(prefix + k);
-      stored = true;
+      storageFailures.delete(k);
     } catch {
-      stored = false;
+      storageFailures.add(k);
     }
     updateSaved();
+    return !storageFailures.has(k);
   }
   const saved = (i) => read("pin." + i) === "1";
   const key = (i, b) => "draft." + i + "." + b;
@@ -497,7 +500,7 @@
         (isBook ? "My notebook" : "Editions") +
         '</h2><p class="b-muted">' +
         (isBook
-          ? stored
+          ? storageFailures.size === 0
             ? "Saved only in this browser. Export your writing to keep a copy."
             : "Storage unavailable. Export before closing."
           : "Each work has one proposed edition. No sales or reservations.") +
@@ -538,12 +541,12 @@
     const field = $("#response"),
       status = $("#draft-status");
     field.value = read(k);
-    status.textContent = stored
+    status.textContent = !storageFailures.has(k)
       ? "Autosaves in this browser."
       : "Session only. Export before closing.";
     field.oninput = () => {
-      write(k, field.value);
-      status.textContent = stored
+      const didStore = write(k, field.value);
+      status.textContent = didStore
         ? "Saved on this device."
         : "Session only. Export before closing.";
     };
@@ -646,9 +649,9 @@
     $(target).scrollIntoView();
   }
   function pin() {
-    write("pin." + index, saved(index) ? "" : "1");
+    const didStore = write("pin." + index, saved(index) ? "" : "1");
     note(
-      stored
+      didStore
         ? saved(index)
           ? "Saved in your notebook"
           : "Removed from saved works"
