@@ -47,7 +47,8 @@ function download(name, text, type) {
 }
 // The sealed record keeps the first title. The author can still rename the book.
 const bookTitle = () => book.studio.cover.title || book.title;
-const fileName = () => bookTitle().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'book';
+// Only the file name is shortened. A long title itself is the author's text, so it is never cut.
+const fileName = () => bookTitle().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 80).replace(/^-|-$/g, '') || 'book';
 
 // ── Storage on this device ──────────────────────────────────────────
 // core/keep.js decides what may be replaced, so two tabs on one book never erase each other.
@@ -213,20 +214,20 @@ async function openFiles(files, handle = null) {
   }
   list.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   const chapters = [];
-  let named = '', author = '';
+  let named = '', author = '', joined = false;
   for (const file of list) {
     if (file.size > 60e6) throw Error(`${file.name} is too large to open here.`);
-    const parts = await readFile(file.name, await file.arrayBuffer()), book = (parts.book || file.name.replace(/\.\w+$/, '').replace(/_+/g, ' ')).slice(0, 60);
+    const parts = await readFile(file.name, await file.arrayBuffer()), book = (parts.book || file.name.replace(/\.\w+$/, '').replace(/_+/g, ' '));
     named ||= parts.book; author ||= parts.author;
     // Several files are the books of a series, or one chapter each when they have no headings.
     if (list.length > 1) for (const p of parts) p.title = parts.length === 1 ? book : `${book}: ${p.title}`;
-    chapters.push(...parts);
+    chapters.push(...parts); joined ||= parts.joined;
   }
   if (!chapters.length) throw Error('No text found in that file.');
   const next = create(list.length === 1 ? named || list[0].name.replace(/\.\w+$/, '') : 'Untitled series', chapters.map(c => c.text));
   next.studio = { titles: chapters.map(c => c.title), world: { author } };
   begin(next);
-  const told = [chapters.some(c => c.early) && 'The text above your first heading is kept as a chapter called "Opening".', chapters.some(c => hasItalics(c.text)) && 'Italics show as *asterisks* here and turn back into italics when you save.'].filter(Boolean);
+  const told = [chapters.some(c => c.early) && 'The text above your first heading is kept as a chapter called "Opening".', joined && 'Lines cut at a fixed width are joined into whole paragraphs.', chapters.some(c => hasItalics(c.text)) && 'Italics show as *asterisks* here and turn back into italics when you save.'].filter(Boolean);
   if (told.length) say(told.join(' '));
 }
 $('file').addEventListener('change', attempt(async e => { await openFiles(e.target.files); e.target.value = ''; }));
@@ -277,7 +278,7 @@ $('home').onclick = async () => {
 $('mode').innerHTML = Object.entries(MODES).map(([k, m]) => `<option value="${k}">${{ own: 'only ask questions', edit: 'suggest small edits', draft: 'draft passages' }[k]}</option>`).join('');
 $('mode').onchange = () => { studio().mode = $('mode').value; save(); draw(); say(MODES[studio().mode].label + '. AI suggestions outside this rule are refused.'); };
 // Titles are kept while typing, because a closing tab never tells a field that it was left.
-$('title').oninput = () => { studio().cover.title = $('title').value.trim().slice(0, 120); document.title = `${bookTitle()}, Author Studio`; save(); };
+$('title').oninput = () => { studio().cover.title = $('title').value.trim(); document.title = `${bookTitle()}, Author Studio`; save(); };
 $('title').onchange = () => { $('title').value = bookTitle(); };
 const keepCopy = () => { commit(); download(`${fileName()}.book.json`, JSON.stringify(book, null, 2) + '\n', 'application/json'); };
 const saveWord = (withNotes = true) => {
@@ -309,7 +310,8 @@ function commit() {
   if (!text.trim()) { say('A chapter needs at least one word. Your last saved text is kept.'); return false; }
   view = authorEdit(book, at, text, AUTHOR, view);
   save();
-  if (forgets && held.fresh) { held.fresh = false; say(KEEP_A_COPY, true); }
+  // A save that fails now matters more than what may happen in a week, so its warning is not replaced.
+  if (forgets && held.fresh && !held.failed) { held.fresh = false; say(KEEP_A_COPY, true); }
   return true;
 }
 // The key every writer knows. It puts the marks around the selection, or takes them away.
@@ -333,7 +335,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) flush
 addEventListener('pageshow', e => { if (e.persisted) catchUp(); });
 // Two windows side by side: save at once when the author turns to the other one.
 addEventListener('blur', attempt(() => { commit(); if (unsaved(held)) persist(); }));
-$('heading').addEventListener('input', () => { studio().titles[at - 1] = $('heading').textContent.trim().slice(0, 120) || `Chapter ${at}`; save(); });
+$('heading').addEventListener('input', () => { studio().titles[at - 1] = $('heading').textContent.trim() || `Chapter ${at}`; save(); });
 $('heading').addEventListener('blur', drawChapters);
 $('heading').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); page.focus(); } });
 function goTo(chapter, quote, place) {
