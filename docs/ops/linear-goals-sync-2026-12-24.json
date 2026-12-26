@@ -1,0 +1,256 @@
+{
+  "schema": "starlight.linear-goals-sync.v1",
+  "generatedAt": "2026-12-24T03:05:00Z",
+  "generatedBy": "antigravity",
+  "note": "LINEAR_API_KEY and Linear MCP are not mounted in this session. Zero Linear IDs invented. Import via authenticated Claude/script once ready; GitHub Milestones #3-#6 on Arcanea-Labs/arcanea-ai-app remain live authoritative tracker.",
+  "githubRepo": "Arcanea-Labs/arcanea-ai-app",
+  "cycles": [
+    {
+      "name": "Q1-2027 · M1: 3-Second Front Door & Key-Free Magic",
+      "githubMilestone": 3,
+      "dueDate": "2027-01-31",
+      "goal": "One logo, plain headline, 7 story chapters, SSR SEO, key-free /begin, zero expired/broken claims.",
+      "items": [
+        {
+          "github": 872,
+          "type": "pr",
+          "status": "merged",
+          "priority": "P0",
+          "title": "Plain headline, one logo, Three Gates artwork"
+        },
+        {
+          "github": 855,
+          "type": "pr",
+          "status": "merged",
+          "priority": "P0",
+          "title": "Cloudflare Web Analytics (DNT/GPC gated)"
+        },
+        {
+          "github": 873,
+          "type": "issue",
+          "status": "pr-in-progress",
+          "priority": "P0",
+          "title": "Archive expired challenges & remove $12,200 prize/on-chain claims"
+        },
+        {
+          "github": 780,
+          "type": "issue",
+          "status": "in-progress",
+          "priority": "P0",
+          "title": "Upgrade retiring gemini-2.5-* runtime models"
+        },
+        {
+          "github": 871,
+          "type": "pr",
+          "status": "draft",
+          "priority": "P1",
+          "title": "Rebase 7-chapter homepage story onto #872"
+        },
+        {
+          "github": 868,
+          "type": "pr",
+          "status": "draft-conflict",
+          "priority": "P1",
+          "title": "Rebase key-free /begin onboarding onto #872"
+        },
+        {
+          "github": 858,
+          "type": "pr",
+          "status": "draft",
+          "priority": "P1",
+          "title": "SSR homepage answer block & expanded llms.txt"
+        },
+        {
+          "github": 881,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "AX cleanup: brand-context.json, unified JSON-LD @graph, single robots.ts"
+        },
+        {
+          "github": 883,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "Reconcile MASTER_PLAN.md, TASTE.md, DESIGN.md & MoR payment plan"
+        },
+        {
+          "github": 223,
+          "type": "issue",
+          "status": "open",
+          "priority": "P0",
+          "title": "Attach arcanea.ai/www.arcanea.ai to canonical Vercel project"
+        },
+        {
+          "github": 514,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "Fix anonymous /api/waitlist 401"
+        },
+        {
+          "github": 641,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "Homepage <main> landmark & skip-link focus"
+        }
+      ]
+    },
+    {
+      "name": "Q1-2027 · M2: First Dollar Checkout & Editions",
+      "githubMilestone": 4,
+      "dueDate": "2027-02-15",
+      "goal": "Unblock checkout after Polar denial of arcanea (Whop immediate + Paddle SaaS + Stripe post-freeze; no Lemon Squeezy).",
+      "items": [
+        {
+          "github": 859,
+          "type": "pr",
+          "status": "on-hold",
+          "priority": "P0",
+          "owner": "Frank",
+          "title": "Decision: payment rail replacement (Polar denied arcanea)"
+        },
+        {
+          "github": 856,
+          "type": "pr",
+          "status": "human-gate",
+          "priority": "P0",
+          "owner": "Frank",
+          "title": "30-day refund policy & Terms alignment"
+        },
+        {
+          "github": 860,
+          "type": "pr",
+          "status": "human-gate",
+          "priority": "P1",
+          "owner": "Frank",
+          "title": "Subscription prices & credit packs"
+        },
+        {
+          "github": 864,
+          "type": "pr",
+          "status": "human-gate",
+          "priority": "P1",
+          "owner": "Frank",
+          "title": "Premium editions shop, entitlements ledger & certificates"
+        },
+        {
+          "github": 754,
+          "type": "issue",
+          "status": "open",
+          "priority": "P0",
+          "title": "Genesis collector edition #1 end-to-end verification"
+        },
+        {
+          "github": 758,
+          "type": "issue",
+          "status": "open",
+          "priority": "P0",
+          "title": "Test-purchase entitlement & download verification"
+        },
+        {
+          "github": 720,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "Harden legacy Stripe webhook & payments mirror"
+        },
+        {
+          "github": 722,
+          "type": "issue",
+          "status": "open",
+          "priority": "P2",
+          "title": "viewer.v1 authenticated plan and offers endpoint"
+        }
+      ]
+    },
+    {
+      "name": "Q1-2027 · M3: Author Studio + Living World Graph",
+      "githubMilestone": 5,
+      "dueDate": "2027-02-28",
+      "goal": "Pair live /author-studio (#876/#878/#880) with owner-scoped Postgres World Graph & continuity reports.",
+      "items": [
+        {
+          "github": 724,
+          "type": "issue",
+          "status": "open",
+          "priority": "P0",
+          "owner": "Frank",
+          "title": "Apply P0 security migration (definer search_path + anon profiles RLS)"
+        },
+        {
+          "github": 702,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "Restore clean Supabase empty-DB preview replay"
+        },
+        {
+          "github": 642,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "Canon-aware world studio + exported continuity report"
+        },
+        {
+          "github": 777,
+          "type": "issue",
+          "status": "open",
+          "priority": "P2",
+          "title": "Narrative intelligence & continuity planner"
+        },
+        {
+          "github": 802,
+          "type": "issue",
+          "status": "open",
+          "priority": "P2",
+          "title": "Academy Foundation Gate spellbook path"
+        }
+      ]
+    },
+    {
+      "name": "Q1-2027 · M4: Arcanea MCP v1 (TASTE Scorer) & Domain Focus",
+      "githubMilestone": 6,
+      "dueDate": "2027-03-31",
+      "goal": "Publish one canonical Arcanea MCP package leading with Gemini TASTE scorer; remove MUAPI SPOF; consolidate portal domains.",
+      "items": [
+        {
+          "github": 882,
+          "type": "issue",
+          "status": "open",
+          "priority": "P1",
+          "title": "Remove MUAPI SPOF + persistent Supabase /api/mcp OAuth"
+        },
+        {
+          "github": 671,
+          "type": "issue",
+          "status": "open",
+          "priority": "P2",
+          "title": "Signed playback for private generated video"
+        },
+        {
+          "github": 697,
+          "type": "issue",
+          "status": "open",
+          "priority": "P2",
+          "title": "Firstlight 02 review exhibition"
+        },
+        {
+          "github": 699,
+          "type": "issue",
+          "status": "open",
+          "priority": "P2",
+          "title": "Gentle Powers provenance-linked prompt collection"
+        },
+        {
+          "github": 759,
+          "type": "issue",
+          "status": "parked",
+          "priority": "P2",
+          "title": "Optional token mechanics offline qualification (parked)"
+        }
+      ]
+    }
+  ]
+}
