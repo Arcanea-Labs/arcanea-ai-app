@@ -89,7 +89,7 @@ export interface ChallengeReward {
   title?: string;
   spellUnlock?: string;
   badge?: string;
-  tokenReward?: number; // Smart contract reward
+  tokenReward?: number;
 }
 
 export interface Challenge {
@@ -126,8 +126,8 @@ export interface Challenge {
   teamRequired: boolean;
   maxTeamSize: number;
 
-  // Stats
-  prizePool: number;
+  // Optional display stats (only set for verified live events)
+  prizePool?: number;
 
   // Visual
   bannerGradient: string;
