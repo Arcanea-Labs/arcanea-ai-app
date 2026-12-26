@@ -229,7 +229,7 @@ export default function TermsPage() {
               "You agree to pay all applicable fees as described at the time of purchase",
               "Subscriptions renew automatically unless cancelled before the renewal date",
               "You may cancel your subscription at any time from your account settings. Cancellation takes effect at the end of the current billing period",
-              "Refunds are handled on a case-by-case basis. Contact us if you believe a refund is warranted",
+              "Paid plans will carry a 30-day no-questions refund on the first paid period through the merchant of record named at checkout. The /refund page explains how to ask.",
               "We reserve the right to change pricing with 30 days' notice before the change takes effect",
             ]}
           />
