@@ -50,7 +50,7 @@ export interface ExecuteAgentParams {
 const PROVIDERS: Record<string, { envKeys: string[]; defaultModel: string }> = {
   google: {
     envKeys: ["GOOGLE_GENERATIVE_AI_API_KEY", "GEMINI_API_KEY"],
-    defaultModel: "gemini-2.0-flash",
+    defaultModel: "gemini-3.8-flash",
   },
   anthropic: {
     envKeys: ["ANTHROPIC_API_KEY"],

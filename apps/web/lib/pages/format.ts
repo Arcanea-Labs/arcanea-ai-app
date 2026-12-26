@@ -60,7 +60,7 @@ function pickModel(): PageModel | null {
   const google =
     process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GEMINI_API_KEY;
   if (google) {
-    const modelId = "gemini-2.0-flash";
+    const modelId = "gemini-3.8-flash";
     return {
       model: createGoogleGenerativeAI({ apiKey: google })(modelId),
       modelId,

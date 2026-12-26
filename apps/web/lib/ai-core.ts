@@ -5,8 +5,12 @@
  * Unified interface for Gemini AI interactions using AI SDK
  */
 
-import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import { generateText, streamText as aiStreamText, type LanguageModel } from 'ai';
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import {
+  generateText,
+  streamText as aiStreamText,
+  type LanguageModel,
+} from "ai";
 
 interface GeminiConfig {
   apiKey?: string;
@@ -38,14 +42,14 @@ export function createGeminiChatProvider(config: GeminiConfig) {
   const apiKey = config.apiKey || process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    throw new Error('GEMINI_API_KEY is required');
+    throw new Error("GEMINI_API_KEY is required");
   }
 
   const google = createGoogleGenerativeAI({
     apiKey,
   });
 
-  const modelName = config.model || 'gemini-2.0-flash-exp';
+  const modelName = config.model || "gemini-3.8-flash";
   const model = google(modelName) as unknown as LanguageModel;
 
   const defaultConfig = {
@@ -54,20 +58,24 @@ export function createGeminiChatProvider(config: GeminiConfig) {
   };
 
   return {
-    async chat(prompt: string, options: ChatOptions = {}): Promise<ChatResponse> {
+    async chat(
+      prompt: string,
+      options: ChatOptions = {},
+    ): Promise<ChatResponse> {
       // Build messages from history
-      const messages: Array<{ role: 'user' | 'assistant'; content: string }> = [];
+      const messages: Array<{ role: "user" | "assistant"; content: string }> =
+        [];
 
       if (options.history) {
         for (const msg of options.history) {
           messages.push({
-            role: msg.role === 'model' ? 'assistant' : 'user',
-            content: msg.parts.map(p => p.text).join(''),
+            role: msg.role === "model" ? "assistant" : "user",
+            content: msg.parts.map((p) => p.text).join(""),
           });
         }
       }
 
-      messages.push({ role: 'user', content: prompt });
+      messages.push({ role: "user", content: prompt });
 
       const result = await generateText({
         model,
@@ -78,9 +86,11 @@ export function createGeminiChatProvider(config: GeminiConfig) {
       });
 
       // Handle both V1 and V2 SDK usage property names
-      const usage = result.usage as unknown as Record<string, number> | undefined;
+      const usage = result.usage as unknown as
+        Record<string, number> | undefined;
       const promptTokens = usage?.promptTokens ?? usage?.inputTokens ?? 0;
-      const completionTokens = usage?.completionTokens ?? usage?.outputTokens ?? 0;
+      const completionTokens =
+        usage?.completionTokens ?? usage?.outputTokens ?? 0;
 
       return {
         text: result.text,
@@ -89,24 +99,25 @@ export function createGeminiChatProvider(config: GeminiConfig) {
           completionTokens,
           totalTokens: promptTokens + completionTokens,
         },
-        finishReason: result.finishReason || 'stop',
+        finishReason: result.finishReason || "stop",
       };
     },
 
     streamText(prompt: string, options: ChatOptions = {}) {
       // Build messages from history
-      const messages: Array<{ role: 'user' | 'assistant'; content: string }> = [];
+      const messages: Array<{ role: "user" | "assistant"; content: string }> =
+        [];
 
       if (options.history) {
         for (const msg of options.history) {
           messages.push({
-            role: msg.role === 'model' ? 'assistant' : 'user',
-            content: msg.parts.map(p => p.text).join(''),
+            role: msg.role === "model" ? "assistant" : "user",
+            content: msg.parts.map((p) => p.text).join(""),
           });
         }
       }
 
-      messages.push({ role: 'user', content: prompt });
+      messages.push({ role: "user", content: prompt });
 
       const result = aiStreamText({
         model,
@@ -125,7 +136,7 @@ export function createGeminiChatProvider(config: GeminiConfig) {
  * Image Generation Types
  */
 interface ImageGenerationOptions {
-  aspectRatio?: '1:1' | '16:9' | '9:16' | '4:3' | '3:4';
+  aspectRatio?: "1:1" | "16:9" | "9:16" | "4:3" | "3:4";
   numberOfImages?: number;
   negativePrompt?: string;
 }
@@ -149,41 +160,54 @@ export function createImagenProvider(config: { apiKey?: string } = {}) {
   const apiKey = config.apiKey || process.env.GEMINI_API_KEY;
 
   return {
-    async generateImage(prompt: string, options: ImageGenerationOptions = {}): Promise<GeneratedImage> {
+    async generateImage(
+      prompt: string,
+      options: ImageGenerationOptions = {},
+    ): Promise<GeneratedImage> {
       // Stub implementation - returns placeholder
-      console.warn('Imagen Provider is a STUB - connect to Gemini 2.5 Flash Image (Nano Banana)');
+      console.warn(
+        "Imagen Provider is a STUB - connect to Gemini 2.5 Flash Image (Nano Banana)",
+      );
       return {
         id: `stub-${Date.now()}`,
-        url: 'https://placehold.co/1024x1024/1a2332/e6eefc?text=Imagen+Stub',
+        url: "https://placehold.co/1024x1024/1a2332/e6eefc?text=Imagen+Stub",
         metadata: {
           cost: 0,
-          model: 'imagen-3-stub',
+          model: "imagen-3-stub",
           prompt,
         },
       };
     },
 
-    async editImage(imageUrl: string, prompt: string, options: ImageGenerationOptions = {}): Promise<GeneratedImage> {
-      console.warn('Imagen Edit is a STUB');
+    async editImage(
+      imageUrl: string,
+      prompt: string,
+      options: ImageGenerationOptions = {},
+    ): Promise<GeneratedImage> {
+      console.warn("Imagen Edit is a STUB");
       return {
         id: `stub-edit-${Date.now()}`,
-        url: 'https://placehold.co/1024x1024/1a2332/e6eefc?text=Edited+Image+Stub',
+        url: "https://placehold.co/1024x1024/1a2332/e6eefc?text=Edited+Image+Stub",
         metadata: {
           cost: 0,
-          model: 'imagen-3-stub',
+          model: "imagen-3-stub",
           prompt,
         },
       };
     },
 
-    async generateVariations(prompt: string, count: number, options: ImageGenerationOptions = {}): Promise<GeneratedImage[]> {
-      console.warn('Imagen Variations is a STUB');
+    async generateVariations(
+      prompt: string,
+      count: number,
+      options: ImageGenerationOptions = {},
+    ): Promise<GeneratedImage[]> {
+      console.warn("Imagen Variations is a STUB");
       return Array.from({ length: count }, (_, i) => ({
         id: `stub-var-${Date.now()}-${i}`,
-        url: 'https://placehold.co/1024x1024/1a2332/e6eefc?text=Variation+Stub',
+        url: "https://placehold.co/1024x1024/1a2332/e6eefc?text=Variation+Stub",
         metadata: {
           cost: 0,
-          model: 'imagen-3-stub',
+          model: "imagen-3-stub",
           prompt,
         },
       }));
@@ -196,23 +220,23 @@ export function createImagenProvider(config: { apiKey?: string } = {}) {
  */
 interface VideoGenerationOptions {
   duration?: number;
-  resolution?: '480p' | '720p' | '1080p';
+  resolution?: "480p" | "720p" | "1080p";
   fps?: 24 | 30 | 60;
   style?: string;
   mood?: string;
-  cameraMovement?: 'static' | 'pan' | 'zoom' | 'tracking' | 'dolly' | 'crane';
-  pacing?: 'slow' | 'medium' | 'fast';
+  cameraMovement?: "static" | "pan" | "zoom" | "tracking" | "dolly" | "crane";
+  pacing?: "slow" | "medium" | "fast";
   includeAudio?: boolean;
-  audioStyle?: 'ambient' | 'cinematic' | 'upbeat' | 'dramatic';
-  quality?: 'standard' | 'high';
-  academyTheme?: 'atlantean' | 'draconic' | 'creation-light';
-  aspectRatio?: '16:9' | '9:16';
+  audioStyle?: "ambient" | "cinematic" | "upbeat" | "dramatic";
+  quality?: "standard" | "high";
+  academyTheme?: "atlantean" | "draconic" | "creation-light";
+  aspectRatio?: "16:9" | "9:16";
   imageUrl?: string;
 }
 
 interface GeneratedVideo {
   id: string;
-  status: 'pending' | 'generating' | 'completed' | 'failed';
+  status: "pending" | "generating" | "completed" | "failed";
   url?: string;
   prompt: string;
   cost: number;
@@ -232,36 +256,43 @@ export function createVeoProvider(config: { apiKey?: string } = {}) {
   const apiKey = config.apiKey || process.env.GEMINI_API_KEY;
 
   return {
-    async generateVideo(prompt: string, options: VideoGenerationOptions = {}): Promise<GeneratedVideo> {
+    async generateVideo(
+      prompt: string,
+      options: VideoGenerationOptions = {},
+    ): Promise<GeneratedVideo> {
       // Stub implementation
-      console.warn('Veo Provider is a STUB - connect to Veo 3.1 API');
+      console.warn("Veo Provider is a STUB - connect to Veo 3.1 API");
       return {
         id: `veo-stub-${Date.now()}`,
-        status: 'completed',
-        url: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4',
+        status: "completed",
+        url: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
         prompt,
         cost: 0,
         estimatedCompletionTime: new Date(),
         metadata: {
           duration: options.duration || 5,
-          resolution: options.resolution || '720p',
+          resolution: options.resolution || "720p",
           fps: options.fps || 24,
         },
       };
     },
 
-    async generateFromImage(imageUrl: string, prompt: string, options: VideoGenerationOptions = {}): Promise<GeneratedVideo> {
-      console.warn('Veo Image-to-Video is a STUB');
+    async generateFromImage(
+      imageUrl: string,
+      prompt: string,
+      options: VideoGenerationOptions = {},
+    ): Promise<GeneratedVideo> {
+      console.warn("Veo Image-to-Video is a STUB");
       return {
         id: `veo-i2v-stub-${Date.now()}`,
-        status: 'completed',
-        url: 'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4',
+        status: "completed",
+        url: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
         prompt,
         cost: 0,
         estimatedCompletionTime: new Date(),
         metadata: {
           duration: options.duration || 5,
-          resolution: options.resolution || '720p',
+          resolution: options.resolution || "720p",
           fps: options.fps || 24,
         },
       };
@@ -287,8 +318,8 @@ export function createStreamResponse(stream: AsyncIterable<string>): Response {
 
   return new Response(readable, {
     headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Transfer-Encoding': 'chunked',
+      "Content-Type": "text/plain; charset=utf-8",
+      "Transfer-Encoding": "chunked",
     },
   });
 }

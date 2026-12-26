@@ -43,6 +43,10 @@ export function claudeSupportsServerFallback(modelId: string): boolean {
   return /^claude-(?:opus-5(?:-5)?|sonnet-5-5|fable-5-1)$/.test(modelId);
 }
 
+export const DEFAULT_GEMINI_FLASH_MODEL = "gemini-3.8-flash";
+export const DEFAULT_OPENROUTER_GEMINI_FLASH_MODEL = "google/gemini-3.8-flash";
+export const DEFAULT_GEMINI_PRO_MODEL = "gemini-3.1-pro-preview";
+
 export const GATEWAY_MODELS: Record<string, GatewayModel> = {
   "arcanea-opus": {
     provider: "anthropic",
@@ -66,13 +70,13 @@ export const GATEWAY_MODELS: Record<string, GatewayModel> = {
   },
   "arcanea-gemini-pro": {
     provider: "google",
-    modelId: "gemini-3.1-pro-preview",
+    modelId: DEFAULT_GEMINI_PRO_MODEL,
     label: "Gemini 3.1 Pro",
   },
   "arcanea-gemini-flash": {
     provider: "google",
-    modelId: "gemini-2.5-flash",
-    label: "Gemini 2.5 Flash",
+    modelId: DEFAULT_GEMINI_FLASH_MODEL,
+    label: "Gemini 3.8 Flash",
   },
   "arcanea-grok": { provider: "xai", modelId: "grok-4.20", label: "Grok 4.2" },
   "arcanea-deepseek-r1": {
