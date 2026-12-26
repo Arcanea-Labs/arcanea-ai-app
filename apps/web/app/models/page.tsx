@@ -20,6 +20,7 @@ import {
 import ModelExplorer from "./model-explorer";
 import { ModelComparator } from "./model-comparator";
 import { DataProvenance } from "./data-provenance";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const revalidate = 3600;
 
@@ -47,6 +48,7 @@ export const metadata: Metadata = {
     "Arcanea Gate resonance",
   ],
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     url: "https://www.arcanea.ai/models",
     title:
       "AI Model Arena | Arcanea — Worldbuilding & High Fantasy Intelligence",

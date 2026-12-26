@@ -26,6 +26,7 @@ import {
 } from "../../../../lib/content";
 import { ReadingTracker } from "../../reading-tracker";
 import { ReadingCompanion } from "@/components/lumina/lumina-bubble";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 interface Props {
   params: Promise<{ collection: string; text: string }>;
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${text.frontmatter.title} | Library of Arcanea`,
     description: text.frontmatter.excerpt,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${text.frontmatter.title} | Library of Arcanea`,
       description: text.frontmatter.excerpt,
     },

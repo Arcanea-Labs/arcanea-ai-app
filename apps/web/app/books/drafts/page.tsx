@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import matter from "gray-matter";
 import { getBookRoot } from "@/lib/content/book-path";
 import { isBookPublic } from "@/lib/content/book-visibility";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description:
     "Read books as they are forged. Live drafts from the Arcanea Open Library.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Drafts — Arcanea Open Library",
     description:
       "Books being written in the open. Read the first chapters as they land.",

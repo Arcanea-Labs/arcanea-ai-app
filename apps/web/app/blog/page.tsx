@@ -2,12 +2,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { BLOG_POSTS, BLOG_CATEGORIES } from "@/lib/blog-data";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Blog — Arcanea Intelligence",
   description:
     "Insights on AI-native creation, world-building frameworks, and the future of creative intelligence.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Blog — Arcanea Intelligence",
     description:
       "Insights on AI-native creation, world-building frameworks, and the future of creative intelligence.",
@@ -251,8 +253,7 @@ export default function BlogPage() {
 
               <p className="text-text-secondary font-body text-lg max-w-2xl mb-8">
                 Discover tutorials, platform updates, and creative insights.
-                Level up your practice with wisdom from the Arcanea
-                universe.
+                Level up your practice with wisdom from the Arcanea universe.
               </p>
 
               <div className="flex flex-wrap gap-4">
@@ -284,7 +285,9 @@ export default function BlogPage() {
                 <span className="text-sm font-sans">{category.label}</span>
                 <span
                   className={`text-xs font-mono px-2 py-0.5 rounded-full ${
-                    category.id === "all" ? "bg-brand-primary/20" : "bg-white/[0.04]"
+                    category.id === "all"
+                      ? "bg-brand-primary/20"
+                      : "bg-white/[0.04]"
                   }`}
                 >
                   {category.count}
@@ -454,20 +457,39 @@ export default function BlogPage() {
 
         {/* Pagination */}
         <section className="mt-12">
-          <nav className="flex justify-center items-center gap-2" aria-label="Blog pagination">
-            <button aria-label="Previous page" className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all">
+          <nav
+            className="flex justify-center items-center gap-2"
+            aria-label="Blog pagination"
+          >
+            <button
+              aria-label="Previous page"
+              className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all"
+            >
               <Icons.ChevronLeft />
             </button>
-            <button aria-label="Page 1" aria-current="page" className="w-10 h-10 rounded-lg bg-brand-primary/20 text-brand-primary font-mono text-sm">
+            <button
+              aria-label="Page 1"
+              aria-current="page"
+              className="w-10 h-10 rounded-lg bg-brand-primary/20 text-brand-primary font-mono text-sm"
+            >
               1
             </button>
-            <button aria-label="Page 2" className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all">
+            <button
+              aria-label="Page 2"
+              className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all"
+            >
               2
             </button>
-            <button aria-label="Page 3" className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all">
+            <button
+              aria-label="Page 3"
+              className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all"
+            >
               3
             </button>
-            <button aria-label="Next page" className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all">
+            <button
+              aria-label="Next page"
+              className="p-2 rounded-lg card-3d liquid-glass border border-white/[0.06] text-text-muted hover:border-crystal/30 hover:text-crystal transition-all"
+            >
               <Icons.ChevronRight />
             </button>
           </nav>

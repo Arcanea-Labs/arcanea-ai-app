@@ -9,12 +9,14 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { LibraryExperience } from "../library-experience";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Luminor Codex | Library",
   description:
     "Step into the Arcanea Library, meet the Remembering Luminor, and explore the interactive codex of living lore.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Luminor Codex | Library",
     description:
       "Step into the Arcanea Library, meet the Remembering Luminor, and explore the interactive codex of living lore.",
