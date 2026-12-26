@@ -162,6 +162,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               },
               creator: {
                 "@type": "Organization",
+                "@id": "https://www.arcanea.ai/#organization",
                 name: "Arcanea",
                 url: "https://www.arcanea.ai",
                 founder: {
