@@ -1,0 +1,62 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "reducedMotion": true,
+    "initial": 542626,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.005254, null]
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "reducedMotion": true,
+    "initial": 688938,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.02112, null]
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "reducedMotion": true,
+    "initial": 714018,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.009772, null]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "reducedMotion": true,
+    "initial": 744474,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.010173, null]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "reducedMotion": false,
+    "initial": 744474,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.01405, null]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "reducedMotion": false,
+    "initial": 744474,
+    "plates": 12,
+    "errors": [],
+    "support": ["probably", "probably"],
+    "film": [4, 48, 1.016099, null]
+  }
+]

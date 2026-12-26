@@ -64,6 +64,37 @@ export default async function GalleryPage() {
           </div>
         </div>
       </section>
+      <section
+        className={wonderStyles.galleryFeature}
+        aria-labelledby="hope-2126"
+      >
+        <div className={wonderStyles.galleryFeatureArt}>
+          <Image
+            className={wonderStyles.cardImage}
+            src="/exhibitions/hope-2126/bridge/01.webp"
+            alt="A ferry carries a flowering pear tree beneath a sky-whale."
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 100vw, 50vw"
+          />
+        </div>
+        <div className={wonderStyles.galleryFeatureCopy}>
+          <p className={wonderStyles.eyebrow}>Arcanea 2126 · Free exhibition</p>
+          <h2 id="hope-2126">Galleries of Hope</h2>
+          <p>
+            The sky-whales got their migration route back. A nurse lost
+            seventeen minutes of sleep. Follow both sides of the vote through
+            twelve paintings.
+          </p>
+          <Link
+            prefetch={false}
+            className={`${wonderStyles.action} ${wonderStyles.primary}`}
+            href="/gallery/galleries-of-hope/what-the-bridge-held"
+          >
+            Enter the exhibition
+          </Link>
+        </div>
+      </section>
       <CollectionRibbon />
       <div className={styles.wrap}>
         <Link
