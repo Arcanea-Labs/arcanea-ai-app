@@ -19,7 +19,7 @@ test("Model Registry contains expected image and video models with required fiel
   const defaultModel = getModel(DEFAULT_IMAGE_MODEL_ID);
   assert.ok(defaultModel);
   assert.equal(defaultModel.id, "gemini-3.1-flash-image");
-  assert.equal(defaultModel.gatewayId, "google/gemini-3.1-flash-image-preview");
+  assert.equal(defaultModel.gatewayId, "google/gemini-3.1-flash-image");
   assert.equal(defaultModel.isPlaceholderPrice, true);
   assert.equal(defaultModel.inputs.prompt, true);
   assert.ok(Array.isArray(defaultModel.inputs.aspectRatio));
@@ -40,7 +40,7 @@ test("Model Registry contains expected image and video models with required fiel
 
   const fallbacks = getGatewayFallbackChain("gpt-image-2");
   assert.ok(Array.isArray(fallbacks));
-  assert.ok(fallbacks.includes("google/gemini-3.1-flash-image-preview"));
+  assert.ok(fallbacks.includes("google/gemini-3.1-flash-image"));
 });
 
 test("MediaStore handles Starlight Media Platform and fails closed on private upload or promotion errors", async () => {
@@ -183,10 +183,7 @@ test("generateImages and resumeImages support AI Gateway provider with credentia
     assert.ok(capturedHeaders);
     assert.equal(
       capturedHeaders["x-gateway-models"],
-      JSON.stringify([
-        "google/gemini-3.1-flash-image-preview",
-        "bfl/flux-2-pro",
-      ]),
+      JSON.stringify(["google/gemini-3.1-flash-image", "bfl/flux-2-pro"]),
     );
 
     const resumed = await resumeImages(

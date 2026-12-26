@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
     let sendTemperature = true;
     if (googleKey) {
       const google = createGoogleGenerativeAI({ apiKey: googleKey });
-      model = google("gemini-2.0-flash");
+      model = google("gemini-3.8-flash");
     } else if (anthropicKey) {
       const anthropic = createAnthropic({ apiKey: anthropicKey });
       modelId = "claude-sonnet-5-5";
