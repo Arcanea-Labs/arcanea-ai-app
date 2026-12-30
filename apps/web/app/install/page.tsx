@@ -332,7 +332,7 @@ export default function InstallPage() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(127,255,212,0.04),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(255,215,0,0.03),transparent_50%)]" />
         </div>
 
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* ── Hero ─────────────────────────────────────────────────── */}
           <section className="mb-16">
             <m.div
@@ -517,7 +517,7 @@ export default function InstallPage() {
               })}
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </MotionProvider>
   );

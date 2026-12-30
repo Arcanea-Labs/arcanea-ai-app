@@ -979,7 +979,7 @@ function RoomSession({
           : "Speaking";
 
   return (
-    <main
+    <div
       className="relative w-full h-full grid place-items-center cursor-default"
       onClick={(e) => {
         if ((e.target as HTMLElement).closest("[data-ignore-click]")) return;
@@ -1505,6 +1505,6 @@ function RoomSession({
           <div>via={viaClap ? "clap-daemon" : "direct"}</div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

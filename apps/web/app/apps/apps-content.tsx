@@ -52,7 +52,8 @@ const PRODUCTION_STACKS = [
     name: "Game studio sprint",
     promise: "World bible to playable prototype without losing canon.",
     apps: ["Claude Code", "Codex", "Godot", "Vercel", "GitHub"],
-    route: "/games",
+    route:
+      "/chat?prompt=Plan%20a%20playable%20game%20prototype%20from%20my%20world%3A%20core%20loop%2C%20first%20level%20and%20asset%20list.",
   },
   {
     name: "Music release room",

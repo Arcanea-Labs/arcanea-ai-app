@@ -300,7 +300,7 @@ export default function VibeGodsPage() {
         <div className="absolute inset-0 opacity-30 bg-[radial-gradient(ellipse_at_top_right,rgba(255,107,53,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(120,166,255,0.08),transparent_55%)]" />
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header */}
         <section className="mb-12">
           <Link
@@ -420,7 +420,7 @@ export default function VibeGodsPage() {
             </button>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

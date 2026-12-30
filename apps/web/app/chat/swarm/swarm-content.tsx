@@ -110,7 +110,7 @@ export default function SwarmChatContent() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <main className="min-h-screen bg-[var(--arc-cosmic-void)] text-white/90">
+      <div className="min-h-screen bg-[var(--arc-cosmic-void)] text-white/90">
         <div className="mx-auto max-w-[960px] px-4 sm:px-6 pb-40 pt-8 sm:pt-10">
           <Header
             onClear={handleClearSession}
@@ -236,7 +236,7 @@ export default function SwarmChatContent() {
             </m.div>
           </form>
         </div>
-      </main>
+      </div>
     </LazyMotion>
   );
 }

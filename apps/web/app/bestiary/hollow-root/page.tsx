@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function HollowRoot() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <Link href="/bestiary" className={styles.back}>
         ← Bestiary of Creation
       </Link>
@@ -34,6 +34,6 @@ export default function HollowRoot() {
         and outcomes belong to this playtest.{" "}
         <a href="/bestiary/hollow-root/field-guide.json">Field guide JSON</a>
       </footer>
-    </main>
+    </div>
   );
 }

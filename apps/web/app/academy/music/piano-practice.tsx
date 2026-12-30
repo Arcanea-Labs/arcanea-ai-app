@@ -118,7 +118,7 @@ export function PianoPractice() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-16 text-foreground">
+    <div className="mx-auto max-w-3xl px-5 py-16 text-foreground">
       <p className="mb-3 text-sm uppercase tracking-widest opacity-70">
         Arcanea Academy / Music Mentor · experimental
       </p>
@@ -224,6 +224,6 @@ export function PianoPractice() {
           )}
         </section>
       )}
-    </main>
+    </div>
   );
 }
