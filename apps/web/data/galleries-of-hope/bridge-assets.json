@@ -1,0 +1,338 @@
+[
+  {
+    "id": "01",
+    "masterSha256": "232a111a65804e220ab46d687213bcbc75c332348498d21258fb7016bcf27e0f",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "00206dfc9e54748acc8d428185bdddc9eb78c8dc70df047bd97db287c88ee29d",
+    "referenceHashes": [],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/01.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 282504,
+      "sha256": "e37148d5a593a53833ce3f53df36e16d54f406705abed55b1436879184128030"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/01.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 27246,
+      "sha256": "2462d1b3dbd883bbf22d94741660f7080ffa68666034124cc4e5b209abc48550"
+    }
+  },
+  {
+    "id": "02",
+    "masterSha256": "532254b11c72b0b550e930259ed9c9366a070778285ca5dea6a8b6cdfb485dc1",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "3ed279fcd8c1af23b7bc4df11314881e6f9527a686c57f05c4cb6d1372874845",
+    "referenceHashes": [],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/02.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 193602,
+      "sha256": "7be5791133609187aec18e1c5e58147e3bb8203fa33265e3803b6834cd6341a3"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/02.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 16574,
+      "sha256": "756b193c94bbd494065a765f2f4a27de685847720b3b46889088384b8f4fd0d6"
+    }
+  },
+  {
+    "id": "03",
+    "masterSha256": "e712e54069f5108ee97ecdc0553062ae99e4897910225e861b142567f9efe6f7",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "426ff9983a78a789395978efde1bfd760ff6c87b6a505919d9c1bd4ddc5223ba",
+    "referenceHashes": [],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/03.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 197444,
+      "sha256": "166fbd3f0d06b61dafb0749fe3de30f751631e036cc6adaa008e51e46ada6a43"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/03.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 17876,
+      "sha256": "c3bb50c3f2e98069b6e3717750842297ec4ae053041ee80baf8ea89f49e749e4"
+    }
+  },
+  {
+    "id": "04",
+    "masterSha256": "43f5a67bb3a61537959db87d996974e07c692596ee05f0ac2044b841aa6ec4e0",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "e7ca2b2116b7de700d6448f541b4b10698db5d560f280f2c555e044bb09327ff",
+    "referenceHashes": [
+      "b5a4bf41d317e02a528361cb1084c7e8d351d8117d47379aa1decb3336767fa5"
+    ],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/04.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 303734,
+      "sha256": "13460f6d467e8c50f60cf3d3b7ce9d9bdcf44fffd6f60407e54d3cd1888e7c04"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/04.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 29750,
+      "sha256": "03a1f1eea2ffe945e1693f8faf779314fd88c34afad4903b3166ef8aa57c9daa"
+    }
+  },
+  {
+    "id": "05",
+    "masterSha256": "d6e04e6508e7ff8c39289069c45aa62c9b194a0bc8471511ace6d0a54dff80bb",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "adb6753a5e81a282dfbe32264ac28c5a77a44126960a0a19e38e572fa807ffb3",
+    "referenceHashes": [],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/05.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 273264,
+      "sha256": "6b3e0e21fa17db016cacc108a08c42c4ec197f1d235b3c29ca9be415a266870e"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/05.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 26368,
+      "sha256": "abd6754b095f8147b2a99a66084a1650ae1e140cc94ec42d693c7b3a185324e6"
+    }
+  },
+  {
+    "id": "06",
+    "masterSha256": "eb189513ed4bf7bda777453542f5aa9ab33297e49be7d51fa7a73aacb1ac97ea",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "96cf845e81663aef48c36c88da8c4b38ec9c6f94b77e9e1292fdde1a893e8fe2",
+    "referenceHashes": [],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/06.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 276926,
+      "sha256": "9d4653052cf98a1597faa34968ff5b495962dc3dca71865871331dad6fdb3d7e"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/06.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 26698,
+      "sha256": "6e28013d08df1ca2fa9c5fc347814a02130ff0c2ef77d6fe6895d020302bcd9e"
+    }
+  },
+  {
+    "id": "07",
+    "masterSha256": "0e30b14b3ae7cd5be763f24b9f4063696fecbc21a689e5ff6e00e2a59b565926",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "89e1782bc833ba72633a2874cf8b3ac8fa56fd34113ad5ab275270f327fc1b21",
+    "referenceHashes": [
+      "189e3d52fa9e29405e785d448c210a5939b92411b36cd82bd070dc3f64642c3f",
+      "25609673de00b4bea0904c8c2464d8485dce09b1d46c088fb626865823b3f864",
+      "12f55079e98ae5c09b293284fb1a9260c43d0dedf8fd67fbb0bd8c66c2524df9"
+    ],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/07.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 265154,
+      "sha256": "1eba259a4bbea53ad9a7afdfe568afdb94b4bef7b07203277182747c662c8c1f"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/07.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 24780,
+      "sha256": "6bbe5baa9add5819503aece88332aa69e98c55b41d2b8e4ae26f644136b11dd8"
+    }
+  },
+  {
+    "id": "08",
+    "masterSha256": "a8a5fbba32cfdb4e3a56e20aa67baa33a2a46b0d3d5f856adf5a43cead4f36ad",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "820ca5fc63421682b02e56b33a4412ffd6b7b744c94bec9157c48cbf9711b358",
+    "referenceHashes": [
+      "6e2f169fe261fe5e3787d71e44c5859bfcbb51476c180c5f2215f69a64a7bb94"
+    ],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/08.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 314884,
+      "sha256": "6846d90130b6086c3623742d861832a04b017d1f70a09ad17047440b5f55204f"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/08.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 30156,
+      "sha256": "39b2bd9dffe42b77aba225ceab6553eb8756703039c65585b593352fb7da481e"
+    }
+  },
+  {
+    "id": "09",
+    "masterSha256": "0997318ba499296f6d89ed3a29ee0b7c9d79577a56c866823c8280047eaf046b",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "79b18c844e50b0942c0755ee044c3f6bcef630c61e76632d104b969f3febe847",
+    "referenceHashes": [
+      "d859ce06bc95cf10bab4517999e9b5fda9579ae26d179aff3d639d535ed3ee2a"
+    ],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/09.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 275756,
+      "sha256": "5956acaee26b44f01ee72c2e99917912cca694f1a372c84a04e90a170919faf5"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/09.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 31236,
+      "sha256": "64c5794be1a1720c291cd7b5c0d163e42fa371efdc3d34b683bf31ca43668b03"
+    }
+  },
+  {
+    "id": "10",
+    "masterSha256": "db4b4344e1aa84cc5f03f6fd7e30a730bf575658d838313531bf51eda928ac8a",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "cdf6d076e0676215cc13f44bf8c8cbc19332252f7535c0bfaac1abc67da47391",
+    "referenceHashes": [],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/10.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 371192,
+      "sha256": "96f7963a073780a8c5d7c0624ce6ba051b50df5e2212f3a41779df3e424b14dd"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/10.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 39788,
+      "sha256": "020f8f15925363f110c4033b47f294c367a690228b15d9a2301ae2fc0b74d7e3"
+    }
+  },
+  {
+    "id": "11",
+    "masterSha256": "75bf18958b530cc2adb62e9b3f831df41cec2db2e254d775148e1a6d44a05272",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "d4b496427b8050a3875c9844c2b829a4072eeb11f43053f9a57b550a9a1a9f9e",
+    "referenceHashes": [],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/11.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 237956,
+      "sha256": "48909bb3a910d95142fd4164f0b32b75df2e0161f5770ad2db4a749c3fe22e32"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/11.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 24082,
+      "sha256": "659451c0ef345eb09d46926fecdacbb462e4fa8637367624e451050bd7d842d7"
+    }
+  },
+  {
+    "id": "12",
+    "masterSha256": "eb4ccb2083ab6920a351bc6cc4e31c4daeedfd9b243dfbb29eb4d67b63c81f38",
+    "width": 1536,
+    "height": 1024,
+    "promptSha256": "986b65a024aebfc66d21c04d44739849f358e8b8755fa23a5b9d369d89a2a816",
+    "referenceHashes": [
+      "232a111a65804e220ab46d687213bcbc75c332348498d21258fb7016bcf27e0f"
+    ],
+    "generatedOn": "2026-12-20",
+    "generator": "OpenAI ImageGen via ChatGPT",
+    "generatorVersion": null,
+    "reviewState": "visual-review-only",
+    "approval": null,
+    "preview": {
+      "src": "/exhibitions/hope-2126/bridge/12.webp",
+      "width": 1440,
+      "height": 960,
+      "bytes": 347888,
+      "sha256": "2e200b0390e119108b2022cacac04a81aa1087f05cc92b81373d42082b778b68"
+    },
+    "thumbnail": {
+      "src": "/exhibitions/hope-2126/bridge/small/12.webp",
+      "width": 480,
+      "height": 320,
+      "bytes": 32642,
+      "sha256": "4e7dce492a805bc81854f3dc025284369532b9af14982b37a095f4a6b532cc16"
+    }
+  }
+]
