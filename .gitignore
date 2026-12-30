@@ -152,6 +152,7 @@ arcanea-opencode-fork/
 .claude/skills/*/
 !.claude/skills/arco/
 !.claude/skills/arcanea-orchestra/
+!.claude/skills/verify/
 # web-excellence pack — committed so it travels to cloud sessions
 !.claude/skills/animation-vocabulary/
 !.claude/skills/apple-design/
