@@ -32,6 +32,7 @@ import {
   DIFFICULTY_CONFIG,
   ELEMENT_CONFIG,
   CATEGORY_CONFIG,
+  getEffectiveChallengeStatus,
 } from "@/lib/challenges";
 import { SubmissionPortal } from "@/components/challenges";
 import type { Challenge } from "@/lib/types/challenge";
@@ -116,16 +117,6 @@ function RewardTier({
             {reward.xp.toLocaleString()}
           </span>
         </div>
-        {reward.tokenReward && (
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] text-white/40">
-              Token Reward
-            </span>
-            <span className="font-mono text-xs text-[var(--arc-brand-atlantean-teal)]">
-              ${reward.tokenReward}
-            </span>
-          </div>
-        )}
       </div>
     </div>
   );
@@ -168,6 +159,7 @@ export default function ChallengeDetailPage() {
     );
   }
 
+  const effectiveStatus = getEffectiveChallengeStatus(challenge);
   const elementConfig = ELEMENT_CONFIG[challenge.element];
   const categoryConfig = CATEGORY_CONFIG[challenge.category];
   const diffConfig = DIFFICULTY_CONFIG[challenge.difficulty];
@@ -224,14 +216,16 @@ export default function ChallengeDetailPage() {
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 {/* Status */}
                 <div className="flex items-center gap-1.5 rounded-full bg-black/30 px-3 py-1.5 backdrop-blur-sm">
-                  {challenge.status === "active" && (
+                  {effectiveStatus === "active" && (
                     <span className="relative flex h-2 w-2">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--arc-wind)] opacity-75" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--arc-wind)]" />
                     </span>
                   )}
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--arc-wind)]">
-                    {challenge.status}
+                  <span className="font-mono text-xs font-medium text-white/80">
+                    {effectiveStatus === "completed"
+                      ? "Ended"
+                      : effectiveStatus}
                   </span>
                 </div>
                 {/* Element */}
@@ -296,21 +290,13 @@ export default function ChallengeDetailPage() {
                 </span>
               </div>
 
-              {/* Quick stats */}
-              <div className="mt-6 flex flex-wrap items-center gap-6">
-                <div className="flex items-center gap-1.5">
-                  <Trophy
-                    className="h-4 w-4 text-[var(--arc-brand-arcanean-gold)]"
-                    weight="fill"
-                  />
-                  <span className="font-mono text-sm font-bold text-[var(--arc-brand-arcanean-gold)]">
-                    ${challenge.prizePool.toLocaleString()}
-                  </span>
-                  <span className="font-mono text-[10px] text-white/30">
-                    prize pool
-                  </span>
+              {/* Status note */}
+              {effectiveStatus === "completed" && (
+                <div className="mt-6 rounded-xl border border-white/[0.1] bg-black/30 px-4 py-3 text-sm text-white/75 backdrop-blur-sm">
+                  This spring 2026 brief has ended. No live submissions or cash
+                  prizes are currently open.
                 </div>
-              </div>
+              )}
             </div>
           </div>
 
@@ -474,14 +460,25 @@ export default function ChallengeDetailPage() {
 
             {/* Enter CTA */}
             <div className="text-center">
-              <button
-                onClick={() => setActiveTab("submit")}
-                className="group inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[var(--arc-fire)] to-[var(--arc-brand-arcanean-gold)] px-10 py-4 font-display text-sm font-bold text-[var(--arc-cosmic-void)] shadow-[0_0_40px_rgba(255,107,53,0.3)] transition-all duration-300 hover:shadow-[0_0_60px_rgba(255,107,53,0.5)] hover:scale-[1.02]"
-              >
-                <Lightning className="h-5 w-5" weight="fill" />
-                Enter This Challenge
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </button>
+              {effectiveStatus === "completed" ? (
+                <Link
+                  href="/worlds/create"
+                  className="group inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[var(--arc-fire)] to-[var(--arc-brand-arcanean-gold)] px-10 py-4 font-display text-sm font-bold text-[var(--arc-cosmic-void)] transition-all duration-300 hover:scale-[1.02]"
+                >
+                  <Lightning className="h-5 w-5" weight="fill" />
+                  Create a world from this brief
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              ) : (
+                <button
+                  onClick={() => setActiveTab("submit")}
+                  className="group inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-[var(--arc-fire)] to-[var(--arc-brand-arcanean-gold)] px-10 py-4 font-display text-sm font-bold text-[var(--arc-cosmic-void)] transition-all duration-300 hover:scale-[1.02]"
+                >
+                  <Lightning className="h-5 w-5" weight="fill" />
+                  Enter this challenge
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              )}
             </div>
           </div>
         )}

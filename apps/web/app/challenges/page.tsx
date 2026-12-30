@@ -21,8 +21,8 @@ import {
 } from "@/lib/phosphor-icons";
 import {
   FEATURED_CHALLENGES,
-  DIFFICULTY_CONFIG,
   SPELLBOOKS,
+  getEffectiveChallengeStatus,
 } from "@/lib/challenges";
 import {
   ChallengeCard,
@@ -69,7 +69,11 @@ export default function ChallengesPage() {
 
   const filteredChallenges = FEATURED_CHALLENGES.filter((c) => {
     if (filterCategory !== "all" && c.category !== filterCategory) return false;
-    if (filterStatus !== "all" && c.status !== filterStatus) return false;
+    if (
+      filterStatus !== "all" &&
+      getEffectiveChallengeStatus(c) !== filterStatus
+    )
+      return false;
     return true;
   });
 
@@ -99,8 +103,8 @@ export default function ChallengesPage() {
           {/* Badge */}
           <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-5 py-2 backdrop-blur-md">
             <Sword className="h-4 w-4 text-[var(--arc-fire)]" weight="fill" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--arc-fire)]/90">
-              The Arena of Creation
+            <span className="font-mono text-xs text-white/80">
+              Archived creative briefs
             </span>
           </div>
 
@@ -114,36 +118,28 @@ export default function ChallengesPage() {
           </h1>
 
           {/* Subtitle */}
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/50 md:text-xl">
-            Compete. Cast Spells. Create Legends.
-            <br />
-            <span className="text-white/30">
-              Where GenAI meets world-building, and creators forge their
-              destiny.
-            </span>
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70 md:text-xl">
+            No live prize contests are currently open. These spring 2026 briefs
+            are archived creative prompts you can explore anytime.
           </p>
 
           {/* CTA row */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => {
-                document
-                  .getElementById("challenges")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[var(--arc-fire)] to-[var(--arc-brand-arcanean-gold)] px-8 py-4 font-display text-sm font-bold text-[var(--arc-cosmic-void)] shadow-[0_0_40px_rgba(255,107,53,0.3)] transition-all duration-300 hover:shadow-[0_0_60px_rgba(255,107,53,0.5)] hover:scale-[1.02]"
+            <Link
+              href="/worlds/create"
+              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[var(--arc-fire)] to-[var(--arc-brand-arcanean-gold)] px-8 py-4 font-display text-sm font-bold text-[var(--arc-cosmic-void)] transition-all duration-300 hover:scale-[1.02]"
             >
               <Lightning className="h-5 w-5" weight="fill" />
-              Enter the Arena
+              Create a world
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <button
-              onClick={() => setActiveSection("spellbooks")}
+            </Link>
+            <Link
+              href="/author-studio"
               className="inline-flex items-center gap-2 rounded-2xl border border-white/[0.1] bg-white/[0.03] px-8 py-4 font-display text-sm font-semibold text-white/80 backdrop-blur-sm transition-all duration-300 hover:border-white/[0.2] hover:bg-white/[0.06]"
             >
               <Book className="h-4 w-4" />
-              Open Spellbooks
-            </button>
+              Open Author Studio
+            </Link>
           </div>
         </div>
       </section>
@@ -315,9 +311,9 @@ export default function ChallengesPage() {
               },
               {
                 step: "04",
-                title: "Submit & Earn",
+                title: "Save & Share",
                 description:
-                  "Submit your creation on-chain. Smart contracts verify authorship, team composition, and timestamps. Winners earn Mana, titles, and real rewards.",
+                  "Archived briefs accept no live submissions and carry no cash prizes. Build your draft in Author Studio or World Builder and export cleanly as Markdown.",
                 icon: Trophy,
                 color: "var(--arc-brand-arcanean-gold)",
               },

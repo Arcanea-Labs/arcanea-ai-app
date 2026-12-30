@@ -4,7 +4,23 @@
  *  "The Arena awaits. What will you create?"
  * ================================================================ */
 
-import type { Challenge } from "@/lib/types/challenge";
+import type { Challenge, ChallengeStatus } from "@/lib/types/challenge";
+
+/**
+ * Derive honest runtime status for a challenge.
+ * A challenge whose endDate has passed can never render as "active" or "upcoming".
+ */
+export function getEffectiveChallengeStatus(
+  challenge: Pick<Challenge, "status" | "endDate">,
+  now: Date = new Date(),
+): ChallengeStatus {
+  if (challenge.status === "completed") return "completed";
+  const end = new Date(challenge.endDate);
+  if (!Number.isNaN(end.getTime()) && end.getTime() <= now.getTime()) {
+    return "completed";
+  }
+  return challenge.status;
+}
 
 export const FEATURED_CHALLENGES: Challenge[] = [
   {
@@ -16,7 +32,7 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     lore: "Lumina once forged the first world from pure thought. Now She challenges you — mortal creator — to do the same. But with code. And AI. And a deadline.",
     category: "web-design",
     difficulty: "inferno",
-    status: "active",
+    status: "completed",
     element: "fire",
     gateRequired: 3,
     patron: "Draconia",
@@ -31,21 +47,18 @@ export const FEATURED_CHALLENGES: Challenge[] = [
         title: "Worldsmith",
         spellUnlock: "fire-supernova",
         badge: "genesis-forger",
-        tokenReward: 500,
       },
       second: {
         mana: 5000,
         xp: 3000,
         title: "Realm Shaper",
         badge: "genesis-forger-silver",
-        tokenReward: 250,
       },
       third: {
         mana: 2500,
         xp: 1500,
         title: "Spark Weaver",
         badge: "genesis-forger-bronze",
-        tokenReward: 100,
       },
       participation: { mana: 500, xp: 200 },
     },
@@ -70,7 +83,6 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     spellsAllowed: true,
     teamRequired: true,
     maxTeamSize: 5,
-    prizePool: 2500,
     bannerGradient: "from-red-900/60 via-orange-800/40 to-amber-700/20",
     accentColor: "var(--arc-fire)",
     ambientColor: "var(--arc-fire)",
@@ -85,7 +97,7 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     lore: "Before words, there was Song. Alera sang the first truth into existence, and Otome echoed it across the cosmos. Now the Starlight Choir calls for new voices — yours.",
     category: "music-composition",
     difficulty: "flame",
-    status: "active",
+    status: "completed",
     element: "wind",
     gateRequired: 2,
     patron: "Alera",
@@ -100,21 +112,18 @@ export const FEATURED_CHALLENGES: Challenge[] = [
         title: "Voice of the Stars",
         spellUnlock: "wind-aurora",
         badge: "starlight-singer",
-        tokenReward: 350,
       },
       second: {
         mana: 3750,
         xp: 2000,
         title: "Echo Singer",
         badge: "starlight-singer-silver",
-        tokenReward: 175,
       },
       third: {
         mana: 1875,
         xp: 1000,
         title: "Whisper Weaver",
         badge: "starlight-singer-bronze",
-        tokenReward: 75,
       },
       participation: { mana: 400, xp: 150 },
     },
@@ -139,7 +148,6 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     spellsAllowed: true,
     teamRequired: false,
     maxTeamSize: 100,
-    prizePool: 1500,
     bannerGradient: "from-indigo-900/60 via-violet-800/40 to-purple-700/20",
     accentColor: "var(--arc-void)",
     ambientColor: "var(--arc-void)",
@@ -154,7 +162,7 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     lore: "The Monks of the Bass Temple have meditated for aeons, channeling computational power through spiritual discipline. Now they seek a new kind of intelligence — one that creates, not just computes.",
     category: "agent-forge",
     difficulty: "supernova",
-    status: "upcoming",
+    status: "completed",
     element: "void",
     gateRequired: 5,
     patron: "Shinkami",
@@ -169,21 +177,18 @@ export const FEATURED_CHALLENGES: Challenge[] = [
         title: "Agent Architect",
         spellUnlock: "void-genesis",
         badge: "agent-master",
-        tokenReward: 1000,
       },
       second: {
         mana: 7500,
         xp: 4000,
         title: "Mind Forger",
         badge: "agent-master-silver",
-        tokenReward: 500,
       },
       third: {
         mana: 3750,
         xp: 2000,
         title: "Spark Kindler",
         badge: "agent-master-bronze",
-        tokenReward: 250,
       },
       participation: { mana: 750, xp: 300 },
     },
@@ -192,7 +197,6 @@ export const FEATURED_CHALLENGES: Challenge[] = [
       "Must use Arcanean Spellbook system for decision-making",
       "Must demonstrate learning or adaptation over time",
       "Must interact naturally with humans (chat, voice, or gesture)",
-      "Must include smart contract integration for submission verification",
       "Documentation of architecture and design decisions required",
     ],
     allowedTools: [
@@ -209,7 +213,6 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     spellsAllowed: true,
     teamRequired: true,
     maxTeamSize: 10,
-    prizePool: 5000,
     bannerGradient: "from-purple-950/60 via-violet-900/40 to-fuchsia-800/20",
     accentColor: "var(--arc-void)",
     ambientColor: "var(--arc-void)",
@@ -224,7 +227,7 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     lore: "Every world needs its stories. Lyria, Goddess of Sight, has foreseen a new chapter in the Book of Arcanea. She has seen your name written in starlight. Will you answer?",
     category: "lore-weaving",
     difficulty: "spark",
-    status: "active",
+    status: "completed",
     element: "water",
     gateRequired: 1,
     patron: "Lyria",
@@ -239,21 +242,18 @@ export const FEATURED_CHALLENGES: Challenge[] = [
         title: "Lorekeeper",
         spellUnlock: "water-tsunami",
         badge: "lore-scribe",
-        tokenReward: 200,
       },
       second: {
         mana: 2500,
         xp: 1500,
         title: "Story Singer",
         badge: "lore-scribe-silver",
-        tokenReward: 100,
       },
       third: {
         mana: 1250,
         xp: 750,
         title: "Ink Wielder",
         badge: "lore-scribe-bronze",
-        tokenReward: 50,
       },
       participation: { mana: 300, xp: 100 },
     },
@@ -274,7 +274,6 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     spellsAllowed: true,
     teamRequired: false,
     maxTeamSize: 3,
-    prizePool: 800,
     bannerGradient: "from-blue-900/60 via-cyan-800/40 to-teal-700/20",
     accentColor: "var(--arc-brand-cosmic-blue)",
     ambientColor: "var(--arc-brand-cosmic-blue)",
@@ -289,7 +288,7 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     lore: "Elara, Starweave Goddess, transforms perspective itself. She challenges you to show the world what has only been imagined — the Gates, the Guardians, the Godbeasts, the impossible beauty of creation.",
     category: "visual-art",
     difficulty: "flame",
-    status: "active",
+    status: "completed",
     element: "spirit",
     gateRequired: 2,
     patron: "Elara",
@@ -304,21 +303,18 @@ export const FEATURED_CHALLENGES: Challenge[] = [
         title: "Vision Weaver",
         spellUnlock: "earth-crystal",
         badge: "visual-master",
-        tokenReward: 400,
       },
       second: {
         mana: 4000,
         xp: 2250,
         title: "Light Painter",
         badge: "visual-master-silver",
-        tokenReward: 200,
       },
       third: {
         mana: 2000,
         xp: 1125,
         title: "Sketch Apprentice",
         badge: "visual-master-bronze",
-        tokenReward: 100,
       },
       participation: { mana: 450, xp: 175 },
     },
@@ -345,7 +341,6 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     spellsAllowed: true,
     teamRequired: false,
     maxTeamSize: 5,
-    prizePool: 1800,
     bannerGradient: "from-fuchsia-900/60 via-pink-800/40 to-rose-700/20",
     accentColor: "var(--arc-void)",
     ambientColor: "var(--arc-void)",
@@ -360,7 +355,7 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     lore: "Words are the oldest magic. Before code, before art, before music — there were Words. Maylinn, Heart Gate Goddess, knew that the right words spoken with the right intention could heal any wound, build any world, summon any dream.",
     category: "prompt-craft",
     difficulty: "spark",
-    status: "active",
+    status: "completed",
     element: "earth",
     gateRequired: 1,
     patron: "Maylinn",
@@ -375,21 +370,18 @@ export const FEATURED_CHALLENGES: Challenge[] = [
         title: "Word Alchemist",
         spellUnlock: "earth-fortress",
         badge: "prompt-master",
-        tokenReward: 150,
       },
       second: {
         mana: 2000,
         xp: 1250,
         title: "Phrase Shaper",
         badge: "prompt-master-silver",
-        tokenReward: 75,
       },
       third: {
         mana: 1000,
         xp: 625,
         title: "Syllable Seeker",
         badge: "prompt-master-bronze",
-        tokenReward: 35,
       },
       participation: { mana: 250, xp: 80 },
     },
@@ -414,7 +406,6 @@ export const FEATURED_CHALLENGES: Challenge[] = [
     spellsAllowed: true,
     teamRequired: false,
     maxTeamSize: 2,
-    prizePool: 600,
     bannerGradient: "from-emerald-900/60 via-green-800/40 to-teal-700/20",
     accentColor: "var(--arc-wind)",
     ambientColor: "var(--arc-wind)",

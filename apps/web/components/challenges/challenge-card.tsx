@@ -21,6 +21,7 @@ import {
   DIFFICULTY_CONFIG,
   ELEMENT_CONFIG,
   CATEGORY_CONFIG,
+  getEffectiveChallengeStatus,
 } from "@/lib/challenges";
 import type { Challenge } from "@/lib/types/challenge";
 
@@ -66,34 +67,34 @@ function StatusBadge({ status }: { status: string }) {
     { label: string; color: string; bg: string; pulse: boolean }
   > = {
     active: {
-      label: "LIVE",
+      label: "Active",
       color: "var(--arc-wind)",
       bg: "rgba(52,211,153,0.15)",
       pulse: true,
     },
     upcoming: {
-      label: "UPCOMING",
+      label: "Upcoming",
       color: "var(--arc-brand-cosmic-blue)",
       bg: "rgba(96,165,250,0.15)",
       pulse: false,
     },
     judging: {
-      label: "JUDGING",
+      label: "Judging",
       color: "var(--arc-brand-arcanean-gold)",
       bg: "rgba(245,158,11,0.15)",
       pulse: true,
     },
     completed: {
-      label: "COMPLETE",
+      label: "Ended",
       color: "var(--arc-earth)",
       bg: "rgba(107,114,128,0.15)",
       pulse: false,
     },
     legendary: {
-      label: "LEGENDARY",
+      label: "Archived",
       color: "var(--arc-brand-arcanean-gold)",
       bg: "rgba(255,215,0,0.15)",
-      pulse: true,
+      pulse: false,
     },
   };
   const config = configs[status] || configs.completed;
@@ -116,7 +117,7 @@ function StatusBadge({ status }: { status: string }) {
         </span>
       )}
       <span
-        className="font-mono text-[9px] font-bold tracking-widest"
+        className="font-mono text-xs font-medium"
         style={{ color: config.color }}
       >
         {config.label}
@@ -147,6 +148,7 @@ function TimeRemaining({ endDate }: { endDate: string }) {
 
 export function ChallengeCard({ challenge }: { challenge: Challenge }) {
   const [isHovered, setIsHovered] = useState(false);
+  const effectiveStatus = getEffectiveChallengeStatus(challenge);
   const elementConfig = ELEMENT_CONFIG[challenge.element];
   const categoryConfig = CATEGORY_CONFIG[challenge.category];
   const ElIcon = ELEMENT_ICONS[challenge.element] || Sparkle;
@@ -186,7 +188,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
 
           {/* Status + Element badge */}
           <div className="absolute left-4 top-4 flex items-center gap-2">
-            <StatusBadge status={challenge.status} />
+            <StatusBadge status={effectiveStatus} />
             <div
               className="flex items-center gap-1.5 rounded-full px-2.5 py-1"
               style={{
@@ -205,17 +207,6 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
                 {elementConfig?.label}
               </span>
             </div>
-          </div>
-
-          {/* Prize pool */}
-          <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-[var(--arc-brand-arcanean-gold)]/20 bg-black/40 px-3 py-1.5 backdrop-blur-sm">
-            <Trophy
-              className="h-3.5 w-3.5 text-[var(--arc-brand-arcanean-gold)]"
-              weight="fill"
-            />
-            <span className="font-mono text-xs font-bold text-[var(--arc-brand-arcanean-gold)]">
-              ${challenge.prizePool.toLocaleString()}
-            </span>
           </div>
 
           {/* Patron */}
@@ -263,7 +254,7 @@ export function ChallengeCard({ challenge }: { challenge: Challenge }) {
             className="mt-4 flex items-center gap-2 font-display text-sm font-semibold transition-colors"
             style={{ color: challenge.accentColor }}
           >
-            Enter Challenge
+            {effectiveStatus === "completed" ? "View archive" : "View brief"}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </div>
         </div>
