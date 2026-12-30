@@ -140,6 +140,7 @@ export function ChatLayout({
 
         <div
           className="flex-1 flex flex-col min-w-0 min-h-0"
+          role="region"
           aria-label="Chat"
           onTouchStart={(e) => {
             if (isMobile && !sidebarExpanded && e.touches[0].clientX < 24) {

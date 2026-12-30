@@ -107,13 +107,13 @@ export async function POST(req: NextRequest) {
 
     if (googleKey) {
       const google = createGoogleGenerativeAI({ apiKey: googleKey });
-      model = google("gemini-2.0-flash");
+      model = google("gemini-3.8-flash");
     } else if (openrouterKey) {
       const openrouter = createOpenAI({
         apiKey: openrouterKey,
         baseURL: "https://openrouter.ai/api/v1",
       });
-      model = openrouter("google/gemini-2.5-flash");
+      model = openrouter("google/gemini-3.8-flash");
     } else {
       return NextResponse.json(
         {

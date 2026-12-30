@@ -61,3 +61,6 @@ skills/spec-spine/SKILL.md
 apps/web/ax/answer.html
 apps/web/ax/head.html
 apps/web/components/ax/ax-data.ts
+
+# author studio, copied from frankxai/author-os and tested there
+apps/web/public/author-studio/
