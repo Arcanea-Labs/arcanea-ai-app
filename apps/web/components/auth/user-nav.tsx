@@ -51,13 +51,13 @@ export function UserNav({ onAuthOpen }: UserNavProps = {}) {
         <div className="flex items-center gap-2">
           <button
             onClick={openLogin}
-            className="inline-flex min-h-[44px] items-center text-sm text-text-secondary hover:text-white transition-colors px-3 py-2"
+            className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-3 text-sm text-white/75 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)]"
           >
             Sign In
           </button>
           <button
             onClick={openSignup}
-            className="px-4 py-2 rounded-xl shrink-0 whitespace-nowrap bg-gradient-to-r from-atlantean-teal-aqua to-atlantean-teal-light text-cosmic-deep text-sm font-semibold hover:shadow-[0_0_20px_rgba(0,188,212,0.3)] transition-all duration-300"
+            className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-[var(--arc-emblem-ivory)] px-4 text-sm font-semibold text-[var(--arc-emblem-obsidian)] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] focus-visible:ring-offset-2 focus-visible:ring-offset-black lg:min-h-[40px]"
           >
             <span className="whitespace-nowrap">Get Started</span>
           </button>

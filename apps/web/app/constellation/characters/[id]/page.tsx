@@ -71,7 +71,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
       ];
 
   return (
-    <main className={styles.dossierPage}>
+    <div className={styles.dossierPage}>
       <header className={styles.dossierHero}>
         <nav className={styles.dossierNav} aria-label="Breadcrumb">
           <Link href="/constellation#characters">Story identity atlas</Link>
@@ -228,6 +228,6 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
           <Link href="/gallery">Visual encyclopedia</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

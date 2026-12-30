@@ -357,7 +357,7 @@ export default async function BookOverviewPage({ params }: PageProps) {
         <div className="absolute right-1/4 top-[40%] h-[300px] w-[300px] rounded-full bg-[var(--arc-brand-cosmic-blue)]/10 blur-[120px]" />
       </div>
 
-      <main className="relative z-10 mx-auto max-w-3xl px-6 pb-24 pt-16">
+      <div className="relative z-10 mx-auto max-w-3xl px-6 pb-24 pt-16">
         {/* Back link */}
         <Link
           href="/saga"
@@ -512,7 +512,7 @@ export default async function BookOverviewPage({ params }: PageProps) {
             &larr; Back to The Arcanea Saga
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

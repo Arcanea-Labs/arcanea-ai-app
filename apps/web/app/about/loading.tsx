@@ -10,7 +10,7 @@ export default function AboutLoading() {
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top_left,rgba(0,188,212,0.15),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(245,158,11,0.1),transparent_50%)]" />
       </div>
 
-      <main className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Hero Skeleton */}
         <section className="pt-20 pb-16">
           <div className="max-w-4xl">
@@ -38,7 +38,7 @@ export default function AboutLoading() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

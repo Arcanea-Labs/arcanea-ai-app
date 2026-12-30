@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { getOAuthRecoveryPath } from "@/lib/auth/redirect";
+import { PROTECTED_PREFIXES } from "@/lib/auth/protected-routes";
 
 export async function proxy(request: NextRequest) {
   // Redirect non-www to www (permanent 308) so all client-side fetches
@@ -55,13 +56,7 @@ export async function proxy(request: NextRequest) {
   }
 
   return updateSession(request, {
-    protectedPrefixes: [
-      "/profile",
-      "/onboarding",
-      "/dashboard",
-      "/settings",
-      "/studio",
-    ],
+    protectedPrefixes: PROTECTED_PREFIXES,
     protectedApiPrefixes: [
       "/api/conversations/",
       "/api/creations/",

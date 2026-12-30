@@ -281,7 +281,7 @@ export function AcademyContent() {
 
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           {/* Label pill */}
-          <Reveal delay={0}>
+          <Reveal ssrVisible delay={0}>
             <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.04] px-5 py-2.5 backdrop-blur-md">
               <GraduationCap
                 className="h-4 w-4 text-[var(--arc-brand-arcanean-gold)]"
@@ -305,7 +305,7 @@ export function AcademyContent() {
           </h1>
 
           {/* Subtitle */}
-          <Reveal delay={0.4}>
+          <Reveal ssrVisible delay={0.4}>
             <p className="mx-auto mt-7 max-w-2xl font-body text-lg leading-relaxed text-white/55 md:text-xl">
               A ten-stage progression system built on creative philosophy. Open
               each Gate. Earn your rank. The deeper you go, the more the system
@@ -314,7 +314,7 @@ export function AcademyContent() {
           </Reveal>
 
           {/* CTA buttons */}
-          <Reveal delay={0.55}>
+          <Reveal ssrVisible delay={0.55}>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Magnetic>
                 <Link
@@ -339,7 +339,7 @@ export function AcademyContent() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.65}>
+          <Reveal ssrVisible delay={0.65}>
             <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.25em] text-white/25">
               Take the quiz to find your House, Gate, and Guardian
             </p>
@@ -353,7 +353,7 @@ export function AcademyContent() {
           </Link>
 
           {/* Stats row */}
-          <Reveal delay={0.75}>
+          <Reveal ssrVisible delay={0.75}>
             <div className="mx-auto mt-16 grid max-w-lg grid-cols-4 gap-0 divide-x divide-white/[0.06] rounded-2xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-md">
               {STATS.map((s) => (
                 <div
@@ -388,7 +388,7 @@ export function AcademyContent() {
 
         <div className="mx-auto max-w-7xl">
           {/* Section header */}
-          <Reveal>
+          <Reveal ssrVisible>
             <div className="mb-14 text-center">
               <span className="inline-block font-mono text-[10px] uppercase tracking-[0.35em] text-[var(--arc-brand-atlantean-teal)]/60 mb-4">
                 The Path
@@ -421,7 +421,7 @@ export function AcademyContent() {
 
         <div className="mx-auto max-w-6xl">
           {/* Section header */}
-          <Reveal>
+          <Reveal ssrVisible>
             <div className="mb-14 text-center">
               <span className="inline-block font-mono text-[10px] uppercase tracking-[0.35em] text-[var(--arc-brand-atlantean-teal)]/60 mb-4">
                 Your Affinity
@@ -516,7 +516,7 @@ export function AcademyContent() {
         </div>
 
         <div className="mx-auto max-w-5xl">
-          <Reveal>
+          <Reveal ssrVisible>
             <div className="mb-16 text-center">
               <span className="inline-block font-mono text-[10px] uppercase tracking-[0.35em] text-[var(--arc-brand-arcanean-gold)]/60 mb-4">
                 Progression
@@ -534,7 +534,7 @@ export function AcademyContent() {
           </Reveal>
 
           {/* Progression timeline */}
-          <Reveal delay={0.15}>
+          <Reveal ssrVisible delay={0.15}>
             <div className="relative">
               {/* Connector line — desktop */}
               <div className="pointer-events-none absolute left-[10%] right-[10%] top-[38px] z-0 hidden h-px md:block">
@@ -631,7 +631,7 @@ export function AcademyContent() {
 
         <div className="mx-auto max-w-4xl">
           {/* Main CTA block */}
-          <Reveal>
+          <Reveal ssrVisible>
             <div className="mb-16 text-center">
               <div className="mb-6 flex justify-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--arc-brand-arcanean-gold)]/20 bg-[var(--arc-brand-arcanean-gold)]/[0.08]">
@@ -753,7 +753,7 @@ export function AcademyContent() {
           </StaggerReveal>
 
           {/* Final CTA */}
-          <Reveal delay={0.35}>
+          <Reveal ssrVisible delay={0.35}>
             <div className="mt-16 text-center">
               <Magnetic>
                 <Link

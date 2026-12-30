@@ -28,7 +28,7 @@ export default async function PremierePage() {
   const totalWords = legends.reduce((sum, legend) => sum + legend.wordCount, 0);
 
   return (
-    <main className="min-h-dvh bg-[#06070b] text-white">
+    <div className="min-h-dvh bg-[#06070b] text-white">
       <header className="relative isolate overflow-hidden border-b border-white/10">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-24 pb-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-32 lg:pb-24">
           <div>
@@ -99,6 +99,6 @@ export default async function PremierePage() {
         gates={CANON_TEN_GATES}
         wisdoms={CANON_SEVEN_WISDOMS}
       />
-    </main>
+    </div>
   );
 }

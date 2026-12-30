@@ -4,6 +4,7 @@ import { COLLECTIONS, getAllTexts } from "@/lib/content";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { SHOP_EDITIONS, SHOP_UPDATED } from "@/lib/shop/catalog";
 import { SHOP_GUIDES } from "@/lib/shop/guides";
+import { isProtectedPath } from "@/lib/auth/protected-routes";
 import {
   ASCENT_PATH,
   ASCENT_UPDATED,
@@ -55,6 +56,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/imagine`,
       lastModified: new Date(),
       changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/author-studio`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
@@ -391,6 +398,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/brand`,
+      lastModified: new Date("2026-12-22"),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: `${baseUrl}/pricing`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -634,7 +647,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "/shop" ? 0.85 : 0.7,
   }));
 
-  return [
+  const entries = [
     ...shopPages,
     ...staticPages,
     ...constellationPages,
@@ -650,4 +663,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogPages,
     ...worldPages,
   ];
+
+  // Fail closed: never advertise a URL the proxy sends anonymous visitors
+  // to /auth/login for (#687).
+  return entries.filter(
+    (entry) => !isProtectedPath(new URL(entry.url).pathname),
+  );
 }

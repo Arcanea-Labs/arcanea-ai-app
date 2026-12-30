@@ -10,7 +10,7 @@ export default function LuminorsLoading() {
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,rgba(13,71,161,0.2),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(0,188,212,0.15),transparent_50%)]" />
       </div>
 
-      <main className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Hero Skeleton */}
         <section className="pt-20 pb-16 text-center">
           <Skeleton
@@ -84,7 +84,7 @@ export default function LuminorsLoading() {
             </div>
           </section>
         ))}
-      </main>
+      </div>
     </div>
   );
 }

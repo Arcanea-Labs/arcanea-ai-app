@@ -254,7 +254,7 @@ export function PageEditor({
 
   return (
     <LazyMotion features={domAnimation}>
-      <main className="min-h-screen bg-[var(--arc-cosmic-void)] text-white/85">
+      <div className="min-h-screen bg-[var(--arc-cosmic-void)] text-white/85">
         {/* Sticky toolbar */}
         <div className="sticky top-0 z-20 border-b border-white/[0.06] bg-[var(--arc-cosmic-void)]/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-[760px] items-center justify-between gap-3 px-5 py-3 sm:px-8">
@@ -550,7 +550,7 @@ export function PageEditor({
             </button>
           </div>
         </div>
-      </main>
+      </div>
     </LazyMotion>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { billingReadiness } from "@/lib/billing/catalog";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 import { PricingClient } from "./pricing-client";
 
 export const metadata: Metadata = {
@@ -11,6 +12,11 @@ export const metadata: Metadata = {
     description:
       "Free BYOK chat and worlds. Planned paid plans for hosted memory and publishing. Join the release list for availability updates.",
     type: "website",
+    images: DEFAULT_OG_IMAGES,
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_OG_IMAGES[0].url],
   },
   alternates: { canonical: "/pricing" },
 };

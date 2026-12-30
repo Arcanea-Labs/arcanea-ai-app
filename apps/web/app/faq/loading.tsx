@@ -9,7 +9,7 @@ export default function FAQLoading() {
         <div className="absolute inset-0 opacity-30 bg-[radial-gradient(ellipse_at_top_left,rgba(0,188,212,0.15),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(13,71,161,0.15),transparent_50%)]" />
       </div>
 
-      <main className="max-w-4xl mx-auto px-6">
+      <div className="max-w-4xl mx-auto px-6">
         <section className="pt-20 pb-16 text-center">
           <Skeleton
             variant="rect"
@@ -47,7 +47,7 @@ export default function FAQLoading() {
             </section>
           ))}
         </div>
-      </main>
+      </div>
     </div>
   );
 }

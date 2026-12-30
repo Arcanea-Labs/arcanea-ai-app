@@ -49,7 +49,7 @@ export default async function SovereignEntryPage({ params }: Props) {
     return entry ? [entry] : [];
   });
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <div className={styles.wrap}>
         <nav className={styles.breadcrumb} aria-label="Breadcrumb">
           <Link href="/gallery">Gallery</Link>
@@ -209,6 +209,6 @@ export default async function SovereignEntryPage({ params }: Props) {
           <Link href="/gallery/sovereign-depths">Return to the collection</Link>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }
