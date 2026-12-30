@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Create a World",
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Describe your world in one sentence and watch AI bring it to life with characters, locations, and lore.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Create a World",
     description:
       "Describe your world in one sentence and watch AI bring it to life.",

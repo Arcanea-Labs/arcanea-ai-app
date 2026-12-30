@@ -52,6 +52,7 @@ const ARENA_RENDER_FILES = [
   "apps/web/lib/models-data.ts",
   "apps/web/lib/models/live-models.ts",
   "apps/web/lib/openrouter-live.ts",
+  "apps/web/lib/og-defaults.ts",
 ];
 
 function storage(seed = {}) {

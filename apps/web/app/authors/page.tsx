@@ -1,23 +1,25 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import { readdir, readFile, access } from 'fs/promises';
-import { join } from 'path';
-import Link from 'next/link';
-import type { Metadata } from 'next';
-import matter from 'gray-matter';
-import { getBookRoot } from '@/lib/content/book-path';
+import { readdir, readFile, access } from "fs/promises";
+import { join } from "path";
+import Link from "next/link";
+import type { Metadata } from "next";
+import matter from "gray-matter";
+import { getBookRoot } from "@/lib/content/book-path";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: 'Authors — Arcanea Open Library',
+  title: "Authors — Arcanea Open Library",
   description:
-    'Writers building books in the open on Arcanea. Browse by author and follow their journey chapter by chapter.',
+    "Writers building books in the open on Arcanea. Browse by author and follow their journey chapter by chapter.",
   openGraph: {
-    title: 'Authors — Arcanea Open Library',
+    images: DEFAULT_OG_IMAGES,
+    title: "Authors — Arcanea Open Library",
     description:
-      'Writers building books in the open. One profile per creator, every book they touch, every world they shape.',
+      "Writers building books in the open. One profile per creator, every book they touch, every world they shape.",
   },
-  alternates: { canonical: '/authors' },
+  alternates: { canonical: "/authors" },
 };
 
 /* ------------------------------------------------------------------ */
@@ -53,8 +55,8 @@ function authorSlug(author: ManifestAuthor): string {
   if (author.github) return author.github.toLowerCase();
   return author.name
     .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^a-z0-9-]/g, '');
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
 }
 
 async function loadAuthors(): Promise<AuthorAggregate[]> {
@@ -68,10 +70,10 @@ async function loadAuthors(): Promise<AuthorAggregate[]> {
       .sort();
 
     for (const dir of bookDirs) {
-      const yamlPath = join(BOOK_ROOT, dir, 'book.yaml');
+      const yamlPath = join(BOOK_ROOT, dir, "book.yaml");
       if (!(await exists(yamlPath))) continue;
 
-      const raw = await readFile(yamlPath, 'utf-8');
+      const raw = await readFile(yamlPath, "utf-8");
       const { data: manifest } = matter(`---\n${raw}\n---`);
 
       const title = (manifest.title as string) || dir;
@@ -82,7 +84,7 @@ async function loadAuthors(): Promise<AuthorAggregate[]> {
         if (!author?.name) continue;
         const aSlug = authorSlug(author);
         const existing = map.get(aSlug);
-        const role = author.role || 'author';
+        const role = author.role || "author";
 
         if (existing) {
           existing.roles.add(role);
@@ -102,7 +104,9 @@ async function loadAuthors(): Promise<AuthorAggregate[]> {
     /* silent — page renders empty state */
   }
 
-  return Array.from(map.values()).sort((a, b) => b.books.length - a.books.length);
+  return Array.from(map.values()).sort(
+    (a, b) => b.books.length - a.books.length,
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -143,11 +147,11 @@ export default async function AuthorsHubPage() {
 
           <div className="flex items-center justify-center gap-6 text-xs text-white/25">
             <span>
-              {authors.length} {authors.length === 1 ? 'author' : 'authors'}
+              {authors.length} {authors.length === 1 ? "author" : "authors"}
             </span>
             <span className="w-px h-3 bg-white/10" />
             <span>
-              {totalBooks} {totalBooks === 1 ? 'book' : 'books'}
+              {totalBooks} {totalBooks === 1 ? "book" : "books"}
             </span>
           </div>
         </div>
@@ -180,11 +184,11 @@ export default async function AuthorsHubPage() {
                       {author.name}
                     </h2>
                     <p className="text-xs text-white/40 mt-0.5">
-                      {Array.from(author.roles).join(' · ')}
+                      {Array.from(author.roles).join(" · ")}
                     </p>
                     <p className="text-xs text-white/30 mt-3">
-                      {author.books.length}{' '}
-                      {author.books.length === 1 ? 'book' : 'books'}
+                      {author.books.length}{" "}
+                      {author.books.length === 1 ? "book" : "books"}
                     </p>
                   </div>
                 </div>

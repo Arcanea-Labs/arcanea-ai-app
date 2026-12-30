@@ -3,8 +3,9 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuardianDetailContent, type GuardianData } from "./guardian-detail";
 import { getGalleryImages } from "@/lib/media/image-registry";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 // ── Guardian canonical data ───────────────────────────────────────────────────
 
@@ -272,6 +273,7 @@ export async function generateMetadata({
     title: `${guardian.name} — ${guardian.gate} Gate | Lore of Arcanea`,
     description: `${guardian.name}, ${guardian.title}. Guardian of the ${guardian.gate} Gate at ${guardian.frequency}. Bonded to ${guardian.godbeast}. Domain: ${guardian.domain}.`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${guardian.name} | ${guardian.gate} Gate`,
       description: `Meet ${guardian.name}, keeper of the ${guardian.gate} Gate. "${guardian.quote}"`,
     },
@@ -297,26 +299,48 @@ export default async function GuardianDetailPage({
     .filter((g): g is GuardianData & { slug: string } => Boolean(g.name));
 
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+    "@context": "https://schema.org",
+    "@type": "Article",
     headline: `${guardian.name} — ${guardian.title}`,
     description: `${guardian.name}, Guardian of the ${guardian.gate} Gate at ${guardian.frequency}. Bonded to ${guardian.godbeast}. Domain: ${guardian.domain}.`,
     url: `https://arcanea.ai/lore/guardians/${name}`,
-    author: { '@type': 'Organization', name: 'Arcanea', url: 'https://arcanea.ai' },
+    author: {
+      "@type": "Organization",
+      name: "Arcanea",
+      url: "https://arcanea.ai",
+    },
     image: guardian.heroImage,
     breadcrumb: {
-      '@type': 'BreadcrumbList',
+      "@type": "BreadcrumbList",
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Lore', item: 'https://arcanea.ai/lore' },
-        { '@type': 'ListItem', position: 2, name: 'Guardians', item: 'https://arcanea.ai/lore/guardians' },
-        { '@type': 'ListItem', position: 3, name: guardian.name, item: `https://arcanea.ai/lore/guardians/${name}` },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Lore",
+          item: "https://arcanea.ai/lore",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Guardians",
+          item: "https://arcanea.ai/lore/guardians",
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: guardian.name,
+          item: `https://arcanea.ai/lore/guardians/${name}`,
+        },
       ],
     },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <GuardianDetailContent guardian={guardian} related={related} />
     </>
   );

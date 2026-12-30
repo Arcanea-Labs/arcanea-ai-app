@@ -2,8 +2,9 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LuminorDetailContent, LuminorData } from "./luminor-detail";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 // ── Luminor dataset ───────────────────────────────────────────────────────────
 
@@ -561,8 +562,7 @@ The future belongs to those who see the collision coming — not the people who 
     ],
     whenToCall:
       "Planning long-term, wanting to understand where a field is going, or anticipating change",
-    needsFromYou:
-      "Your time horizon and the domain you care about most",
+    needsFromYou: "Your time horizon and the domain you care about most",
     noticesWithout:
       "Trends that will intersect, assumptions that worked in the past but will fail soon",
     connectedTo: ["visionary", "analytica", "prismatic"],
@@ -587,6 +587,7 @@ export async function generateMetadata({
     title: `${luminor.name} — ${luminor.title}`,
     description: `${luminor.name}, ${luminor.title}. ${luminor.specialty}. Channels the Wisdom of ${luminor.wisdom} (${luminor.wisdomEssence}). ${luminor.description}`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${luminor.name} | ${luminor.title}`,
       description: luminor.description,
     },
@@ -609,13 +610,11 @@ export default async function LuminorDetailPage({
 
   const related = luminor.connectedTo
     .map((slug) => (LUMINORS[slug] ? { id: slug, data: LUMINORS[slug] } : null))
-    .filter((entry): entry is { id: string; data: LuminorData } => entry !== null);
+    .filter(
+      (entry): entry is { id: string; data: LuminorData } => entry !== null,
+    );
 
   return (
-    <LuminorDetailContent
-      luminor={luminor}
-      related={related}
-      luminorId={id}
-    />
+    <LuminorDetailContent luminor={luminor} related={related} luminorId={id} />
   );
 }

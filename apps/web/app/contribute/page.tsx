@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import { Metadata } from 'next';
-import Link from 'next/link';
+import { Metadata } from "next";
+import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -10,60 +10,62 @@ import {
   Terminal,
   Shield,
   ExternalLink,
-} from 'lucide-react';
-import { CopyableCommand } from '@/components/contribute/CopyableCommand';
-import { StepCard } from '@/components/contribute/StepCard';
-import { TierCard } from '@/components/contribute/TierCard';
-import { FAQAccordion } from '@/components/contribute/FAQAccordion';
-import { BookStarterWizard } from '@/components/contribute/BookStarterWizard';
+} from "lucide-react";
+import { CopyableCommand } from "@/components/contribute/CopyableCommand";
+import { StepCard } from "@/components/contribute/StepCard";
+import { TierCard } from "@/components/contribute/TierCard";
+import { FAQAccordion } from "@/components/contribute/FAQAccordion";
+import { BookStarterWizard } from "@/components/contribute/BookStarterWizard";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
-  title: 'Publish Your Book — Arcanea Open Library',
+  title: "Publish Your Book — Arcanea Open Library",
   description:
-    'Write with AI. Keep the rights. Reach readers. Auto-publish to Arcanea in 5 steps.',
+    "Write with AI. Keep the rights. Reach readers. Auto-publish to Arcanea in 5 steps.",
   openGraph: {
-    title: 'Publish Your Book on Arcanea',
-    description: 'Auto-publish via PR. No editors, no queues, no gatekeepers.',
+    images: DEFAULT_OG_IMAGES,
+    title: "Publish Your Book on Arcanea",
+    description: "Auto-publish via PR. No editors, no queues, no gatekeepers.",
   },
 };
 
 const TIERS = [
   {
-    name: 'Community',
-    tagline: 'Auto-published. Free forever.',
+    name: "Community",
+    tagline: "Auto-published. Free forever.",
     description:
-      'Ship via pull request. CI validates quality. Your book goes live within minutes. Community ratings surface the best.',
-    glow: 'var(--arc-wind)',
-    accent: 'var(--arc-wind)',
-    badge: 'Open',
-    href: '/books/drafts',
+      "Ship via pull request. CI validates quality. Your book goes live within minutes. Community ratings surface the best.",
+    glow: "var(--arc-wind)",
+    accent: "var(--arc-wind)",
+    badge: "Open",
+    href: "/books/drafts",
   },
   {
-    name: 'Featured',
-    tagline: 'Editor-curated. Revenue share.',
+    name: "Featured",
+    tagline: "Editor-curated. Revenue share.",
     description:
-      'Graduated from Community. Guardian Intelligence ratings, editorial polish, and a 70/30 revenue split with subscribers.',
-    glow: 'var(--arc-brand-arcanean-gold)',
-    accent: 'var(--arc-brand-arcanean-gold)',
-    badge: 'Curated',
-    href: '/books',
+      "Graduated from Community. Guardian Intelligence ratings, editorial polish, and a 70/30 revenue split with subscribers.",
+    glow: "var(--arc-brand-arcanean-gold)",
+    accent: "var(--arc-brand-arcanean-gold)",
+    badge: "Curated",
+    href: "/books",
   },
   {
-    name: 'Canon',
-    tagline: 'Arcanea universe. Invitation.',
+    name: "Canon",
+    tagline: "Arcanea universe. Invitation.",
     description:
-      'The core mythology — Lumina, Nero, the Ten Gates, the Arc. Written under the house voice. By invitation.',
-    glow: 'var(--arc-fire)',
-    accent: 'var(--arc-fire)',
-    badge: 'Canon',
-    href: '/lore',
+      "The core mythology — Lumina, Nero, the Ten Gates, the Arc. Written under the house voice. By invitation.",
+    glow: "var(--arc-fire)",
+    accent: "var(--arc-fire)",
+    badge: "Canon",
+    href: "/lore",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    id: 'code',
-    question: 'Do I need to know how to code?',
+    id: "code",
+    question: "Do I need to know how to code?",
     answer: (
       <>
         <p>
@@ -79,16 +81,16 @@ const FAQ_ITEMS = [
     ),
   },
   {
-    id: 'no-ai',
-    question: 'Can I publish without using AI?',
+    id: "no-ai",
+    question: "Can I publish without using AI?",
     answer: (
       <>
         <p>
-          Yes. Set{' '}
+          Yes. Set{" "}
           <code className="rounded bg-white/[0.06] px-1 text-[12px] text-[var(--arc-text-primary)]">
             ai_contribution: 0
-          </code>{' '}
-          in your{' '}
+          </code>{" "}
+          in your{" "}
           <code className="rounded bg-white/[0.06] px-1 text-[12px] text-[var(--arc-text-primary)]">
             book.yaml
           </code>
@@ -99,15 +101,15 @@ const FAQ_ITEMS = [
     ),
   },
   {
-    id: 'rights',
-    question: 'What rights do I keep?',
+    id: "rights",
+    question: "What rights do I keep?",
     answer: (
       <>
         <p>
-          All of them. You choose the license in your{' '}
+          All of them. You choose the license in your{" "}
           <code className="rounded bg-white/[0.06] px-1 text-[12px] text-[var(--arc-text-primary)]">
             book.yaml
-          </code>{' '}
+          </code>{" "}
           — Creative Commons, MIT, or All Rights Reserved. Arcanea hosts and
           distributes; you own the words.
         </p>
@@ -119,14 +121,14 @@ const FAQ_ITEMS = [
     ),
   },
   {
-    id: 'revenue',
-    question: 'How does the revenue split work?',
+    id: "revenue",
+    question: "How does the revenue split work?",
     answer: (
       <>
         <p>
           Community tier is free — no paywall, no split. Featured tier books
-          earn a 70/30 revenue share from subscriber proceeds attributed to
-          your book (70 to you, 30 to Arcanea for hosting and promotion).
+          earn a 70/30 revenue share from subscriber proceeds attributed to your
+          book (70 to you, 30 to Arcanea for hosting and promotion).
         </p>
         <p className="mt-3">
           Canon books are free forever as part of the house universe.
@@ -135,29 +137,29 @@ const FAQ_ITEMS = [
     ),
   },
   {
-    id: 'unpublish',
-    question: 'What if I want to unpublish later?',
+    id: "unpublish",
+    question: "What if I want to unpublish later?",
     answer: (
       <>
         <p>
-          Open a PR setting{' '}
+          Open a PR setting{" "}
           <code className="rounded bg-white/[0.06] px-1 text-[12px] text-[var(--arc-text-primary)]">
             status: archived
-          </code>{' '}
-          in your{' '}
+          </code>{" "}
+          in your{" "}
           <code className="rounded bg-white/[0.06] px-1 text-[12px] text-[var(--arc-text-primary)]">
             book.yaml
           </code>
           , or delete the folder entirely. Your book is removed from the index
-          on merge. Git history preserves your work in your own fork if you
-          want it back.
+          on merge. Git history preserves your work in your own fork if you want
+          it back.
         </p>
       </>
     ),
   },
   {
-    id: 'review',
-    question: 'Is there a human review process?',
+    id: "review",
+    question: "Is there a human review process?",
     answer: (
       <>
         <p>
@@ -165,29 +167,28 @@ const FAQ_ITEMS = [
           auto-merges on pass. No queues, no gatekeepers.
         </p>
         <p className="mt-3">
-          Featured and Canon tiers do involve human curation because they
-          carry a quality promise to subscribers and canon consistency to
-          readers.
+          Featured and Canon tiers do involve human curation because they carry
+          a quality promise to subscribers and canon consistency to readers.
         </p>
       </>
     ),
   },
   {
-    id: 'models',
-    question: 'Can I use AI models other than Claude?',
+    id: "models",
+    question: "Can I use AI models other than Claude?",
     answer: (
       <>
         <p>
-          Absolutely. Declare whatever you used in the{' '}
+          Absolutely. Declare whatever you used in the{" "}
           <code className="rounded bg-white/[0.06] px-1 text-[12px] text-[var(--arc-text-primary)]">
             ai_transparency.models_used
-          </code>{' '}
+          </code>{" "}
           block — GPT, Gemini, Grok, DeepSeek, Llama, local models, anything.
-          Arcanea preferred tooling is Claude Code because it integrates
-          cleanly with the{' '}
+          Arcanea preferred tooling is Claude Code because it integrates cleanly
+          with the{" "}
           <code className="rounded bg-white/[0.06] px-1 text-[12px] text-[var(--arc-text-primary)]">
             /arcanea-author
-          </code>{' '}
+          </code>{" "}
           skill, but the library is model-agnostic.
         </p>
       </>
@@ -197,51 +198,51 @@ const FAQ_ITEMS = [
 
 const RESOURCES = [
   {
-    title: 'Publishing Guide',
-    description: 'The full reference — every field, every rule.',
-    href: 'https://github.com/frankxai/arcanea-ai-app/blob/main/docs/community/publishing-guide.md',
+    title: "Publishing Guide",
+    description: "The full reference — every field, every rule.",
+    href: "https://github.com/frankxai/arcanea-ai-app/blob/main/docs/community/publishing-guide.md",
     external: true,
   },
   {
-    title: 'book.yaml Schema',
-    description: 'Machine-readable schema for manifest validation.',
-    href: 'https://github.com/frankxai/arcanea-ai-app/blob/main/oss/skills/SCHEMA.md',
+    title: "book.yaml Schema",
+    description: "Machine-readable schema for manifest validation.",
+    href: "https://github.com/frankxai/arcanea-ai-app/blob/main/oss/skills/SCHEMA.md",
     external: true,
   },
   {
-    title: 'The Forge of Ruin',
-    description: 'Featured example — dark fantasy, grimdark.',
-    href: '/books/drafts/forge-of-ruin',
+    title: "The Forge of Ruin",
+    description: "Featured example — dark fantasy, grimdark.",
+    href: "/books/drafts/forge-of-ruin",
     external: false,
   },
   {
-    title: 'Tides of Silence',
-    description: 'Community example — literary fantasy.',
-    href: '/books/drafts/tides-of-silence',
+    title: "Tides of Silence",
+    description: "Community example — literary fantasy.",
+    href: "/books/drafts/tides-of-silence",
     external: false,
   },
   {
-    title: 'Heart of Pyrathis',
-    description: 'Community example — epic fantasy.',
-    href: '/books/drafts/heart-of-pyrathis',
+    title: "Heart of Pyrathis",
+    description: "Community example — epic fantasy.",
+    href: "/books/drafts/heart-of-pyrathis",
     external: false,
   },
   {
-    title: 'Quality Gate CI',
-    description: 'The workflow that validates every PR.',
-    href: 'https://github.com/frankxai/arcanea-ai-app/blob/main/.github/workflows/book-quality-gate.yml',
+    title: "Quality Gate CI",
+    description: "The workflow that validates every PR.",
+    href: "https://github.com/frankxai/arcanea-ai-app/blob/main/.github/workflows/book-quality-gate.yml",
     external: true,
   },
   {
-    title: 'Arcanea Repository',
-    description: 'Fork, star, clone — everything lives here.',
-    href: 'https://github.com/frankxai/arcanea-ai-app',
+    title: "Arcanea Repository",
+    description: "Fork, star, clone — everything lives here.",
+    href: "https://github.com/frankxai/arcanea-ai-app",
     external: true,
   },
   {
-    title: 'Community Discussions',
-    description: 'Writers, worldbuilders, and feedback threads.',
-    href: 'https://github.com/frankxai/arcanea-ai-app/discussions',
+    title: "Community Discussions",
+    description: "Writers, worldbuilders, and feedback threads.",
+    href: "https://github.com/frankxai/arcanea-ai-app/discussions",
     external: true,
   },
 ] as const;
@@ -297,8 +298,8 @@ export default function ContributePage() {
               rights
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <GitPullRequest className="h-3 w-3" aria-hidden="true" /> Auto-merge
-              on CI pass
+              <GitPullRequest className="h-3 w-3" aria-hidden="true" />{" "}
+              Auto-merge on CI pass
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Terminal className="h-3 w-3" aria-hidden="true" /> Claude Code
@@ -345,7 +346,7 @@ export default function ContributePage() {
               description="Claude Code is the editor. The Arcanea author skill teaches it how to build a book."
             >
               <p className="text-xs text-white/50">
-                Download Claude Code from{' '}
+                Download Claude Code from{" "}
                 <a
                   href="https://claude.com/download"
                   target="_blank"
@@ -396,7 +397,7 @@ export default function ContributePage() {
                 language="claude-code"
               />
               <p className="text-xs text-white/50">
-                Your book lives at{' '}
+                Your book lives at{" "}
                 <code className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[12px] text-[var(--arc-text-primary)]">
                   book/your-slug/
                 </code>
@@ -483,7 +484,7 @@ git push origin book/your-slug`}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {RESOURCES.map((resource) => {
               const cardClass =
-                'group flex flex-col gap-1 rounded-xl border border-white/[0.06] bg-gradient-to-br from-white/[0.035] to-white/[0.01] p-4 transition-all hover:border-[var(--arc-brand-atlantean-teal)]/25 hover:shadow-[0_0_32px_rgba(0,188,212,0.06)]';
+                "group flex flex-col gap-1 rounded-xl border border-white/[0.06] bg-gradient-to-br from-white/[0.035] to-white/[0.01] p-4 transition-all hover:border-[var(--arc-brand-atlantean-teal)]/25 hover:shadow-[0_0_32px_rgba(0,188,212,0.06)]";
               const inner = (
                 <>
                   <div className="flex items-center justify-between">
@@ -518,7 +519,11 @@ git push origin book/your-slug`}
                   {inner}
                 </a>
               ) : (
-                <Link key={resource.title} href={resource.href} className={cardClass}>
+                <Link
+                  key={resource.title}
+                  href={resource.href}
+                  className={cardClass}
+                >
                   {inner}
                 </Link>
               );

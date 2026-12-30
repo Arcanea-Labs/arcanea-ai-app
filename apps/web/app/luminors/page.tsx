@@ -1,17 +1,20 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
 import { Metadata } from "next";
 import { LuminorsExperience } from "@/components/luminors/luminors-experience";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Luminors | 13 Creative Agents",
   description:
     "Meet the 13 configured Luminor agents across development, design, writing, and research. Each one thinks differently about your work.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Meet the 13 Luminors",
     description:
       "13 creative agents. Five teams. AI partners who see what you're creating and help you build it better.",
   },
   twitter: {
+    images: DEFAULT_OG_IMAGES,
     card: "summary_large_image",
     title: "Meet the 13 Luminors",
     description:
@@ -20,12 +23,12 @@ export const metadata: Metadata = {
 };
 
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: '13 Luminor Creative Agents',
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "13 Luminor Creative Agents",
   description:
-    'Luminors in development, creative design, writing, and research.',
-  url: 'https://arcanea.ai/luminors',
+    "Luminors in development, creative design, writing, and research.",
+  url: "https://arcanea.ai/luminors",
   numberOfItems: 13,
 };
 

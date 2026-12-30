@@ -8,6 +8,7 @@ import {
 } from "@/lib/vault-data";
 import { VaultTimeline } from "./vault-timeline";
 import { GradientMesh } from "@/components/motion/gradient-mesh";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 interface Props {
   params: Promise<{ category: string }>;
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${config.label} Vault — ${config.tagline} | Arcanea`,
     description: `${config.label} insights from the Starlight Intelligence System.`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${config.label} Vault — Arcanea`,
       description: config.tagline,
     },

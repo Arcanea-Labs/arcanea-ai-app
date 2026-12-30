@@ -17,6 +17,7 @@ import {
 } from "@/lib/arcanea-constellation/schema";
 
 import styles from "./constellation.module.css";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Living Constellation — Arcanea",
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     "Inspect Arcanea’s 16 public agent identities, their human-held authority, and the governed 100-image visual campaign.",
   alternates: { canonical: "/constellation" },
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "The Living Constellation — Arcanea",
     description:
       "Sixteen creative intelligences, sixty-six named identities, and one governed 100-image campaign with human-held canon and release.",

@@ -1,24 +1,25 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import { readdir, readFile, access } from 'fs/promises';
-import { join } from 'path';
-import Link from 'next/link';
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
-import type { Metadata } from 'next';
-import matter from 'gray-matter';
-import { getBookRoot } from '@/lib/content/book-path';
+import { readdir, readFile, access } from "fs/promises";
+import { join } from "path";
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import matter from "gray-matter";
+import { getBookRoot } from "@/lib/content/book-path";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 export const dynamicParams = false;
 
 const BOOK_ROOT = getBookRoot();
 
 const COVER_MAP: Record<string, string> = {
-  'forge-of-ruin': '/images/books/forge-of-ruin-cover-nb2.png',
-  'tides-of-silence': '/images/books/tides-of-silence-cover-v2.png',
-  'heart-of-pyrathis': '/images/books/heart-of-pyrathis-cover-v2.png',
-  'song-of-van-linh': '/images/books/song-of-van-linh-cover.png',
-  'las-tierras-de-luz': '/images/books/las-tierras-de-luz-cover.png',
+  "forge-of-ruin": "/images/books/forge-of-ruin-cover-nb2.png",
+  "tides-of-silence": "/images/books/tides-of-silence-cover-v2.png",
+  "heart-of-pyrathis": "/images/books/heart-of-pyrathis-cover-v2.png",
+  "song-of-van-linh": "/images/books/song-of-van-linh-cover.png",
+  "las-tierras-de-luz": "/images/books/las-tierras-de-luz-cover.png",
 };
 
 interface ManifestAuthor {
@@ -58,16 +59,16 @@ function authorSlug(author: ManifestAuthor): string {
   if (author.github) return author.github.toLowerCase();
   return author.name
     .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^a-z0-9-]/g, '');
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
 }
 
 function authorSlugs(author: ManifestAuthor): string[] {
   const slugs = new Set([authorSlug(author)]);
   const nameSlug = author.name
     .toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^a-z0-9-]/g, '');
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
   if (nameSlug) slugs.add(nameSlug);
   return Array.from(slugs);
 }
@@ -83,10 +84,10 @@ async function loadAuthorSlugs(): Promise<string[]> {
       .sort();
 
     for (const dir of bookDirs) {
-      const yamlPath = join(BOOK_ROOT, dir, 'book.yaml');
+      const yamlPath = join(BOOK_ROOT, dir, "book.yaml");
       if (!(await fileExists(yamlPath))) continue;
 
-      const raw = await readFile(yamlPath, 'utf-8');
+      const raw = await readFile(yamlPath, "utf-8");
       const { data: manifest } = matter(`---\n${raw}\n---`);
       const authors = (manifest.authors as ManifestAuthor[]) || [];
 
@@ -103,7 +104,7 @@ async function loadAuthorSlugs(): Promise<string[]> {
 }
 
 async function loadAuthor(slug: string): Promise<AuthorProfile | null> {
-  let displayName = '';
+  let displayName = "";
   let github: string | null = null;
   const roles = new Set<string>();
   const books: AuthorBook[] = [];
@@ -116,30 +117,32 @@ async function loadAuthor(slug: string): Promise<AuthorProfile | null> {
       .sort();
 
     for (const dir of bookDirs) {
-      const yamlPath = join(BOOK_ROOT, dir, 'book.yaml');
+      const yamlPath = join(BOOK_ROOT, dir, "book.yaml");
       if (!(await fileExists(yamlPath))) continue;
 
-      const raw = await readFile(yamlPath, 'utf-8');
+      const raw = await readFile(yamlPath, "utf-8");
       const { data: manifest } = matter(`---\n${raw}\n---`);
 
       const authors = (manifest.authors as ManifestAuthor[]) || [];
-      const match = authors.find((a) => a?.name && authorSlugs(a).includes(slug));
+      const match = authors.find(
+        (a) => a?.name && authorSlugs(a).includes(slug),
+      );
       if (!match) continue;
 
       displayName = displayName || match.name;
       github = github ?? match.github ?? null;
-      roles.add(match.role || 'author');
+      roles.add(match.role || "author");
 
       const bookSlug = (manifest.slug as string) || dir;
       const title = (manifest.title as string) || dir;
-      const acknowledgments = (manifest.acknowledgments as string) || '';
+      const acknowledgments = (manifest.acknowledgments as string) || "";
 
       books.push({
         slug: bookSlug,
         title,
-        description: acknowledgments.split('\n')[0] || '',
-        role: match.role || 'author',
-        status: (manifest.status as string) || 'draft',
+        description: acknowledgments.split("\n")[0] || "",
+        role: match.role || "author",
+        status: (manifest.status as string) || "draft",
         tags: (manifest.tags as string[]) || [],
         cover: COVER_MAP[bookSlug] || null,
       });
@@ -171,15 +174,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const author = await loadAuthor(slug);
-  if (!author) return { title: 'Author Not Found — Arcanea' };
+  if (!author) return { title: "Author Not Found — Arcanea" };
   return {
     title: `${author.name} — Arcanea Authors`,
     description: `${author.name} is writing ${author.books.length} ${
-      author.books.length === 1 ? 'book' : 'books'
+      author.books.length === 1 ? "book" : "books"
     } in the open on Arcanea.`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${author.name} — Arcanea Authors`,
-      description: `${author.name} on Arcanea — ${author.roles.join(', ')}.`,
+      description: `${author.name} on Arcanea — ${author.roles.join(", ")}.`,
       url: `https://www.arcanea.ai/authors/${slug}`,
     },
     alternates: { canonical: `/authors/${slug}` },
@@ -226,10 +230,10 @@ export default async function AuthorProfilePage({
                 {author.name}
               </h1>
               <p className="text-sm text-white/40 mt-2">
-                {author.roles.join(' · ')}
+                {author.roles.join(" · ")}
                 {author.github && (
                   <>
-                    {' · '}
+                    {" · "}
                     <a
                       href={`https://github.com/${author.github}`}
                       target="_blank"
@@ -246,8 +250,8 @@ export default async function AuthorProfilePage({
 
           <div className="flex items-center gap-6 text-xs text-white/25">
             <span>
-              {author.books.length}{' '}
-              {author.books.length === 1 ? 'book' : 'books'} in the open
+              {author.books.length}{" "}
+              {author.books.length === 1 ? "book" : "books"} in the open
             </span>
           </div>
         </div>

@@ -5,12 +5,14 @@ import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import { ReadingProgressBar, FloatingChapterNav } from "./reading-progress";
 import { BOOK_OF_ARCANEA_CONTENT } from "@/lib/book-content";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "The Book of Arcanea",
   description:
     "Creation myth. Philosophical core. Practical map. Community invitation. 23 chapters across the full mythology, the Ten Gates, and the creative life.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "The Book of Arcanea",
     description:
       "A single text that contains the entire Arcanean universe — from the First Dawn to the Invitation.",

@@ -1,15 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
-  title: 'Arcanea Roadmap — Building the Future of Creation',
-  description: 'Explore the Arcanea product roadmap, upcoming features, and the long-term vision for a platform where creators and AI build together.',
+  title: "Arcanea Roadmap — Building the Future of Creation",
+  description:
+    "Explore the Arcanea product roadmap, upcoming features, and the long-term vision for a platform where creators and AI build together.",
   openGraph: {
-    title: 'Arcanea Roadmap — Building the Future of Creation',
-    description: 'Explore the Arcanea product roadmap, upcoming features, and the long-term vision for a platform where creators and AI build together.',
-    type: 'website',
+    images: DEFAULT_OG_IMAGES,
+    title: "Arcanea Roadmap — Building the Future of Creation",
+    description:
+      "Explore the Arcanea product roadmap, upcoming features, and the long-term vision for a platform where creators and AI build together.",
+    type: "website",
   },
-  alternates: { canonical: '/roadmap' },
+  alternates: { canonical: "/roadmap" },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

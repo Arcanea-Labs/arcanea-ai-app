@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PromptBooksProvider } from "@/components/prompt-books/PromptBooksProvider";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 const title = "Worldbuilding Prompts & Arcanea Prompt Books";
 const description =
@@ -10,7 +11,11 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description },
+  openGraph: {
+    images: DEFAULT_OG_IMAGES,
+    title,
+    description,
+  },
   alternates: { canonical: "/prompt-books" },
 };
 

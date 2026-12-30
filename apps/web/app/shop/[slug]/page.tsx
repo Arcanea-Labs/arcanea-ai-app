@@ -12,6 +12,7 @@ import {
 } from "@/lib/shop/catalog";
 import { checkoutUrlForEdition } from "@/lib/shop/checkout";
 import { CheckoutAction } from "@/components/shop/checkout-action";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const dynamicParams = false;
 
@@ -32,6 +33,7 @@ export async function generateMetadata({
     description: editionDescription(edition),
     alternates: { canonical: `/shop/${edition.slug}` },
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${edition.title} — ${edition.subtitle}`,
       description: edition.outcome,
       url: `${SHOP_ORIGIN}/shop/${edition.slug}`,

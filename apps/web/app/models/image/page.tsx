@@ -15,6 +15,7 @@ import {
   SelfHostingGuide,
   ImageArenaCTA,
 } from "./image-arena-components";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 /* ------------------------------------------------------------------ */
 /*  Metadata                                                           */
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
     "Stable Diffusion vs FLUX",
   ],
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     url: "https://www.arcanea.ai/models/image",
     title: "Image Generation Arena",
     description:

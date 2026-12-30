@@ -282,6 +282,9 @@ jobs:
       - name: Verify reader title presentation and unchanged scene source
         run: node --test scripts/tests/reader-presentation.test.cjs
 
+      - name: Verify every public page resolves an og:image and a twitter:image
+        run: pnpm --dir apps/web exec tsx --test lib/__tests__/og-image-coverage.test.ts lib/__tests__/page-og-images.test.ts
+
       - name: ESLint
         run: pnpm --dir apps/web run lint
 

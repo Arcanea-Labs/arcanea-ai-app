@@ -13,6 +13,7 @@ import {
 } from "@/lib/saga/chapter-files";
 import { isBookPublic } from "@/lib/content/book-visibility";
 import ChapterNotFound from "./not-found";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 const BOOK_ROOT = getBookRoot();
 
 export const dynamic = "force-dynamic";
@@ -219,6 +220,7 @@ export async function generateMetadata({
     title: `${chapter.title} -- ${chapter.bookTitle} -- The Arcanea Saga`,
     description: `Read "${chapter.title}" from ${chapter.bookTitle}. ${chapter.wordCount.toLocaleString()} words, ${chapter.readTime} min read. Part of the Arcanea Saga.`,
     openGraph: {
+      images: DEFAULT_OG_IMAGES,
       title: `${chapter.title} -- ${chapter.bookTitle}`,
       description: `Chapter ${chapter.chapterNumber} of ${chapter.totalChapters}. ${chapter.wordCount.toLocaleString()} words.`,
     },

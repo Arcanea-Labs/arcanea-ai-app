@@ -9,12 +9,14 @@ import { StorageIntegrations } from "./storage-integrations";
 import { StoragePerformance } from "./storage-performance";
 import { StorageSovereignty } from "./storage-sovereignty";
 import { StorageCTA } from "./storage-cta";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Storage & Knowledge Graph",
   description:
     "Markdown + JSONML for content. pgvector for semantic search. Your choice of backend — Supabase, Arweave, S3, Google Drive, or local files. Open standards top to bottom.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Storage & Knowledge Graph",
     description:
       "Markdown + JSONML for content. pgvector for semantic search. Your choice of backend — Supabase, Arweave, S3, Google Drive, or local files. Open standards top to bottom.",

@@ -1,30 +1,35 @@
 /* eslint-disable @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-expressions, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-require-imports, @typescript-eslint/no-unsafe-function-type, react-hooks/exhaustive-deps, react-hooks/set-state-in-effect, react-hooks/rules-of-hooks, react-hooks/purity, react-hooks/refs, react-hooks/static-components, react-hooks/immutability, react-hooks/preserve-manual-memoization, jsx-a11y/alt-text, @next/next/no-img-element, @next/next/no-html-link-for-pages, react/no-unescaped-entities */
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { FactionGrid } from './faction-grid';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { FactionGrid } from "./faction-grid";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
-  title: 'The Eight Origins',
+  title: "The Eight Origins",
   description:
-    'Discover the eight origin classes of Arcanea — from Academy-trained Arcans to reality-shaping Architects. Every being has an origin. What made you extraordinary?',
+    "Discover the eight origin classes of Arcanea — from Academy-trained Arcans to reality-shaping Architects. Every being has an origin. What made you extraordinary?",
   openGraph: {
-    title: 'The Eight Origins',
+    images: DEFAULT_OG_IMAGES,
+    title: "The Eight Origins",
     description:
-      'Discover the eight origin classes of Arcanea — from Academy-trained Arcans to reality-shaping Architects.',
+      "Discover the eight origin classes of Arcanea — from Academy-trained Arcans to reality-shaping Architects.",
   },
 };
 
 export default function FactionsPage() {
   return (
-    <main className="min-h-screen" style={{ background: 'var(--arc-cosmic-void)' }}>
+    <main
+      className="min-h-screen"
+      style={{ background: "var(--arc-cosmic-void)" }}
+    >
       {/* Cosmic ambient glow */}
       <div
         className="pointer-events-none fixed inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(ellipse at 30% 20%, rgba(155,89,182,0.06) 0%, transparent 55%),' +
-            'radial-gradient(ellipse at 70% 80%, rgba(0,255,255,0.04) 0%, transparent 55%),' +
-            'radial-gradient(ellipse at 50% 50%, rgba(255,215,0,0.02) 0%, transparent 70%)',
+            "radial-gradient(ellipse at 30% 20%, rgba(155,89,182,0.06) 0%, transparent 55%)," +
+            "radial-gradient(ellipse at 70% 80%, rgba(0,255,255,0.04) 0%, transparent 55%)," +
+            "radial-gradient(ellipse at 50% 50%, rgba(255,215,0,0.02) 0%, transparent 70%)",
         }}
       />
 
@@ -37,12 +42,12 @@ export default function FactionsPage() {
               className="h-px w-12"
               style={{
                 background:
-                  'linear-gradient(90deg, transparent, rgba(255,215,0,0.6))',
+                  "linear-gradient(90deg, transparent, rgba(255,215,0,0.6))",
               }}
             />
             <span
               className="text-xs font-semibold uppercase tracking-widest"
-              style={{ color: 'rgba(255,215,0,0.7)' }}
+              style={{ color: "rgba(255,215,0,0.7)" }}
             >
               Factions Codex
             </span>
@@ -50,7 +55,7 @@ export default function FactionsPage() {
               className="h-px w-12"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(255,215,0,0.6), transparent)',
+                  "linear-gradient(90deg, rgba(255,215,0,0.6), transparent)",
               }}
             />
           </div>
@@ -59,12 +64,12 @@ export default function FactionsPage() {
           <h1
             className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6"
             style={{
-              fontFamily: 'var(--font-display)',
+              fontFamily: "var(--font-display)",
               background:
-                'linear-gradient(135deg, var(--arc-text-primary) 0%, rgba(255,215,0,0.9) 50%, rgba(168,85,247,0.8) 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
+                "linear-gradient(135deg, var(--arc-text-primary) 0%, rgba(255,215,0,0.9) 50%, rgba(168,85,247,0.8) 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
               lineHeight: 1.1,
             }}
           >
@@ -74,18 +79,18 @@ export default function FactionsPage() {
           {/* Subtitle */}
           <p
             className="text-lg sm:text-xl max-w-2xl mx-auto mb-4 leading-relaxed"
-            style={{ color: 'rgba(255,255,255,0.55)' }}
+            style={{ color: "rgba(255,255,255,0.55)" }}
           >
-            Every being in Arcanea has an origin — the source of their power
-            and the shape of their existence. Origin is not race. It is{' '}
-            <em style={{ color: 'rgba(255,255,255,0.8)' }}>
+            Every being in Arcanea has an origin — the source of their power and
+            the shape of their existence. Origin is not race. It is{" "}
+            <em style={{ color: "rgba(255,255,255,0.8)" }}>
               what made you extraordinary.
             </em>
           </p>
 
           <p
             className="text-sm max-w-xl mx-auto"
-            style={{ color: 'rgba(255,255,255,0.3)' }}
+            style={{ color: "rgba(255,255,255,0.3)" }}
           >
             Select any origin class to open the full codex entry.
           </p>
@@ -101,26 +106,26 @@ export default function FactionsPage() {
           <div
             className="inline-block rounded-2xl px-8 py-10 max-w-lg w-full"
             style={{
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              backdropFilter: 'blur(12px)',
+              background: "rgba(255,255,255,0.03)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              backdropFilter: "blur(12px)",
             }}
           >
             <p
               className="text-xs font-semibold uppercase tracking-widest mb-3"
-              style={{ color: 'rgba(255,215,0,0.6)' }}
+              style={{ color: "rgba(255,215,0,0.6)" }}
             >
               Discover your origin
             </p>
             <h2
               className="text-2xl font-bold mb-3 text-white"
-              style={{ fontFamily: 'var(--font-display)' }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Which class are you?
             </h2>
             <p
               className="text-sm mb-6 leading-relaxed"
-              style={{ color: 'rgba(255,255,255,0.5)' }}
+              style={{ color: "rgba(255,255,255,0.5)" }}
             >
               Take the origin quiz to discover which of the eight classes
               resonates with your power and path.
@@ -130,10 +135,10 @@ export default function FactionsPage() {
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-100"
               style={{
                 background:
-                  'linear-gradient(135deg, rgba(255,215,0,0.2), rgba(168,85,247,0.2))',
-                border: '1px solid rgba(255,215,0,0.4)',
-                color: 'var(--arc-brand-arcanean-gold)',
-                boxShadow: '0 0 20px rgba(255,215,0,0.1)',
+                  "linear-gradient(135deg, rgba(255,215,0,0.2), rgba(168,85,247,0.2))",
+                border: "1px solid rgba(255,215,0,0.4)",
+                color: "var(--arc-brand-arcanean-gold)",
+                boxShadow: "0 0 20px rgba(255,215,0,0.1)",
               }}
             >
               Take the Quiz

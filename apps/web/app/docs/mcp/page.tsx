@@ -7,12 +7,14 @@ import {
   READER_LIMITS,
   READER_TOOLS,
 } from "@/lib/mcp/reader-catalog";
+import { DEFAULT_OG_IMAGES } from "@/lib/og-defaults";
 
 export const metadata: Metadata = {
   title: "Arcanea MCP reader",
   description:
     "Connect Claude Code, Codex, or Cursor to the free Arcanea reader. Six tools with limited deterministic checks and explicit refusals. No local server package or provider key.",
   openGraph: {
+    images: DEFAULT_OG_IMAGES,
     title: "Arcanea MCP reader",
     description:
       "A remote HTTPS reader for Claude, Codex and Cursor. Public rubric prompts, limited canon checks and a separate canonical source.",
