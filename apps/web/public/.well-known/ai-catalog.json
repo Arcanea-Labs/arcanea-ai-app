@@ -38,7 +38,7 @@
       "rel": "structured-data",
       "href": "https://www.arcanea.ai/",
       "title": "schema.org JSON-LD",
-      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+      "description": "Organization, WebSite, WebApplication, Person and Offer nodes in the homepage and root layout."
     },
     {
       "type": "application/json",

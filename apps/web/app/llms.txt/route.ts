@@ -4,177 +4,128 @@ import {
   buildLocalizedUrl,
 } from "@starlight/multilingual";
 import { routing } from "@/i18n/routing";
+import { HUB_SECTIONS, type LlmsSection } from "./hubs";
 
 export const dynamic = "force-static";
 
-const PAGES = [
-  {
-    title: "Home",
-    description: "Arcanea — Creative Intelligence Platform",
-    internalPath: "/",
-  },
-  {
-    title: "Imagination Charter",
-    description:
-      "Commitments for human authorship, provenance, and participatory worldbuilding",
-    internalPath: "/imagination-charter",
-  },
-  {
-    title: "Worlds",
-    description: "Build living worlds with AI agents",
-    internalPath: "/worlds",
-  },
-  {
-    title: "Chat",
-    description: "Talk with Arcanea creative partners",
-    internalPath: "/chat",
-  },
-  {
-    title: "Books",
-    description: "Living books that grow with their readers",
-    internalPath: "/books",
-  },
-  {
-    title: "Story",
-    description:
-      "The First Light — Lumina and Nero, origin of the Arcanea universe",
-    internalPath: "/story",
-  },
-  {
-    title: "Library",
-    description: "Philosophy and craft for creators",
-    internalPath: "/library",
-  },
-  {
-    title: "Lore",
-    description: "The Arcanea universe, guardians, and living mythology",
-    internalPath: "/lore",
-  },
-  {
-    title: "Academy",
-    description: "Creative progression for builders",
-    internalPath: "/academy",
-  },
-  {
-    title: "MCP",
-    description: "Model Context Protocol surface for agents",
-    internalPath: "/mcp",
-  },
-  {
-    title: "About",
-    description: "Where creators and AI build worlds together",
-    internalPath: "/about",
-  },
-  {
-    title: "Blog",
-    description: "Insights and stories from Arcanea",
-    internalPath: "/blog",
-  },
-  {
-    title: "Gallery",
-    description: "Visual encyclopedia of inspectable worlds",
-    internalPath: "/gallery",
-  },
-  {
-    title: "Living Constellation",
-    description:
-      "Public-safe agent blueprints, identity dossiers, and visual campaign contracts",
-    internalPath: "/constellation",
-  },
-  {
-    title: "Create",
-    description: "Start-building hub for new work",
-    internalPath: "/create",
-  },
-  {
-    title: "Imagine",
-    description: "Image generation studio",
-    internalPath: "/imagine",
-  },
-  {
-    title: "Showcase",
-    description: "Connected-world demos from a single prompt",
-    internalPath: "/showcase",
-  },
-  {
-    title: "Install",
-    description: "Set up Arcanea",
-    internalPath: "/install",
-  },
-  {
-    title: "Agents",
-    description:
-      "HTML product hub for Luminors; machine-readable orientation is /agents.md",
-    internalPath: "/agents",
-  },
-  {
-    title: "Pricing",
-    description: "Sovereign by default, SaaS by choice",
-    internalPath: "/pricing",
-  },
-  {
-    title: "Developers",
-    description: "Build on Arcanea",
-    internalPath: "/developers",
-  },
-  {
-    title: "Contact",
-    description: "Get in touch",
-    internalPath: "/contact",
-  },
-  {
-    title: "Privacy",
-    description: "Privacy policy",
-    internalPath: "/privacy",
-  },
-  {
-    title: "Terms",
-    description: "Terms of service",
-    internalPath: "/terms",
-  },
-];
+const MCP_SECTION: LlmsSection = {
+  name: "MCP",
+  entries: [
+    {
+      title: "Hosted MCP endpoint",
+      path: "/api/mcp",
+      description:
+        "Requires an Arcanea account and returns 401 without one. Not an open endpoint.",
+    },
+    {
+      title: "Open-source MCP server",
+      path: "https://github.com/Arcanea-Labs/arcanea-ai-app/tree/main/packages/arcanea-mcp",
+      description:
+        "Separate @arcanea/mcp-server package, installed and run locally. This is not the hosted endpoint.",
+    },
+  ],
+};
+
+const MACHINE_SECTION: LlmsSection = {
+  name: "Machine-readable surfaces",
+  entries: [
+    {
+      title: "llms.txt",
+      path: "/llms.txt",
+      description: "This file: the curated entry map for agents",
+    },
+    {
+      title: "llms-full.txt",
+      path: "/llms-full.txt",
+      description: "Long-form reference, including MCP tool schemas",
+    },
+    {
+      title: "agents.md",
+      path: "/agents.md",
+      description: "Agent-facing orientation",
+    },
+    {
+      title: "agent.json",
+      path: "/.well-known/agent.json",
+      description: "Agent discovery card",
+    },
+    {
+      title: "ai-catalog.json",
+      path: "/.well-known/ai-catalog.json",
+      description: "Catalogue of machine-readable resources",
+    },
+    {
+      title: "MCP server card",
+      path: "/.well-known/mcp/server-card.json",
+      description: "Server card for the hosted MCP endpoint",
+    },
+    {
+      title: "Sitemap",
+      path: "/sitemap.xml",
+      description: "Complete inventory of published public URLs",
+    },
+  ],
+};
+
+const LEGAL_SECTION: LlmsSection = {
+  name: "Legal",
+  entries: [
+    {
+      title: "Privacy",
+      path: "/privacy",
+      description: "Privacy policy",
+    },
+    {
+      title: "Terms",
+      path: "/terms",
+      description: "Terms of service",
+    },
+  ],
+};
+
+const ABOUT_THIS_FILE = [
+  "## About this file",
+  "",
+  "- llms.txt is a documentation convention for agent-assisted retrieval. It is not a Google ranking signal and does not change crawling or indexing.",
+  "- This file maps the main hubs and entry-point families only. /sitemap.xml is the full published-URL inventory, and routes written as /{pattern} are child-page templates, not literal URLs.",
+  "",
+].join("\n");
 
 /**
- * /llms.txt — manifest for AI agents (default English version).
+ * /llms.txt — entry map for AI agents (default English version).
  * https://llmstxt.org/
  * Curated live public doors only. Do not invent counts. Full URL inventory is /sitemap.xml.
  */
 export function GET() {
   const locale = routing.defaultLocale;
+  const base = buildLocalizedUrl(routing, "/", locale).replace(/\/$/, "");
+  const section = (s: LlmsSection) => ({
+    name: s.name,
+    entries: s.entries.map((e) => ({
+      title: e.title,
+      url: e.path.startsWith("http")
+        ? e.path
+        : e.path === "/"
+          ? `${base}/`
+          : `${base}${e.path}`,
+      description: e.description,
+    })),
+  });
+
   const manifest = generateLLMsManifest({
     siteName: "Arcanea",
     description:
       "A creative multiverse — chat with AI, build fantasy worlds, share what you make, and turn imagination into products.",
     locale,
     sections: [
-      {
-        name: "MCP",
-        entries: [
-          {
-            title: "Hosted MCP endpoint",
-            url: `${buildLocalizedUrl(routing, "/", locale).replace(/\/$/, "")}/api/mcp`,
-            description:
-              "Requires an Arcanea account and returns 401 without one. Not an open endpoint.",
-          },
-          {
-            title: "Open-source MCP server",
-            url: "https://github.com/Arcanea-Labs/arcanea-ai-app/tree/main/packages/arcanea-mcp",
-            description:
-              "Separate @arcanea/mcp-server package, installed and run locally. This is not the hosted endpoint.",
-          },
-        ],
-      },
-      {
-        name: "Pages",
-        entries: PAGES.map((p) => ({
-          title: p.title,
-          url: buildLocalizedUrl(routing, p.internalPath, locale),
-          description: p.description,
-        })),
-      },
+      ...HUB_SECTIONS.map(section),
+      section(MCP_SECTION),
+      section(MACHINE_SECTION),
+      section(LEGAL_SECTION),
     ],
   });
-  return new Response(manifest, {
+
+  return new Response(`${manifest}\n${ABOUT_THIS_FILE}`, {
     headers: { "content-type": "text/plain; charset=utf-8" },
   });
 }
