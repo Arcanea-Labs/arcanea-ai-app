@@ -32,6 +32,13 @@ import {
   validateCustomerKey,
 } from "@/lib/gateway/credential-policy.mjs";
 import { createChatTools } from "@/lib/chat/tools";
+import {
+  accountChatEnabled,
+  holdChatCredits,
+  type ChatHold,
+} from "@/lib/billing/chat-credits";
+import { InsufficientCreditsError } from "@/lib/billing/operations";
+import { createClient as createServerSupabase } from "@/lib/supabase/server";
 import { buildJarvisTools } from "@/lib/luminors/tools/jarvis";
 import { buildArcaneaRuntimeHeaders } from "@/lib/chat/runtime-metadata";
 import {
@@ -225,6 +232,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  let hold: ChatHold | undefined;
   try {
     // --- Parse request ---
     const parsedBody: unknown = await req.json().catch(() => null);
@@ -271,12 +279,15 @@ export async function POST(req: NextRequest) {
     let resolvedModelId: string;
 
     let route;
+    // Account mode (flagged): no customer key, but a signed-in user whose
+    // credits pay for a server-side model call. BYOK stays the default path.
+    const noClientKey =
+      clientApiKey === undefined ||
+      clientApiKey === null ||
+      (typeof clientApiKey === "string" && clientApiKey.trim() === "");
+    const accountMode = noClientKey && accountChatEnabled();
     try {
-      if (
-        clientApiKey === undefined ||
-        clientApiKey === null ||
-        (typeof clientApiKey === "string" && clientApiKey.trim() === "")
-      ) {
+      if (noClientKey && !accountMode) {
         return new Response(
           "Connect your provider key in Settings → Providers to use chat.",
           {
@@ -284,22 +295,71 @@ export async function POST(req: NextRequest) {
             headers: {
               "Content-Type": "text/plain",
               "Cache-Control": "private, no-store",
+              "x-arcanea-reason": "key_required",
             },
           },
         );
+      }
+      if (accountMode) {
+        const supabase = await createServerSupabase();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) {
+          return new Response(
+            "Sign in to chat with credits, or add your own key in Settings → Providers.",
+            {
+              status: 401,
+              headers: {
+                "Content-Type": "text/plain",
+                "Cache-Control": "private, no-store",
+                "x-arcanea-reason": "unauthenticated",
+              },
+            },
+          );
+        }
+        try {
+          hold = await holdChatCredits(user.id, "chat.standard");
+        } catch (error) {
+          if (error instanceof InsufficientCreditsError) {
+            return new Response(
+              "Out of credits. Add credits or connect your own key in Settings → Providers.",
+              {
+                status: 402,
+                headers: {
+                  "Content-Type": "text/plain",
+                  "Cache-Control": "private, no-store",
+                  "x-arcanea-reason": "insufficient_credits",
+                },
+              },
+            );
+          }
+          return new Response("Credits are temporarily unavailable.", {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain",
+              "Cache-Control": "private, no-store",
+            },
+          });
+        }
       }
       route = resolveProviderRoute(
         {
           requestedProvider,
           gatewayModel,
-          clientApiKey: validateCustomerKey(clientApiKey),
+          clientApiKey: accountMode
+            ? undefined
+            : validateCustomerKey(clientApiKey),
+          // Account mode uses the platform default model, never a client pick.
+          ...(accountMode ? { gatewayModel: undefined } : {}),
         },
         { ...PROVIDERS, ...EXTENDED_PROVIDERS },
         GATEWAY_MODELS,
-        // Public chat is BYOK-only until managed calls have durable authorization.
-        {},
+        // Managed keys are only reachable in account mode (a held credit).
+        accountMode ? (process.env as Record<string, string | undefined>) : {},
       );
     } catch (error) {
+      await hold?.release().catch(() => {});
       if (
         error instanceof ProviderRoutingError ||
         error instanceof CredentialPolicyError
@@ -320,6 +380,7 @@ export async function POST(req: NextRequest) {
       (!Array.isArray(enabledTools) ||
         !enabledTools.every((name) => typeof name === "string"))
     ) {
+      await hold?.release().catch(() => {});
       return new Response("Tool selection must be a list of names.", {
         status: 400,
         headers: {
@@ -334,6 +395,7 @@ export async function POST(req: NextRequest) {
       ["image", "search", "research", "think", "jarvis"].includes(name),
     );
     if (blockedTool) {
+      await hold?.release().catch(() => {});
       return new Response(
         blockedTool === "image"
           ? "Image generation in chat is unavailable. Open Imagine to generate images with your account credits."
@@ -910,6 +972,13 @@ Adapt your depth, vocabulary, and suggestions to this creator's level. A Luminor
       experimental_transform: refusalNoticeTransform(),
       onError: () => {
         console.error("Chat provider stream failed.");
+        void hold?.release().catch(() => {});
+      },
+      onAbort: () => {
+        void hold?.release().catch(() => {});
+      },
+      onFinish: () => {
+        void hold?.settle().catch(() => {});
       },
       ...(toolsToUse ? { tools: toolsToUse, maxSteps: 5 } : {}),
     });
@@ -977,6 +1046,7 @@ Adapt your depth, vocabulary, and suggestions to this creator's level. A Luminor
       },
     });
   } catch (error) {
+    void hold?.release().catch(() => {});
     const message =
       error instanceof Error ? error.message : "Internal server error";
 
@@ -1020,9 +1090,11 @@ export async function GET() {
     configured[id] = false;
   }
   return NextResponse.json({
-    status: "customer-key-required",
-    credentialMode: "customer-byok",
-    managedInference: "disabled",
+    status: accountChatEnabled() ? "account-or-key" : "customer-key-required",
+    credentialMode: accountChatEnabled()
+      ? "account-credits+byok"
+      : "customer-byok",
+    managedInference: accountChatEnabled() ? "credit-metered" : "disabled",
     service: "arcanea-intelligence-gateway",
     providers: configured,
     gatewayModels: Object.keys(GATEWAY_MODELS).length,
