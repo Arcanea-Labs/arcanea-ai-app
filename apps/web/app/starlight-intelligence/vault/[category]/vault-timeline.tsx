@@ -83,7 +83,7 @@ export function VaultTimeline({ category, entries }: Props) {
 
   return (
     <LazyMotion features={domAnimation}>
-      <main className="max-w-4xl mx-auto px-6">
+      <div className="max-w-4xl mx-auto px-6">
         <m.div
           className="pt-8"
           initial={{ opacity: 0, y: -8 }}
@@ -236,7 +236,7 @@ export function VaultTimeline({ category, entries }: Props) {
             </p>
           </m.div>
         )}
-      </main>
+      </div>
     </LazyMotion>
   );
 }

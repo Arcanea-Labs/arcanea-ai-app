@@ -8,7 +8,7 @@ export default function Loading() {
         <div className="absolute inset-0 bg-cosmic-mesh" />
       </div>
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header Skeleton */}
         <div className="animate-pulse space-y-4 mb-10">
           <div className="h-4 bg-white/[0.06] rounded w-32" />
@@ -32,7 +32,7 @@ export default function Loading() {
             <div className="h-4 bg-white/[0.06] rounded w-5/6" />
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

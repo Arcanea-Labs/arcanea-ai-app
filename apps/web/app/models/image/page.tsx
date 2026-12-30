@@ -272,7 +272,7 @@ export default function ImageArenaPage() {
   return (
     <div className="relative min-h-screen bg-cosmic-deep">
       <ImageArenaJsonLd />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
         {/* Hero */}
         <header className="text-center mb-20">
           <span className="inline-block text-xs font-medium tracking-widest uppercase text-[var(--arc-brand-atlantean-teal)]/60 mb-4">
@@ -302,7 +302,7 @@ export default function ImageArenaPage() {
         <TextRenderingSection />
         <SelfHostingGuide />
         <ImageArenaCTA />
-      </main>
+      </div>
     </div>
   );
 }

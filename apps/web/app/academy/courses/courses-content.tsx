@@ -59,7 +59,7 @@ export function CoursesContent({ courses }: { courses: CourseCard[] }) {
           <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[var(--arc-brand-arcanean-gold)]/5 rounded-full blur-[150px]" />
         </div>
 
-        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav className="pt-8 flex items-center gap-2 text-xs text-neutral-500">
             <Link
@@ -289,7 +289,7 @@ export function CoursesContent({ courses }: { courses: CourseCard[] }) {
               </Link>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </MotionProvider>
   );

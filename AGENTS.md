@@ -157,6 +157,21 @@ Agents must read and obey these sources in this order:
 
 `DESIGN.md` (root) conforms to the [Google Labs DESIGN.md spec](https://github.com/google-labs-code/design.md) open-sourced 2026-04-21 — YAML frontmatter holds machine-readable tokens, markdown body holds rationale. `TASTE.md` (root) holds the curatorial bar that tokens cannot encode (voice, banned patterns, the seven excellence gates). Both are the runtime authority for any agent generating UI; runtime token package `@arcanea/design-system` v0.3.0 is the implementation surface.
 
+## Marketing brief: read before public copy or page work
+
+Current brief: https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/main/brand-packs/arcanea/PRODUCT-MARKETING.md
+
+It names the buyer, the one action per page, three leading sites to compare with, and wording Frank has rejected.
+
+- Open https://www.arcanea.ai and https://www.arcanea.ai/author-studio first. The live site and this repo's release records decide what exists, what is open and what it costs. The brief can lag behind them.
+- For the buyer, the positioning and rejected wording, the brief leads over older notes in this repo. For tone, keep `TASTE.md` and the brand register above.
+- Canon locks, licensing rules and the release gates in this file still apply. The brief never changes canon.
+- Sample headlines, in the brief or anywhere else in the brand pack, are candidates. Never publish one as approved copy.
+- A new headline says what the reader gets. Proof sits beside it and is never the headline. No question headlines, riddles or invented scenarios.
+- This section covers new and requested work. It is not a reason to rewrite a page Frank has approved. If a live page breaks the brief, report it.
+- If the brief cannot be opened, say so and stop the copy work. Do not write it from memory.
+- Name the brief's commit in the handoff and in any delegated task.
+
 ## Product North Star
 
 Arcanea is a BYOK-first creative intelligence workspace.

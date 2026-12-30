@@ -224,7 +224,7 @@ export default function BlueprintsPage() {
         />
       </div>
 
-      <main className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6">
         {/* ── Hero ── */}
         <section className="pt-24 pb-16 text-center">
           <Reveal y={12} blur>
@@ -536,7 +536,7 @@ pnpm dev`}
             </div>
           </div>
         </Reveal>
-      </main>
+      </div>
     </div>
   );
 }

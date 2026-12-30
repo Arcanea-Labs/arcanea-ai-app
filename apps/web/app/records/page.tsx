@@ -266,7 +266,7 @@ export default function RecordsPage() {
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
         </div>
 
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {/* ── Hero ─────────────────────────────────────────────────── */}
           <section className="mb-20">
             <m.div
@@ -568,7 +568,7 @@ export default function RecordsPage() {
               </div>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </MotionProvider>
   );

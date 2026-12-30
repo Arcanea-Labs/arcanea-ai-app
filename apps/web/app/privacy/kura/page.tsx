@@ -23,7 +23,7 @@ const EFFECTIVE = "2026-05-13";
 
 export default function KuraPrivacyPage() {
   return (
-    <main className="relative min-h-screen bg-[#09090b] text-zinc-100">
+    <div className="relative min-h-screen bg-[#09090b] text-zinc-100">
       <article className="mx-auto max-w-3xl px-6 py-24">
         <header className="mb-12 border-b border-white/[0.06] pb-8">
           <p
@@ -270,7 +270,7 @@ export default function KuraPrivacyPage() {
           </Link>
         </footer>
       </article>
-    </main>
+    </div>
   );
 }
 

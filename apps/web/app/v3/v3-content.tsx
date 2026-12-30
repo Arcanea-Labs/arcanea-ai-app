@@ -3,15 +3,12 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState, useEffect, type ReactNode } from "react";
-import navLogo from "@/assets/brand/arcanea-mark.jpg";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import threeGates from "@/assets/brand/arcanea-three-gates.webp";
 import type { V3BelowFoldProps } from "./v3-below-fold";
 import { HeroChatBox } from "./hero-chat-box";
-import { SovereigntyBadge } from "@/components/premium/sovereignty-pillars";
-import { NumberTicker } from "@/components/motion/number-ticker";
-import { FACTS } from "@/lib/facts";
-import { Sparkle, Diamond, Code, ShieldStar } from "@/lib/phosphor-icons";
-import { PUBLIC_REPO_SUMMARY } from "@/lib/public-repo-registry";
+import { trackCtaClick } from "@/lib/analytics/track";
 
 // ---------------------------------------------------------------------------
 // The chat box (imported above) is the hero's primary CTA, so it is
@@ -29,8 +26,8 @@ const V3BelowFold = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full space-y-4 px-6 py-28">
-        <div className="h-96 animate-pulse bg-white/[0.02] rounded-2xl" />
-        <div className="h-80 animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-96 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-80 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
       </div>
     ),
   },
@@ -46,15 +43,14 @@ export function V3Loading() {
       {/* Hero skeleton */}
       <div className="min-h-[100svh] flex items-center justify-center">
         <div className="w-full max-w-3xl mx-auto px-6 text-center">
-          <div className="w-14 h-14 rounded-xl mx-auto mb-12 bg-white/[0.04] animate-pulse" />
-          <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] animate-pulse mb-5" />
-          <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] animate-pulse mb-14" />
-          <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] animate-pulse" />
+          <div className="h-12 md:h-16 w-3/4 mx-auto rounded-lg bg-white/[0.03] motion-safe:animate-pulse mb-5" />
+          <div className="h-5 w-2/3 mx-auto rounded bg-white/[0.02] motion-safe:animate-pulse mb-14" />
+          <div className="h-14 w-full max-w-2xl mx-auto rounded-2xl bg-white/[0.025] motion-safe:animate-pulse" />
           <div className="flex justify-center gap-2 mt-5">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className="h-10 w-28 rounded-full bg-white/[0.02] animate-pulse"
+                className="h-10 w-28 rounded-full bg-white/[0.02] motion-safe:animate-pulse"
               />
             ))}
           </div>
@@ -62,184 +58,94 @@ export function V3Loading() {
       </div>
       {/* Below-fold skeleton */}
       <div className="w-full space-y-4 px-6 py-28">
-        <div className="h-96 animate-pulse bg-white/[0.02] rounded-2xl" />
-        <div className="h-80 animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-96 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
+        <div className="h-80 motion-safe:animate-pulse bg-white/[0.02] rounded-2xl" />
       </div>
     </div>
   );
 }
 
 // ---------------------------------------------------------------------------
-// HERO — Minimal, Chat-First, Premium
+// HERO: what you make, the box to start, and three kinds of world to open.
 // ---------------------------------------------------------------------------
 
+/** Positions line up with the gates in the artwork from md up. */
+const STARTING_POINTS = [
+  {
+    label: "Start with a sci-fi city",
+    place: "md:left-[14%]",
+    prompt:
+      "A crowded city of glass towers where flying cars are normal and one engineer finds out who really runs the power grid.",
+  },
+  {
+    label: "Start with a castle",
+    place: "md:left-1/2",
+    prompt:
+      "A castle on a cliff above the clouds, a young queen on her first day, and three noble families who each want her throne.",
+  },
+  {
+    label: "Start with a forest",
+    place: "md:left-[82%]",
+    prompt:
+      "A deep forest where crystals grow like flowers, a small village that trades them, and a ranger who hears something new at night.",
+  },
+];
+
 function HeroPortal() {
-  // No JS entrance or scroll motion here: the image, H1, sub-line and chat
-  // box paint at full opacity from the server HTML. The desktop video loop
-  // below is the only hero motion.
-  const [showVideo, setShowVideo] = useState(false);
-  // The video stays transparent until it is actually playing, then fades in
-  // over the identical still (opacity only), so its first frame never jumps.
-  const [videoPlaying, setVideoPlaying] = useState(false);
-
-  // The motion loop is a ~1.6 MB video. Mount it only after the page has
-  // loaded, on md+ screens, when motion is allowed and Save-Data is off, so the
-  // optimized still image stays the LCP element and phones skip the download.
-  // A matchMedia listener also starts it if the viewport becomes eligible
-  // later (e.g. resized from phone width to desktop). No poster: the
-  // next/image still underneath shows until the first frame, instead of the
-  // 2.3 MB source PNG.
-  useEffect(() => {
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection;
-    if (connection?.saveData) return;
-    const query = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-    );
-    let loaded = document.readyState === "complete";
-    const maybeStart = () => {
-      if (loaded && query.matches) setShowVideo(true);
-    };
-    const onLoad = () => {
-      loaded = true;
-      maybeStart();
-    };
-    maybeStart();
-    if (!loaded) window.addEventListener("load", onLoad, { once: true });
-    query.addEventListener("change", maybeStart);
-    return () => {
-      window.removeEventListener("load", onLoad);
-      query.removeEventListener("change", maybeStart);
-    };
-  }, []);
-
+  // Server-rendered at full opacity, so the H1, chat box and artwork paint
+  // without JS. The logo appears once, in the header.
   return (
     <section
-      className="relative flex items-center justify-center overflow-hidden py-14 md:py-20"
-      style={{ minHeight: "calc(92svh - var(--nav-h, 64px))" }}
+      className="relative overflow-hidden bg-[var(--arc-cosmic-void)]"
+      style={{ marginTop: "calc(var(--nav-h, 4rem) * -1)" }}
     >
-      {/* Background: clinical AI-Lab void canvas with precision structural grid */}
-      <div className="absolute inset-0 z-0 bg-[#090a0c]">
-        {/* Subtle radial illumination */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(16,185,129,0.06)_0%,transparent_65%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(59,130,246,0.03)_0%,transparent_70%)]" />
-
-        {/* Clinical fine engineering grid */}
-        <div
-          className="absolute inset-0 opacity-[0.035]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-b from-[#090a0c]/40 via-transparent to-[#090a0c]" />
-        <div className="absolute left-1/2 top-0 h-px w-[min(800px,90vw)] -translate-x-1/2 bg-gradient-to-r from-transparent via-emerald-400/25 to-transparent" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-6">
-        <div className="flex flex-col items-center text-center">
-          {/* Clinical Lab System Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.02] px-3.5 py-1 text-xs font-mono text-emerald-400 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>arcanea ai lab · frontier world-graph runtime</span>
-          </div>
-
-          {/* Headline — Geist Sans Clinical AI-Lab Standard */}
-          <h1 className="text-[clamp(2.25rem,5.1vw,4.45rem)] font-sans font-semibold tracking-[-0.03em] leading-[1.04] mb-4 md:mb-5 text-white">
-            <span className="block">Build persistent world graphs</span>{" "}
-            <span className="block text-white/60">with autonomous agents.</span>
-          </h1>
-
-          {/* Value prop */}
-          <p className="max-w-2xl mx-auto text-base md:text-lg text-white/60 leading-relaxed mb-6 md:mb-8 font-sans">
-            Turn creative brief into a living intelligence graph. Lore,
-            characters, relational physics, and multi-agent pipelines stay
-            persistent across every run.
-          </p>
-
-          {/* Chat box */}
-          <div className="w-full mb-5 md:mb-9">
-            <HeroChatBox />
-          </div>
-
-          {/* Trust signals */}
-          <div className="flex w-full max-w-full flex-nowrap items-center justify-start gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible md:gap-3 [&::-webkit-scrollbar]:hidden">
-            {[
-              {
-                Icon: ShieldStar,
-                num: 0,
-                suffix: "MIT",
-                label: "MCP & skills",
-                href: "https://www.npmjs.com/package/@arcanea/mcp-server",
-                color: "var(--arc-void)",
-                fixed: true,
-              },
-            ].map(({ Icon, num, suffix, label, href, color, fixed }, i) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1.5 backdrop-blur-sm transition-colors hover:border-white/[0.15]"
-              >
-                <Icon
-                  size={11}
-                  weight="duotone"
-                  color={color}
-                  className="opacity-70"
-                />
-                <span className="text-[11px] font-display font-semibold text-white/55">
-                  {fixed ? (
-                    num > 0 ? (
-                      `${num}${suffix}`
-                    ) : (
-                      suffix || num
-                    )
-                  ) : (
-                    <NumberTicker
-                      value={num}
-                      suffix={suffix}
-                      delay={0.36 + i * 0.08}
-                    />
-                  )}
-                </span>
-                <span className="text-[10px] text-white/34 font-body">
-                  {label}
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div className="mt-4 flex flex-col items-center justify-center gap-2 text-[11px] text-white/35 sm:flex-row md:mt-5 md:gap-3">
-            <SovereigntyBadge />
-            <span className="hidden h-1 w-1 rounded-full bg-white/20 sm:block" />
-            <span className="font-body">
-              Your own model keys · exports in Markdown
-            </span>
-          </div>
-
-          <div className="mt-6 hidden items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.025] px-3 py-2 backdrop-blur-md md:inline-flex">
-            <Image
-              src="/images/mascot/arcanea-welcoming.png"
-              alt=""
-              width={28}
-              height={28}
-              sizes="28px"
-              className="object-contain"
-            />
-            <span className="text-[11px] text-white/35">
-              Lumina routes the first brief to the right creation agents.
-            </span>
-          </div>
+      <div
+        className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-5 text-center sm:px-6"
+        style={{
+          paddingTop: "calc(var(--nav-h, 4rem) + clamp(2.5rem, 7svh, 4.5rem))",
+        }}
+      >
+        <h1 className="text-balance font-display text-[clamp(2.5rem,4.4vw,4.25rem)] font-medium leading-[1.05] tracking-[-0.035em] text-white">
+          Create worlds, characters and stories
+        </h1>
+        <p className="mt-5 max-w-[38rem] text-balance text-base leading-relaxed text-white/80 md:text-lg">
+          Describe an idea in one sentence. Arcanea drafts the characters,
+          places and rules, then you edit, save and export.
+        </p>
+        <div className="mt-8 w-full">
+          <HeroChatBox />
         </div>
       </div>
 
-      {/* Scroll fade — bottom edge dissolves into below-fold */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--arc-cosmic-void)] to-transparent pointer-events-none" />
+      <div className="relative -mt-10 md:-mt-16">
+        <Image
+          src={threeGates}
+          alt="Three stone gates over still water, opening onto a sci-fi city, a castle in the clouds and a crystal forest"
+          priority
+          sizes="(max-width: 767px) 860px, 100vw"
+          className="h-[30rem] w-full object-cover object-[48%_50%] [mask-image:linear-gradient(to_bottom,transparent,black_24%,black_86%,transparent)] md:h-auto md:max-h-[70rem]"
+        />
+        <nav
+          aria-label="Start from an example"
+          className="relative z-10 -mt-4 flex flex-col items-center gap-2 px-5 pb-12 md:static md:m-0 md:p-0"
+        >
+          {STARTING_POINTS.map(({ label, place, prompt }) => (
+            <Link
+              key={label}
+              href={`/worlds/create?prompt=${encodeURIComponent(prompt)}`}
+              onClick={() =>
+                trackCtaClick({
+                  cta: label.toLowerCase().replace(/[^a-z0-9]+/g, "_"),
+                  location: "home_hero",
+                })
+              }
+              className={`inline-flex border border-white/30 bg-[color-mix(in_srgb,var(--arc-emblem-obsidian)_82%,transparent)] backdrop-blur-md min-h-[44px] w-full max-w-xs items-center justify-center whitespace-nowrap rounded-full px-5 text-[15px] font-medium text-white transition-colors hover:text-[var(--arc-emblem-champagne)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--arc-emblem-champagne)] md:absolute md:top-[61%] md:w-auto md:-translate-x-1/2 ${place}`}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
     </section>
   );
 }

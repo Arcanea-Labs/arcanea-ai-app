@@ -9,7 +9,7 @@ export default function InstallLoading() {
         <div className="absolute inset-0 opacity-30 bg-[radial-gradient(ellipse_at_top_right,rgba(0,255,136,0.15),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(13,71,161,0.15),transparent_50%)]" />
       </div>
 
-      <main className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6">
         <section className="pt-20 pb-16 text-center">
           <Skeleton
             variant="rect"
@@ -57,7 +57,7 @@ export default function InstallLoading() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
