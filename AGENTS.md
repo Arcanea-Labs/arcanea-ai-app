@@ -137,16 +137,16 @@ came from belong together, so a creator can stop on Friday and continue on Monda
 
 ## Open these when the task needs them
 
-| Task | Read |
-|---|---|
-| Any page or component | `TASTE.md`, `DESIGN.md`; the `web-release-gate` skill for a new page or redesign |
-| Public copy | the marketing brief below, `TASTE.md` |
-| Lore, characters, Guardians | `.arcanea/lore/CANON_LOCKED.md` (read-only), `.arcanea/CLAUDE.md`, `book/CLAUDE.md` |
-| Next.js, content loader | `apps/web/CLAUDE.md` |
-| Workspace packages | `packages/CLAUDE.md` |
-| Technology, model route or storage | the estate registry above, then current documentation |
-| Research | `.arcanea/agents/research/`, `docs/research/templates/` |
-| What happened before | the newest `planning-with-files/CURRENT_*` that names your topic. Check it against the code; most are months old |
+| Task                               | Read                                                                                                             |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Any page or component              | `TASTE.md`, `DESIGN.md`; the `web-release-gate` skill for a new page or redesign                                 |
+| Public copy                        | the marketing brief below, `TASTE.md`                                                                            |
+| Lore, characters, Guardians        | `.arcanea/lore/CANON_LOCKED.md` (read-only), `.arcanea/CLAUDE.md`, `book/CLAUDE.md`                              |
+| Next.js, content loader            | `apps/web/CLAUDE.md`                                                                                             |
+| Workspace packages                 | `packages/CLAUDE.md`                                                                                             |
+| Technology, model route or storage | the estate registry above, then current documentation                                                            |
+| Research                           | `.arcanea/agents/research/`, `docs/research/templates/`                                                          |
+| What happened before               | the newest `planning-with-files/CURRENT_*` that names your topic. Check it against the code; most are months old |
 
 ## Marketing brief: read before public copy or page work
 
