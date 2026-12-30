@@ -1,0 +1,30 @@
+{
+  "schema_version": "starlight.editorial_contract.v1",
+  "brand_id": "arcanea",
+  "source": {
+    "repository": "Starlight-Intelligence/starlight-design-intelligence",
+    "ref": "384c39b4b87c4d75aa98894471edc97c42470da7",
+    "profile": "brand-packs/arcanea/COPY.md",
+    "profile_sha256": "b68b860248bc0d6d5fc77e1af473296bea70e7ad82b18490848d050a52366464"
+  },
+  "content_roots": [
+    "app",
+    "components",
+    "content",
+    "data",
+    "lib",
+    "pages",
+    "src"
+  ],
+  "generated_files": [
+    "CREATOR.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".github/copilot-instructions.md",
+    ".cursor/rules/editorial.mdc",
+    ".agents/skills/frank-brand-editor/SKILL.md",
+    ".github/workflows/starlight-editorial-contract.yml",
+    ".starlight/editorial-contract.json"
+  ]
+}
