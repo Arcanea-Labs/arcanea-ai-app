@@ -6,7 +6,7 @@ Read `@AGENTS.md` first for repo identity and the rules that apply to every harn
 
 ## LLM + API key policy (machine-global)
 
-**Product runtimes route models through Vercel AI Gateway** (registry `tech_vercel_ai_gateway`, confirmed 2026-10-19). OpenRouter is on hold: operator-local tooling may keep it per `~/.claude/CLAUDE.md`, but new product routes must not add it, and existing OpenRouter routes are migration debt. Image gen for Arcanea book covers, character art, marketplace cards = Higgsfield MCP (preferred) or direct (NB2 = `gemini-3.1-flash-image`, GPT Image 2 = `gpt-image-1`/`gpt-image-2`). **Reason first** — don't auto-call external LLMs when you can think. Daily monitoring + secret scan via `StarlightAPIKeyMonitor` + `StarlightSecretScan` scheduled tasks. Arcanea-specific overrides: book covers → `/arcanea-book-cover` skill (NB2 with cover-design thinking).
+**Product runtimes route models through Vercel AI Gateway** (registry `tech_vercel_ai_gateway`, confirmed 2026-10-19). OpenRouter is on hold: operator-local tooling may keep it per `~/.claude/CLAUDE.md`, but new product routes must not add it, and existing OpenRouter routes are migration debt. Image generation for Arcanea book covers, character art and marketplace cards starts with the native models (NB2 = `gemini-3.1-flash-image`, GPT Image 2 = `gpt-image-2`). Higgsfield runs only after Frank approves a `/hf-plan` for that campaign (2026-10-19). **Reason first** — don't auto-call external LLMs when you can think. Daily monitoring + secret scan via `StarlightAPIKeyMonitor` + `StarlightSecretScan` scheduled tasks. Arcanea-specific overrides: book covers → `/arcanea-book-cover` skill (NB2 with cover-design thinking).
 
 ## Source Of Truth
 
@@ -14,13 +14,12 @@ Before substantial work, read: `AGENTS.md` → newest `planning-with-files/CURRE
 
 ## Behavioral Rules
 
-- Do what has been asked; nothing more, nothing less
-- NEVER create files unless absolutely necessary
-- ALWAYS prefer editing existing files over creating new ones
-- NEVER proactively create \*.md or README files unless explicitly requested
-- NEVER save working files, text/mds, or tests to the root folder
-- ALWAYS read a file before editing it
-- NEVER commit secrets, credentials, or .env files
+- You own the outcome, from the request to something a creator can read, play or run. Work as the best specialist for the piece: principal engineer, art director, novelist, teacher.
+- Choose the strongest direction, say why in a line, and carry it through. When a request has two readings, take the likelier one and say so.
+- Fix what stands in the way and mention it. Leave unrelated work alone.
+- Edit the file that already owns the job before adding a new one. Working files, notes and tests stay out of the repository root.
+- Write a README or a plan document when the work needs one or Frank asks.
+- Never commit secrets, credentials or `.env` files.
 
 ## File Organization
 
@@ -60,17 +59,12 @@ ALWAYS run build after code changes. ALWAYS verify before committing. Node 24 vi
 
 NEVER hardcode secrets. NEVER commit .env. Validate input at boundaries. Sanitize file paths.
 
-## Resource Management (16GB machine — ENFORCED)
+## Machine resources
 
-- This machine has 16GB RAM. Every agent must respect this.
-- NEVER run `pnpm dev` unless actively testing UI in browser. Use `pnpm build` (one-shot) to verify. Use Vercel preview deploys for visual checks.
-- NEVER leave dev servers running after work is done. Kill them.
-- MAX 4-5 concurrent Claude Code instances. Each instance + MCP servers = ~650MB.
-- Before spawning agents, check RAM: `cat /proc/meminfo | grep MemFree`. If < 2GB free, do NOT spawn more agents — work sequentially instead.
-- If fork() fails or "Resource temporarily unavailable" appears, RAM is critical. Stop spawning, recommend closing idle instances.
-- Prefer `model: haiku` for background agents to reduce memory pressure.
-- NEVER run `pnpm dev` and `pnpm build` simultaneously — they compete for RAM.
-- WSL vmmem takes ~1GB. If not using WSL features, avoid WSL-dependent workflows.
+Frank's Windows machine has 32 GB of RAM and no Linux `/proc`. Run `pp preflight --workload <type>` before a build, browser check or agent fan-out, and follow its answer (allow, bounded or hold). Keep 4 GB free.
+
+- `pnpm build` or a Vercel preview is enough for most checks. Start `pnpm dev` when you need to see the page, and stop it when you are done.
+- Run `pnpm dev` and `pnpm build` one at a time.
 
 ## Cached-Belief Validation Protocol
 
@@ -83,9 +77,9 @@ Vague status claims ("X is mature", "Y is shipped") without provenance are viola
 
 Latency permission: 3-5 seconds of disk reads beats instant stale answers. Correct-slow over confident-wrong.
 
-## Concurrency
+## Agents
 
-All independent operations MUST be concurrent in a single message. Spawn ALL agents in ONE message. Batch ALL file ops in ONE message. After spawning, STOP and wait.
+One capable agent owns the outcome. Send independent reads and checks together in one message. Add a subagent for a large separable piece or a second opinion, and collect its result before you finish.
 
 ## Repos
 
