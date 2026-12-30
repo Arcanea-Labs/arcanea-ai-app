@@ -6,7 +6,7 @@ name: Claude maintenance
 # and the CLAUDE_CODE_OAUTH_TOKEN secret. Turning either on is the maintainer's step.
 on:
   schedule:
-    - cron: '43 4 * * 1'
+    - cron: "43 4 * * 1"
   workflow_dispatch:
 
 concurrency:
