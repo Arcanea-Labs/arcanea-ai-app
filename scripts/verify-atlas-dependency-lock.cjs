@@ -112,14 +112,94 @@ function normalize(value) {
   }
   return collapse(value);
 }
-assert.deepEqual(normalize(actual), normalize({
+// collapse() ignores the nested peer detail for the notation-insensitive equality check.
+// Nested peer identity is still verified: every name@version written inside a peer suffix
+// must resolve to a node in this lockfile graph, so a genuine nested peer version change
+// cannot pass as a pnpm serialization difference.
+function peerTokens(text, out = []) {
+  let i = 0;
+  while (i < text.length) {
+    const open = text.indexOf('(', i);
+    if (open === -1) break;
+    let depth = 0;
+    let end = open;
+    for (; end < text.length; end += 1) {
+      if (text[end] === '(') depth += 1;
+      else if (text[end] === ')') {
+        depth -= 1;
+        if (depth === 0) break;
+      }
+    }
+    assert.ok(end < text.length, `unbalanced peer suffix: ${text}`);
+    const group = text.slice(open + 1, end);
+    const first = group.split('(')[0];
+    assert.match(first, /^(?:@[^/@()]+\/)?[^@()]+@[^()]+$/, `malformed peer suffix in ${text}: ${first}`);
+    out.push(first);
+    if (group.length > first.length) peerTokens(group.slice(first.length), out);
+    i = end + 1;
+  }
+  return out;
+}
+
+function collectStrings(value, out = []) {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach((entry) => collectStrings(entry, out));
+  else if (value && typeof value === 'object') {
+    for (const [key, entry] of Object.entries(value)) {
+      out.push(key);
+      collectStrings(entry, out);
+    }
+  }
+  return out;
+}
+
+function graphNodeIds(lock) {
+  return new Set([...Object.keys(lock.packages ?? {}), ...Object.keys(lock.snapshots ?? {})]
+    .map((key) => key.replace(/^\//, '').split('(')[0]));
+}
+
+function unresolvedPeers(value, known) {
+  return [...new Set(collectStrings(value).flatMap((text) => peerTokens(text)))]
+    .filter((token) => !known.has(token));
+}
+
+// Fixtures: the supported pnpm serialization change must pass, and a genuine nested peer
+// version change must fail even though collapse() would make both compare equal.
+const PEER_FIXTURE = {
+  nodes: ['8.0.2', '@astrojs/markdown-satteri@0.4.2', 'astro@7.3.5', '@types/node@22.20.4', 'tsx@4.23.15'],
+  serializedOld: '8.0.2(@astrojs/markdown-satteri@0.4.2)(astro@7.3.5)',
+  serializedNew: '8.0.2(@astrojs/markdown-satteri@0.4.2)(astro@7.3.5(@types/node@22.20.4)(tsx@4.23.15))',
+  nestedVersionChanged: '8.0.2(@astrojs/markdown-satteri@0.4.2)(astro@7.3.5(@types/node@24.0.0)(tsx@4.23.15))',
+};
+const fixtureKnown = new Set(PEER_FIXTURE.nodes);
+assert.equal(
+  collapse(PEER_FIXTURE.serializedOld),
+  collapse(PEER_FIXTURE.serializedNew),
+  'fixture: pnpm serialization change must compare equal',
+);
+assert.deepEqual(
+  unresolvedPeers(PEER_FIXTURE.serializedNew, fixtureKnown),
+  [],
+  'fixture: supported serialization change passes',
+);
+assert.deepEqual(
+  unresolvedPeers(PEER_FIXTURE.nestedVersionChanged, fixtureKnown),
+  ['@types/node@24.0.0'],
+  'fixture: genuine nested peer version change fails',
+);
+
+const expectedLock = {
   lockfileVersion: "9.0",
   settings: before.settings,
   overrides,
   importers: { ".": { dependencies: before.dependencies, devDependencies: before.devDependencies } },
   packages,
   snapshots,
-}));
+};
+assert.deepEqual(normalize(actual), normalize(expectedLock));
+const knownPeers = new Set([...graphNodeIds(actual), ...graphNodeIds(expectedLock)]);
+const unresolved = unresolvedPeers(actual, knownPeers);
+assert.deepEqual(unresolved, [], `nested peer versions do not resolve to graph nodes: ${unresolved.join(", ")}`);
 assert.deepEqual(load(read("docs/atlas/pnpm-workspace.yaml")), { packages: ["."], allowBuilds: {}, overrides });
 const manifest = JSON.parse(read("docs/atlas/package.json"));
 const expectedManifest = JSON.parse(original("docs/atlas/package.json"));
