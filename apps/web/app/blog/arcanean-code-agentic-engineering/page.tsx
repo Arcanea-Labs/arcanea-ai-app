@@ -557,7 +557,7 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top_right,rgba(127,255,212,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(0,188,212,0.08),transparent_55%)]" />
       </div>
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Back Link */}
         <nav className="mb-8">
           <Link
@@ -801,7 +801,7 @@ export default function ArcaneanCodeAgenticEngineeringPage() {
           </Link>
           <div />
         </nav>
-      </main>
+      </div>
     </div>
   );
 }

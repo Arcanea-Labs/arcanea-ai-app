@@ -22,7 +22,6 @@ import {
   TEMPLATE_DATA,
   CATEGORY_FILTERS,
   QUICK_START_ITEMS,
-  RECENT_MOCK,
   type CategoryFilterId,
 } from "./create-templates";
 import { STUDIO_MODES, StudioDirectory } from "@/components/studio";
@@ -406,9 +405,6 @@ export function CreateHub() {
       ? TEMPLATE_DATA
       : TEMPLATE_DATA.filter((t) => t.category === activeFilter);
 
-  // Community discovery: last 6 from the full list, shuffled feel
-  const communityTemplates = TEMPLATE_DATA.slice(-6);
-
   return (
     <LazyMotion features={domAnimation}>
       {/* ------------------------------------------------------------------ */}
@@ -441,8 +437,8 @@ export function CreateHub() {
             <div className="max-w-2xl mx-auto mb-8">
               <StatusNotice
                 level="preview"
-                title="Template gallery is a preview"
-                body="Templates below preview what is coming — one-click instantiation is being wired now. Use /chat or /worlds to build from scratch today."
+                title="Templates open as a chat brief"
+                body="A template below fills the chat box with its brief. Nothing is generated until you send it. One-click setup is not built yet."
                 linkHref="/worlds"
                 linkLabel="Build a world"
               />
@@ -524,12 +520,8 @@ export function CreateHub() {
                 type={tpl.type}
                 subtitle={tpl.subtitle}
                 previewGradient={tpl.previewGradient}
-                stats={tpl.stats}
                 accentColor={tpl.accentColor}
-                badge={tpl.badge}
                 href={tpl.href}
-                isNew={tpl.isNew}
-                isPremium={tpl.isPremium}
               />
             ))}
           </div>
@@ -565,115 +557,6 @@ export function CreateHub() {
       <SectionShell ambient="gold" grid={false} size="compact">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BrandKitPreview />
-        </div>
-      </SectionShell>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* RECENT CREATIONS                                                    */}
-      {/* ------------------------------------------------------------------ */}
-      <SectionShell ambient="none" grid={false} size="compact">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-white/25 mb-1">
-                Recent
-              </p>
-              <h2 className="text-lg font-display font-semibold text-white/80">
-                Continue where you left off
-              </h2>
-            </div>
-            <Link
-              href="/dashboard"
-              className="text-xs font-mono uppercase tracking-wider text-[var(--arc-brand-atlantean-teal)]/60 hover:text-[var(--arc-brand-atlantean-teal)] transition-colors"
-            >
-              View all
-            </Link>
-          </div>
-
-          {/* Horizontal scroll on mobile, grid on desktop */}
-          <div className="flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-visible md:pb-0 scrollbar-none">
-            {RECENT_MOCK.map((item) => (
-              <div key={item.href} className="min-w-[220px] md:min-w-0">
-                <TemplateCard
-                  title={item.title}
-                  type={item.type}
-                  subtitle={item.subtitle}
-                  previewGradient={item.previewGradient}
-                  stats={item.stats}
-                  accentColor={item.accentColor}
-                  href={item.href}
-                  badge={item.badge}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </SectionShell>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* COMMUNITY DISCOVER                                                  */}
-      {/* ------------------------------------------------------------------ */}
-      <SectionShell ambient="purple" grid id="community">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-            <div>
-              <p className="text-[10px] font-mono tracking-[0.3em] uppercase text-white/25 mb-2">
-                Community
-              </p>
-              <h2 className="text-2xl md:text-3xl font-display font-bold text-white/90 tracking-[-0.02em]">
-                Discover from creators
-              </h2>
-              <p className="text-sm text-white/35 mt-1.5 max-w-md">
-                Templates made and shared by the Arcanea creator community.
-              </p>
-            </div>
-            <Link
-              href="/templates?source=community"
-              className="text-xs font-mono uppercase tracking-wider text-[var(--arc-void)]/60 hover:text-[var(--arc-void)] transition-colors whitespace-nowrap"
-            >
-              Browse community
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {communityTemplates.map((tpl) => (
-              <TemplateCard
-                key={`community-${tpl.href}`}
-                title={tpl.title}
-                type={tpl.type}
-                subtitle={tpl.subtitle}
-                previewGradient={tpl.previewGradient}
-                stats={tpl.stats}
-                accentColor={tpl.accentColor}
-                badge={tpl.badge}
-                href={tpl.href}
-                isNew={tpl.isNew}
-                isPremium={tpl.isPremium}
-              />
-            ))}
-          </div>
-
-          {/* Contribute CTA */}
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
-            <div>
-              <p className="text-sm font-display font-semibold text-white/80 mb-1">
-                Share your templates
-              </p>
-              <p className="text-xs text-white/35 max-w-sm">
-                Publish your own worlds, characters, and story templates so
-                other creators can build on your work.
-              </p>
-            </div>
-            <Magnetic strength={10}>
-              <Link
-                href="/templates/submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--arc-void)]/10 border border-[var(--arc-void)]/30 text-[var(--arc-void)] text-sm font-medium hover:bg-[var(--arc-void)]/15 hover:border-[var(--arc-void)]/50 transition-all duration-200 whitespace-nowrap"
-              >
-                Submit a template
-                <span className="text-xs">→</span>
-              </Link>
-            </Magnetic>
-          </div>
         </div>
       </SectionShell>
     </LazyMotion>

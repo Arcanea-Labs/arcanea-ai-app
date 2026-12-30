@@ -63,7 +63,7 @@ export default async function GuardianPage({ params }: GuardianPageProps) {
     ) + 1;
 
   return (
-    <main className={styles.dossierPage}>
+    <div className={styles.dossierPage}>
       <header className={styles.dossierHero}>
         <nav className={styles.dossierNav} aria-label="Breadcrumb">
           <Link href="/constellation#guardians">Guardian evidence atlas</Link>
@@ -234,6 +234,6 @@ export default async function GuardianPage({ params }: GuardianPageProps) {
           <Link href="/constellation#campaign">Campaign ledger</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

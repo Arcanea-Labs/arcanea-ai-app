@@ -1,0 +1,28 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "image": "arcanea-og.jpg",
+  "sha256": "54f67b583215d9d622bb6caa653a8d8383400017b44047a740fff3e455319d4e",
+  "brand": "arcanea",
+  "prompt": null,
+  "prompt_status": "not supplied: founder provided the finished image, generated in the Gemini app",
+  "model": "unknown (Gemini app)",
+  "provider": "google",
+  "seed": null,
+  "derived_from": [
+    {
+      "file": "Gemini_Generated_Image_7b1cbb6ce682ac85 (3).jpeg",
+      "sha256": "daf1cdee4bd88429a7b54d2b75a38ba1d344411a52f8cb299547251ca04a9732"
+    },
+    {
+      "file": "Gemini_Generated_Image_8d3330b6578e5da0 (1).jpeg",
+      "sha256": "fb08dd6042fc2113febe415388d5fda4f0ce2045b243df01c8511d036b816c24"
+    }
+  ],
+  "operation": "Gates crop, obsidian fade, crystal emblem and vector wordmark composited at 1200x630; no new generation.",
+  "agent": {
+    "coding_agent": "claude-code",
+    "session_ref": "emblem-v2"
+  },
+  "rights_status": "generated-owned",
+  "created": "2026-12-22"
+}

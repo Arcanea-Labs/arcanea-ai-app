@@ -499,7 +499,7 @@ function LivingWorldSection() {
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeader
           label="The Living Worlds Engine"
-          title="Compile a world that remembers."
+          title="One place for canon, places and rules."
           subtitle={
             <>
               A persistent graph for canon, locations, rules, and agent

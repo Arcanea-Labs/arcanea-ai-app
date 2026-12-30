@@ -233,7 +233,7 @@ export default function ShowcasePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(127,255,212,0.04),transparent_50%)]" />
       </div>
 
-      <main className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         {/* ---- Hero ---- */}
         <section className="pb-12 pt-20 text-center sm:pb-20 sm:pt-28">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--arc-brand-arcanean-gold)]/30 bg-[var(--arc-brand-arcanean-gold)]/10 px-4 py-1.5">
@@ -590,7 +590,7 @@ export default function ShowcasePage() {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -137,6 +137,13 @@ const nextConfig = {
   async redirects() {
     return routeRedirects;
   },
+  // The author studio is a set of plain files in public/author-studio, copied
+  // from github.com/frankxai/author-os by scripts/sync-author-studio.mjs.
+  async rewrites() {
+    return [
+      { source: '/author-studio', destination: '/author-studio/index.html' },
+    ];
+  },
   async headers() {
     const { scriptHash } = await import('../../packages/arcanea-creator-starters/scripts/build.mjs');
     const starterScriptHash = await scriptHash();
@@ -162,18 +169,24 @@ const nextConfig = {
             key: 'Content-Security-Policy',
             value: [
               "default-src 'self'",
-              `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vercel.live${ddScriptSuffix}`,
+              `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vercel.live https://static.cloudflareinsights.com${ddScriptSuffix}`,
               "style-src 'self' 'unsafe-inline'",
               `img-src 'self' data: blob: https://imgen.x.ai https://*.supabase.co https://avatars.githubusercontent.com https://lh3.googleusercontent.com https://*.public.blob.vercel-storage.com https://media.starlightintelligence.org https://arcanea.ai https://www.arcanea.ai${localSupabaseOrigin ? ` ${localSupabaseOrigin}` : ''}`,
               `media-src 'self' https://*.supabase.co https://*.public.blob.vercel-storage.com https://media.starlightintelligence.org https://arcanea.ai https://www.arcanea.ai${localSupabaseOrigin ? ` ${localSupabaseOrigin}` : ''}`,
               "font-src 'self' data:",
-              `connect-src 'self' https://imgen.x.ai https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://openrouter.ai https://api.anthropic.com https://va.vercel-scripts.com https://vercel.live${localSupabaseOrigin ? ` ${localSupabaseOrigin} ${localSupabaseWebSocket}` : ''}${ddConnectSuffix}`,
+              `connect-src 'self' https://imgen.x.ai https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://openrouter.ai https://api.anthropic.com https://va.vercel-scripts.com https://vercel.live https://cloudflareinsights.com${localSupabaseOrigin ? ` ${localSupabaseOrigin} ${localSupabaseWebSocket}` : ''}${ddConnectSuffix}`,
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",
             ].join('; '),
           },
         ],
+      },
+      // A worker takes its policy from its own response, not from the page. This one reads manuscripts.
+      // It stands after the site-wide rule because Next.js lets the last matching rule set the header.
+      {
+        source: '/author-studio/worker.js',
+        headers: [{ key: 'Content-Security-Policy', value: "default-src 'none'; script-src 'self'; connect-src 'none'" }],
       },
       // Standalone examples use Google Fonts but no provider or network form.
       // This final route-specific policy leaves the app-wide policy unchanged.

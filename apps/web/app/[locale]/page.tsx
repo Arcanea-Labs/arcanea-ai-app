@@ -64,10 +64,10 @@ export default async function LocaleHome({
   setRequestLocale(locale);
 
   return (
-    <main>
+    <div>
       <Suspense fallback={<HomeLoading />}>
         <HomeWithData />
       </Suspense>
-    </main>
+    </div>
   );
 }

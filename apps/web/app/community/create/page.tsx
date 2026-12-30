@@ -144,7 +144,7 @@ export default function CommunityCreatePage() {
         <div className="absolute inset-0 opacity-30 bg-[radial-gradient(ellipse_at_top_right,rgba(13,71,161,0.12),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(0,188,212,0.08),transparent_55%)]" />
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
         <section className="pt-20 pb-16 lg:pt-28 lg:pb-20">
           <div className="relative liquid-glass rounded-3xl overflow-hidden px-8 py-16 sm:px-12 sm:py-20">
@@ -380,7 +380,7 @@ export default function CommunityCreatePage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -148,6 +148,23 @@ export function GET() {
     locale,
     sections: [
       {
+        name: "MCP",
+        entries: [
+          {
+            title: "Hosted MCP endpoint",
+            url: `${buildLocalizedUrl(routing, "/", locale).replace(/\/$/, "")}/api/mcp`,
+            description:
+              "Requires an Arcanea account and returns 401 without one. Not an open endpoint.",
+          },
+          {
+            title: "Open-source MCP server",
+            url: "https://github.com/Arcanea-Labs/arcanea-ai-app/tree/main/packages/arcanea-mcp",
+            description:
+              "Separate @arcanea/mcp-server package, installed and run locally. This is not the hosted endpoint.",
+          },
+        ],
+      },
+      {
         name: "Pages",
         entries: PAGES.map((p) => ({
           title: p.title,

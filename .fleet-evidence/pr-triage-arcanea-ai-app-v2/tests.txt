@@ -1,0 +1,20 @@
+PR Triage Verification Log — arcanea-ai-app — 2026-09-17T13:26:26Z
+
+== pp preflight --workload interactive ==
+Decision: BOUNDED. 1 parallel run allowed, proceeded once.
+
+== pr-budget.json (2026-09-14 snapshot) ==
+arcanea-ai-app: open=30 budget=10 overBudget=true
+
+== gh pr list --state open (live, 2026-09-17) ==
+live open count: 25 (gh pr list --state open --limit 50)
+
+== ancestry checks (git merge-base --is-ancestor) ==
+380 ancestor of 388: NO
+388 ancestor of 393: NO
+393 ancestor of 421: NO
+409 ancestor of 411: YES
+
+== orphaned stacked-PR base check ==
+PR 378 base branch codex/selene-orchard-book-ii-20260909 -> originating PR #377 state: CLOSED, mergedAt: null (abandoned)
+PR 393 base branch codex/arcanea-mcp-canon-data-20260909 -> originating PR #392 state: CLOSED, mergedAt: null (abandoned)

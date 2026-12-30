@@ -103,7 +103,7 @@ export const STUDIO_MODES: StudioMode[] = [
     id: "game",
     name: "Game Studio",
     eyebrow: "Prompt to playable",
-    href: "/games",
+    href: "/chat?prompt=Plan%20a%20playable%20game%20prototype%20from%20my%20world%3A%20core%20loop%2C%20first%20level%20and%20asset%20list.",
     cost: 18,
     accent: "var(--arc-fire)",
     gradient:

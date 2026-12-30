@@ -94,7 +94,7 @@ export default async function AscentWorkPage({ params }: Props) {
   ];
 
   return (
-    <main
+    <div
       className={`${styles.page} ${styles.detail}`}
       style={glowStyle(work.element)}
     >
@@ -206,6 +206,6 @@ export default async function AscentWorkPage({ params }: Props) {
           )}
         </nav>
       </div>
-    </main>
+    </div>
   );
 }

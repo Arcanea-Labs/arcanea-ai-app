@@ -13,6 +13,7 @@ import { Navbar, Footer } from "@/components/navigation";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { DatadogRum } from "@/components/analytics/datadog-rum";
+import { CloudflareWebAnalytics } from "@/components/analytics/cloudflare-web-analytics";
 import { CosmicBackground } from "@/lib/arcanea-ui/CosmicBackground";
 import {
   DeferredBackground,
@@ -58,11 +59,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "https://www.arcanea.ai",
   ),
   title: {
-    default: "Arcanea™ — Creative Intelligence Platform",
+    default: "Arcanea: create worlds, characters and stories with AI",
     template: "%s | Arcanea",
   },
   description:
-    "A creative multiverse: chat with AI, build fantasy worlds, share what you make, and turn imagination into products. Free to start.",
+    "Describe an idea in one sentence. Arcanea drafts the characters, places and rules, then you edit, save and export.",
   keywords: [
     "AI",
     "creativity",
@@ -80,24 +81,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "Arcanea — Creative Intelligence Platform",
+    title: "Create worlds, characters and stories with AI",
     description:
-      "Creative AI partners, a philosophy library, and creation studio in one platform.",
+      "Describe an idea in one sentence. Arcanea drafts the characters, places and rules, then you edit, save and export.",
     siteName: "Arcanea",
     images: [
       {
         url: "/brand/arcanea-og.jpg",
         width: 1200,
         height: 630,
-        alt: "Arcanea — Creative Intelligence Platform",
+        alt: "The Arcanea logo beside a stone gate that opens onto a crystal forest",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arcanea — Creative Intelligence Platform",
+    title: "Create worlds, characters and stories with AI",
     description:
-      "Creative AI partners, a philosophy library, and creation studio in one platform.",
+      "Describe an idea in one sentence. Arcanea drafts the characters, places and rules, then you edit, save and export.",
     images: ["/brand/arcanea-og.jpg"],
   },
   alternates: {
@@ -179,6 +180,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             }),
           }}
         />
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="llms.txt"
+        />
       </head>
       <body>
         {/*
@@ -220,6 +228,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SpeedInsights />
           <Analytics />
           <DatadogRum />
+          {process.env.VERCEL_ENV === "production" && (
+            <CloudflareWebAnalytics />
+          )}
         </AuthProvider>
       </body>
     </html>
