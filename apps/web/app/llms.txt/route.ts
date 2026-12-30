@@ -148,6 +148,17 @@ export function GET() {
     locale,
     sections: [
       {
+        name: "Brand",
+        entries: [
+          {
+            title: "Brand context",
+            url: `${buildLocalizedUrl(routing, "/", locale).replace(/\/$/, "")}/.well-known/brand-context.json`,
+            description:
+              "JSON manifest of Arcanea's voice, claim states, offers and what an agent may do or say on its behalf.",
+          },
+        ],
+      },
+      {
         name: "MCP",
         entries: [
           {
