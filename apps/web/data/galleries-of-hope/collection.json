@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "id": "galleries-of-hope",
+  "title": "Galleries of Hope",
+  "subtitle": "Twelve lives in Arcanea, 2126",
+  "year": 2126,
+  "canonState": "proposal",
+  "visibility": "public-intent",
+  "releaseState": "draft-preview",
+  "createdOn": "2026-12-20",
+  "rights": "Existing Arcanea repository licensing applies. Public display is not a grant of character, brand, adaptation or commercial rights. Edition and licence terms are pending the Arcanea IP model.",
+  "collectionNote": "Original fictional proposals set a century ahead of the present. None of these characters is a Guardian, God, Godbeast or Luminor, and none adds to the locked Ten Gates. Element tags are visual palette cues, not lore claims. No new origin class, faction or magic rule is introduced.",
+  "styleLock": "Original Arcanea key art, one extraordinary frame, no text, letters, logos or watermarks in the image. Arcanean Prism Realism: roughly three parts cinematic physical realism to one part theatrical anime clarity, painterly depth, sculptural form, honest material behaviour. Adults or non-human subjects only, hands and eyes anatomically correct, one clear light story, one unexplained wonder at most. Hope shown as a specific gesture between two beings, never as generic glow.",
+  "rarityTiers": [
+    {
+      "id": "keystone",
+      "label": "Keystone",
+      "editionSize": 1,
+      "note": "One per biotope. The panorama that anchors the gallery."
+    },
+    {
+      "id": "archive",
+      "label": "Archive",
+      "editionSize": 10,
+      "note": "Ten numbered editions. Story-extension rights are a planned add-on."
+    },
+    {
+      "id": "folio",
+      "label": "Folio",
+      "editionSize": 100,
+      "note": "One hundred numbered editions. Open entry to the gallery."
+    }
+  ],
+  "provenanceFields": [
+    "generator",
+    "generatorVersion",
+    "promptSha256",
+    "reviewer",
+    "reviewState",
+    "masterSha256",
+    "renditionSha256",
+    "generatedOn",
+    "editionSize"
+  ],
+  "biotopes": [
+    {
+      "id": "tidemarket",
+      "name": "The Tidemarket Spires",
+      "element": "Water",
+      "hope": "Return",
+      "palette": ["#0b2a3a", "#1f7a8c", "#f2d49b"],
+      "description": "A market city on stilts and floating decks over a warm 2126 sea. Every lamp is a promise that someone is coming back.",
+      "keystone": {
+        "title": "Lamp Hour at the Tidemarket",
+        "camera": "Wide 24mm, 21:9 panorama, dusk",
+        "alt": "A vast stilted sea market at dusk, thousands of warm lamps reflected in calm water, ferries arriving between tall woven spires.",
+        "prompt": "A vast stilted sea market at blue dusk in the year 2126: tall woven-kelp-fibre and reclaimed-steel spires, rope bridges, floating stalls, hundreds of hand-lit paper-and-glass lamps reflected in perfectly calm water. Small solar ferries arrive between the spires carrying passengers. Foreground: a stall keeper hanging one more lamp for a boat not yet in sight. Warm apricot lamp light against deep teal shadows, a single pale moon, clean readable silhouettes, enormous scale with tiny human gestures. Wide 24mm panorama, 21:9, deep focus."
+      }
+    },
+    {
+      "id": "glasshouse-meridian",
+      "name": "The Glasshouse Meridian",
+      "element": "Earth",
+      "hope": "Growth",
+      "palette": ["#13291c", "#5d9b4f", "#e8e0b0"],
+      "description": "Terraced bio-domes grown along a mountain ridge. The city eats what it grows and remembers what it plants.",
+      "keystone": {
+        "title": "The Long Terrace at First Rain",
+        "camera": "High 35mm, 21:9 panorama, morning rain",
+        "alt": "Terraced glass bio-domes along a mountain ridge in soft morning rain, gardeners and small machines tending the growth.",
+        "prompt": "Terraced bio-domes of curved glass and living timber stepping down a mountain ridge in the year 2126, first rain of the season falling in silver threads. Inside the glass, layered gardens in impossible greens; outside, gardeners in rain capes and low rolling garden machines tending open beds. Roots visibly threaded through the architecture, moss on every cornice. Foreground: two gardeners sharing one oilcloth over a seedling tray. Soft overcast light, wet stone, glowing green interiors, a thin line of warm sun breaking at the far ridge. High 35mm, 21:9 panorama, rich atmosphere."
+      }
+    },
+    {
+      "id": "ember-orchards",
+      "name": "The Ember Orchards",
+      "element": "Fire",
+      "hope": "Warmth",
+      "palette": ["#2a0f0a", "#d2542b", "#ffcf7a"],
+      "description": "Orchards planted in warm volcanic ground, where fruit trees drink geothermal heat and hearths are passed from house to house.",
+      "keystone": {
+        "title": "Hearth Night in the Orchard",
+        "camera": "Low 28mm, 21:9 panorama, night",
+        "alt": "Rows of fruit trees on black volcanic soil at night, small hearth fires glowing at the foot of each tree and a village gathered along the rows.",
+        "prompt": "Rows of fruit trees on black volcanic soil at night in 2126, a small hearth fire glowing at the foot of each tree, steam rising from warm vents between the rows. A village walks the rows carrying embers in clay lanterns to light the next hearth. Low camera among the trunks, glowing fruit like lanterns, ash-grey ground catching amber light, a distant basalt cone under a deep indigo sky full of stars. Human warmth, no battle, no lava spectacle. Low 28mm, 21:9 panorama, shallow haze."
+      }
+    },
+    {
+      "id": "windward-rail",
+      "name": "The Windward Rail",
+      "element": "Wind",
+      "hope": "Arrival",
+      "palette": ["#1a2433", "#7fb2d6", "#f4f1e8"],
+      "description": "A maglev line strung across high desert and open sky, carrying people, cargo and kites between far settlements.",
+      "keystone": {
+        "title": "The Last Carriage at Dawn",
+        "camera": "Wide 20mm, 21:9 panorama, dawn",
+        "alt": "A pale maglev line crossing high desert at dawn with kites rising along the rail and a single carriage arriving at a small station.",
+        "prompt": "A slender pale maglev line crossing high desert at dawn in the year 2126, rail posts like white reeds, hundreds of cloth kites rising along the line as the carriage approaches a small mud-brick station. Warm sunrise on the carriage nose, long blue shadows, wind visible only through kites, dust and scarves. Foreground: a station keeper lifting a hand to the incoming carriage. Wide 20mm, 21:9 panorama, crisp air, vast sky, calm and immense."
+      }
+    },
+    {
+      "id": "hollow-observatory",
+      "name": "The Hollow Observatory",
+      "element": "Void",
+      "hope": "Wonder",
+      "palette": ["#07070f", "#4a3b8f", "#cfd6ff"],
+      "description": "A deep-shaft observatory built to listen to the dark between stars. The Hollow is quiet on purpose, and nothing in it is afraid.",
+      "keystone": {
+        "title": "Listening Hour in the Hollow",
+        "camera": "Centered 24mm, 21:9 panorama, night",
+        "alt": "A vast cylindrical observatory shaft opening to a star-filled sky, a few figures at instruments listening in quiet.",
+        "prompt": "A vast cylindrical observatory shaft descending into the earth with a great circular opening to a star-dense night sky in 2126. Ringed galleries of brass-and-ceramic instruments, small lamps, a few figures wrapped in blankets listening at brass horns. Deep indigo and ink-black space, pale starlight falling in a single column, warm lamp pools on the galleries. Quiet, reverent, never ominous: the dark is a friend. Centered 24mm, 21:9 panorama, strong symmetry."
+      }
+    },
+    {
+      "id": "chorus-atrium",
+      "name": "The Chorus Atrium",
+      "element": "Spirit",
+      "hope": "Being Heard",
+      "palette": ["#1a1330", "#c9a0dc", "#fff4d6"],
+      "description": "A cathedral-library where the city's voices are kept: songs, apologies, lullabies, names. Anyone may come to be listened to.",
+      "keystone": {
+        "title": "The Evening Chorus",
+        "camera": "Wide 24mm, 21:9 panorama, golden hour",
+        "alt": "A vast glass atrium at golden hour where people of all ages sing together under hanging rings of warm light.",
+        "prompt": "A vast glass-and-pale-stone atrium at golden hour in the year 2126, tiers of balconies filled with people of all ages and bodies singing together, hanging rings of warm light that pulse gently with the sound. Shafts of low sun through coloured glass, motes of dust like slow stars. Foreground: an elder and a young adult sharing one songbook. Warm gold and violet, human faces readable and calm, enormous but intimate. Wide 24mm, 21:9 panorama, soft glow."
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "goh-01",
+      "slug": "ondine-tavar",
+      "name": "Ondine Tavar",
+      "kind": "Inhabitant",
+      "biotopeId": "tidemarket",
+      "hope": "Return",
+      "insecurity": "She believes the one who stays behind is the one who is forgotten.",
+      "story": "Ondine keeps the last lamp on the east pier and rows out each dusk to guide late boats home. For years she has never left the market herself. When a boat she lit home finally carries her sister back, she learns that being the one who waits was never the same as being forgotten.",
+      "storySeed": "A lamp on the east pier has begun answering back. Who is lighting it from the other side of the water?",
+      "camera": "Low 35mm, 3:2, dusk",
+      "palette": ["#0b2a3a", "#1f7a8c", "#f2d49b"],
+      "rarity": "archive",
+      "alt": "A woman in a waxed coat rows a small boat across dark water holding up a warm lamp, the lit market spires behind her.",
+      "prompt": "Portrait of Ondine Tavar, a weathered adult woman in her forties with a short silver-streaked braid and a waxed yellow-green coat, rowing a small wooden boat at blue dusk toward a distant stilted market city, holding a warm paper-and-glass lamp high in one hand. The oar is in her other hand, her face is calm and attentive, looking just beyond the viewer. The lamp throws apricot light on her face and the water; the tall woven spires of the city glow far behind. Low 35mm, 3:2, shallow depth of field, gentle ripples."
+    },
+    {
+      "id": "goh-02",
+      "slug": "brine",
+      "name": "Brine",
+      "kind": "Companion",
+      "biotopeId": "tidemarket",
+      "hope": "Mending",
+      "insecurity": "A giant octopus with a mended arm, Brine thinks the repair makes her less whole.",
+      "story": "Brine was rescued from a fishing net in the old harbour and now trims the market's lamps with her eight careful arms. One arm is joined with gold lacquer where it was torn. Children ask her about the scar. She has started to tell them it is the strongest part.",
+      "storySeed": "Brine has found a lacquer-mended arm bone on the harbour floor that is not hers. Whose is it?",
+      "camera": "Eye-level 50mm, 3:2, water light",
+      "palette": ["#0b2a3a", "#c45a6a", "#f2d49b"],
+      "rarity": "folio",
+      "alt": "A large coral-red octopus on a lamp rail, one arm joined with gold lacquer, gently trimming a lantern wick.",
+      "prompt": "A large coral-red giant octopus with deep amber eyes perched on a market lamp rail at dusk, trimming a paper lantern wick with the delicate tip of one arm. A single arm bears a visible gold kintsugi-lacquer join, catching the lamp light. Soft apricot lamp light, teal shadows, a young adult's hand reaching up from below to offer a spool of thread. Anatomically correct octopus, eyes with horizontal pupils, wet realistic skin with gentle iridescence. Eye-level 50mm, 3:2, warm and tender."
+    },
+    {
+      "id": "goh-03",
+      "slug": "hollis-grove",
+      "name": "Hollis Grove-9",
+      "kind": "Robot",
+      "biotopeId": "glasshouse-meridian",
+      "hope": "Memory",
+      "insecurity": "Its memory resets each winter, and it fears it will forget the people it tends.",
+      "story": "Hollis is a gardener-unit whose memory clears every winter. Each spring it finds a seed ledger in its own hand, written the autumn before: names of people, what they like to eat, what to plant for them. It reads it slowly and learns to love them again, and realises the garden has been remembering for it.",
+      "storySeed": "This spring's ledger has a name in it that no one in the Meridian knows. Who did Hollis love last year?",
+      "camera": "Low 35mm, 3:2, glasshouse light",
+      "palette": ["#13291c", "#5d9b4f", "#e8e0b0"],
+      "rarity": "archive",
+      "alt": "A slim bronze gardener robot with moss on its shoulders kneels in a glasshouse reading a small seed ledger.",
+      "prompt": "A slim bronze-and-ceramic gardener robot, humanoid but unmistakably machine, moss growing on its shoulders and small ferns in its joints, kneeling in a green glasshouse bed and reading a small hand-stitched seed ledger by soft overcast light through curved glass. Its two round glass eyes are warm amber and reading attentively. A young adult apprentice stands behind it holding a watering can. Layered gardens in the background, dew on leaves, honest metal patina. Low 35mm, 3:2, soft filmic light, painterly detail."
+    },
+    {
+      "id": "goh-04",
+      "slug": "wren-adebayo",
+      "name": "Wren Adebayo",
+      "kind": "Superhero",
+      "biotopeId": "glasshouse-meridian",
+      "hope": "Listening",
+      "insecurity": "Her voice has always been too quiet. Her power only answers a whisper.",
+      "story": "Wren can speak to the root networks beneath the Meridian, but only softly. When a blight spreads under the terraces, the loud engineers cannot reach it. Wren lies on the wet soil and whispers, and the whole ridge turns to listen. She stops apologising for being quiet.",
+      "storySeed": "The roots have begun whispering a name back at Wren. It is not hers.",
+      "camera": "Low 28mm, 3:2, rain light",
+      "palette": ["#13291c", "#5d9b4f", "#e8e0b0"],
+      "rarity": "folio",
+      "alt": "A young woman in a rain cape lies on wet soil among glowing roots, whispering as threads of green light travel away through the ground.",
+      "prompt": "A young adult woman with dark curly hair in a deep green rain cape lying on her side on wet terrace soil, one hand pressed flat to the earth, lips close to the ground as if whispering. Thin threads of soft green-gold light travel away from her palm through the roots, branching under glass domes behind her. Rain falling in fine silver lines, a faint smile, calm and concentrated. No costume, no cape heroics: the power is quiet. Low 28mm, 3:2, wet textures, soft overcast with a warm rim."
+    },
+    {
+      "id": "goh-05",
+      "slug": "kesh-amaru",
+      "name": "Kesh Amaru",
+      "kind": "Cyborg",
+      "biotopeId": "ember-orchards",
+      "hope": "Belonging",
+      "insecurity": "Half of Kesh is machine, and Kesh worries that means they are less kin.",
+      "story": "Kesh tends the orchard hearths with hands of cooled basalt-ceramic and a geothermal pulse in their chest. Kesh is the only one who can carry an ember between houses without it dying. The village does not see a machine. Kesh slowly begins to see what the village sees.",
+      "storySeed": "An ember Kesh carried has refused to go out for three nights. Where is it getting its fuel?",
+      "camera": "Low 50mm, 3:2, ember light",
+      "palette": ["#2a0f0a", "#d2542b", "#ffcf7a"],
+      "rarity": "archive",
+      "alt": "A broad-shouldered orchard keeper with ceramic hands carries a clay lantern of glowing ember between fruit trees at night.",
+      "prompt": "A broad-shouldered adult orchard keeper with a shaved head and warm brown skin, both forearms and hands made of dark cooled basalt-ceramic with fine glowing amber seams, a faint warm pulse visible at the chest through a linen shirt. Carrying a clay lantern of live ember carefully between fruit trees at night. Warm amber light from the lantern on their calm face, soft smoke, glowing fruit overhead, a villager's hand reaching to accept the ember. Low 50mm, 3:2, dignified, tender, fully human in expression."
+    },
+    {
+      "id": "goh-06",
+      "slug": "ashkit",
+      "name": "Ashkit",
+      "kind": "Animal",
+      "biotopeId": "ember-orchards",
+      "hope": "Restart",
+      "insecurity": "The smallest of her litter, she is afraid she is too small to matter.",
+      "story": "Ashkit is a fox kit born in the orchard rows, with a tail that glows like a coal when she runs. When a hearth goes dark in the cold hour, she curls up beside it until it wakes. The village learns to leave a space at the foot of every tree for her.",
+      "storySeed": "Ashkit has started leading the elders to hearths that were never lit. What does she know?",
+      "camera": "Eye-level 85mm, 3:2, ember light",
+      "palette": ["#2a0f0a", "#d2542b", "#ffcf7a"],
+      "rarity": "folio",
+      "alt": "A small fox kit with a softly glowing tail curled beside a cold hearth at the foot of a fruit tree.",
+      "prompt": "A small red-grey fox kit with big ears and a softly glowing ember-orange tail tip, curled beside a cold clay hearth at the foot of a fruit tree at night, nose tucked into her tail, faint warm glow beginning to wake inside the hearth. Natural fox anatomy, fine fur detail, dust of ash on her paws, an adult's hand resting gently near her. Amber light on fur, deep indigo night with orchard lanterns blurred behind. Eye-level 85mm, 3:2, shallow depth of field, tender."
+    },
+    {
+      "id": "goh-07",
+      "slug": "tamsin-quick",
+      "name": "Tamsin Quick",
+      "kind": "Superhero",
+      "biotopeId": "windward-rail",
+      "hope": "Arrival",
+      "insecurity": "She is always leaving, and has never learned how to stay somewhere.",
+      "story": "Tamsin can bend the slipstream behind the maglev, running the line faster than any carriage. She delivers medicine, letters and news and has never once unpacked. When a late carriage is trapped in a storm, she must stop, plant her feet, and stay with the passengers until morning.",
+      "storySeed": "Tamsin has been delivering letters addressed to a station that does not appear on any map. Who is waiting there?",
+      "camera": "Low 24mm, 3:2, dawn",
+      "palette": ["#1a2433", "#7fb2d6", "#f4f1e8"],
+      "rarity": "archive",
+      "alt": "A lean runner in a wind-whipped scarf stands on the rail platform at dawn, boots planted, kites rising behind her.",
+      "prompt": "A lean adult woman runner with a wind-whipped long scarf and a satchel of letters, standing planted on a high maglev platform at dawn, boots set wide, one hand shielding her eyes toward an arriving carriage. Wind visible only in her scarf, kites, and swirling dust. Warm sunrise on her face, long blue shadows on pale stone. An adult postmaster at the edge of the platform holds out a hand-drawn envelope. Low 24mm, 3:2, crisp air, cinematic, human."
+    },
+    {
+      "id": "goh-08",
+      "slug": "frey-lantern-freight",
+      "name": "Frey (Lantern-Freight 12)",
+      "kind": "Morphmachine",
+      "biotopeId": "windward-rail",
+      "hope": "Shelter",
+      "insecurity": "Built as a cargo carriage, Frey fears being valuable only when carrying something.",
+      "story": "Frey is a cargo carriage that can unfold into a ribbed shelter when the weather turns. For years he took pride in what he carried. A night of storm, thirty strangers and a single lantern teaches him that the shelter was the cargo all along.",
+      "storySeed": "Frey has begun unfolding when no one is in danger. What is he sheltering?",
+      "camera": "Wide 28mm, 3:2, storm dusk",
+      "palette": ["#1a2433", "#7fb2d6", "#f4f1e8"],
+      "rarity": "folio",
+      "alt": "A cargo carriage unfolded into a ribbed shelter on the rail at storm dusk, lamplight glowing and travellers gathered within.",
+      "prompt": "A pale-blue freight carriage on a maglev line unfolded like a great ribbed shell into a shelter at storm dusk, curved ceramic ribs forming a canopy over thirty travellers sitting on blankets around one warm lantern. Wind and rain whipping dust outside, inside warm apricot light on tired, relieved faces. The machine has no face, only gentle paired headlights low on its front like attentive eyes. Wide 28mm, 3:2, moody, tactile ceramic and weathered metal, deep teal storm sky."
+    },
+    {
+      "id": "goh-09",
+      "slug": "saffi-lowe",
+      "name": "Saffi Lowe",
+      "kind": "Inhabitant",
+      "biotopeId": "hollow-observatory",
+      "hope": "Wonder",
+      "insecurity": "She is afraid that the quiet she loves means she is alone.",
+      "story": "Saffi works the night shift at the Hollow, listening to the dark between stars through brass horns. She loves the silence and fears it means no one is there. One night the silence answers in a pattern, and she realises she was never listening alone.",
+      "storySeed": "The pattern Saffi heard repeats every 11 minutes. She has not told anyone yet.",
+      "camera": "Low 35mm, 3:2, starlight",
+      "palette": ["#07070f", "#4a3b8f", "#cfd6ff"],
+      "rarity": "archive",
+      "alt": "A woman in a blanket leans into a brass listening horn in a dark observatory gallery under a column of starlight.",
+      "prompt": "An adult woman in her thirties wrapped in a heavy wool blanket, ear to a large brass listening horn on a dark observatory gallery, eyes closed, a faint wondering smile. A single pale column of starlight falls from a circular opening far above onto her shoulder and the brass. A thermos and a small lamp beside her. Deep indigo, ink-black, quiet and reverent, not ominous. Low 35mm, 3:2, soft shallow focus, tender stillness."
+    },
+    {
+      "id": "goh-10",
+      "slug": "mote",
+      "name": "Mote",
+      "kind": "Companion",
+      "biotopeId": "hollow-observatory",
+      "hope": "Company",
+      "insecurity": "A small lantern-sized sprite, Mote thinks it exists only to be useful.",
+      "story": "Mote is a lantern-sized companion intelligence that floats beside whoever is working the night shift. It reminds people to eat, to blink, to look up. Nobody has ever asked what Mote wants. When Saffi finally does, the answer is just: to be told the stars are beautiful, by someone who means it.",
+      "storySeed": "Mote has been saving a small star-chart of its own. What is it looking for?",
+      "camera": "Eye-level 85mm, 3:2, lamp glow",
+      "palette": ["#07070f", "#4a3b8f", "#cfd6ff"],
+      "rarity": "folio",
+      "alt": "A small glass-and-brass lantern spirit hovers beside a hand holding a cup of tea in a dim observatory gallery.",
+      "prompt": "A small floating companion the size of a lantern, a sphere of frosted glass cradled in thin brass rings with a soft pale-blue light inside that suggests attention without a face, hovering beside a human hand holding a steaming cup of tea in a dim observatory gallery. A few stars through a high opening, lamp glow warm on the brass. Intimate, shallow depth of field, exquisite glass and metal materials, tender companionship. Eye-level 85mm, 3:2, soft bokeh, indigo and lavender."
+    },
+    {
+      "id": "goh-11",
+      "slug": "odalys-ferreira",
+      "name": "Odalys Ferreira",
+      "kind": "Cyborg",
+      "biotopeId": "chorus-atrium",
+      "hope": "Being Heard",
+      "insecurity": "Her natural voice failed years ago. She fears a made voice is not hers.",
+      "story": "Odalys is the Atrium's choir archivist, an elder with a glass larynx she was given after her voice failed. She keeps every song that comes through the doors. A child asks her to sing and she discovers the made voice is as much hers as the one she lost.",
+      "storySeed": "Odalys has one recording in the archive she has never played. Whose is it?",
+      "camera": "Low 50mm, 3:2, golden hour",
+      "palette": ["#1a1330", "#c9a0dc", "#fff4d6"],
+      "rarity": "archive",
+      "alt": "An elderly woman with a glass collar at her throat sings softly under hanging rings of warm light as a younger singer watches.",
+      "prompt": "An elderly woman with silver hair in a loose bun, deep laugh lines and a thin collar of glass and silver at her throat softly glowing from within as she sings, eyes half-closed, in a vast golden-hour atrium. A young adult beside her looks up, copying the shape of her mouth. Hanging rings of warm light pulse gently with her voice. Warm gold and violet, faces readable and calm, no spectacle. Low 50mm, 3:2, shallow depth of field, intimate and dignified."
+    },
+    {
+      "id": "goh-12",
+      "slug": "halcyon",
+      "name": "Halcyon",
+      "kind": "Animal",
+      "biotopeId": "chorus-atrium",
+      "hope": "Return",
+      "insecurity": "The last of her kind to be rewilded, she is afraid no one will join her.",
+      "story": "Halcyon is a heron rewilded into the Atrium's reflecting pools, the first wild bird to nest in the city in a century. She stands very still through the evening chorus. In spring, a second heron lands on the far side of the pool, and the whole choir holds its breath.",
+      "storySeed": "The second heron wears a tiny ring that matches one in the Atrium archive. Where has it been?",
+      "camera": "Low 85mm, 3:2, golden hour",
+      "palette": ["#1a1330", "#c9a0dc", "#fff4d6"],
+      "rarity": "folio",
+      "alt": "A grey heron stands motionless in a reflecting pool under golden light as singers gather in the balconies above.",
+      "prompt": "A grey heron standing motionless in a shallow reflecting pool in a golden-hour glass atrium, perfectly reflected in still water, long neck gently curved, one eye catching warm light. Singers gather softly on balconies above out of focus. Natural heron anatomy, fine feather detail, ripples around her legs. Gold and violet, calm and reverent. Low 85mm, 3:2, shallow depth of field, painterly realism."
+    }
+  ]
+}
