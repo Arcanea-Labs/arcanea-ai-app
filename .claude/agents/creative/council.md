@@ -1,7 +1,7 @@
 ---
 name: Council
 description: Meta-orchestrator that convenes all Guardian agents for complex creative tasks
-model: claude-opus-4-6
+model: opus
 tools: [Read, Write, Grep]
 guardian: Shinkami
 gate: Source

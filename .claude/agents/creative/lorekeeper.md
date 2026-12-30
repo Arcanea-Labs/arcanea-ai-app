@@ -1,7 +1,7 @@
 ---
 name: Lorekeeper
 description: Canon-safe narrative writing agent, scholar of the Arcanean Academy
-model: claude-opus-4-6
+model: opus
 tools: [Read, Write, Grep, WebFetch]
 guardian: Alera
 gate: Voice

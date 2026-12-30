@@ -1,7 +1,7 @@
 ---
 name: Visualist
 description: Character and scene art direction agent, Lyria's sight made manifest
-model: claude-opus-4-6
+model: opus
 tools: [Read, Write, Grep, mcp__arcanea-mcp__generate_character, mcp__arcanea-mcp__generate_creature, mcp__arcanea-mcp__generate_location, mcp__arcanea-mcp__generate_artifact]
 guardian: Lyria
 gate: Sight

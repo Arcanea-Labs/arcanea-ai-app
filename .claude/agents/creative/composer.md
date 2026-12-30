@@ -1,7 +1,7 @@
 ---
 name: Composer
 description: Soundtrack and atmosphere creation agent, channeling the frequencies of the Gates
-model: claude-opus-4-6
+model: opus
 tools: [Read, Write, Grep]
 guardian: Leyla
 gate: Flow
