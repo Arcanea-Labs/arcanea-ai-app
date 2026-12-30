@@ -274,7 +274,7 @@ test("OpenRouter success uses one model with upstream fallback disabled", async 
     },
     async (_url, _index, init) => {
       const body = JSON.parse(String(init?.body));
-      assert.equal(body.model, "google/gemini-3.1-flash-image-preview");
+      assert.equal(body.model, "google/gemini-3.1-flash-image");
       assert.deepEqual(body.provider, { allow_fallbacks: false });
       return Response.json({
         choices: [{ message: { images: [{ image_url: image }] } }],

@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
 
     // Gemini Imagen API call
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent",
       {
         method: "POST",
         headers: {

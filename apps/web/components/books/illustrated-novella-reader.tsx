@@ -145,7 +145,7 @@ export function IllustratedNovellaReader({
   };
 
   return (
-    <main className={styles.reader}>
+    <div className={styles.reader}>
       <div className={styles.progressTrack} aria-hidden="true">
         <span style={{ transform: `scaleX(${progress / 100})` }} />
       </div>
@@ -283,6 +283,6 @@ export function IllustratedNovellaReader({
           </div>
         ) : null}
       </dialog>
-    </main>
+    </div>
   );
 }

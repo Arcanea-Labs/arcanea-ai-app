@@ -25,7 +25,7 @@ export function AuthorWorkspace({
   const getDraft = useCallback(() => current.current, []);
   return (
     <div className="grid min-w-0 flex-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_22rem]">
-      <main className="min-w-0">
+      <div className="min-w-0">
         <div className="mx-auto max-w-3xl px-4 py-6 sm:px-8 sm:py-10">
           <AuthorEditor
             key={`${bookSlug}/${chapterSlug}`}
@@ -35,7 +35,7 @@ export function AuthorWorkspace({
             onDraftChange={setDraft}
           />
         </div>
-      </main>
+      </div>
       <div className="min-w-0">
         {children}
         <AuthorAIPanel

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function SovereignDepthsPage() {
   const hero = SOVEREIGN_DEPTHS.dungeons[1];
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="depths-title">
         <Image
           className={styles.heroImage}
@@ -124,6 +124,6 @@ export default function SovereignDepthsPage() {
           </a>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }

@@ -80,7 +80,7 @@ export default async function BillingPage({
   const plan = viewer ? getPlan(viewer.plan.id) : null;
 
   return (
-    <main className="mx-auto max-w-3xl px-6 pt-16 pb-24 text-[var(--arc-text-primary)]">
+    <div className="mx-auto max-w-3xl px-6 pt-16 pb-24 text-[var(--arc-text-primary)]">
       <p className="text-[10px] font-mono tracking-widest text-[var(--arc-text-secondary)] mb-2">
         Settings
       </p>
@@ -219,7 +219,7 @@ export default async function BillingPage({
           .
         </p>
       </section>
-    </main>
+    </div>
   );
 }
 

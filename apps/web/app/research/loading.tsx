@@ -12,7 +12,7 @@ export default function ResearchLoading() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(127,255,212,0.06),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(120,166,255,0.04),transparent_55%)]" />
       </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
         {/* Hero Skeleton */}
         <section className="mb-20">
           <div className="rounded-3xl border border-white/[0.06] bg-white/[0.03] backdrop-blur-sm px-8 py-16 sm:px-14 sm:py-20">
@@ -114,7 +114,7 @@ export default function ResearchLoading() {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

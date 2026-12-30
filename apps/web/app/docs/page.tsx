@@ -223,7 +223,7 @@ export default function DocsPage() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[var(--arc-brand-atlantean-teal)]/8 rounded-full blur-[120px]" />
         </div>
 
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Hero */}
           <m.section
             className="pt-20 pb-16 lg:pt-28 lg:pb-20"
@@ -506,7 +506,7 @@ export default function DocsPage() {
               </div>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </MotionProvider>
   );

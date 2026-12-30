@@ -225,7 +225,7 @@ async function getModel(tier: "fast" | "quality") {
     if (googleKey) {
       const { createGoogleGenerativeAI } = await import("@ai-sdk/google");
       return createGoogleGenerativeAI({ apiKey: googleKey })(
-        "gemini-2.5-flash",
+        "gemini-3.8-flash",
       );
     }
     const openaiKey = process.env.OPENAI_API_KEY;
@@ -244,7 +244,7 @@ async function getModel(tier: "fast" | "quality") {
   const googleKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (googleKey) {
     const { createGoogleGenerativeAI } = await import("@ai-sdk/google");
-    return createGoogleGenerativeAI({ apiKey: googleKey })("gemini-2.5-flash");
+    return createGoogleGenerativeAI({ apiKey: googleKey })("gemini-3.8-flash");
   }
   const openaiKey = process.env.OPENAI_API_KEY;
   if (openaiKey) {

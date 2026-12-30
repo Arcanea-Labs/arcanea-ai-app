@@ -58,7 +58,7 @@ const HOW_STEPS = [
 export function SisContent() {
   return (
     <LazyMotion features={domAnimation}>
-      <main className="max-w-5xl mx-auto px-6">
+      <div className="max-w-5xl mx-auto px-6">
         {/* ── Hero ── */}
         <section className="pt-24 pb-24 text-center">
           <m.p
@@ -371,7 +371,7 @@ export function SisContent() {
             </Magnetic>
           </m.div>
         </section>
-      </main>
+      </div>
     </LazyMotion>
   );
 }

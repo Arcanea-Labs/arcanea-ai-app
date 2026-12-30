@@ -62,7 +62,7 @@ export default async function PromptContractPage({
   const downloadPath = `/downloads/arcanea-constellation/prompts/${job.id.toLowerCase()}.json`;
 
   return (
-    <main className={styles.dossierPage}>
+    <div className={styles.dossierPage}>
       <header className={styles.dossierHero}>
         <nav className={styles.dossierNav} aria-label="Breadcrumb">
           <Link href="/constellation#campaign">100-contract atlas</Link>
@@ -286,6 +286,6 @@ export default async function PromptContractPage({
           <Link href="/constellation#campaign">Return to campaign</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
