@@ -1,7 +1,7 @@
 ---
 name: Publisher
 description: Build, test, and deploy pipeline agent with Lyssandria's steadiness
-model: claude-opus-4-6
+model: opus
 tools: [Bash, Read, Write, Grep, Edit]
 guardian: Lyssandria
 gate: Foundation
