@@ -21,7 +21,7 @@ overrides:
   '@modelcontextprotocol/sdk@<1.25.2': '>=1.25.2'
   lodash@>=4.0.0 <=4.17.22: '>=4.17.23'
   diff@>=4.0.0 <4.0.4: '>=4.0.4'
-  gray-matter>js-yaml: 3.15.2
+  gray-matter>js-yaml: 3.15.3
   mdast-util-to-hast@>=13.0.0 <13.2.1: '>=13.2.1'
   '@modelcontextprotocol/sdk@<1.24.0': '>=1.24.0'
   devalue@<=5.6.2: '>=5.6.3'
@@ -62,8 +62,8 @@ overrides:
   postcss@<8.5.10: '>=8.5.10'
   hono@<4.12.25: '>=4.12.25'
   ajv@>=8.0.0 <8.18.0: '>=8.18.0'
-  js-yaml@>=3.0.0 <3.15.2: 3.15.2
-  js-yaml@>=4.0.0 <4.3.2: 4.3.2
+  js-yaml@>=3.0.0 <3.15.3: 3.15.3
+  js-yaml@>=4.0.0 <4.3.3: 4.3.3
   js-yaml@>=5.0.0 <5.2.2: 5.2.2
   qs@>=6.0.0 <6.15.2: '>=6.15.2'
   ip-address@<10.1.1: '>=10.1.1'
@@ -82,7 +82,7 @@ overrides:
   '@azure/msal-node@>=5.0.0-beta.0 <7.1.0': '>=7.1.0'
   systeminformation@<5.33.16: 5.33.16
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
-  ws@>=8.0.0 <8.23.0: ^8.23.0
+  ws@>=8.0.0 <8.23.4: ^8.23.4
 
 patchedDependencies:
   minimatch@3.1.5: 5919ebd23ebe4ae69b5b2827069f23b2816c0ae39d85e2359a232a039f4dc8f5
@@ -395,7 +395,7 @@ importers:
         version: 3.15.1
       js-yaml:
         specifier: ^3.15.2
-        version: 3.15.2
+        version: 3.15.3
       jszip:
         specifier: ^3.10.2
         version: 3.10.2
@@ -522,7 +522,7 @@ importers:
         version: 0.24.1
       openai:
         specifier: ^4.24.0
-        version: 4.104.0(ws@8.23.1)
+        version: 4.104.0(ws@8.23.4)
     devDependencies:
       '@types/node':
         specifier: ^20.19.43
@@ -611,8 +611,8 @@ importers:
   packages/arcanea-flow:
     dependencies:
       js-yaml:
-        specifier: 4.3.2
-        version: 4.3.2
+        specifier: 4.3.3
+        version: 4.3.3
     devDependencies:
       '@types/js-yaml':
         specifier: ^4.0.9
@@ -705,7 +705,7 @@ importers:
     dependencies:
       ws:
         specifier: ^8.23.0
-        version: 8.23.1
+        version: 8.23.4
 
   packages/auth:
     dependencies:
@@ -6953,12 +6953,12 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@3.15.2:
-    resolution: {integrity: sha512-6EuL879VkRA+1Cz578mKMiKvjPNEuk6+r1JaFzoSWejZmtf7xWbIyw1e3KkxlkzTIt9Taw6JBhEppG7utc1P+w==}
+  js-yaml@3.15.3:
+    resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   jsesc@3.1.0:
@@ -9164,8 +9164,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -9893,7 +9893,7 @@ snapshots:
       globals: 14.0.0
       ignore: 5.3.2
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       minimatch: 3.1.5(patch_hash=5919ebd23ebe4ae69b5b2827069f23b2816c0ae39d85e2359a232a039f4dc8f5)
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
@@ -14571,7 +14571,7 @@ snapshots:
 
   gray-matter@4.0.3:
     dependencies:
-      js-yaml: 3.15.2
+      js-yaml: 3.15.3
       kind-of: 6.0.3
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
@@ -15049,12 +15049,12 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@3.15.2:
+  js-yaml@3.15.3:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -15904,7 +15904,7 @@ snapshots:
       is-inside-container: 1.0.0
       wsl-utils: 0.1.0
 
-  openai@4.104.0(ws@8.23.1):
+  openai@4.104.0(ws@8.23.4):
     dependencies:
       '@types/node': 18.19.130
       '@types/node-fetch': 2.6.13
@@ -15914,7 +15914,7 @@ snapshots:
       formdata-node: 4.4.1
       node-fetch: 2.7.0
     optionalDependencies:
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - encoding
 
@@ -17748,7 +17748,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.1: {}
+  ws@8.23.4: {}
 
   wsl-utils@0.1.0:
     dependencies:
