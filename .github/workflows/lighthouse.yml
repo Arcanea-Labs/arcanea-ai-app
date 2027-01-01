@@ -88,7 +88,7 @@ jobs:
         id: lighthouse
         timeout-minutes: 10
         continue-on-error: true # preview Lighthouse is advisory when the external audit action stalls
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           urls: |
             ${{ steps.preview.outputs.url }}
