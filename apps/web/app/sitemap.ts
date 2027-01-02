@@ -85,6 +85,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // ── Luminors & Agents ──────────────────────────────────
     {
+      url: `${baseUrl}/companion`,
+      lastModified: new Date("2027-01-02"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/luminors`,
       lastModified: new Date(),
       changeFrequency: "weekly",

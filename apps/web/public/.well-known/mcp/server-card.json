@@ -1,38 +1,66 @@
 {
-  "schemaVersion": "2025-06-18",
-  "protocolVersion": "2025-06-18",
-  "serverInfo": {
-    "name": "arcanea",
-    "title": "Arcanea",
-    "version": "1.0.0",
-    "description": "A creative multiverse where writers and world-builders chat with AI, build persistent fantasy worlds, and publish canon they own."
-  },
-  "transport": {
-    "type": "streamable-http",
-    "url": "https://www.arcanea.ai/api/mcp"
-  },
-  "authentication": {
-    "type": "account"
-  },
-  "tools": [
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "ai.arcanea/world-context-gateway",
+  "version": "0.1.0",
+  "title": "Arcanea World Context Gateway",
+  "description": "Account-authenticated world context and public read-only canon tools for Arcanea creators.",
+  "websiteUrl": "https://www.arcanea.ai",
+  "remotes": [
     {
-      "name": "world_read",
-      "description": "Read a published world and its canon (account required)",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": true
+      "type": "streamable-http",
+      "url": "https://www.arcanea.ai/api/mcp",
+      "supportedProtocolVersions": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ],
+      "authentication": {
+        "type": "oauth2",
+        "required": true,
+        "protectedResourceMetadata": "https://www.arcanea.ai/.well-known/oauth-protected-resource/api/mcp"
       }
     },
     {
-      "name": "world_write",
-      "description": "Write canon entries through the hosted MCP write tools (Studio plan, planned)",
-      "inputSchema": {
-        "type": "object",
-        "properties": {},
-        "additionalProperties": true
+      "type": "streamable-http",
+      "url": "https://arcanea-reader.frankxai.workers.dev/mcp",
+      "supportedProtocolVersions": [
+        "2026-07-28",
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26"
+      ],
+      "authentication": {
+        "type": "none",
+        "required": false
       }
     }
   ],
-  "documentation": "https://www.arcanea.ai/llms.txt"
+  "_meta": {
+    "ai.arcanea/connectGuide": "https://www.arcanea.ai/mcp",
+    "ai.arcanea/companion": "https://www.arcanea.ai/companion",
+    "ai.arcanea/documentation": "https://www.arcanea.ai/llms.txt",
+    "ai.arcanea/authentication": "https://www.arcanea.ai/api/mcp requires an Arcanea account Bearer token and returns 401 without one. https://arcanea-reader.frankxai.workers.dev/mcp is public and read-only with no sign-in required.",
+    "ai.arcanea/authority": "read-only",
+    "ai.arcanea/liveEndpoints": {
+      "hostedWorldContext": {
+        "url": "https://www.arcanea.ai/api/mcp",
+        "auth": "oauth2-bearer",
+        "tools": [
+          "arcanea_get_world_context"
+        ]
+      },
+      "publicReader": {
+        "url": "https://arcanea-reader.frankxai.workers.dev/mcp",
+        "auth": "none",
+        "tools": [
+          "arcanea_rubric",
+          "arcanea_canon_lint",
+          "arcanea_score",
+          "arcanea_doctor"
+        ]
+      }
+    },
+    "ai.arcanea/lastVerified": "2027-01-02"
+  }
 }
