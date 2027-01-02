@@ -12,6 +12,20 @@ export const dynamic = "force-dynamic";
 const MAX_BODY_BYTES = 16_384;
 const EVENT_PACE_MS = 28;
 
+const JSON_HEADERS = {
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+};
+
+type BoundedReadResult =
+  | { readonly ok: true; readonly text: string }
+  | {
+      readonly ok: false;
+      readonly status: 400 | 413;
+      readonly code: "INVALID_UTF8" | "PAYLOAD_TOO_LARGE";
+      readonly message: string;
+    };
+
 function sleepWithAbort(ms: number, signal: AbortSignal): Promise<void> {
   if (signal.aborted) return Promise.resolve();
   return new Promise((resolve) => {
@@ -27,12 +41,17 @@ function sleepWithAbort(ms: number, signal: AbortSignal): Promise<void> {
   });
 }
 
-async function readBoundedText(request: Request): Promise<string | null> {
+async function readBoundedText(request: Request): Promise<BoundedReadResult> {
   const declared = Number(request.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
-    return null;
+    return {
+      ok: false,
+      status: 413,
+      code: "PAYLOAD_TOO_LARGE",
+      message: "Request body exceeds the 16 KB limit.",
+    };
   }
-  if (!request.body) return "{}";
+  if (!request.body) return { ok: true, text: "{}" };
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
@@ -42,7 +61,12 @@ async function readBoundedText(request: Request): Promise<string | null> {
     total += value.byteLength;
     if (total > MAX_BODY_BYTES) {
       await reader.cancel();
-      return null;
+      return {
+        ok: false,
+        status: 413,
+        code: "PAYLOAD_TOO_LARGE",
+        message: "Request body exceeds the 16 KB limit.",
+      };
     }
     chunks.push(value);
   }
@@ -52,32 +76,40 @@ async function readBoundedText(request: Request): Promise<string | null> {
     merged.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return new TextDecoder("utf-8", { fatal: true }).decode(merged);
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(merged);
+    return { ok: true, text };
+  } catch {
+    return {
+      ok: false,
+      status: 400,
+      code: "INVALID_UTF8",
+      message: "Request body must be valid UTF-8 encoded JSON.",
+    };
+  }
 }
 
 export async function POST(request: NextRequest): Promise<Response> {
-  const rawText = await readBoundedText(request);
-  if (rawText === null) {
+  const readResult = await readBoundedText(request);
+  if (!readResult.ok) {
     return NextResponse.json(
       {
         error: {
-          code: "PAYLOAD_TOO_LARGE",
-          message: "Request body exceeds the 16 KB limit.",
+          code: readResult.code,
+          message: readResult.message,
         },
       },
       {
-        status: 413,
-        headers: {
-          "cache-control": "no-store",
-          "x-content-type-options": "nosniff",
-        },
+        status: readResult.status,
+        headers: JSON_HEADERS,
       },
     );
   }
 
   let parsedJson: unknown;
   try {
-    parsedJson = rawText.trim().length > 0 ? JSON.parse(rawText) : {};
+    parsedJson =
+      readResult.text.trim().length > 0 ? JSON.parse(readResult.text) : {};
   } catch {
     return NextResponse.json(
       {
@@ -88,10 +120,7 @@ export async function POST(request: NextRequest): Promise<Response> {
       },
       {
         status: 400,
-        headers: {
-          "cache-control": "no-store",
-          "x-content-type-options": "nosniff",
-        },
+        headers: JSON_HEADERS,
       },
     );
   }
@@ -102,10 +131,7 @@ export async function POST(request: NextRequest): Promise<Response> {
       { error: { code: parsed.code, message: parsed.message } },
       {
         status: parsed.status,
-        headers: {
-          "cache-control": "no-store",
-          "x-content-type-options": "nosniff",
-        },
+        headers: JSON_HEADERS,
       },
     );
   }
@@ -167,8 +193,7 @@ export function GET(): NextResponse {
       status: 405,
       headers: {
         allow: "POST",
-        "cache-control": "no-store",
-        "x-content-type-options": "nosniff",
+        ...JSON_HEADERS,
       },
     },
   );

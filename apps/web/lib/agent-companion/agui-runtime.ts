@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { containsCredentialLikeText } from "./secrets";
 import {
   COMPANION_WORKFLOWS,
@@ -171,7 +171,12 @@ export interface AguiRequestInput {
 
 export type AguiParseResult =
   | { readonly ok: true; readonly data: AguiRequestInput }
-  | { readonly ok: false; readonly status: number; readonly code: string; readonly message: string };
+  | {
+      readonly ok: false;
+      readonly status: number;
+      readonly code: string;
+      readonly message: string;
+    };
 
 export function parseAguiRequestBody(raw: unknown): AguiParseResult {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
@@ -184,9 +189,56 @@ export function parseAguiRequestBody(raw: unknown): AguiParseResult {
   }
 
   const record = raw as Record<string, unknown>;
-  const workflowId: CompanionWorkflowId = isCompanionWorkflowId(record.workflowId)
-    ? record.workflowId
-    : "canon-check";
+
+  if (
+    record.workflowId !== undefined &&
+    !isCompanionWorkflowId(record.workflowId)
+  ) {
+    return {
+      ok: false,
+      status: 400,
+      code: "INVALID_WORKFLOW_ID",
+      message:
+        'workflowId must be "canon-check", "character-sheet", or "world-publish-gate".',
+    };
+  }
+
+  if (record.prompt !== undefined && typeof record.prompt !== "string") {
+    return {
+      ok: false,
+      status: 400,
+      code: "INVALID_PROMPT",
+      message: "prompt must be a string when provided.",
+    };
+  }
+
+  if (
+    record.threadId !== undefined &&
+    (typeof record.threadId !== "string" ||
+      !/^[a-zA-Z0-9_-]{4,64}$/.test(record.threadId))
+  ) {
+    return {
+      ok: false,
+      status: 400,
+      code: "INVALID_THREAD_ID",
+      message: "threadId must be 4-64 alphanumeric, dash, or underscore characters.",
+    };
+  }
+
+  if (
+    record.requestLive !== undefined &&
+    typeof record.requestLive !== "boolean"
+  ) {
+    return {
+      ok: false,
+      status: 400,
+      code: "INVALID_REQUEST_LIVE",
+      message: "requestLive must be a boolean when provided.",
+    };
+  }
+
+  const workflowId: CompanionWorkflowId =
+    (record.workflowId as CompanionWorkflowId | undefined) ?? "canon-check";
   const workflow = COMPANION_WORKFLOWS.find((w) => w.id === workflowId)!;
 
   const rawPrompt =
@@ -214,9 +266,8 @@ export function parseAguiRequestBody(raw: unknown): AguiParseResult {
   }
 
   const rawThreadId =
-    typeof record.threadId === "string" && /^[a-zA-Z0-9_-]{4,64}$/.test(record.threadId)
-      ? record.threadId
-      : `sample_thread_${workflowId.replace(/-/g, "_")}`;
+    (record.threadId as string | undefined) ??
+    `sample_thread_${workflowId.replace(/-/g, "_")}`;
 
   return {
     ok: true,
@@ -235,18 +286,17 @@ export function buildDeterministicAguiEvents(options: {
   now?: Date;
 }): AguiEvent[] {
   const { input, gate } = options;
-  const now = options.now ?? new Date("2027-01-02T08:00:00.000Z");
-  const ts = (offsetMs: number) =>
-    new Date(now.getTime() + offsetMs).toISOString();
+  const now = options.now ?? new Date();
+  const baseEpochMs = now.getTime();
+  const ts = (offsetMs: number): number => Math.trunc(baseEpochMs + offsetMs);
 
-  const promptFingerprint = sha256Hex(`${input.workflowId}:${input.prompt}`).slice(
-    0,
-    12,
-  );
-  const runId = `sample_run_${input.workflowId.replace(/-/g, "_")}_${promptFingerprint}`;
-  const fixtureId = `arcanea_${input.workflowId.replace(/-/g, "_")}_v1`;
-  const receiptId = `sample_rcpt_${promptFingerprint}`;
-  const messageId = `sample_msg_${promptFingerprint}`;
+  // Fresh unique preview nonce per run so identical reruns never reuse runId or approvalId.
+  const runNonce = randomUUID().replace(/-/g, "").slice(0, 12);
+  const workflowSlug = input.workflowId.replace(/-/g, "_");
+  const runId = `sample_run_${workflowSlug}_${runNonce}`;
+  const fixtureId = `arcanea_${workflowSlug}_v1`;
+  const receiptId = `sample_rcpt_${runNonce}`;
+  const messageId = `sample_msg_${runNonce}`;
 
   const events: AguiEvent[] = [
     {
@@ -273,7 +323,8 @@ export function buildDeterministicAguiEvents(options: {
   ];
 
   if (input.workflowId === "canon-check") {
-    const toolCallId = `sample_call_lint_${promptFingerprint}`;
+    const toolCallId = `sample_call_lint_${runNonce}`;
+    const toolResultMessageId = `sample_tool_msg_${runNonce}_0`;
     const args = {
       draftExcerpt: input.prompt.slice(0, 220),
       canonSource: ".arcanea/lore/CANON_LOCKED.md",
@@ -310,6 +361,7 @@ export function buildDeterministicAguiEvents(options: {
       {
         type: "TOOL_CALL_RESULT",
         timestamp: ts(210),
+        messageId: toolResultMessageId,
         toolCallId,
         role: "tool",
         content: JSON.stringify({
@@ -357,7 +409,7 @@ export function buildDeterministicAguiEvents(options: {
         value: {
           claimId: "canon-locked-tier-1-2",
           sourceRef: ".arcanea/lore/CANON_LOCKED.md",
-          retrievedAt: ts(0),
+          retrievedAt: now.toISOString(),
           kind: "cited",
         },
       },
@@ -397,7 +449,8 @@ export function buildDeterministicAguiEvents(options: {
   }
 
   if (input.workflowId === "character-sheet") {
-    const toolCallId = `sample_call_context_${promptFingerprint}`;
+    const toolCallId = `sample_call_context_${runNonce}`;
+    const toolResultMessageId = `sample_tool_msg_${runNonce}_0`;
     const args = {
       house: "House Aqualis",
       element: "Water",
@@ -436,6 +489,7 @@ export function buildDeterministicAguiEvents(options: {
       {
         type: "TOOL_CALL_RESULT",
         timestamp: ts(210),
+        messageId: toolResultMessageId,
         toolCallId,
         role: "tool",
         content: JSON.stringify({
@@ -486,7 +540,7 @@ export function buildDeterministicAguiEvents(options: {
         value: {
           claimId: "canon-locked-tier-2-3-6",
           sourceRef: ".arcanea/lore/CANON_LOCKED.md",
-          retrievedAt: ts(0),
+          retrievedAt: now.toISOString(),
           kind: "cited",
         },
       },
@@ -525,9 +579,11 @@ export function buildDeterministicAguiEvents(options: {
     return events;
   }
 
-  // world-publish-gate: demonstrates envelope unwrapping + atomic single-use HITL approval binding
-  const readToolCallId = `sample_call_export_${promptFingerprint}`;
-  const sendToolCallId = `sample_call_share_${promptFingerprint}`;
+  // world-publish-gate: demonstrates envelope unwrapping + fresh unique preview approval binding
+  const readToolCallId = `sample_call_export_${runNonce}`;
+  const readToolResultMessageId = `sample_tool_msg_${runNonce}_0`;
+  const sendToolCallId = `sample_call_share_${runNonce}`;
+  const approvalId = `sample_appr_${randomUUID()}`;
 
   const readActionArgs = {
     worldSlug: "veldoria-notes",
@@ -549,7 +605,7 @@ export function buildDeterministicAguiEvents(options: {
   ]);
 
   const approvalBinding: ApprovalBinding = {
-    approvalId: `sample_appr_${sha256Hex(`${runId}:${sendArgsHash}`).slice(0, 12)}`,
+    approvalId,
     status: "pending",
     runId,
     toolCallId: sendToolCallId,
@@ -559,14 +615,14 @@ export function buildDeterministicAguiEvents(options: {
     argsHash: sendArgsHash,
     envelopeHash,
     riskClass: "external-send",
-    decidedBy: "Requires signed-in account owner",
+    decidedBy: "Requires signed-in account owner (preview only)",
     singleUse: true,
-    expiresAt: ts(5 * 60 * 1000),
+    expiresAt: new Date(baseEpochMs + 5 * 60 * 1000).toISOString(),
     actionTitle: "Send world export review notice to 1 collaborator",
     riskSummary:
-      "External send — gates every time, single-use atomic claim, fails closed on mismatch or expiry.",
+      "External send — preview only in sample mode. Production deployments enforce single-use server approval claims and fail closed on mismatch or expiry.",
     effectPreview:
-      "No message is sent in sample preview. A live run would claim this approval once before dispatch.",
+      "No message is sent and no server approval record is stored in sample preview.",
   };
 
   events.push(
@@ -600,6 +656,7 @@ export function buildDeterministicAguiEvents(options: {
     {
       type: "TOOL_CALL_RESULT",
       timestamp: ts(200),
+      messageId: readToolResultMessageId,
       toolCallId: readToolCallId,
       role: "tool",
       content: JSON.stringify({
@@ -655,7 +712,7 @@ export function buildDeterministicAguiEvents(options: {
       timestamp: ts(460),
       messageId,
       delta:
-        "The approval record is bound to runId, toolCallId, actionIndex, toolName, argsHash, envelopeHash, and the signed-in account owner. Any argument change voids the approval.",
+        "This preview illustrates the seven-field approval schema (runId, toolCallId, actionIndex, toolName, argsHash, envelopeHash, and decidedBy) without storing or claiming a server approval.",
     },
     {
       type: "TEXT_MESSAGE_END",
@@ -669,7 +726,7 @@ export function buildDeterministicAguiEvents(options: {
       value: {
         claimId: "hitl-atomic-single-use-binding",
         sourceRef: "agent-ui-kit/composio-hitl-and-learning-spec.md",
-        retrievedAt: ts(0),
+        retrievedAt: now.toISOString(),
         kind: "cited",
       },
     },
@@ -679,7 +736,7 @@ export function buildDeterministicAguiEvents(options: {
       name: "starlight.effect",
       value: {
         toolCallId: sendToolCallId,
-        target: "Collaborator email notice (not sent — awaiting approval)",
+        target: "Collaborator email notice (not sent — sample preview)",
         status: "staged",
         reversible: true,
         riskClass: "external-send",

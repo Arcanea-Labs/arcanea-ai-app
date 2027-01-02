@@ -50,7 +50,7 @@ export interface ApprovalBinding {
 
 export interface AguiEvent {
   readonly type: string;
-  readonly timestamp: string;
+  readonly timestamp: number;
   readonly [key: string]: unknown;
 }
 

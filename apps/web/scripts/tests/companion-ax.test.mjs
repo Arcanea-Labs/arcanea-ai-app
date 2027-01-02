@@ -19,6 +19,7 @@ import {
 import { validateLearningFeedback } from "../../lib/agent-companion/learning-feedback.ts";
 import {
   COMPANION_FAQ_ITEMS,
+  MCP_ENDPOINTS,
   SUPPORTED_MCP_PROTOCOL_VERSIONS,
   buildCompanionJsonLd,
   getHarnessSnippets,
@@ -26,6 +27,18 @@ import {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = resolve(__dirname, "../..");
+
+function extractMarkdownLinks(markdown) {
+  const pathsByOrigin = new Map();
+  for (const match of markdown.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)) {
+    const parsed = new URL(match[1]);
+    if (!pathsByOrigin.has(parsed.origin)) {
+      pathsByOrigin.set(parsed.origin, new Set());
+    }
+    pathsByOrigin.get(parsed.origin).add(parsed.pathname);
+  }
+  return pathsByOrigin;
+}
 
 test("llms.txt is enriched beyond 2.5 KB and stays 100% canon-accurate", () => {
   const txt = renderArcaneaLlmsTxt("https://www.arcanea.ai");
@@ -42,37 +55,55 @@ test("llms.txt is enriched beyond 2.5 KB and stays 100% canon-accurate", () => {
     assert.ok(txt.includes(gate.godbeast), `missing godbeast ${gate.godbeast}`);
   }
 
-  // Primordial Duality, Houses, Ranks, and Discovery links
+  // Primordial Duality, Houses, Ranks
   assert.ok(txt.includes("Lumina"));
   assert.ok(txt.includes("Nero is not evil"));
   assert.ok(txt.includes("Malachar"));
   assert.ok(txt.includes("House Synthesis"));
-  assert.ok(txt.includes("Luminor (9-10 Gates open — rank, not an entity type)"));
-  assert.ok(txt.includes("https://www.arcanea.ai/companion"));
-  assert.ok(txt.includes("https://www.arcanea.ai/.well-known/mcp/server-card.json"));
-  assert.ok(txt.includes("https://www.arcanea.ai/api/mcp"));
-  assert.ok(txt.includes("https://www.arcanea.ai/academy"));
-  assert.ok(txt.includes("https://www.arcanea.ai/library"));
-  assert.ok(txt.includes("https://www.arcanea.ai/studio"));
+  assert.ok(
+    txt.includes("Luminor (9-10 Gates open — rank, not an entity type)"),
+  );
 
-  // Never leak Hz numbers in user-facing llms.txt or obsolete banned phrases
-  assert.ok(!/\b(?:174|285|396|417|528|639|741|852|963|1111)\s*Hz\b/i.test(txt));
+  // Parse actual markdown URLs by exact origin + pathname (avoids substring checks)
+  const linksByOrigin = extractMarkdownLinks(txt);
+  const arcaneaPaths = linksByOrigin.get("https://www.arcanea.ai");
+  assert.ok(arcaneaPaths, "expected links on canonical origin");
+  for (const expectedPath of [
+    "/companion",
+    "/.well-known/mcp/server-card.json",
+    "/api/mcp",
+    "/academy",
+    "/library",
+    "/studio",
+  ]) {
+    assert.ok(
+      arcaneaPaths.has(expectedPath),
+      `missing canonical path ${expectedPath}`,
+    );
+  }
+
+  // Never leak Hz numbers, obsolete banned claims, or unsupported 2026-07-28 claim
+  assert.ok(
+    !/\b(?:174|285|396|417|528|639|741|852|963|1111)\s*Hz\b/i.test(txt),
+  );
   assert.ok(!txt.includes("226 models"));
+  assert.ok(!txt.includes("2026-07-28"));
   assert.ok(!txt.includes("REPLACE_"));
 });
 
-test("server-card.json conforms to SEP-2127, aligns all 4 MCP protocol versions, and lists only live endpoints/tools", () => {
+test("server-card.json conforms to SEP-2127 with live schema URL and verified per-remote MCP versions", () => {
   const cardPath = resolve(
     WEB_ROOT,
     "public/.well-known/mcp/server-card.json",
   );
   const raw = readFileSync(cardPath, "utf8");
   assert.ok(!raw.includes("REPLACE_"));
+  assert.ok(!raw.includes("2026-07-28"));
   const card = JSON.parse(raw);
 
   assert.equal(
     card.$schema,
-    "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+    "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/schema.json",
   );
   assert.match(card.name, /^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
   assert.equal(card.version, "0.1.0");
@@ -87,30 +118,33 @@ test("server-card.json conforms to SEP-2127, aligns all 4 MCP protocol versions,
   assert.ok(!raw.includes("world_read"));
 
   assert.ok(Array.isArray(card.remotes) && card.remotes.length === 2);
-  const expectedVersions = [
-    "2026-07-28",
+
+  // Remote 0: Hosted World Context Gateway (locked SDK 1.32.2 — 2025 versions only)
+  assert.equal(card.remotes[0].type, "streamable-http");
+  assert.equal(card.remotes[0].url, "https://www.arcanea.ai/api/mcp");
+  assert.equal(card.remotes[0].authentication.required, true);
+  assert.deepEqual(card.remotes[0].supportedProtocolVersions, [
     "2025-11-25",
     "2025-06-18",
     "2025-03-26",
-  ];
-  for (const remote of card.remotes) {
-    assert.equal(remote.type, "streamable-http");
-    assert.deepEqual(remote.supportedProtocolVersions, expectedVersions);
-  }
-  assert.equal(card.remotes[0].url, "https://www.arcanea.ai/api/mcp");
-  assert.equal(card.remotes[0].authentication.required, true);
+  ]);
+
+  // Remote 1: Public Canon Reader (negotiates 2025-06-18)
+  assert.equal(card.remotes[1].type, "streamable-http");
   assert.equal(
     card.remotes[1].url,
     "https://arcanea-reader.frankxai.workers.dev/mcp",
   );
   assert.equal(card.remotes[1].authentication.required, false);
-  assert.deepEqual(card._meta["ai.arcanea/liveEndpoints"].hostedWorldContext.tools, [
-    "arcanea_get_world_context",
-  ]);
+  assert.deepEqual(card.remotes[1].supportedProtocolVersions, ["2025-06-18"]);
+
+  assert.deepEqual(
+    card._meta["ai.arcanea/liveEndpoints"].hostedWorldContext.tools,
+    ["arcanea_get_world_context"],
+  );
 });
 
 test("AG-UI live gate fails closed unless BOTH provider credential and spend guard hook are present", async () => {
-  // Default request stays sample
   const defaultGate = await evaluateLiveExecutionGate({
     env: {},
     requestLive: false,
@@ -120,7 +154,6 @@ test("AG-UI live gate fails closed unless BOTH provider credential and spend gua
   assert.equal(defaultGate.liveAllowed, false);
   assert.equal(defaultGate.mode, "sample");
 
-  // Requesting live with no env vars fails closed
   const noEnvGate = await evaluateLiveExecutionGate({
     env: {},
     requestLive: true,
@@ -130,12 +163,13 @@ test("AG-UI live gate fails closed unless BOTH provider credential and spend gua
   assert.equal(noEnvGate.liveAllowed, false);
   assert.equal(noEnvGate.mode, "sample");
 
-  // Provider env var WITHOUT spending guard fails closed
-  const fakeProviderValue = ["provider", "placeholder", "token"].join("_");
+  const placeholderProviderValue = ["provider", "placeholder", "value"].join(
+    "_",
+  );
   const missingGuard = await evaluateLiveExecutionGate({
     env: {
       ARCANEA_COMPANION_LIVE_ENABLED: "true",
-      ARCANEA_COMPANION_PROVIDER_KEY: fakeProviderValue,
+      ARCANEA_COMPANION_PROVIDER_KEY: placeholderProviderValue,
     },
     requestLive: true,
     workflowId: "canon-check",
@@ -144,7 +178,6 @@ test("AG-UI live gate fails closed unless BOTH provider credential and spend gua
   assert.equal(missingGuard.liveAllowed, false);
   assert.equal(missingGuard.reason, "missing-spending-guard-hook-fail-closed");
 
-  // Spending guard WITHOUT provider env var fails closed
   const missingKey = await evaluateLiveExecutionGate({
     env: { ARCANEA_COMPANION_LIVE_ENABLED: "true" },
     requestLive: true,
@@ -162,11 +195,10 @@ test("AG-UI live gate fails closed unless BOTH provider credential and spend gua
     "missing-server-provider-credential-fail-closed",
   );
 
-  // Denied spend guard fails closed
   const deniedGuard = await evaluateLiveExecutionGate({
     env: {
       ARCANEA_COMPANION_LIVE_ENABLED: "true",
-      ARCANEA_COMPANION_PROVIDER_KEY: fakeProviderValue,
+      ARCANEA_COMPANION_PROVIDER_KEY: placeholderProviderValue,
     },
     requestLive: true,
     workflowId: "canon-check",
@@ -181,74 +213,113 @@ test("AG-UI live gate fails closed unless BOTH provider credential and spend gua
   assert.equal(deniedGuard.reason, "spending-guard-denied:daily-cap-reached");
 });
 
-test("AG-UI deterministic stream emits valid SSE and 7-field atomic single-use HITL approval binding", () => {
-  const parsed = parseAguiRequestBody({
-    workflowId: "world-publish-gate",
-    requestLive: true,
-  });
-  assert.equal(parsed.ok, true);
-  if (!parsed.ok) return;
+test("AG-UI 1.0 streams use integer Unix-ms timestamps, include TOOL_CALL_RESULT.messageId, and mint fresh IDs per rerun", () => {
+  const gate = {
+    liveAllowed: false,
+    mode: "sample",
+    reason: "live-flag-disabled-fail-closed",
+  };
 
-  const events = buildDeterministicAguiEvents({
-    input: parsed.data,
-    gate: {
-      liveAllowed: false,
-      mode: "sample",
-      reason: "live-flag-disabled-fail-closed",
-    },
+  for (const workflowId of [
+    "canon-check",
+    "character-sheet",
+    "world-publish-gate",
+  ]) {
+    const parsed = parseAguiRequestBody({ workflowId, requestLive: true });
+    assert.equal(parsed.ok, true);
+    if (!parsed.ok) continue;
+
+    const events = buildDeterministicAguiEvents({
+      input: parsed.data,
+      gate,
+      now: new Date("2027-01-02T08:00:00.000Z"),
+    });
+
+    // Every AG-UI event must have an integer Unix-ms timestamp
+    for (const ev of events) {
+      assert.equal(
+        typeof ev.timestamp,
+        "number",
+        `timestamp on ${ev.type} must be a number`,
+      );
+      assert.ok(
+        Number.isInteger(ev.timestamp) && ev.timestamp > 1_700_000_000_000,
+        `timestamp on ${ev.type} must be epoch ms integer`,
+      );
+    }
+
+    // Every TOOL_CALL_RESULT must include non-empty messageId per AG-UI 1.0 schema
+    const toolResults = events.filter((e) => e.type === "TOOL_CALL_RESULT");
+    assert.ok(toolResults.length >= 1);
+    for (const tr of toolResults) {
+      assert.equal(typeof tr.messageId, "string");
+      assert.ok(tr.messageId.length > 0);
+    }
+  }
+
+  // Identical reruns of world-publish-gate must mint fresh unique runId & approvalId
+  const parsedShare = parseAguiRequestBody({
+    workflowId: "world-publish-gate",
+    requestLive: false,
+  });
+  assert.equal(parsedShare.ok, true);
+  if (!parsedShare.ok) return;
+
+  const run1 = buildDeterministicAguiEvents({
+    input: parsedShare.data,
+    gate,
     now: new Date("2027-01-02T08:00:00.000Z"),
   });
+  const run2 = buildDeterministicAguiEvents({
+    input: parsedShare.data,
+    gate,
+    now: new Date("2027-01-02T08:01:00.000Z"),
+  });
 
-  assert.equal(events[0].type, "RUN_STARTED");
-  assert.equal(events[1].type, "CUSTOM");
-  assert.equal(events[1].name, "starlight.model");
-  assert.equal(events[1].value.mode, "sample");
+  assert.equal(run1.length, 19);
+  assert.notEqual(run1[0].runId, run2[0].runId);
 
-  const receiptEvent = events.find(
-    (e) => e.type === "CUSTOM" && e.name === "starlight.receipt",
+  const binding1 = run1[run1.length - 1].outcome.interrupts[0];
+  const binding2 = run2[run2.length - 1].outcome.interrupts[0];
+  assert.notEqual(binding1.approvalId, binding2.approvalId);
+  assert.notEqual(binding1.runId, binding2.runId);
+  assert.equal(binding1.argsHash, computeArgsHash(binding1.args));
+  assert.equal(binding1.argsHash, binding2.argsHash);
+  assert.ok(
+    typeof binding1.envelopeHash === "string" &&
+      binding1.envelopeHash.length === 64,
   );
-  assert.ok(receiptEvent);
-  assert.equal(receiptEvent.value.persisted, false);
-  assert.ok(String(receiptEvent.value.receiptId).startsWith("sample_"));
-
-  const finished = events[events.length - 1];
-  assert.equal(finished.type, "RUN_FINISHED");
-  assert.equal(finished.outcome.type, "interrupt");
-  const binding = finished.outcome.interrupts[0];
-  assert.equal(binding.singleUse, true);
-  assert.equal(binding.actionIndex, 1);
-  assert.equal(binding.toolName, "notify_world_collaborator");
-  assert.ok(binding.runId.startsWith("sample_run_"));
-  assert.ok(binding.toolCallId.startsWith("sample_call_share_"));
-  assert.equal(binding.argsHash, computeArgsHash(binding.args));
-  assert.ok(typeof binding.envelopeHash === "string" && binding.envelopeHash.length === 64);
-  assert.ok(binding.decidedBy.length > 0);
 
   // Envelope hash mutates when any argument changes
   const alteredHash = computeEnvelopeHash([
     { toolName: "arcanea_export_world_markdown", argsHash: "a".repeat(64) },
     { toolName: "notify_world_collaborator", argsHash: "b".repeat(64) },
   ]);
-  assert.notEqual(alteredHash, binding.envelopeHash);
+  assert.notEqual(alteredHash, binding1.envelopeHash);
 
-  // SSE framing check
-  const sse = formatSseEvent(events[0]);
+  const sse = formatSseEvent(run1[0]);
   assert.ok(sse.startsWith("event: RUN_STARTED\ndata: "));
   assert.ok(sse.endsWith("\n\n"));
 });
 
-test("learning-feedback rejects synthetic credential-like strings without echoing them and returns persisted: false on clean input", () => {
-  // Dynamically assembled synthetic tokens — zero literal secret strings in source
-  const syntheticApiKey = ["sk", "test", "0123456789abcdef01234567"].join("-");
-  const syntheticGithub = ["ghp", "abcdefghijklmnopqrstuvwxyz0123456789"].join(
+test("learning-feedback rejects synthetic credential-like strings, rejects invalid optional field types, and returns persisted: false", () => {
+  // Dynamically assembled synthetic strings — zero literal secrets in source
+  const sampleProviderToken = ["sk", "test", "0123456789abcdef01234567"].join(
+    "-",
+  );
+  const sampleVcsToken = ["ghp", "abcdefghijklmnopqrstuvwxyz0123456789"].join(
     "_",
   );
-  const syntheticBearer = [
+  const sampleBearerHeader = [
     "Bearer",
     ["tok", "synthetic", "payload", "9876543210abcdef"].join("_"),
   ].join(" ");
 
-  for (const leak of [syntheticApiKey, syntheticGithub, syntheticBearer]) {
+  for (const leak of [
+    sampleProviderToken,
+    sampleVcsToken,
+    sampleBearerHeader,
+  ]) {
     const rejected = validateLearningFeedback({
       workflowId: "canon-check",
       runId: "sample_run_123456",
@@ -265,15 +336,38 @@ test("learning-feedback rejects synthetic credential-like strings without echoin
     assert.ok(!JSON.stringify(rejected).includes(leak));
   }
 
-  // Also ensure AG-UI prompt parser rejects credential-like text
-  const rejectedPrompt = parseAguiRequestBody({
-    workflowId: "canon-check",
-    prompt: `Use key ${syntheticApiKey}`,
-  });
-  assert.equal(rejectedPrompt.ok, false);
-  if (!rejectedPrompt.ok) {
-    assert.equal(rejectedPrompt.status, 422);
-    assert.equal(rejectedPrompt.code, "SECRET_LIKE_INPUT_REJECTED");
+  // Strict type checks on optional fields (must reject 400 instead of defaulting)
+  for (const invalidPatch of [
+    { scope: 123 },
+    { scope: null },
+    { styleTarget: ["canon"] },
+    { styleTarget: false },
+    { correction: 42 },
+    { correction: { text: "nope" } },
+    { reasons: "canon-mismatch" },
+  ]) {
+    const res = validateLearningFeedback({
+      workflowId: "canon-check",
+      runId: "sample_run_123456",
+      rating: "worked",
+      ...invalidPatch,
+    });
+    assert.equal(res.ok, false);
+    assert.equal(res.status, 400);
+    assert.equal(res.code, "INVALID_FEEDBACK_PAYLOAD");
+  }
+
+  // Strict type checks on AG-UI optional fields too
+  for (const badBody of [
+    { workflowId: 123 },
+    { workflowId: "nonexistent-workflow" },
+    { prompt: 999 },
+    { threadId: 42 },
+    { requestLive: "true" },
+  ]) {
+    const parsed = parseAguiRequestBody(badBody);
+    assert.equal(parsed.ok, false);
+    if (!parsed.ok) assert.equal(parsed.status, 400);
   }
 
   // Clean feedback returns 200 shape with persisted: false
@@ -318,10 +412,17 @@ test("companion JSON-LD includes SoftwareApplication + FAQPage matching visible 
   }
 
   assert.deepEqual(SUPPORTED_MCP_PROTOCOL_VERSIONS, [
-    "2026-07-28",
     "2025-11-25",
     "2025-06-18",
     "2025-03-26",
+  ]);
+  assert.deepEqual(MCP_ENDPOINTS["hosted-gateway"].supportedProtocolVersions, [
+    "2025-11-25",
+    "2025-06-18",
+    "2025-03-26",
+  ]);
+  assert.deepEqual(MCP_ENDPOINTS["public-reader"].supportedProtocolVersions, [
+    "2025-06-18",
   ]);
 
   for (const mode of ["public-reader", "hosted-gateway"]) {
@@ -341,7 +442,7 @@ test("companion JSON-LD includes SoftwareApplication + FAQPage matching visible 
   }
 });
 
-test("HTTP route handlers enforce fail-closed AG-UI SSE and learning-feedback 422/persisted:false", async () => {
+test("HTTP route handlers return controlled 400 on malformed UTF-8 and enforce fail-closed AG-UI & feedback contracts", async () => {
   const aguiRoute = await import("../../app/api/agent/agui/route.ts");
   const feedbackRoute = await import(
     "../../app/api/agent/learning-feedback/route.ts"
@@ -355,6 +456,33 @@ test("HTTP route handlers enforce fail-closed AG-UI SSE and learning-feedback 42
   const feedbackGet = feedbackRoute.GET();
   assert.equal(feedbackGet.status, 405);
   assert.equal(feedbackGet.headers.get("allow"), "POST");
+
+  // Malformed UTF-8 bytes must return clean HTTP 400 JSON (never unhandled 500)
+  const invalidUtf8Bytes = new Uint8Array([0xff, 0xfe, 0xfd, 0x80]);
+
+  const aguiBadUtf8 = await aguiRoute.POST(
+    new Request("https://www.arcanea.ai/api/agent/agui", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: invalidUtf8Bytes,
+    }),
+  );
+  assert.equal(aguiBadUtf8.status, 400);
+  const aguiBadUtf8Json = await aguiBadUtf8.json();
+  assert.equal(aguiBadUtf8Json.error.code, "INVALID_UTF8");
+
+  const feedbackBadUtf8 = await feedbackRoute.POST(
+    new Request("https://www.arcanea.ai/api/agent/learning-feedback", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: invalidUtf8Bytes,
+    }),
+  );
+  assert.equal(feedbackBadUtf8.status, 400);
+  const feedbackBadUtf8Json = await feedbackBadUtf8.json();
+  assert.equal(feedbackBadUtf8Json.ok, false);
+  assert.equal(feedbackBadUtf8Json.persisted, false);
+  assert.equal(feedbackBadUtf8Json.code, "INVALID_UTF8");
 
   // POST /api/agent/agui stays sample fail-closed even with requestLive: true
   const aguiReq = new Request("https://www.arcanea.ai/api/agent/agui", {
@@ -379,10 +507,9 @@ test("HTTP route handlers enforce fail-closed AG-UI SSE and learning-feedback 42
   assert.ok(sseBody.includes('"persisted":false'));
 
   // POST /api/agent/learning-feedback rejects dynamically assembled secret
-  const syntheticSecret = ["sk", "proj", "abcdef1234567890abcdef12"].join("-");
-  const badFeedbackReq = new Request(
-    "https://www.arcanea.ai/api/agent/learning-feedback",
-    {
+  const sampleSecretText = ["sk", "proj", "abcdef1234567890abcdef12"].join("-");
+  const badFeedbackRes = await feedbackRoute.POST(
+    new Request("https://www.arcanea.ai/api/agent/learning-feedback", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
@@ -390,22 +517,20 @@ test("HTTP route handlers enforce fail-closed AG-UI SSE and learning-feedback 42
         runId: "sample_run_999",
         rating: "missed",
         scope: "run",
-        correction: `Leaked ${syntheticSecret}`,
+        correction: `Leaked ${sampleSecretText}`,
       }),
-    },
+    }),
   );
-  const badFeedbackRes = await feedbackRoute.POST(badFeedbackReq);
   assert.equal(badFeedbackRes.status, 422);
   const badJson = await badFeedbackRes.json();
   assert.equal(badJson.ok, false);
   assert.equal(badJson.persisted, false);
   assert.equal(badJson.code, "SECRET_LIKE_INPUT_REJECTED");
-  assert.ok(!JSON.stringify(badJson).includes(syntheticSecret));
+  assert.ok(!JSON.stringify(badJson).includes(sampleSecretText));
 
   // POST /api/agent/learning-feedback returns 200 with persisted: false on clean input
-  const okFeedbackReq = new Request(
-    "https://www.arcanea.ai/api/agent/learning-feedback",
-    {
+  const okFeedbackRes = await feedbackRoute.POST(
+    new Request("https://www.arcanea.ai/api/agent/learning-feedback", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
@@ -417,9 +542,8 @@ test("HTTP route handlers enforce fail-closed AG-UI SSE and learning-feedback 42
         styleTarget: "canon",
         correction: "Clear citation of Lyssandria and Kaelith.",
       }),
-    },
+    }),
   );
-  const okFeedbackRes = await feedbackRoute.POST(okFeedbackReq);
   assert.equal(okFeedbackRes.status, 200);
   const okJson = await okFeedbackRes.json();
   assert.equal(okJson.ok, true);

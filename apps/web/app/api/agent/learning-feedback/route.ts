@@ -6,12 +6,31 @@ export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 8_192;
 
-async function readBoundedText(request: Request): Promise<string | null> {
+const SECURE_HEADERS = {
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff",
+};
+
+type BoundedReadResult =
+  | { readonly ok: true; readonly text: string }
+  | {
+      readonly ok: false;
+      readonly status: 400 | 413;
+      readonly code: "INVALID_UTF8" | "PAYLOAD_TOO_LARGE";
+      readonly message: string;
+    };
+
+async function readBoundedText(request: Request): Promise<BoundedReadResult> {
   const declared = Number(request.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
-    return null;
+    return {
+      ok: false,
+      status: 413,
+      code: "PAYLOAD_TOO_LARGE",
+      message: "Feedback payload exceeds the 8 KB limit.",
+    };
   }
-  if (!request.body) return "";
+  if (!request.body) return { ok: true, text: "" };
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
@@ -21,7 +40,12 @@ async function readBoundedText(request: Request): Promise<string | null> {
     total += value.byteLength;
     if (total > MAX_BODY_BYTES) {
       await reader.cancel();
-      return null;
+      return {
+        ok: false,
+        status: 413,
+        code: "PAYLOAD_TOO_LARGE",
+        message: "Feedback payload exceeds the 8 KB limit.",
+      };
     }
     chunks.push(value);
   }
@@ -31,31 +55,36 @@ async function readBoundedText(request: Request): Promise<string | null> {
     merged.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  return new TextDecoder("utf-8", { fatal: true }).decode(merged);
+  try {
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(merged);
+    return { ok: true, text };
+  } catch {
+    return {
+      ok: false,
+      status: 400,
+      code: "INVALID_UTF8",
+      message: "Feedback request body must be valid UTF-8 encoded JSON.",
+    };
+  }
 }
 
-const SECURE_HEADERS = {
-  "cache-control": "no-store",
-  "x-content-type-options": "nosniff",
-};
-
 export async function POST(request: NextRequest): Promise<NextResponse> {
-  const rawText = await readBoundedText(request);
-  if (rawText === null) {
+  const readResult = await readBoundedText(request);
+  if (!readResult.ok) {
     return NextResponse.json(
       {
         ok: false,
         persisted: false,
-        code: "PAYLOAD_TOO_LARGE",
-        message: "Feedback payload exceeds the 8 KB limit.",
+        code: readResult.code,
+        message: readResult.message,
       },
-      { status: 413, headers: SECURE_HEADERS },
+      { status: readResult.status, headers: SECURE_HEADERS },
     );
   }
 
   let parsedJson: unknown;
   try {
-    parsedJson = JSON.parse(rawText);
+    parsedJson = JSON.parse(readResult.text);
   } catch {
     return NextResponse.json(
       {

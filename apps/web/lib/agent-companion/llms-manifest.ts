@@ -144,13 +144,13 @@ export const ARCANEA_LLMS_SECTIONS: readonly LlmsSection[] = [
   {
     heading: "MCP and Machine Discovery",
     intro:
-      "Supported MCP protocol versions: 2026-07-28, 2025-11-25, 2025-06-18, and 2025-03-26.",
+      "Verified MCP protocol versions by remote: hosted /api/mcp supports 2025-11-25, 2025-06-18, and 2025-03-26; public reader arcanea-reader.frankxai.workers.dev/mcp negotiates 2025-06-18.",
     entries: [
       {
         title: "MCP Server Card",
         path: "/.well-known/mcp/server-card.json",
         description:
-          "SEP-2127 server card declaring live Streamable HTTP endpoints, protocol versions, and authentication requirements.",
+          "SEP-2127 server card declaring live Streamable HTTP endpoints, per-remote verified protocol versions, and authentication requirements.",
       },
       {
         title: "Hosted MCP Endpoint",

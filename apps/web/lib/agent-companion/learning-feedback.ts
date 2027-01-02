@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { detectSecretFindings, type SecretFinding } from "./secrets";
 import {
   FEEDBACK_RATINGS,
@@ -42,9 +42,7 @@ export interface RejectedLearningFeedback {
   readonly ok: false;
   readonly persisted: false;
   readonly status: 400 | 422;
-  readonly code:
-    | "INVALID_FEEDBACK_PAYLOAD"
-    | "SECRET_LIKE_INPUT_REJECTED";
+  readonly code: "INVALID_FEEDBACK_PAYLOAD" | "SECRET_LIKE_INPUT_REJECTED";
   readonly message: string;
   readonly redacted?: true;
   readonly findings?: readonly SecretFinding[];
@@ -77,16 +75,80 @@ export function validateLearningFeedback(
   }
 
   const record = raw as Record<string, unknown>;
-  const workflowId =
-    typeof record.workflowId === "string" ? record.workflowId.trim() : "";
-  const runId = typeof record.runId === "string" ? record.runId.trim() : "";
-  const rating = typeof record.rating === "string" ? record.rating : "";
-  const scope =
-    typeof record.scope === "string" ? record.scope : "run";
-  const styleTarget =
-    typeof record.styleTarget === "string" ? record.styleTarget : "workflow";
-  const correction =
-    typeof record.correction === "string" ? record.correction.trim() : "";
+
+  if (typeof record.workflowId !== "string") {
+    return {
+      ok: false,
+      persisted: false,
+      status: 400,
+      code: "INVALID_FEEDBACK_PAYLOAD",
+      message: "workflowId must be a string.",
+    };
+  }
+  const workflowId = record.workflowId.trim();
+
+  if (typeof record.runId !== "string") {
+    return {
+      ok: false,
+      persisted: false,
+      status: 400,
+      code: "INVALID_FEEDBACK_PAYLOAD",
+      message: "runId must be a string.",
+    };
+  }
+  const runId = record.runId.trim();
+
+  if (typeof record.rating !== "string") {
+    return {
+      ok: false,
+      persisted: false,
+      status: 400,
+      code: "INVALID_FEEDBACK_PAYLOAD",
+      message: 'rating must be "worked" or "missed".',
+    };
+  }
+  const rating = record.rating;
+
+  // Reject invalid types on optional fields instead of silently falling back to defaults.
+  if (record.scope !== undefined && typeof record.scope !== "string") {
+    return {
+      ok: false,
+      persisted: false,
+      status: 400,
+      code: "INVALID_FEEDBACK_PAYLOAD",
+      message: 'scope must be "run" or "step" when provided.',
+    };
+  }
+  const scope = record.scope ?? "run";
+
+  if (
+    record.styleTarget !== undefined &&
+    typeof record.styleTarget !== "string"
+  ) {
+    return {
+      ok: false,
+      persisted: false,
+      status: 400,
+      code: "INVALID_FEEDBACK_PAYLOAD",
+      message:
+        'styleTarget must be "canon", "voice", "visual", or "workflow" when provided.',
+    };
+  }
+  const styleTarget = record.styleTarget ?? "workflow";
+
+  if (
+    record.correction !== undefined &&
+    typeof record.correction !== "string"
+  ) {
+    return {
+      ok: false,
+      persisted: false,
+      status: 400,
+      code: "INVALID_FEEDBACK_PAYLOAD",
+      message: "correction must be a string when provided.",
+    };
+  }
+  const correction = (record.correction ?? "").trim();
 
   if (!WORKFLOW_ID_RE.test(workflowId)) {
     return {
@@ -176,7 +238,9 @@ export function validateLearningFeedback(
   }
 
   // Reject credential-like input across every text field; never echo raw input.
-  const combinedForScan = [workflowId, runId, correction, ...reasons].join("\n");
+  const combinedForScan = [workflowId, runId, correction, ...reasons].join(
+    "\n",
+  );
   const findings = detectSecretFindings(combinedForScan);
   if (findings.length > 0) {
     return {
@@ -192,27 +256,13 @@ export function validateLearningFeedback(
   }
 
   const receivedAt = now.toISOString();
-  const digest = createHash("sha256")
-    .update(
-      JSON.stringify({
-        workflowId,
-        runId,
-        rating,
-        scope,
-        reasons,
-        styleTarget,
-        correction,
-      }),
-      "utf8",
-    )
-    .digest("hex")
-    .slice(0, 12);
+  const feedbackId = `preview_${randomUUID().replace(/-/g, "").slice(0, 12)}`;
 
   return {
     ok: true,
     persisted: false,
     storageState: "preview-only",
-    feedbackId: `preview_${digest}`,
+    feedbackId,
     workflowId,
     runId,
     rating: rating as FeedbackRating,

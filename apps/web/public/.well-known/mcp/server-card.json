@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/schema.json",
   "name": "ai.arcanea/world-context-gateway",
   "version": "0.1.0",
   "title": "Arcanea World Context Gateway",
@@ -10,7 +10,6 @@
       "type": "streamable-http",
       "url": "https://www.arcanea.ai/api/mcp",
       "supportedProtocolVersions": [
-        "2026-07-28",
         "2025-11-25",
         "2025-06-18",
         "2025-03-26"
@@ -25,10 +24,7 @@
       "type": "streamable-http",
       "url": "https://arcanea-reader.frankxai.workers.dev/mcp",
       "supportedProtocolVersions": [
-        "2026-07-28",
-        "2025-11-25",
-        "2025-06-18",
-        "2025-03-26"
+        "2025-06-18"
       ],
       "authentication": {
         "type": "none",
@@ -46,6 +42,11 @@
       "hostedWorldContext": {
         "url": "https://www.arcanea.ai/api/mcp",
         "auth": "oauth2-bearer",
+        "supportedProtocolVersions": [
+          "2025-11-25",
+          "2025-06-18",
+          "2025-03-26"
+        ],
         "tools": [
           "arcanea_get_world_context"
         ]
@@ -53,6 +54,9 @@
       "publicReader": {
         "url": "https://arcanea-reader.frankxai.workers.dev/mcp",
         "auth": "none",
+        "supportedProtocolVersions": [
+          "2025-06-18"
+        ],
         "tools": [
           "arcanea_rubric",
           "arcanea_canon_lint",

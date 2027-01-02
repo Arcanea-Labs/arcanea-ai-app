@@ -23,7 +23,6 @@ export interface CompanionFaqItem {
 }
 
 export const SUPPORTED_MCP_PROTOCOL_VERSIONS = [
-  "2026-07-28",
   "2025-11-25",
   "2025-06-18",
   "2025-03-26",
@@ -33,15 +32,21 @@ export const MCP_ENDPOINTS = {
   "public-reader": {
     label: "Public canon reader (no sign-in)",
     url: "https://arcanea-reader.frankxai.workers.dev/mcp",
+    supportedProtocolVersions: ["2025-06-18"] as readonly string[],
     authNotice:
-      "No sign-in required. Read-only access to arcanea_rubric, arcanea_canon_lint, arcanea_score, and arcanea_doctor. Nothing is published, edited, or charged.",
+      "No sign-in required. Negotiates MCP 2025-06-18 for read-only access to arcanea_rubric, arcanea_canon_lint, arcanea_score, and arcanea_doctor. Nothing is published, edited, or charged.",
     authority: "Read-only public endpoint",
   },
   "hosted-gateway": {
     label: "Hosted world gateway (account required)",
     url: "https://www.arcanea.ai/api/mcp",
+    supportedProtocolVersions: [
+      "2025-11-25",
+      "2025-06-18",
+      "2025-03-26",
+    ] as readonly string[],
     authNotice:
-      "Requires an Arcanea account Bearer token and returns HTTP 401 without one. Exposes arcanea_get_world_context for authorized owner reads; replace YOUR_ARCANEA_TOKEN with your session token.",
+      "Requires an Arcanea account Bearer token and returns HTTP 401 without one. Supports MCP 2025-11-25, 2025-06-18, and 2025-03-26 for arcanea_get_world_context owner reads; replace YOUR_ARCANEA_TOKEN with your session token.",
     authority: "Account-authenticated read-only gateway",
   },
 } as const;
@@ -167,7 +172,7 @@ export const COMPANION_FAQ_ITEMS: readonly CompanionFaqItem[] = [
   {
     question: "Which coding harnesses can connect to Arcanea over MCP?",
     answer:
-      "Claude Code, Codex, OpenCode, Hermes, Cursor, Grok, and Antigravity can connect over Streamable HTTP using MCP protocol versions 2026-07-28, 2025-11-25, 2025-06-18, or 2025-03-26. The public canon reader requires no sign-in; the hosted world context endpoint at /api/mcp requires an Arcanea account Bearer token.",
+      "Claude Code, Codex, OpenCode, Hermes, Cursor, Grok, and Antigravity can connect over Streamable HTTP. The hosted world context endpoint at /api/mcp supports MCP 2025-11-25, 2025-06-18, and 2025-03-26 with an Arcanea account Bearer token; the public canon reader negotiates MCP 2025-06-18 with no sign-in.",
   },
   {
     question: "Is the Creator Companion run on this page live or a sample?",

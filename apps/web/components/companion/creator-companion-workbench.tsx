@@ -45,7 +45,6 @@ import {
 import {
   COMPANION_FAQ_ITEMS,
   MCP_ENDPOINTS,
-  SUPPORTED_MCP_PROTOCOL_VERSIONS,
   getHarnessSnippets,
   type HarnessId,
   type McpEndpointMode,
@@ -253,17 +252,43 @@ export function CreatorCompanionWorkbench() {
     };
   }, []);
 
-  const resetFeedbackDraft = useCallback(() => {
+  // Focus the feedback status banner strictly after React commits it to the DOM.
+  useEffect(() => {
+    if (feedbackOpen && feedbackResult) {
+      feedbackStatusRef.current?.focus();
+    }
+  }, [feedbackOpen, feedbackResult]);
+
+  const invalidatePendingFeedback = useCallback(() => {
     feedbackSeqRef.current += 1;
     feedbackAbortRef.current?.abort();
     feedbackAbortRef.current = null;
     setFeedbackSending(false);
     setFeedbackResult(null);
+  }, []);
+
+  const resetFeedbackDraft = useCallback(() => {
+    invalidatePendingFeedback();
     setRating(null);
     setReasons([]);
     setCorrection("");
     setShowExcerpt(false);
-  }, []);
+  }, [invalidatePendingFeedback]);
+
+  const toggleFeedbackDrawer = useCallback(() => {
+    setFeedbackOpen((wasOpen) => {
+      if (wasOpen) {
+        // Abort any in-flight feedback request when the drawer closes.
+        invalidatePendingFeedback();
+      }
+      return !wasOpen;
+    });
+  }, [invalidatePendingFeedback]);
+
+  const closeFeedbackDrawer = useCallback(() => {
+    invalidatePendingFeedback();
+    setFeedbackOpen(false);
+  }, [invalidatePendingFeedback]);
 
   const handleSelectWorkflow = useCallback(
     (nextId: CompanionWorkflowId) => {
@@ -468,6 +493,9 @@ export function CreatorCompanionWorkbench() {
     const controller = new AbortController();
     streamAbortRef.current = controller;
 
+    // Invalidate any in-flight feedback or stale result from a prior run of this workflow.
+    invalidatePendingFeedback();
+
     setRunStatus("connecting");
     setModeState("unconfirmed");
     setFailClosedReason("");
@@ -557,7 +585,7 @@ export function CreatorCompanionWorkbench() {
         streamAbortRef.current = null;
       }
     }
-  }, [applyAguiEvent, prompt, selectedWorkflowId]);
+  }, [applyAguiEvent, invalidatePendingFeedback, prompt, selectedWorkflowId]);
 
   const stopActiveRun = useCallback(() => {
     streamSeqRef.current += 1;
@@ -617,7 +645,6 @@ export function CreatorCompanionWorkbench() {
 
       setFeedbackSending(false);
       setFeedbackResult(payload);
-      feedbackStatusRef.current?.focus();
     } catch (error) {
       if (
         !mountedRef.current ||
@@ -636,7 +663,6 @@ export function CreatorCompanionWorkbench() {
         message:
           "Could not reach /api/agent/learning-feedback. Your draft is still here.",
       });
-      feedbackStatusRef.current?.focus();
     } finally {
       if (feedbackAbortRef.current === controller) {
         feedbackAbortRef.current = null;
@@ -899,7 +925,7 @@ export function CreatorCompanionWorkbench() {
 
               <button
                 type="button"
-                onClick={() => setFeedbackOpen((open) => !open)}
+                onClick={toggleFeedbackDrawer}
                 aria-expanded={feedbackOpen}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-white/25 bg-black/30 px-4 py-2 text-sm font-medium text-[var(--arc-text-primary)] hover:border-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--arc-brand-atlantean-teal)]"
               >
@@ -1179,12 +1205,14 @@ export function CreatorCompanionWorkbench() {
                       />
                       <div>
                         <h3 className="font-display text-base font-semibold text-[var(--arc-text-primary)]">
-                          Atomic single-use HITL approval binding
+                          HITL approval binding preview (local browser state)
                         </h3>
                         <p className="mt-1 text-sm leading-relaxed text-[var(--arc-text-secondary)]">
-                          Meta-tool envelopes are never approved as a unit. Each
-                          external, destructive, or money action gets its own
-                          server record claimed once via atomic compare-and-set.
+                          Interactive browser preview only — no server approval
+                          record is created, stored, or claimed on this sample
+                          route. In a live authenticated deployment, each
+                          unwrapped external, destructive, or money action gets
+                          its own atomic single-use server claim.
                         </p>
                       </div>
                     </div>
@@ -1211,7 +1239,7 @@ export function CreatorCompanionWorkbench() {
 
                       <p className="text-sm text-[var(--arc-text-secondary)]">
                         {approvalVoidedPreview
-                          ? "The arguments changed after approval preparation, so the earlier approval is voided and nothing dispatches."
+                          ? "Local preview state simulated an argument edit, showing how a hash mismatch invalidates an approval before dispatch."
                           : approval.riskSummary}
                       </p>
 
@@ -1219,11 +1247,12 @@ export function CreatorCompanionWorkbench() {
                       <div className="overflow-x-auto rounded-lg border border-white/15 bg-black/40">
                         <table className="w-full border-collapse text-left text-xs">
                           <caption className="sr-only">
-                            Seven-field atomic single-use approval binding
+                            Seven-field approval binding schema preview
                           </caption>
                           <tbody className="divide-y divide-white/10">
                             {(
                               [
+                                ["approvalId", approval.approvalId],
                                 ["runId", approval.runId],
                                 ["toolCallId", approval.toolCallId],
                                 ["actionIndex", String(approval.actionIndex)],
@@ -1231,7 +1260,7 @@ export function CreatorCompanionWorkbench() {
                                 [
                                   "argsHash",
                                   approvalVoidedPreview
-                                    ? `changed_${approval.argsHash.slice(0, 12)} (mismatch)`
+                                    ? `changed_${approval.argsHash.slice(0, 12)} (local preview mismatch)`
                                     : approval.argsHash,
                                 ],
                                 [
@@ -1239,7 +1268,10 @@ export function CreatorCompanionWorkbench() {
                                   approval.envelopeHash ?? "null (direct call)",
                                 ],
                                 ["decidedBy", approval.decidedBy],
-                                ["singleUse", "true (409 APPROVAL_ALREADY_CONSUMED on replay)"],
+                                [
+                                  "previewScope",
+                                  "Local browser preview only (production servers enforce atomic single-use claims)",
+                                ],
                                 ["expiresAt", approval.expiresAt],
                               ] as const
                             ).map(([key, value]) => (
@@ -1460,7 +1492,7 @@ export function CreatorCompanionWorkbench() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFeedbackOpen(false)}
+                  onClick={closeFeedbackDrawer}
                   aria-label="Close feedback drawer"
                   className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/25 text-[var(--arc-text-primary)] hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--arc-brand-atlantean-teal)]"
                 >
@@ -1618,9 +1650,9 @@ export function CreatorCompanionWorkbench() {
                           runId: runId || `sample_preview_${selectedWorkflowId}`,
                           rating: rating ?? "(choose rating first)",
                           scope,
-                          styleTarget,
                           reasons,
-                          correctionLength: correction.length,
+                          styleTarget,
+                          correction,
                         },
                         null,
                         2,
@@ -1638,9 +1670,15 @@ export function CreatorCompanionWorkbench() {
                       {feedbackSending ? "Validating…" : "Send feedback"}
                     </button>
                     <span className="text-xs text-[var(--arc-text-secondary)]">
-                      {rating
-                        ? "Not sent yet. Nothing is stored in Supabase in preview mode."
-                        : "Select This worked or This missed first."}
+                      {!rating
+                        ? "Select This worked or This missed first."
+                        : feedbackSending
+                          ? "Validating payload in preview mode…"
+                          : feedbackResult?.ok
+                            ? "Validated in preview mode (not saved to Supabase)."
+                            : feedbackResult
+                              ? "Submission rejected or failed. Edit your draft and try again."
+                              : "Not sent yet. Nothing is stored in Supabase in preview mode."}
                     </span>
                   </div>
 
@@ -1826,7 +1864,7 @@ export function CreatorCompanionWorkbench() {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--arc-text-secondary)]">
             <p role="status" aria-live="polite" className="min-h-5">
               {copyStatus ||
-                `Protocol versions: ${SUPPORTED_MCP_PROTOCOL_VERSIONS.join(", ")} · Verified 2027-01-02`}
+                `Verified protocol versions (${MCP_ENDPOINTS[mcpMode].label}): ${MCP_ENDPOINTS[mcpMode].supportedProtocolVersions.join(", ")} · Verified 2027-01-02`}
             </p>
             <div className="flex flex-wrap gap-4">
               <a
